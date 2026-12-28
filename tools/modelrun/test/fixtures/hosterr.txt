@@ -1,0 +1,6 @@
+# Host error of isa 6.2.3 (model/test/t_core.ml hosterr.pkt_mode_change_with_outcrc_pending): outputs invalid from 263.
+load 256 0 hosterr.hex       # D207, 6500
+op 258 wcfg 0 0x02 0x1000
+op 259 start 0               # h = 259
+op 262 wcfg 0 0x13 0x20      # h+3: BE_PINS write sets PKT_MODE while OUTCRC is pending
+run 300

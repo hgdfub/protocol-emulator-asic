@@ -1,0 +1,52 @@
+G-B gate  run dir: /work/w10-harden-20261218T121841Z/proj/runs/wokwi
+[PASS      ] metrics
+    /work/w10-harden-20261218T121841Z/proj/runs/wokwi/final/metrics.json: 267 keys
+[PASS      ] timing
+    corner                 setup vio  setup WNS ns  hold vio  hold WNS ns
+    nom_fast_1p32V_m40C            0        15.542         0        0.049
+    nom_slow_1p08V_125C            0         1.638         0        0.473
+    nom_typ_1p20V_25C              0        10.535         0        0.202
+[PASS      ] drv
+    nom_fast_1p32V_m40C    max_slew 0  max_cap 0
+    nom_slow_1p08V_125C    max_slew 0  max_cap 0
+    nom_typ_1p20V_25C      max_slew 0  max_cap 0
+[PASS      ] route_drc
+    route__drc_errors = 0
+[PASS      ] antenna
+    route__antenna_violation__count = 0
+    antenna__violating__nets = 0
+    antenna__violating__pins = 0
+[PASS      ] power_grid
+    design__power_grid_violation__count = 0
+[PASS      ] lvs
+    design__lvs_device_difference__count = 0
+    design__lvs_error__count = 0
+    design__lvs_net_difference__count = 0
+    design__lvs_property_fail__count = 0
+    design__lvs_unmatched_device__count = 0
+    design__lvs_unmatched_net__count = 0
+    design__lvs_unmatched_pin__count = 0
+[PASS      ] precheck
+    /work/w10-harden-20261218T121841Z/logs/precheck-results.md: 9/9 rows ✅
+[PASS      ] exceptions
+    /work/w10-harden-20261218T121841Z/logs/exceptions.txt
+    magic__illegal_overlap__count = 42 matches the report
+    magic__drc_error__count = 146642 matches the report
+    E1 42 boxes <= bound 64
+[PASS      ] recovery_removal
+    nom_fast_1p32V_m40C: recovery vio 0 WNS 19.5373 ns, removal vio 0 WNS 0.2051 ns, async pins 3129 (endpoints 3129/3129)
+    nom_slow_1p08V_125C: recovery vio 0 WNS 12.3613 ns, removal vio 0 WNS 0.8459 ns, async pins 3129 (endpoints 3129/3129)
+    nom_typ_1p20V_25C: recovery vio 0 WNS 16.7733 ns, removal vio 0 WNS 0.4322 ns, async pins 3129 (endpoints 3129/3129)
+[PASS      ] harden_exit
+    harden exit code 0
+[PASS      ] setup_corners
+    /work/w10-harden-20261218T121841Z/proj/runs/wokwi/resolved.json: SETUP_VIOLATION_CORNERS = ["*"]
+[PASS      ] job_steps
+    job steps: prep pdnpos pdnneg gds pdnlog gltest precheck overlap rr rtree gate density ir pack row2d summary
+info: max_fanout violations per corner are reported, not gated (max_slew / max_cap are gated in 'drv')
+    nom_fast_1p32V_m40C    slew 0  cap 0  fanout 213
+    nom_slow_1p08V_125C    slew 0  cap 0  fanout 213
+    nom_typ_1p20V_25C      slew 0  cap 0  fanout 213
+gds wall clock 16325 s vs 6 h (21600 s): within
+IR / power (reported only): ir__drop__avg = 4.29e-05, ir__drop__worst = 0.000285, ir__voltage__worst = 1.2, power__internal__total = 0.007619617972522974, power__leakage__total = 3.458706123637967e-05, power__switching__total = 0.0014348517870530486, power__total = 0.009089057333767414
+G-B PASS

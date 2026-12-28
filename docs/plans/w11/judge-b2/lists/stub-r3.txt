@@ -1,0 +1,2 @@
+# W11-JUDGE-B2 rows changed in PROFILE r3 on the silent stub (the full stub list ran at r2)
+S.NTX-02 NTX-02 --want red:spec

@@ -1,0 +1,4 @@
+# W9-U rework 3: the W9-UD round-2 inputs this rework answers (docs/plans/w9/ud/cases2/<id>), judged by usb_judge.py --want pass.
+# F4: CHIP_STAT ATTN set (expected red, judged PASS before rework 3); the incomplete run (red; its rc reason printed None).
+r2-other-attn-U-03 red
+r2-other-incomplete-U-02 red

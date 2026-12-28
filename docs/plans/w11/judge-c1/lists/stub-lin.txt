@@ -1,0 +1,14 @@
+# W11 tier-C c1 bench calibration (role 辛): every row of lists/lin.txt with the silent stub firmware
+# (docs/plans/w11/judge-c1/stub/stub-park.json): every functional row must be red (wanted outcome red:bits, rc green).
+S-L01-pub2 docs/plans/w11/judge-c1/stub/stub-park.json --pub 30:2 f:30=4A,55 --want red:bits
+S-L02-pub8 docs/plans/w11/judge-c1/stub/stub-park.json --pub 31:8 f:31=01,23,45,67,89,AB,CD,EF --want red:bits
+S-L03-pub1 docs/plans/w11/judge-c1/stub/stub-park.json --pub 15:1 f:15=00 --want red:bits
+S-L04-mix docs/plans/w11/judge-c1/stub/stub-park.json --pub 30:2,31:8 f:22 m:22=12,34 f:30=4A,55 f:2A f:31=10,32,54,76,98,BA,DC,FE --want red:bits
+S-L05-par docs/plans/w11/judge-c1/stub/stub-park.json --pub 30:2 p:30^80 p:30^40 f:30=4A,55 --want red:bits
+S-L06-fbrk docs/plans/w11/judge-c1/stub/stub-park.json --pub 30:2 fb:30 f:30=4A,55 --want red:bits
+S-L07-bsync docs/plans/w11/judge-c1/stub/stub-park.json --pub 30:2 bs:30 f:30=4A,55 --want red:bits
+S-L08-col docs/plans/w11/judge-c1/stub/stub-park.json --pub 31:8 col:31=01,23,45,67,89,AB,CD,EF@1.1 f:31=10,32,54,76,98,BA,DC,FE --want red:bits
+S-L09-diag docs/plans/w11/judge-c1/stub/stub-park.json --pub 3D:8 f:3D=10,06,62,01,02,FF,FF,FF --want red:bits
+S-L10-20k docs/plans/w11/judge-c1/stub/stub-park.json --baud 20000 --pub 30:2,31:8 f:30=4A,55 f:31=01,23,45,67,89,AB,CD,EF --want red:bits
+S-L11-slowhdr docs/plans/w11/judge-c1/stub/stub-park.json --mdev -4900 --brk 18 --del 4 --ibs 2 --pub 30:2 f:30=FF,7F f:30=4A,55 --want red:bits
+S-L12-fasthdr docs/plans/w11/judge-c1/stub/stub-park.json --mdev 4900 --pub 30:2 f:30=4A,55 p:30^80 f:30=FF,7F --want red:bits

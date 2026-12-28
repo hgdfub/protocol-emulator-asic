@@ -1,0 +1,10 @@
+{
+ "note": "W15 ind case (2026-12-28), property t1m_bmc3_k7: The SHORT_PIN index is an OR of changed bits per binary weight; the weight-4 term leaves out pin 12 (recorder.ml index, bit 2; chip _6848), so a change of pin 12 alone is written with index 8. T1-M is violated: both copies run from reset with quiet pins, then in one tape cycle within 2047 cycles of the last timed record copy A changes pin 12 only and copy B pin 8 only; both write SHORT_PIN(8, I) with the same I, all pin parts so far are identical, and M_A(c) != M_B(c).",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign _6848 = _6846 | _6847;\n",
+   "replacement": "    assign _6848 = _6846;\n"
+  }
+ ]
+}

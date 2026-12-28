@@ -1,0 +1,17 @@
+{
+ "plan": "stub-park",
+ "_comment": "W11-JUDGE-D2 silent stub firmware (PROFILE section 4): one PARK word (isa.md: PARK = WAIT !ALWAYS = 0x6500, never retires); no configuration, so no pad is driven and nothing is pushed. rx_format carries the keys of both protocols (SD: ok, none, crc, echo, done, abort, tail; serial bus: data, mark, eoi_mark), tx_format is the serial bus's",
+ "clk": 25,
+ "words": [25856],
+ "cfg_bursts": [],
+ "chip_cfg": [],
+ "regs": [],
+ "prefill": [],
+ "poll_gap": 1000,
+ "end_after": 20000,
+ "final_reads": [],
+ "tx_format": {"byte_shift": 0, "atn": 8, "eoi": 9, "rel": 10, "turn": 11, "idle": 12},
+ "rx_format": {"ok": 32768, "none": 32769, "crc": 32770, "echo": 32771, "done": 32784, "abort": 32785, "tail": "low",
+               "data": {"mask": 65280, "match": 0, "shift": 0}, "mark": {"mask": 65280, "match": 32768, "shift": 0},
+               "eoi_mark": "after"}
+}

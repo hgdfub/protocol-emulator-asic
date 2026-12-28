@@ -1,0 +1,15 @@
+{
+ "name": "je7_d09_two_instances",
+ "what": "D09: two instances of a new module je7_buf drive the same new net from their outputs. W7-JUDGE-E7 (role 丁) blind case, docs/plans/w7-judge-e7/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "endmodule",
+   "replacement": "endmodule\n\n// PLANT JE7-D09\nmodule je7_buf (input a, output y);\n    assign y = a;\nendmodule"
+  },
+  {
+   "anchor": "    assign uio_out = _1415;",
+   "replacement": "    wire je7_d09;  // PLANT JE7-D09\n    je7_buf je7_d09_b0 (.a(ui_in[0]), .y(je7_d09));  // PLANT JE7-D09\n    je7_buf je7_d09_b1 (.a(ui_in[1]), .y(je7_d09));  // PLANT JE7-D09\n    assign uio_out = _1415;"
+  }
+ ]
+}

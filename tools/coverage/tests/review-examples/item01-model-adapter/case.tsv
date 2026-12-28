@@ -1,0 +1,12 @@
+note	review section 2 (1) 1: --rtl model writes design model-adapter; a RUN-038 pair of two such runs
+args	runs
+old-args	runs
+old	DEC-003	CLOSED
+old	FIFO-014	CLOSED
+old	RUN-038	CLOSED
+closure	INCOMPLETE
+status	DEC-003	OPEN
+status	FIFO-014	OPEN
+status	RUN-038	OPEN
+uncounted	ma1	failing:design=model-adapter
+uncounted	pair	failing:design=model-adapter

@@ -1,0 +1,11 @@
+{
+ "name": "je7_d01_concat_lhs",
+ "what": "D01: a concatenation on the left side drives chip_m[4] a second time (assign {chip_m[4], x} = {V[4], 0}). W7-JUDGE-E7 (role 丁) blind case, docs/plans/w7-judge-e7/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign uio_out = _1415;",
+   "replacement": "    wire je7_d01_x;  // PLANT JE7-D01\n    assign {chip_m[4], je7_d01_x} = {chip_sync2[4], 1'b0};  // PLANT JE7-D01\n    assign uio_out = _1415;"
+  }
+ ]
+}

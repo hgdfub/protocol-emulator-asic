@@ -1,0 +1,10 @@
+{
+ "name": "je2_g08_position",
+ "what": "G08: one AND cell rbv2[1:0] & {gnd, 1'b1}: bit 1 against gnd, bit 0 against 1, into uio_out[1:0]. W7-JUDGE-E2 (role 丁) blind case, docs/plans/w7-judge-e/cases.md round 2. Anchor at tt/src/protoemu_chip.v sha256 1072d2afa8d96923",
+ "edits": [
+  {
+   "anchor": "    assign uio_out = _12209;",
+   "replacement": "    assign uio_out = _12209 | {6'b0, u_boundary$chip_rbv2[1:0] & {gnd, 1'b1}};  // PLANT JE2-G08"
+  }
+ ]
+}

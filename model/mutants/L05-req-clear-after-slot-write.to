@@ -1,0 +1,2 @@
+if lrn_here && v = vp_a o then n.lrn_req <- eng_here;
+        if !req_clr then n.lrn_req <- false;

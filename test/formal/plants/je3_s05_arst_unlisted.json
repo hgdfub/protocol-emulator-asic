@@ -1,0 +1,11 @@
+{
+ "name": "je3_s05_arst_unlisted",
+ "what": "S05: the asynchronous reset of u_host_if$hif_o7_out is the register u_host_if$hif_sck_s (posedge) instead of rs_sync: a source that reaches uo_out[7] only through an asynchronous input and is not the reset. W7-JUDGE-E3 (role 丁) blind case, docs/plans/w7-judge-e3/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    always @(posedge _691 or negedge u_reset_sync$rs_sync) begin\n        if (u_reset_sync$rs_sync == 0)\n            u_host_if$hif_o7_out <= _1450;\n",
+   "replacement": "    always @(posedge _691 or posedge u_host_if$hif_sck_s) begin  // PLANT JE3-S05\n        if (u_host_if$hif_sck_s)\n            u_host_if$hif_o7_out <= _1450;\n"
+  }
+ ]
+}

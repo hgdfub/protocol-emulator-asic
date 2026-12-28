@@ -1,0 +1,4 @@
+{"protocol": "CALIBRATION FIXTURE tools/gd/tests/cal/relay.s (host relay) presented as an I2C slave, Standard-mode 100 kHz; red case: must fail A4",
+ "reaction": "claimed: the last address bit A0 on SDA decides the acknowledge pull on SDA (here decided by the host)",
+ "bit_time_ns": 10000, "clock_period_ns": 25,
+ "peer_inputs": ["uio_in_2", "uio_in_3"], "chip_outputs": ["uio_2", "uio_3"]}

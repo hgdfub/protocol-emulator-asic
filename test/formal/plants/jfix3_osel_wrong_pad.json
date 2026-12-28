@@ -1,0 +1,10 @@
+{
+ "name": "jfix3_osel_wrong_pad",
+ "what": "W7-JFIX3 (role 壬, ruling W7-153): a listed register on the wrong pad bit: bit 0 of the select of uio[3] (u_boundary$chip_osel_uio_3, isa L8547-8550) ORed into uio_out[5]. Expected: FAIL by SRC-GATE (the osel-uio-3 entry covers uio_oe[3] and uio_out[3] only). Anchor at tt/src/protoemu_chip.v sha256 6853e64e (pin 4d5de8f5)",
+ "edits": [
+  {
+   "anchor": "    assign uio_out = _1415;",
+   "replacement": "    assign uio_out = _1415 | {2'b0, u_boundary$chip_osel_uio_3[0], 5'b0};  // PLANT JFIX3-WRONGPAD"
+  }
+ ]
+}

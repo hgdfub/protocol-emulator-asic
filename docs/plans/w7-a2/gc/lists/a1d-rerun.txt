@@ -1,0 +1,3 @@
+# W7-A1d build-machine rerun (not a matrix list): the burst-only rows of lists/burst.txt whose W7-A1c kept outputs lack the
+# judge view the burst check needs (transmit rows passing W3 kept no judge.vcd); lines copied from lists/uart.txt unchanged
+W-03.9E1.3M.p25 W-03.9E1.3M.p25

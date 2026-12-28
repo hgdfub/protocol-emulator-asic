@@ -1,0 +1,3 @@
+# W11-JUDGE-D1 smoke rows of the monitor calibration
+hc-E-read docs/plans/w11/judge-d1/plans/stub-park.json read:5
+hc-E-stop13 docs/plans/w11/judge-d1/plans/stub-park.json read:5 --bad stop13 --want red:tim

@@ -1,0 +1,1 @@
+s.cores <- Array.map (fun _ -> core_reset ()) s.cores;

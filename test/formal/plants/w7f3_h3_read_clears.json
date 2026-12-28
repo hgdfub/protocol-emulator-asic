@@ -1,0 +1,11 @@
+{
+ "name": "w7f3_h3_read_clears",
+ "what": "H3 minimum example (isa:10807 a read-to-clear bit): every byte completion of a READ frame (byte 0 = 0x02 included) clears HIF_ERR, as HIFCLR would with M = 0x1F. Red: @H3-NOACT (a write of HIF_ERR in a read frame) from F3_H3RD, where ARM_REF is set by frame 0. Anchor at RTL d014f5f1 and cd8edb4b (the same text and wires at both pins, checked in round 4) Round 5 (ROUND5.md item 2, W定14): anchor moved to pin 4d5de8f5 (chip sha256 6853e64e...3180), found by the structure of the cd8edb4b anchor (assign _14200 = _13453 ? _14199 : _12291;) to depth 8, one candidate (raw/r5-local.txt); keyed by chip_sha256: f3_pinrun.py refuses the plant on any other chip.",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign _4962 = _4215 ? _4961 : _1507;",
+   "replacement": "    assign _4962 = _4215 ? _4961 : ((u_host_if$hif_bdone & ((u_host_if$hif_cmd == 8'h02) | ((u_host_if$hif_bytec == 3'd0) & ({u_host_if$hif_sh, u_host_if$hif_mosi_s} == 8'h02)))) ? 5'b11111 : _1507);  // PLANT H3-ME: read clears HIF_ERR"
+  }
+ ]
+}

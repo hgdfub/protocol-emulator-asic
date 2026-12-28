@@ -1,0 +1,15 @@
+{
+ "plan": "stub-park",
+ "_comment": "W11-JUDGE-C2 silent stub firmware (PROFILE §4): one PARK word (isa.md: PARK = WAIT !ALWAYS = 0x6500, never retires); no configuration, so no pad is driven. rx_format carries the classes of both protocols (PS/2 byte/bad, MDIO hdr); the stub pushes nothing",
+ "clk": 25,
+ "words": [25856],
+ "cfg_bursts": [],
+ "chip_cfg": [],
+ "regs": [],
+ "prefill": [],
+ "actions": [],
+ "end_after": 4000,
+ "final_reads": [],
+ "rx_format": {"byte": {"mask": 65280, "match": 0, "shift": 0}, "bad": {"mask": 65535, "match": 32768},
+               "hdr": {"mask": 64512, "match": 32768, "op_shift": 8, "reg_shift": 0}}
+}

@@ -1,0 +1,1 @@
+if iend then begin k := k_iclaim; a := 0 end

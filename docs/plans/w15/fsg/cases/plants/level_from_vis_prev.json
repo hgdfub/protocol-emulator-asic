@@ -1,0 +1,11 @@
+{
+ "name": "level_from_vis_prev",
+ "what": "W15 fsg case (2026-12-28): Shadow pin 3: the LEVEL check in the last window cycle compares the predicted level with VIS_PREV instead of VIS (hw/rtl/shadow.ml level_late; net _3785). Visible only with L = 0. Run: L = 0, CHECK pin 3 undriven with free pad level 0, SETX drives 1 in t: in t + 3 VIS is 1 but VIS_PREV still 0: LATE in s.",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign _3785 = _3761 == _233;\n",
+   "replacement": "    assign _3785 = _3762 == _233;\n"
+  }
+ ]
+}

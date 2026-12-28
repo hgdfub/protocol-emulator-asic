@@ -1,0 +1,3 @@
+RECVERDICT PASS W-04.r19.9O2.3M.p25: R = sim cycle 17 (first rs_sync = 1 in sim cycle 17); STREAM tape: 359 words, e = 34259, 8 scheduled checkpoints, 68 HOST_OPs
+R = sim cycle 17 (first rs_sync = 1 in sim cycle 17)
+STREAM tape: 359 words, e = 34259, 8 scheduled checkpoints, 68 HOST_OPs

@@ -1,0 +1,3 @@
+{"note": "W7-F4 L4 minimum example (t4l4.md): the BOOT start bundle is counted as 10 words instead of 9 (recorder.ml n for origin_b; chip _5989), so 10 words enter in b [W7-F4 round 3, W定14: anchors re-anchored to pin 4d5de8f5 (chip sha256 6853e64e...7b3180) by structure: each numbered net mapped to the net of the new chip whose cone to named signals is identical (a duplicate resolved by its users); cd8edb4b anchors in git history]",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [{"anchor": "    assign _5989 = _5724 ? _6741 : _5987;\n", "replacement": "    assign _5989 = _5724 ? 4'b1010 : _5987;\n"}]}

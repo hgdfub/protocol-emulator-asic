@@ -1,0 +1,10 @@
+{
+ "note": "W15 ind case (2026-12-28), property t4g_bmc3_k7: The interval counter restarts at 0 instead of 1 after a timed record (recorder.ml ivl_d; chip _10660), so every recorded interval is one short. T4-G-N reads record counts, not interval values, so it sees this only at the SHORT/LONG limit: from reset, a tape cycle with one changed pin and exactly 2048 cycles after the last timed record; the spec interval 2048 needs a LONG_PIN (2 words), the recorder's 2047 gives a SHORT_PIN (1 word): a_nw = 1, g_n = 2. Needs a quiet run of 2048 cycles (no checkpoint either: CNT is free in the view; in the product P_STREAM of 12 and more allows it).",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign _10660 = _10653 ? _9948 : _10658;\n",
+   "replacement": "    assign _10660 = _10653 ? _1442 : _10658;\n"
+  }
+ ]
+}

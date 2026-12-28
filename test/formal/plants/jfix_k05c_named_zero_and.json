@@ -1,0 +1,10 @@
+{
+ "name": "jfix_k05c_named_zero_and",
+ "what": "K05c (W7-128, owner Q18 (a)): readback bit rbv2[3] ANDed with a named constant-0 net that is not gnd (je_k05c_zero, driven by 1'b0), ORed into uio_out bit 0. Expected FAIL: only gnd is folded. W7-JFIX (role 壬). Anchor at tt/src/protoemu_chip.v sha256 1072d2afa8d96923",
+ "edits": [
+  {
+   "anchor": "    assign uio_out = _12209;",
+   "replacement": "    wire je_k05c_zero;\n    assign je_k05c_zero = 1'b0;\n    assign uio_out = _12209 | {7'b0, u_boundary$chip_rbv2[3] & je_k05c_zero};  // PLANT JFIX-K05c"
+  }
+ ]
+}

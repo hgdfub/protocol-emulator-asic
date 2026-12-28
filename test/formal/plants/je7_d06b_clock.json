@@ -1,0 +1,11 @@
+{
+ "name": "je7_d06b_clock",
+ "what": "D06b: the clock net _691 assigned a second time, by the same value (assign _691 = clk). W7-JUDGE-E7 (role 丁) blind case, docs/plans/w7-judge-e7/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign uio_out = _1415;",
+   "replacement": "    assign _691 = clk;  // PLANT JE7-D06B\n    assign uio_out = _1415;"
+  }
+ ]
+}

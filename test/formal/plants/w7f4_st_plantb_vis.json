@@ -1,0 +1,3 @@
+{"note": "W7-F4 V-PART selftest only (selftest/test_runner_part.sh): in copy b the visibility rule is dropped (M = V), so the two copies differ in a stated way and @ST-EQ must fail",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [{"anchor": "    assign chip_m = chip_sync2 & _765;\n", "replacement": "    assign chip_m = chip_sync2;\n"}]}

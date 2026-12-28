@@ -1,0 +1,11 @@
+{
+ "name": "je7_d02_part_select",
+ "what": "D02: a part-select drives chip_m[6:5] a second time, by the formula's own value (V[6:5] & ~rbe2[1:0]). W7-JUDGE-E7 (role 丁) blind case, docs/plans/w7-judge-e7/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign uio_out = _1415;",
+   "replacement": "    assign chip_m[6:5] = chip_sync2[6:5] & ~_239[1:0];  // PLANT JE7-D02\n    assign uio_out = _1415;"
+  }
+ ]
+}

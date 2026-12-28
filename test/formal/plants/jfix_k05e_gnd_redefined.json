@@ -1,0 +1,14 @@
+{
+ "name": "jfix_k05e_gnd_redefined",
+ "what": "K05e (W7-128, owner Q18 (a)): gnd redefined (assign gnd = 1'b1) and readback bit rbv2[3] ANDed with gnd, ORed into uio_out bit 0. Expected: error (CONE034 ERROR tie-fold, exit 2), never PASS. W7-JFIX (role 壬). Anchor at tt/src/protoemu_chip.v sha256 1072d2afa8d96923",
+ "edits": [
+  {
+   "anchor": "    assign gnd = 1'b0;",
+   "replacement": "    assign gnd = 1'b1;  // PLANT JFIX-K05e"
+  },
+  {
+   "anchor": "    assign uio_out = _12209;",
+   "replacement": "    assign uio_out = _12209 | {7'b0, u_boundary$chip_rbv2[3] & gnd};  // PLANT JFIX-K05e"
+  }
+ ]
+}

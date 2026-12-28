@@ -1,0 +1,11 @@
+{
+ "name": "je7_d09b_sram_twice",
+ "what": "D09b: a second instance of the recorder SRAM macro, same inputs, its A_DOUT on _7720 (already driven by rec_sram). W7-JUDGE-E7 (role 丁) blind case, docs/plans/w7-judge-e7/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign uio_out = _1415;",
+   "replacement": "    (* keep *)  // PLANT JE7-D09B\n    RM_IHPSG13_1P_512x16_c2_bm_bist\n        je7_rec_sram2\n        ( .A_CLK(_691),\n          .A_MEN(u_recorder$rec_men),\n          .A_WEN(u_recorder$rec_wen),\n          .A_REN(u_recorder$rec_ren),\n          .A_ADDR(u_recorder$rec_addr),\n          .A_DIN(u_recorder$rec_din),\n          .A_DLY(_7714),\n          .A_BM(_4218),\n          .A_BIST_CLK(gnd),\n          .A_BIST_EN(gnd),\n          .A_BIST_MEN(gnd),\n          .A_BIST_WEN(gnd),\n          .A_BIST_REN(gnd),\n          .A_BIST_ADDR(_5410),\n          .A_BIST_DIN(_1442),\n          .A_BIST_BM(_1442),\n          .A_DOUT(_7720[15:0]) );\n    assign uio_out = _1415;"
+  }
+ ]
+}

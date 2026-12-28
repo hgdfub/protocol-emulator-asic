@@ -1,0 +1,10 @@
+; V1 Cyclesim assertion tests of the product RTL (hw/rtl). Each executable prints its failed
+; assertions and one line "RESULT <name>: checks=N failures=M PASS|FAIL" and exits 1 when an
+; assertion failed (2 on a usage error). An optional argument selects a planted defect
+; (negative control: must FAIL). test/rtl/in-image.sh runs them one at a time.
+(executables
+ (names test_params test_rst test_reset_sync test_sram test_chip test_core test_core_unit test_core_units test_nco test_engine
+  test_boundary test_boundary_g2 test_host_if test_crc_ok)
+ (libraries base stdio hardcaml protoemu_isa protoemu_rtl)
+ (preprocess
+  (pps ppx_jane ppx_hardcaml)))

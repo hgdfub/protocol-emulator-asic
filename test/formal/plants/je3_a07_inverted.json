@@ -1,0 +1,11 @@
+{
+ "name": "je3_a07_inverted",
+ "what": "A07: u_host_if$hif_o7_out <= ~rbv1[0] (an inverted copy: not a copy by the docstring). W7-JUDGE-E3 (role 丁) blind case, docs/plans/w7-judge-e3/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "                u_host_if$hif_o7_out <= _7;\n",
+   "replacement": "                u_host_if$hif_o7_out <= ~u_boundary$chip_rbv1[0];  // PLANT JE3-A07\n"
+  }
+ ]
+}

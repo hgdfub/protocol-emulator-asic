@@ -1,0 +1,5 @@
+tt_block_8x4_pgvdd.def is an unmodified copy of
+TinyTapeout/tt-support-tools@d66cf179e7bc4d296362ab7e2e3b344dc3c4f665 tech/ihp-sg13cmos5l/def/tt_block_8x4_pgvdd.def
+(Apache License 2.0; see tt/harden/NOTICE), SHA-256 64b52f2150f699edc7fb500c2f486a51eca66fd91d3efb7347200bd2cf83a2ee.
+It is identical on tt-support-tools main db548889 (2026-12-01, docs/plans/w6-f1/pins-drift.md). Used by
+test/tt/test_make_pdn.py and test/tt/test_geom_check_product.py (W6-F1 items N1, N3).

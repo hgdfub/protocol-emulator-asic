@@ -1,0 +1,106 @@
+protoemu P0-2 SRAM macro probe (Tiny Tapeout IHP CMOS5L, 6x4)
+Copyright 2026 hgdfub
+
+This probe tree is licensed under the Apache License, Version 2.0 (see
+LICENSE, copied from TinyTapeout/ttihp-verilog-template@b86a2a78). It is a
+throw-away measurement design, not the product.
+
+Project-original files
+----------------------
+src/project.v, src/probe_core.v, test/test_probe.py, tools/*.py,
+tools/tests/*, variants/*, and the protoemu additions marked in
+src/protoemu_sram_pdn.tcl and src/config.json were written for protoemu.
+
+Tiny Tapeout project template
+-----------------------------
+TinyTapeout/ttihp-verilog-template, commit
+b86a2a781484bcab7ba522dc5de540086695a430 (Apache License 2.0,
+SPDX-FileCopyrightText: (c) 2024 Tiny Tapeout). Derived files:
+  src/config.json      template src/config.json, SRAM keys added (see the
+                       "//" comments in the file for what changed)
+  test/tb.v            template test/tb.v, top module renamed to
+                       tt_um_hgdfub_protoemu
+  test/Makefile        template test/Makefile, SRAM models, udp.v and
+                       PROBE_DEFINES added
+  test/requirements.txt  unmodified copy
+  info.yaml            template info.yaml, project fields filled in
+  LICENSE              unmodified copy
+
+LibreLane
+---------
+src/protoemu_sram_pdn.tcl contains, verbatim, lines 19-185 of
+librelane/scripts/openroad/common/pdn_cfg.tcl from librelane/librelane at
+ca6adb1e2982cd75445a68b632d461213d8ca421 (tag 3.1.0.dev3):
+  Copyright 2025 LibreLane Contributors
+  Adapted from OpenLane
+  Copyright 2020-2022 Efabless Corporation
+  Licensed under the Apache License, Version 2.0.
+The file keeps that copyright header. tools/assemble_pdn.py builds the file
+and tools/pdn_assembly.diff records what differs from the sources.
+tools/upstream/librelane-ca6adb1e-pdn_cfg.tcl is an unmodified copy of that
+LibreLane file, kept so the assembly can be re-run offline.
+
+TeslaCoilerOW/ttihp-protocol-emulator
+-------------------------------------
+Commit 65cb65c6ada81236a3339ddebde88eb307c66400, Apache License 2.0. Used:
+src/sram_pdn_cfg.tcl lines 279-550 (the pdngen wrapper and its checks, in
+src/protoemu_sram_pdn.tcl, modified: procedure prefix pe_sram_ -> pp_sram_,
+log tag SRAMPDN -> PPSRAM, the two check procedures return their counts,
+exact-count check pp_sram_check_expected added); the SRAM part of
+src/config.json and variants6x4/config.overlay.json (MACROS, PDN_MACRO_
+CONNECTIONS, PDN stripe lattice, halo 16.48 of variants/halo16.json); the
+row-island and pin-access rules re-implemented in tools/geom_check.py; the
+layout of test/models/NOTICE.
+tools/upstream/teslacoilerow-65cb65c6-sram_pdn_cfg.tcl is an unmodified copy
+of that project's src/sram_pdn_cfg.tcl (it carries the LibreLane/Efabless
+copyright header and the loom attribution in its own header).
+The attribution notices in that project's NOTICE file that pertain to the
+parts used here are reproduced below:
+
+  Protocol Emulator (Tiny Tapeout IHP CMOS5L)
+  Copyright 2026 TeslaCoilerOW
+
+  This repository is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+  The rest (scripts/, the cocotb tests, the timing-isolation proof, the Tiny
+  Tapeout wrapper and LibreLane configuration, and the macro checker) was
+  written for this repository.
+
+  The Tiny Tapeout project template (TinyTapeout/ttihp-verilog-template) is
+  licensed under the Apache License, Version 2.0.
+
+thomasgilbert481/tt_um_loom
+---------------------------
+Commit 38321793ba9117411a74474187ae3a31c12bd55d, Apache License 2.0 (the
+repository has no NOTICE file). The pdngen wrapper that TeslaCoilerOW adapted
+comes from its src/pdn_cfg.tcl, whose header reads "Loom (tt_um_loom, branch
+sram-smoke) changes, SPDX-License-Identifier: Apache-2.0". The MACROS and
+PDN_MACRO_CONNECTIONS pattern of src/config.json, the test/Makefile handling
+of the SRAM models and the layout of the two port-only blackboxes also follow
+that project.
+
+Tiny Tapeout support tools
+--------------------------
+tools/tests/fixtures/tt_block_6x4_pgvdd.def is an unmodified copy of
+TinyTapeout/tt-support-tools@d66cf179e7bc4d296362ab7e2e3b344dc3c4f665
+tech/ihp-sg13cmos5l/def/tt_block_6x4_pgvdd.def (Apache License 2.0), used by
+the geom_check tests. geom_check.py re-implements, in Python, the row-cutting
+rule of OpenROAD (dcf36133, src/odb/src/zutil/util.cpp cutRows; BSD-3-Clause)
+and reads LibreLane's Magic output formats as librelane/common/drc.py does
+(Apache-2.0); no code is copied from either.
+
+IHP-Open-PDK
+------------
+https://github.com/IHP-GmbH/IHP-Open-PDK, revision
+2bbec755dc67ca3db0261c3d6163e15735d66710, Apache License 2.0 (the
+repository has no NOTICE file).
+  macros/RM_IHPSG13_1P_256x16_c2_bm_bist/*, macros/RM_IHPSG13_1P_512x16_c2_bm_bist/*
+      GDS, LEF, CDL and three Liberty corners, unmodified copies from
+      ihp-sg13g2/libs.ref/sg13g2_sram/{gds,lef,cdl,lib}/ (Copyright 2025 IHP
+      PDK Authors). SHA-256 of every file: macros/PDK-2bbec755.sha256.
+  test/models/*.v
+      unmodified simulation models, see test/models/NOTICE and
+      test/models/LICENSE.IHP-Open-PDK.
+  src/RM_IHPSG13_1P_256x16_c2_bm_bist.v, src/RM_IHPSG13_1P_512x16_c2_bm_bist.v
+      interface-only derivatives of the models (port list only).
+The hardened probe instantiates these IHP SRAM hard macros.

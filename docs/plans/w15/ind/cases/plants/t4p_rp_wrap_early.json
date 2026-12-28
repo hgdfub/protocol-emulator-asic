@@ -1,0 +1,10 @@
+{
+ "note": "W15 ind case (2026-12-28), property t4p_bmc3_k7: The record-SRAM read pointer wraps one address early (after 510 instead of 511; recorder.ml rp_d; chip _7672) while the write pointer wraps after 511. T4-P-WORD is violated only after an address wrap: STREAM tape with the trace port draining, 511 words read; the 512th word (index 511) was written at address 511 but is read from address 0, which holds word 0 or word 512 of the tape. A run of more than 512 words from reset with word 511 different from both.",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign _7672 = u_recorder$rec_rp + _7671;\n",
+   "replacement": "    assign _7672 = (_6023 & (u_recorder$rec_rp == 9'b111111110)) ? _5410 : (u_recorder$rec_rp + _7671);\n"
+  }
+ ]
+}

@@ -1,0 +1,2 @@
+{"note": "W7-F4 V-PART selftest only (selftest/test_runner_part.sh): adds a register, so the view is not the pin's and the runner must refuse it (BINDING)",
+ "edits": [{"anchor": "    reg [12:0] chip_sync2;\n", "replacement": "    reg [12:0] chip_sync2;\n    reg w7f4_extra;\n"}]}

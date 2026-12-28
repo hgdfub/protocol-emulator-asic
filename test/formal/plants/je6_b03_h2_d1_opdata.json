@@ -1,0 +1,11 @@
+{
+ "name": "je6_b03_h2_d1_opdata",
+ "what": "B03: hif_op_data (16 bits, OP bus, no valid) written at d_1 of WCFG frame 7 (the cycle the illegal byte completes): must make @H2-AFTER (h2_q line) fail at d_1+1. W7-JUDGE-E6 (role 丁) blind case, docs/plans/w7-judge-e6/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "                u_host_if$hif_op_data <= _1955;\n",
+   "replacement": "                u_host_if$hif_op_data <= ((u_host_if$hif_bdone & (u_host_if$hif_bytec == 3'd1)) & (u_host_if$hif_cmd == 8'h23)) ? ~u_host_if$hif_op_data : _1955;  // PLANT JE6-B03\n"
+  }
+ ]
+}

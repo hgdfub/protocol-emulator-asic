@@ -1,0 +1,15 @@
+{
+ "name": "w7f3_h2_reccfg_at_e",
+ "what": "ROUND8 item 1 (ruling W7-188; review docs/plans/w7-zrev/review.md F1, the reviewer's case): RECCFG committed at the CS_n release without the IGNORE check. (1) the RECCFG strobe register hif_act_reccfg is also loaded in the end cycle e of a RECCFG frame of 5 bytes (CS_n_s = 1, CS_n_p = 0, command register 0x05, byte counter 5; no IGNORE term), so it is written in e and high in e+1; (2) REC_CFG0/1 are also loaded while that strobe is high with CS_n_s = 1 (e+1: written in e+1). The in-frame (legal) commit is unchanged. Required: FAIL at @H2-AFTER (h2.svh:16, h2_q, step e+1) from F3_H2RC (SCRIPT_H2 frame 6, illegal at byte 4) once hm_oth holds the strobe registers; on the binding before round 8 (hm_oth without the 9 OP-bus and strobe registers) no assertion sees either write (PASS). Anchors at pin 4d5de8f5 (act_reccfg next state _5899, REC_CFG load enable _10644); keyed by chip_sha256.",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign _5899 = u_host_if$hif_cs_s ? _1450 : _5897;",
+   "replacement": "    assign _5899 = u_host_if$hif_cs_s ? (~u_host_if$hif_cs_p & (u_host_if$hif_cmd == 8'h05) & (u_host_if$hif_bytec == 3'd5)) : _5897;  // PLANT H2-E: RECCFG strobe written in e, no IGNORE check"
+  },
+  {
+   "anchor": "    assign _10644 = _10643 & _1662;",
+   "replacement": "    assign _10644 = (_10643 & _1662) | (u_host_if$hif_act_reccfg & u_host_if$hif_cs_s);  // PLANT H2-E: REC_CFG loaded while the release strobe is high"
+  }
+ ]
+}

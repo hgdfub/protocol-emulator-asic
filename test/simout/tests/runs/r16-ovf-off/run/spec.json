@@ -1,0 +1,124 @@
+{
+ "name": "r16-ovf-off",
+ "mode": "STREAM",
+ "period_ns": 20,
+ "W": 4,
+ "k_trace": 1,
+ "cfg0": 268,
+ "cfg1": 0,
+ "frame_pads": [
+  0
+ ],
+ "trace_pads": {
+  "0": [
+   1
+  ],
+  "1": [
+   2
+  ],
+  "2": [
+   3
+  ],
+  "3": [
+   4
+  ]
+ },
+ "max_cycles": 40000,
+ "source": "w9-s12 cut C row 16",
+ "row": 16,
+ "gchecks": [
+  "G1",
+  "G6"
+ ],
+ "end": "OVERFLOW",
+ "variant": true,
+ "family": "default",
+ "replay_expect_fail": [
+  "OVF",
+  "CLOSE"
+ ],
+ "steps": [
+  {
+   "op": "reset",
+   "cycles": 8,
+   "ui": 64
+  },
+  {
+   "op": "nop_until_ready",
+   "max": 40,
+   "gap": 32
+  },
+  {
+   "op": "frame",
+   "kind": "reccfg",
+   "args": [
+    268,
+    0
+   ],
+   "label": "RECCFG",
+   "mark": "reccfg"
+  },
+  {
+   "op": "frame",
+   "kind": "wcfg",
+   "args": [
+    3,
+    0,
+    [
+     17935,
+     626
+    ]
+   ],
+   "label": "map",
+   "mark": "map"
+  },
+  {
+   "op": "read",
+   "ra": 56,
+   "n": 2,
+   "save": "id"
+  },
+  {
+   "op": "frame",
+   "kind": "hifclr",
+   "args": [
+    159
+   ],
+   "label": "HIFCLR"
+  },
+  {
+   "op": "toggle",
+   "bit": 0,
+   "every": 2,
+   "n": 1200
+  },
+  {
+   "op": "idle",
+   "cycles": 100
+  },
+  {
+   "op": "frame",
+   "kind": "reccfg",
+   "args": [
+    269,
+    0
+   ],
+   "label": "TRACE_EN 1",
+   "mark": "enable"
+  },
+  {
+   "op": "poll",
+   "ra": 66,
+   "mask": 15,
+   "value": 14,
+   "max": 400,
+   "gap": 64,
+   "save": "rec_stat_end",
+   "label": "REC_STAT until STATE 2, OVF, CHAIN_EMPTY"
+  },
+  {
+   "op": "idle",
+   "cycles": 20
+  }
+ ]
+}

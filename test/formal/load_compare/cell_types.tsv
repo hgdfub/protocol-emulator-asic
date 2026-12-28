@@ -1,0 +1,261 @@
+# Cell types that load_compare/model_state.py accepts in the netlist SBY hands the solver (W7-M1e, main ruling W7-75 (3);
+# test/formal/README.md section 2.5). One line per type: <type> TAB <input ports> TAB <output ports>, ports separated by
+# spaces, '-' for none. Any other cell type, $fsm included, and any port a listed type does not have are an ERROR of the
+# load comparison (MODELSTATE FAIL; fail closed, main ruling W7-65 (4)). Written 2026-12-10 from the table model_state.py
+# had at 536a4305 (W7-M1d: the coarse types of yosys 0.69's kernel/celltypes.h as read then, with their ports) plus the
+# fine-grained flip-flop and latch types that its pattern accepted, now named one by one; $fsm was never accepted.
+# Measured against the image's yosys in the gate run (cell_types_check.py: every listed type must be a module of
+# `yosys-config --datdir`/simlib.v or simcells.v with exactly these input and output ports, or, if no such module
+# exists, be named ID(<type>) in include/kernel/celltypes.h; it also lists the image's types that are not here).
+# Corrected 2026-12-10 after run w7m1e-gate (docs/plans/w7-m1e/raw/gate.txt, CELLTYPES DIFF): $specrule has the ports
+# SRC DST SRC_EN DST_EN in the image's simlib.v; the table of 536a4305 said EN_SRC EN_DST.
+$add	A B	Y
+$adff	CLK ARST D	Q
+$adffe	CLK ARST EN D	Q
+$adlatch	ARST EN D	Q
+$aldff	CLK ALOAD AD D	Q
+$aldffe	CLK ALOAD AD EN D	Q
+$allconst	-	Y
+$allseq	-	Y
+$alu	A B CI BI	X Y CO
+$and	A B	Y
+$anyconst	-	Y
+$anyinit	D	Q
+$anyseq	-	Y
+$assert	A EN	-
+$assume	A EN	-
+$bmux	A S	Y
+$bweqx	A B	Y
+$bwmux	A B S	Y
+$check	A EN TRG ARGS	-
+$concat	A B	Y
+$cover	A EN	-
+$demux	A S	Y
+$dff	CLK D	Q
+$dffe	CLK EN D	Q
+$dffsr	CLK SET CLR D	Q
+$dffsre	CLK SET CLR EN D	Q
+$div	A B	Y
+$divfloor	A B	Y
+$dlatch	EN D	Q
+$dlatchsr	SET CLR EN D	Q
+$eq	A B	Y
+$equiv	A B	Y
+$eqx	A B	Y
+$fa	A B C	X Y
+$fair	A EN	-
+$ff	D	Q
+$future_ff	A	Y
+$ge	A B	Y
+$get_tag	A	Y
+$gt	A B	Y
+$initstate	-	Y
+$input_port	-	Y
+$lcu	P G CI	CO
+$le	A B	Y
+$live	A EN	-
+$logic_and	A B	Y
+$logic_not	A	Y
+$logic_or	A B	Y
+$lt	A B	Y
+$lut	A	Y
+$macc	A B	Y
+$macc_v2	A B C	Y
+$mem	RD_CLK RD_EN RD_ADDR WR_CLK WR_EN WR_ADDR WR_DATA	RD_DATA
+$mem_v2	RD_CLK RD_EN RD_ARST RD_SRST RD_ADDR WR_CLK WR_EN WR_ADDR WR_DATA	RD_DATA
+$meminit	ADDR DATA	-
+$meminit_v2	EN ADDR DATA	-
+$memrd	CLK EN ADDR	DATA
+$memrd_v2	CLK EN ARST SRST ADDR	DATA
+$memwr	CLK EN ADDR DATA	-
+$memwr_v2	CLK EN ADDR DATA	-
+$mod	A B	Y
+$modfloor	A B	Y
+$mul	A B	Y
+$mux	A B S	Y
+$ne	A B	Y
+$neg	A	Y
+$nex	A B	Y
+$not	A	Y
+$or	A B	Y
+$original_tag	A	Y
+$overwrite_tag	A SET CLR	-
+$pmux	A B S	Y
+$pos	A	Y
+$pow	A B	Y
+$print	EN TRG ARGS	-
+$reduce_and	A	Y
+$reduce_bool	A	Y
+$reduce_or	A	Y
+$reduce_xnor	A	Y
+$reduce_xor	A	Y
+$scopeinfo	-	-
+$sdff	CLK SRST D	Q
+$sdffce	CLK SRST EN D	Q
+$sdffe	CLK SRST EN D	Q
+$set_tag	A SET CLR	Y
+$shift	A B	Y
+$shiftx	A B	Y
+$shl	A B	Y
+$shr	A B	Y
+$slice	A	Y
+$sop	A	Y
+$specify2	EN SRC DST	-
+$specify3	EN SRC DST DAT	-
+$specrule	SRC DST SRC_EN DST_EN	-
+$sr	SET CLR	Q
+$sshl	A B	Y
+$sshr	A B	Y
+$sub	A B	Y
+$tribuf	A EN	Y
+$xnor	A B	Y
+$xor	A B	Y
+$_ALDFFE_NNN_	C L AD E D	Q
+$_ALDFFE_NNP_	C L AD E D	Q
+$_ALDFFE_NPN_	C L AD E D	Q
+$_ALDFFE_NPP_	C L AD E D	Q
+$_ALDFFE_PNN_	C L AD E D	Q
+$_ALDFFE_PNP_	C L AD E D	Q
+$_ALDFFE_PPN_	C L AD E D	Q
+$_ALDFFE_PPP_	C L AD E D	Q
+$_ALDFF_NN_	C L AD D	Q
+$_ALDFF_NP_	C L AD D	Q
+$_ALDFF_PN_	C L AD D	Q
+$_ALDFF_PP_	C L AD D	Q
+$_ANDNOT_	A B	Y
+$_AND_	A B	Y
+$_AOI3_	A B C	Y
+$_AOI4_	A B C D	Y
+$_BUF_	A	Y
+$_DFFE_NN0N_	C R E D	Q
+$_DFFE_NN0P_	C R E D	Q
+$_DFFE_NN1N_	C R E D	Q
+$_DFFE_NN1P_	C R E D	Q
+$_DFFE_NN_	C E D	Q
+$_DFFE_NP0N_	C R E D	Q
+$_DFFE_NP0P_	C R E D	Q
+$_DFFE_NP1N_	C R E D	Q
+$_DFFE_NP1P_	C R E D	Q
+$_DFFE_NP_	C E D	Q
+$_DFFE_PN0N_	C R E D	Q
+$_DFFE_PN0P_	C R E D	Q
+$_DFFE_PN1N_	C R E D	Q
+$_DFFE_PN1P_	C R E D	Q
+$_DFFE_PN_	C E D	Q
+$_DFFE_PP0N_	C R E D	Q
+$_DFFE_PP0P_	C R E D	Q
+$_DFFE_PP1N_	C R E D	Q
+$_DFFE_PP1P_	C R E D	Q
+$_DFFE_PP_	C E D	Q
+$_DFFSRE_NNNN_	C S R E D	Q
+$_DFFSRE_NNNP_	C S R E D	Q
+$_DFFSRE_NNPN_	C S R E D	Q
+$_DFFSRE_NNPP_	C S R E D	Q
+$_DFFSRE_NPNN_	C S R E D	Q
+$_DFFSRE_NPNP_	C S R E D	Q
+$_DFFSRE_NPPN_	C S R E D	Q
+$_DFFSRE_NPPP_	C S R E D	Q
+$_DFFSRE_PNNN_	C S R E D	Q
+$_DFFSRE_PNNP_	C S R E D	Q
+$_DFFSRE_PNPN_	C S R E D	Q
+$_DFFSRE_PNPP_	C S R E D	Q
+$_DFFSRE_PPNN_	C S R E D	Q
+$_DFFSRE_PPNP_	C S R E D	Q
+$_DFFSRE_PPPN_	C S R E D	Q
+$_DFFSRE_PPPP_	C S R E D	Q
+$_DFFSR_NNN_	C S R D	Q
+$_DFFSR_NNP_	C S R D	Q
+$_DFFSR_NPN_	C S R D	Q
+$_DFFSR_NPP_	C S R D	Q
+$_DFFSR_PNN_	C S R D	Q
+$_DFFSR_PNP_	C S R D	Q
+$_DFFSR_PPN_	C S R D	Q
+$_DFFSR_PPP_	C S R D	Q
+$_DFF_NN0_	C R D	Q
+$_DFF_NN1_	C R D	Q
+$_DFF_NP0_	C R D	Q
+$_DFF_NP1_	C R D	Q
+$_DFF_N_	C D	Q
+$_DFF_PN0_	C R D	Q
+$_DFF_PN1_	C R D	Q
+$_DFF_PP0_	C R D	Q
+$_DFF_PP1_	C R D	Q
+$_DFF_P_	C D	Q
+$_DLATCHSR_NNN_	S R E D	Q
+$_DLATCHSR_NNP_	S R E D	Q
+$_DLATCHSR_NPN_	S R E D	Q
+$_DLATCHSR_NPP_	S R E D	Q
+$_DLATCHSR_PNN_	S R E D	Q
+$_DLATCHSR_PNP_	S R E D	Q
+$_DLATCHSR_PPN_	S R E D	Q
+$_DLATCHSR_PPP_	S R E D	Q
+$_DLATCH_NN0_	R E D	Q
+$_DLATCH_NN1_	R E D	Q
+$_DLATCH_NP0_	R E D	Q
+$_DLATCH_NP1_	R E D	Q
+$_DLATCH_N_	E D	Q
+$_DLATCH_PN0_	R E D	Q
+$_DLATCH_PN1_	R E D	Q
+$_DLATCH_PP0_	R E D	Q
+$_DLATCH_PP1_	R E D	Q
+$_DLATCH_P_	E D	Q
+$_FF_	D	Q
+$_MUX16_	A B C D E F G H I J K L M N O P S T U V	Y
+$_MUX4_	A B C D S T	Y
+$_MUX8_	A B C D E F G H S T U	Y
+$_MUX_	A B S	Y
+$_NAND_	A B	Y
+$_NMUX_	A B S	Y
+$_NOR_	A B	Y
+$_NOT_	A	Y
+$_OAI3_	A B C	Y
+$_OAI4_	A B C D	Y
+$_ORNOT_	A B	Y
+$_OR_	A B	Y
+$_SDFFCE_NN0N_	C R E D	Q
+$_SDFFCE_NN0P_	C R E D	Q
+$_SDFFCE_NN1N_	C R E D	Q
+$_SDFFCE_NN1P_	C R E D	Q
+$_SDFFCE_NP0N_	C R E D	Q
+$_SDFFCE_NP0P_	C R E D	Q
+$_SDFFCE_NP1N_	C R E D	Q
+$_SDFFCE_NP1P_	C R E D	Q
+$_SDFFCE_PN0N_	C R E D	Q
+$_SDFFCE_PN0P_	C R E D	Q
+$_SDFFCE_PN1N_	C R E D	Q
+$_SDFFCE_PN1P_	C R E D	Q
+$_SDFFCE_PP0N_	C R E D	Q
+$_SDFFCE_PP0P_	C R E D	Q
+$_SDFFCE_PP1N_	C R E D	Q
+$_SDFFCE_PP1P_	C R E D	Q
+$_SDFFE_NN0N_	C R E D	Q
+$_SDFFE_NN0P_	C R E D	Q
+$_SDFFE_NN1N_	C R E D	Q
+$_SDFFE_NN1P_	C R E D	Q
+$_SDFFE_NP0N_	C R E D	Q
+$_SDFFE_NP0P_	C R E D	Q
+$_SDFFE_NP1N_	C R E D	Q
+$_SDFFE_NP1P_	C R E D	Q
+$_SDFFE_PN0N_	C R E D	Q
+$_SDFFE_PN0P_	C R E D	Q
+$_SDFFE_PN1N_	C R E D	Q
+$_SDFFE_PN1P_	C R E D	Q
+$_SDFFE_PP0N_	C R E D	Q
+$_SDFFE_PP0P_	C R E D	Q
+$_SDFFE_PP1N_	C R E D	Q
+$_SDFFE_PP1P_	C R E D	Q
+$_SDFF_NN0_	C R D	Q
+$_SDFF_NN1_	C R D	Q
+$_SDFF_NP0_	C R D	Q
+$_SDFF_NP1_	C R D	Q
+$_SDFF_PN0_	C R D	Q
+$_SDFF_PN1_	C R D	Q
+$_SDFF_PP0_	C R D	Q
+$_SDFF_PP1_	C R D	Q
+$_SR_NN_	S R	Q
+$_SR_NP_	S R	Q
+$_SR_PN_	S R	Q
+$_SR_PP_	S R	Q
+$_TBUF_	A E	Y
+$_XNOR_	A B	Y
+$_XOR_	A B	Y

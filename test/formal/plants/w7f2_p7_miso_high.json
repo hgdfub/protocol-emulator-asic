@@ -1,0 +1,11 @@
+{
+ "name": "w7f2_p7_miso_high",
+ "what": "P7 minimum example 2 (v1:245 帧外 MISO 置 1): MISO is 1 outside a frame (the MISO OR gate gets a constant 1). Red: @P7-MISO-A / @P7-MISO-B in the scrub window (BMC from RESET). Anchor at RTL cd8edb4b (chip sha256 1072d2af...; W7-F2 round 3, ROUND3.md item 1: checked or re-anchored on the new pin). W7-F2 round 4 (ROUND4.md item 1): re-anchored on RTL 4d5de8f5 (chip sha256 6853e64e...) by structure, each net paired top-down from the same named register or pad with an equal expression form (_26316 -> _21652, _26312 -> _21648); f2_pin.py refuses this plant on any chip other than chip_sha256.",
+ "edits": [
+  {
+   "anchor": "    assign _21652 = _21648 | u_host_if$hif_o7_out;",
+   "replacement": "    assign _21652 = _21648 | u_host_if$hif_o7_out | 1'b1;  // PLANT P7-ME2: MISO 1 outside a frame"
+  }
+ ],
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180"
+}

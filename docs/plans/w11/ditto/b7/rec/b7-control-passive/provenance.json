@@ -1,0 +1,546 @@
+{
+ "schema": "w6c5-prov-2",
+ "test": "b7-control-passive",
+ "mode": "STREAM",
+ "capture_method": "trace-port",
+ "chip_v": {
+  "path": "docs/plans/w7-a3/P/protoemu_chip.v",
+  "sha256": "e3aa0895768c6cb6a98b54035f96beebafe03268dd778df6de9d5739b6c306bf"
+ },
+ "wrap_v": {
+  "path": "tt/src/tt_um_hgdfub_protoemu.v",
+  "sha256": "17552734a63a82400de96f43dc85c86162352fac9333c64e8899acf39666d4de"
+ },
+ "w6_commit": "596a9d9f44da110ae7a65dbd46db74d15fef89c9",
+ "bench_version": "cb4c9955e9f0728381ecb06c9650f046764e5c4bb4c45dcd906aa68be2dc35be",
+ "driver_version": "w6c5-driver-1",
+ "registry_sha256": "b480dc6c4a85e1734c238d2c31c13c7acee0845325b1688eab7864381db8ccdc",
+ "spec": {
+  "sha256": "35fe5a2dedc58a66568fdc4f58dcbfd3b99cde64e14be00c77b4345b8e6f35ea",
+  "spec": {
+   "W": 4,
+   "cfg0": 269,
+   "cfg1": 0,
+   "frame_pads": [
+    0
+   ],
+   "k_trace": 1,
+   "kind": "b7-passive",
+   "max_cycles": 30688,
+   "mode": "STREAM",
+   "name": "b7-control-passive",
+   "period_ns": 25,
+   "source": "w11-ditto-b7",
+   "steps": [
+    {
+     "cycles": 8,
+     "op": "reset",
+     "ui": 80,
+     "uio": 12
+    },
+    {
+     "gap": 32,
+     "max": 40,
+     "op": "nop_until_ready"
+    },
+    {
+     "args": [
+      269,
+      0
+     ],
+     "kind": "reccfg",
+     "label": "RECCFG",
+     "mark": "reccfg",
+     "op": "frame"
+    },
+    {
+     "args": [
+      3,
+      0,
+      [
+       17935,
+       626
+      ]
+     ],
+     "kind": "wcfg",
+     "label": "map",
+     "mark": "map",
+     "op": "frame"
+    },
+    {
+     "n": 2,
+     "op": "read",
+     "ra": 56,
+     "save": "id"
+    },
+    {
+     "args": [
+      159
+     ],
+     "kind": "hifclr",
+     "label": "HIFCLR",
+     "op": "frame"
+    },
+    {
+     "cycles": 18171,
+     "op": "idle"
+    },
+    {
+     "name": "bus_base",
+     "op": "mark_cycle"
+    },
+    {
+     "anchor": "now",
+     "list": [
+      [
+       1258,
+       "uio",
+       3,
+       0
+      ],
+      [
+       1318,
+       "uio",
+       2,
+       0
+      ],
+      [
+       1338,
+       "uio",
+       3,
+       1
+      ],
+      [
+       1378,
+       "uio",
+       2,
+       1
+      ],
+      [
+       1419,
+       "uio",
+       2,
+       0
+      ],
+      [
+       1439,
+       "uio",
+       3,
+       0
+      ],
+      [
+       1479,
+       "uio",
+       2,
+       1
+      ],
+      [
+       1520,
+       "uio",
+       2,
+       0
+      ],
+      [
+       1540,
+       "uio",
+       3,
+       1
+      ],
+      [
+       1580,
+       "uio",
+       2,
+       1
+      ],
+      [
+       1621,
+       "uio",
+       2,
+       0
+      ],
+      [
+       1641,
+       "uio",
+       3,
+       0
+      ],
+      [
+       1681,
+       "uio",
+       2,
+       1
+      ],
+      [
+       1722,
+       "uio",
+       2,
+       0
+      ],
+      [
+       1782,
+       "uio",
+       2,
+       1
+      ],
+      [
+       1823,
+       "uio",
+       2,
+       0
+      ],
+      [
+       1883,
+       "uio",
+       2,
+       1
+      ],
+      [
+       1924,
+       "uio",
+       2,
+       0
+      ],
+      [
+       1984,
+       "uio",
+       2,
+       1
+      ],
+      [
+       2025,
+       "uio",
+       2,
+       0
+      ],
+      [
+       2085,
+       "uio",
+       2,
+       1
+      ],
+      [
+       2126,
+       "uio",
+       2,
+       0
+      ],
+      [
+       2186,
+       "uio",
+       2,
+       1
+      ],
+      [
+       2227,
+       "uio",
+       2,
+       0
+      ],
+      [
+       2239,
+       "uio",
+       3,
+       1
+      ],
+      [
+       2298,
+       "uio",
+       3,
+       0
+      ],
+      [
+       2338,
+       "uio",
+       2,
+       1
+      ],
+      [
+       2379,
+       "uio",
+       2,
+       0
+      ],
+      [
+       2399,
+       "uio",
+       3,
+       1
+      ],
+      [
+       2439,
+       "uio",
+       2,
+       1
+      ],
+      [
+       2480,
+       "uio",
+       2,
+       0
+      ],
+      [
+       2500,
+       "uio",
+       3,
+       0
+      ],
+      [
+       2540,
+       "uio",
+       2,
+       1
+      ],
+      [
+       2581,
+       "uio",
+       2,
+       0
+      ],
+      [
+       2601,
+       "uio",
+       3,
+       1
+      ],
+      [
+       2641,
+       "uio",
+       2,
+       1
+      ],
+      [
+       2682,
+       "uio",
+       2,
+       0
+      ],
+      [
+       2702,
+       "uio",
+       3,
+       0
+      ],
+      [
+       2742,
+       "uio",
+       2,
+       1
+      ],
+      [
+       2783,
+       "uio",
+       2,
+       0
+      ],
+      [
+       2803,
+       "uio",
+       3,
+       1
+      ],
+      [
+       2843,
+       "uio",
+       2,
+       1
+      ],
+      [
+       2884,
+       "uio",
+       2,
+       0
+      ],
+      [
+       2904,
+       "uio",
+       3,
+       0
+      ],
+      [
+       2944,
+       "uio",
+       2,
+       1
+      ],
+      [
+       2985,
+       "uio",
+       2,
+       0
+      ],
+      [
+       3005,
+       "uio",
+       3,
+       1
+      ],
+      [
+       3045,
+       "uio",
+       2,
+       1
+      ],
+      [
+       3086,
+       "uio",
+       2,
+       0
+      ],
+      [
+       3098,
+       "uio",
+       3,
+       0
+      ],
+      [
+       3146,
+       "uio",
+       2,
+       1
+      ],
+      [
+       3187,
+       "uio",
+       2,
+       0
+      ],
+      [
+       3199,
+       "uio",
+       3,
+       1
+      ],
+      [
+       3236,
+       "uio",
+       3,
+       0
+      ],
+      [
+       3276,
+       "uio",
+       2,
+       1
+      ],
+      [
+       3317,
+       "uio",
+       3,
+       1
+      ]
+     ],
+     "op": "events"
+    },
+    {
+     "cycles": 800,
+     "op": "idle"
+    },
+    {
+     "kind": "recclose",
+     "label": "RECCLOSE",
+     "mark": "recclose",
+     "op": "frame"
+    },
+    {
+     "gap": 64,
+     "label": "REC_STAT until STATE 2 and CHAIN_EMPTY",
+     "mask": 15,
+     "max": 400,
+     "op": "poll",
+     "ra": 66,
+     "save": "rec_stat_end",
+     "value": 10
+    },
+    {
+     "cycles": 20,
+     "op": "idle"
+    }
+   ],
+   "stimulus": {
+    "changes": 56,
+    "kind": "control",
+    "last_change_cycle": 3317,
+    "offset_ns": 20000
+   },
+   "trace_pads": {
+    "0": [
+     1
+    ],
+    "1": [
+     2
+    ],
+    "2": [
+     3
+    ],
+    "3": [
+     4
+    ]
+   }
+  }
+ },
+ "config": {
+  "cfg0": 269,
+  "cfg1": 0,
+  "W": 4,
+  "k_trace": 1,
+  "P_STREAM": 12,
+  "P_BOOT": 8,
+  "frame_pads": [
+   0
+  ],
+  "trace_pads": {
+   "0": [
+    1
+   ],
+   "1": [
+    2
+   ],
+   "2": [
+    3
+   ],
+   "3": [
+    4
+   ]
+  },
+  "listen_pin": "ui_in[4] held 1",
+  "period_ns": 25,
+  "deframe_window": [
+   830,
+   null
+  ],
+  "pins_mapping": "FRAME uo_out[0], TRACE[0-3] uo_out[1-4]"
+ },
+ "cycles": {
+  "sim_cycles": 24613,
+  "R_sim": 11,
+  "origin_sim": 11,
+  "e": 24173,
+  "cnt0": null,
+  "words": 89,
+  "scheduled_checkpoints": 5,
+  "host_ops": 2
+ },
+ "design_id": 1144823210,
+ "files": {
+  "pins": "1369b2a75de0f7b7dbf3ce7f0900ad09525720777e90acfe62641e817327eba3",
+  "tape": "9125eba3789970814bfe4460cac3dad2a68e35d39d9de463503c7d9d1d5bdbcc",
+  "frames": "4d6e33332c2341aa490457965ecb4a1a0c4fa0d05fb313469461936769db1741",
+  "result": "fcbb64c5f83d504a5d383286cc0fd9de9e71de911f51587dedec96ac961a5fd9",
+  "spec": "5cd9fa4f17a8a6551c7be18739914241b292bc7c44aa1ac50b202af72dcccd64",
+  "probe": "5fa0011678e11a7e6c0d02ada190f95b2d3976a8af07920c1a706b9d9b056cc3"
+ },
+ "file_names": {
+  "pins": "pins.txt.gz",
+  "tape": "tape.words",
+  "frames": "frames.json",
+  "result": "result.json",
+  "spec": "spec.json",
+  "probe": "probe.txt.gz"
+ },
+ "tools": {
+  "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0-dirty)",
+  "cocotb": "2.0.1",
+  "image": "protoemu-judge:w3"
+ },
+ "verdict": "RECVERDICT PASS b7-control-passive: R = sim cycle 11 (first rs_sync = 1 in sim cycle 11); STREAM tape: 89 words, e = 24173, 5 scheduled checkpoints, 2 HOST_OPs"
+}

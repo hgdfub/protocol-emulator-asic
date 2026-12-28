@@ -1,0 +1,131 @@
+{
+ "run": "W-04.r03.5N2.3M.p25",
+ "proto": "uart",
+ "verdict": "FAIL",
+ "want": "pass",
+ "as_wanted": false,
+ "fails": [
+  "n3"
+ ],
+ "expect_fail": [],
+ "judges": {
+  "rc": [
+   "PASS",
+   []
+  ],
+  "ill": [
+   "PASS",
+   []
+  ],
+  "rej": [
+   "PASS",
+   []
+  ],
+  "mw": [
+   "n/a",
+   []
+  ],
+  "od": [
+   "n/a",
+   []
+  ],
+  "v1": [
+   "PASS",
+   []
+  ],
+  "c6": [
+   "PASS",
+   []
+  ],
+  "n9d": [
+   "PASS",
+   []
+  ],
+  "c7": [
+   "PASS",
+   []
+  ],
+  "n9a": [
+   "PASS",
+   []
+  ],
+  "n3": [
+   "FAIL",
+   [
+    "N3: word 10: got 0x002A, expected 0x0014 (frame at 270129 ns)",
+    "N3: word 11: got 0x0014, expected 0x0000 (frame at 272858 ns)",
+    "N3: word 12: got 0x0000, expected 0x003E (frame at 275587 ns)",
+    "N3: word 13: got 0x003E, expected 0x002A (frame at 278316 ns)",
+    "N3: word 14: got 0x001E, expected 0x0014 (frame at 281045 ns)",
+    "N3: word 15: missing, expected 0x0000 (frame at 283774 ns)",
+    "N3: word 16: missing, expected 0x003E (frame at 286503 ns)",
+    "N3: word 17: missing, expected 0x001E (frame at 289232 ns)"
+   ]
+  ],
+  "n8": [
+   "n/a",
+   []
+  ],
+  "ov": [
+   "n/a",
+   []
+  ],
+  "s0": [
+   "n/a",
+   []
+  ],
+  "sp": [
+   "n/a",
+   []
+  ],
+  "sm": [
+   "n/a",
+   []
+  ],
+  "7c": [
+   "n/a",
+   []
+  ],
+  "n1": [
+   "n/a",
+   []
+  ],
+  "n2": [
+   "n/a",
+   []
+  ],
+  "pre": [
+   "n/a",
+   []
+  ]
+ },
+ "info": {
+  "rx_decoded": [
+   "15",
+   "0A",
+   "00",
+   "1F",
+   "15",
+   "0A",
+   "00",
+   "1F",
+   "0F",
+   "15",
+   "15",
+   "0A",
+   "00",
+   "1F",
+   "0F"
+  ],
+  "pops": 15,
+  "overrun": 1,
+  "frames_sent": 18,
+  "shift_ns": 221250,
+  "ex2_exemption": "N3 red for this run (8 finding(s); first: N3: word 10: got 0x002A, expected 0x0014 (frame at 270129 ns))",
+  "ex2": [],
+  "n9a_recorded": []
+ },
+ "mutant": "",
+ "cycles": 12106,
+ "judge_wall_s": 0.9
+}

@@ -1,0 +1,2 @@
+# W11-JUDGE-D1 smoke rows (the bench's first run on the build machine; not part of the gate)
+st-E19-gl docs/plans/w11/judge-d1/plans/stub-park.json read:6 --want red:seq

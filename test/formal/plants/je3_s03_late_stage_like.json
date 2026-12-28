@@ -1,0 +1,11 @@
+{
+ "name": "je3_s03_late_stage_like",
+ "what": "S03: a new flip-flop with the stages' own structure (asynchronous reset rs_sync, synchronous reset _13813) registers rbe2[5], ORed into uio_oe[5]. W7-JUDGE-E3 (role 丁) blind case, docs/plans/w7-judge-e3/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign uio_oe = _1126;",
+   "replacement": "    reg je3_s03_q;\n    always @(posedge _691 or negedge u_reset_sync$rs_sync)\n        if (u_reset_sync$rs_sync == 0) je3_s03_q <= 1'b0;\n        else if (_13813) je3_s03_q <= 1'b0;\n        else je3_s03_q <= u_boundary$chip_rbe2[5];\n    assign uio_oe = _1126 | {2'b0, je3_s03_q, 5'b0};  // PLANT JE3-S03"
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "name": "je6_sy12_copy_dangling",
+ "what": "SY12 (yes): a new flip-flop q <= rbv1[1] (a function copy of rbv2[1]) reaching no output: rbv1[1] reaches the D input of a copy of rbv2[1], an allowed sink. W7-JUDGE-E6 (role 丁) blind case, docs/plans/w7-judge-e6/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign uio_out = _1415;",
+   "replacement": "    reg je6_sy12_c;  // PLANT JE6-SY12\n    always @(posedge _691) je6_sy12_c <= u_boundary$chip_rbv1[1];\n    assign uio_out = _1415;"
+  }
+ ]
+}

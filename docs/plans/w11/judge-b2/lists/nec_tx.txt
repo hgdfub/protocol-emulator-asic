@@ -1,0 +1,5 @@
+# W11-JUDGE-B2 NEC transmitter rows (PROFILE.md §1): KEY ROW [--want pass|red:J]
+NTX-01 NTX-01
+NTX-02 NTX-02
+NTX-03 NTX-03
+NTX-GL NTX-GL

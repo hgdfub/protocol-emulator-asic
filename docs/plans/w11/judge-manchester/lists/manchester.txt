@@ -1,0 +1,15 @@
+# W11-J Manchester rows (PROFILE.md r1 §5; PROTOCOL.md r1 §6). 'KEY ROW [--want pass|red:COL] [--fwplan PATH]';
+# without --fwplan the runner's MAN_FWPLAN (the firmware author's plan, PROFILE §4). Every row wanted pass.
+M-V00   M-V00
+M-VFF   M-VFF
+M-VA5   M-VA5
+M-V3C   M-V3C
+M-PAR   M-PAR
+M-CUT5  M-CUT5
+M-CUT12 M-CUT12
+M-RM2   M-RM2
+M-RP2   M-RP2
+M-B2B   M-B2B
+# the A/B pair (PROTOCOL §5): B = A with the first frame's parity bit flipped; run-m.sh step abdiff:M-ABA,M-ABB
+M-ABA   M-ABA
+M-ABB   M-ABB

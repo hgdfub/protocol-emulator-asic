@@ -1,0 +1,6 @@
+; Engine V2 run set F (role 乙, 2026-11-21; plan row W4-F): fset.exe gen OUTDIR | bad. Contract:
+; docs/plans/w4-f-v2/README.md section 4. test/lockstep/f/run-f.sh runs it with tools/lockstep/bin/lockstep.exe.
+(executable
+ (name fset)
+ (libraries lockstep modelrun_model protoemu_asm)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70-26-27-32-33-35-37-69 -warn-error -a)))

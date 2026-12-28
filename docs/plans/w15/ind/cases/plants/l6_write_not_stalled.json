@@ -1,0 +1,10 @@
+{
+ "note": "W15 ind case (2026-12-28), property l6_pdr_f3: The write of the queue head is no longer held back in a cycle in which the FIFO is read (recorder.ml h without ~read; chip _6025). The SRAM has one port and the address goes to the read, so the word is written at the read address and its own address stays old, while q, wp and count move on. L6-SRAM is violated: trace port on, words in the SRAM, DOUT empty, a pin change in the queue; read and write fall together, the SRAM model passes the written word through to DOUT (hw/rtl/sram.ml, Good), so the newest word is delivered in place of the oldest, and the skipped address keeps its old content for a later read.",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign _6025 = _6016 & _6024;\n",
+   "replacement": "    assign _6025 = _6016;\n"
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+note	review section 2 (1) 7: a line says unbounded and its receipt reports FAIL; RUN-036 closed by one of its two properties
+args	--receipts receipts.tsv runs
+old-args	--receipts receipts.tsv runs
+old	PIN-034	CLOSED-FORMAL
+old	RUN-036	CLOSED-FORMAL
+closure	INCOMPLETE
+status	PIN-034	FORMAL-OPEN
+status	RUN-036	FORMAL-OPEN

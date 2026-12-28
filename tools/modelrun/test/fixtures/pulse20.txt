@@ -1,0 +1,10 @@
+# V-13: pad levels against V at 50 MHz (edge c at c*20 ns). No program runs.
+period 20
+pad 0    ui_in_3  1   # time 0: the level the pad had before the run
+pad 6000 uio_in_0 1   # exactly at edge 300: sampled at edge 301, V from cycle 302 (6040 ns)
+pad 6100 uio_in_0 0   # exactly at edge 305: V 0 from cycle 307 (6140 ns)
+pad 6010 uio_in_1 1   # inside cycle 300: sampled at edge 301, V from cycle 302 (6040 ns)
+pad 6110 uio_in_1 0
+pad 6005 uio_in_2 1   # 10 ns pulse between edges 300 and 301: no edge samples it
+pad 6015 uio_in_2 0
+run 320

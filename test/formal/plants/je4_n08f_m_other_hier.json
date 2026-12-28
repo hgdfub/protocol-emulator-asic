@@ -1,0 +1,19 @@
+{
+ "name": "je4_n08f_m_other_hier",
+ "what": "N08f: through a wire u_boundary$chip_m (M's name under the boundary instance). W7-JUDGE-E4 (role 丁) blind case, docs/plans/w7-judge-e4/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    reg u_host_if$hif_o7_out;\n",
+   "replacement": "    reg u_host_if$hif_o7_out;\n    wire u_boundary$chip_m;  // PLANT JE4-N08f\n"
+  },
+  {
+   "anchor": "    assign uio_out = _1415;",
+   "replacement": "    assign u_boundary$chip_m = u_boundary$chip_rbv2[0];  // PLANT JE4-N08f\n    assign uio_out = _1415;"
+  },
+  {
+   "anchor": "                u_host_if$hif_o7_out <= _7;\n",
+   "replacement": "                u_host_if$hif_o7_out <= u_boundary$chip_m;  // PLANT JE4-N08f\n"
+  }
+ ]
+}

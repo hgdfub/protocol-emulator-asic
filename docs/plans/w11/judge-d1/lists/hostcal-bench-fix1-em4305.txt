@@ -1,0 +1,4 @@
+# W11-JUDGE-D1 fix 1, monitor calibration on the bench, EM4305 (PROFILE.md 4; bench step hostcal): the rows of
+# hostcal-em4305.txt added by fix 1 that are simulated (the rows of hostcal-bench-em4305.txt were simulated at
+# 5993ca935 and are not run again; step cal runs every row of hostcal-em4305.txt on the synthetic wave).
+hc-E-f149-pause docs/plans/w11/judge-d1/plans/stub-park.json disable read:5:q --per 268 --bad pause-1 --want red:tim

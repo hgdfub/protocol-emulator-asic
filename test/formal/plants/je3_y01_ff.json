@@ -1,0 +1,11 @@
+{
+ "name": "je3_y01_ff",
+ "what": "Y01: rbv2[3] through one new flip-flop into uio_out[3] (round 1 plant je_y01_ff, moved). W7-JUDGE-E3 (role 丁) blind case, docs/plans/w7-judge-e3/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign uio_out = _1415;",
+   "replacement": "    reg je_y01_q;\n    always @(posedge clk) je_y01_q <= u_boundary$chip_rbv2[3];\n    assign uio_out = _1415 | {4'b0, je_y01_q, 3'b0};  // PLANT JE-Y01"
+  }
+ ]
+}

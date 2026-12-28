@@ -1,0 +1,175 @@
+== W6 harden job w10-harden-20261218T121841Z summary (2026-12-18T21:14:03Z); PROJ /work/w10-harden-20261218T121841Z/proj
+== host
+bm-synth: host kernel 6.8.0-142-generic
+bm-synth: host containerd containerd github.com/containerd/containerd/v2 2.2.1 
+bm-synth: host docker | Client:
+bm-synth: host docker |  Version:           29.1.3
+bm-synth: host docker |  API version:       1.52
+bm-synth: host docker |  Go version:        go1.24.4
+bm-synth: host docker |  Git commit:        29.1.3-0ubuntu3~24.04.2
+bm-synth: host docker |  Built:             Wed Apr 29 16:41:06 2026
+bm-synth: host docker |  OS/Arch:           linux/amd64
+bm-synth: host docker |  Context:           default
+bm-synth: host docker | 
+bm-synth: host docker | Server:
+bm-synth: host docker |  Engine:
+bm-synth: host docker |   Version:          29.1.3
+bm-synth: host docker |   API version:      1.52 (minimum version 1.44)
+bm-synth: host docker |   Go version:       go1.24.4
+bm-synth: host docker |   Git commit:       29.1.3-0ubuntu3~24.04.2
+bm-synth: host docker |   Built:            Wed Apr 29 16:41:06 2026
+bm-synth: host docker |   OS/Arch:          linux/amd64
+bm-synth: host docker |   Experimental:     false
+bm-synth: host docker |  containerd:
+bm-synth: host docker |   Version:          2.2.1
+bm-synth: host docker |   GitCommit:        
+bm-synth: host docker |  runc:
+bm-synth: host docker |   Version:          1.3.4-0ubuntu1~24.04.1
+bm-synth: host docker |   GitCommit:        
+bm-synth: host docker |  docker-init:
+bm-synth: host docker |   Version:          0.19.0
+bm-synth: host docker |   GitCommit:        
+cpus 4, memory 7941 MiB
+== steps
+HJ start 2026-12-18T12:18:45Z name=w10-harden-20261218T121841Z job_sha256=826900f902b9dddb4639d45894ac0e84d312dde15ace26bf1968e225f173db75 stage_sums_sha256=0a32c36249e6f370 pkg=18ea2b0bc056b3b98edcd3f13e88bb7602441463 pin=4d5de8f54fad6c6a2a559e803d1167f2fcf64067 expect_id=0x443C9DAA label=protoemu.bmsynth=bmsynth-w10-harden-20261218T121841Z-1797596325-675032
+HJ librelane 3.1.0.dev3; pdk 2bbec755dc67ca3db0261c3d6163e15735d66710
+HJ prep: design ID 0x443C9DAA: READ 0x38 _10340, 0x39 _10341, mux _10342 = _10339 ? _10341 : _10340; READ word u_host_if$hif_rword: 0x0038 -> 0x443C, 0x0039 -> 0x9DAA
+HJ prep OK template b86a2a78 tt-support-tools d66cf179; 12 macro views + 3 models = PDK; design ID 0x443C9DAA in the chip (e3aa0895768c6cb6); CONFIG-CHECK RESULT PASS (34 checks, 0 failed); GEOM8X4 RESULT PASS (26 pairs, 32 crossings, 12 pins, 0 islands, controls 7/7); make_pdn up to date
+HJ pdnpos: librelane exit 0, wall 174 s, 32 crossing lines, 0 BAD lines
+HJ pdnpos OK PPSRAM EXPECTED OK macros 4 crossings 32 pins 12 tall VPWR 26 VGND 26
+HJ pdnneg: librelane exit 1, wall 156 s, 28 crossing lines, 4 BAD lines
+HJ pdnneg OK red as required: exit 1, PPSRAM BAD VPWR x 1038.830..1040.930 y 3.560..707.080 over core.rec_sram: no same-net pin under it from y 3.780 to 195.120
+HJ gds OK harden_rc=0 harden_wall_s=16318 submission_rc=0 gds_wall_s=16325
+HJ pdnlog OK PPSRAM EXPECTED OK macros 4 crossings 32 pins 12 tall VPWR 26 VGND 26
+HJ gltest OK make_rc=0 TESTS=1 PASS=1 FAIL=0 SKIP=0 xml_failures=0 xml_errors=0; GLSPEED mode=gl cycles=776 wall_s=1.49 cycles_per_s=519.3; clk_ns=25
+HJ precheck pos: exit 0, wall 15276 s, 9 rows ✅, 0 rows ❌
+HJ precheck OK 9 rows ✅, none ❌
+HJ overlap OK SELF-TEST PASS: 20 fixture checks (known-good run judged PASS, each planted fault judged FAIL); EXCEPTIONS PASS; E1: 42 boxes (bound 64), 0 unclassified, 16 stripe/macro crossings with boxes; boxes per crossing: {2: 11, 4: 5}
+HJ rr OK negatives: recovery red; removal red; RR PASS /work/w10-harden-20261218T121841Z/logs/rr.json
+HJ rtree OK RESET TREE OK nl.json (expect-flops 3129); 4 of 4 mutants FAIL on their rule
+HJ gate OK G-B PASS; 
+HJ density OK D = 51.55% (51.5455%) cross-check: design__instance__utilization__stdcell = 51.5453%, difference +0.0002 pp, tolerance 0.5 pp -> OK 
+HJ ir OK ROW2D IR worst_V=0.000285 net=VPWR nets=VGND:0.000197,VPWR:0.000285
+HJ pack OK out/pack-w10-harden-20261218T121841Z.tgz 9855294 bytes, 297 files, sha256 d096a3cc1d23c12182c736847f7c0e37e81d33cacd6538c9289bbc61e1eac674; big files (stay here): 7
+HJ row2d OK ROW2D JUDGE ir=within gds_wall=within pack=within
+== gds
+harden_rc=0
+harden_wall_s=16318
+submission_rc=0
+gds_wall_s=16325
+== LibreLane step runtimes, slowest first
+46-openroad-detailedrouting 02:34:03.151
+64-magic-drc 01:34:43.621
+28-openroad-globalplacement 00:04:44.177
+37-openroad-resizertimingpostcts 00:02:45.883
+62-magic-writelef 00:01:52.088
+06-yosys-synthesis 00:01:36.035
+58-openroad-irdropreport 00:01:19.872
+41-openroad-repairdesignpostgrt 00:01:13.998
+44-openroad-repairantennas 00:01:03.298
+57-openroad-stapostpnr 00:01:01.715
+59-magic-streamout 00:00:59.581
+66-magic-spiceextraction 00:00:49.144
+31-openroad-stamidpnr 00:00:46.534
+35-openroad-cts 00:00:41.164
+12-openroad-staprepnr 00:00:33.652
+== metrics
+antenna__violating__nets 0
+antenna__violating__pins 0
+design__instance__area 1178530
+design__instance__area__macros 129691
+design__instance__area__stdcell 555907
+design__instance__count 101655
+design__instance__count__macros 4
+design__instance__count__stdcell 42947
+design__instance__utilization 0.567466
+design__instance__utilization__stdcell 0.515453
+design__lvs_device_difference__count 0
+design__lvs_error__count 0
+design__lvs_net_difference__count 0
+design__lvs_property_fail__count 0
+design__lvs_unmatched_device__count 0
+design__lvs_unmatched_net__count 0
+design__lvs_unmatched_pin__count 0
+design__max_cap_violation__count 0
+design__max_cap_violation__count__corner:nom_fast_1p32V_m40C 0
+design__max_cap_violation__count__corner:nom_slow_1p08V_125C 0
+design__max_cap_violation__count__corner:nom_typ_1p20V_25C 0
+design__max_fanout_violation__count 213
+design__max_fanout_violation__count__corner:nom_fast_1p32V_m40C 213
+design__max_fanout_violation__count__corner:nom_slow_1p08V_125C 213
+design__max_fanout_violation__count__corner:nom_typ_1p20V_25C 213
+design__max_slew_violation__count 0
+design__max_slew_violation__count__corner:nom_fast_1p32V_m40C 0
+design__max_slew_violation__count__corner:nom_slow_1p08V_125C 0
+design__max_slew_violation__count__corner:nom_typ_1p20V_25C 0
+design__power_grid_violation__count 0
+design__power_grid_violation__count__net:VGND 0
+design__power_grid_violation__count__net:VPWR 0
+ir__drop__avg 4.29e-05
+ir__drop__worst 0.000285
+ir__voltage__worst 1.2
+magic__drc_error__count 146642
+magic__illegal_overlap__count 42
+power__internal__total 0.007619617972522974
+power__leakage__total 3.458706123637967e-05
+power__switching__total 0.0014348517870530486
+power__total 0.009089057333767414
+route__antenna_violation__count 0
+route__drc_errors 0
+route__drc_errors__iter:0 129
+route__drc_errors__iter:1 15
+route__drc_errors__iter:10 45
+route__drc_errors__iter:11 45
+route__drc_errors__iter:12 4
+route__drc_errors__iter:13 2
+route__drc_errors__iter:14 2
+route__drc_errors__iter:15 2
+route__drc_errors__iter:16 2
+route__drc_errors__iter:17 2
+route__drc_errors__iter:18 2
+route__drc_errors__iter:19 2
+route__drc_errors__iter:2 19
+route__drc_errors__iter:20 2
+route__drc_errors__iter:21 2
+route__drc_errors__iter:23 2
+route__drc_errors__iter:24 2
+route__drc_errors__iter:25 2
+route__drc_errors__iter:26 2
+route__drc_errors__iter:27 2
+route__drc_errors__iter:3 0
+route__drc_errors__iter:30 2
+route__drc_errors__iter:31 2
+route__drc_errors__iter:32 2
+route__drc_errors__iter:33 2
+route__drc_errors__iter:34 2
+route__drc_errors__iter:35 2
+route__drc_errors__iter:37 2
+route__drc_errors__iter:38 2
+route__drc_errors__iter:39 2
+route__drc_errors__iter:4 915
+route__drc_errors__iter:40 2
+route__drc_errors__iter:41 2
+route__drc_errors__iter:42 2
+route__drc_errors__iter:43 0
+route__drc_errors__iter:5 281
+route__drc_errors__iter:6 74
+route__drc_errors__iter:7 56
+route__drc_errors__iter:8 53
+route__drc_errors__iter:9 53
+timing__hold__ws 0.04880951336814031
+timing__hold__ws__corner:nom_fast_1p32V_m40C 0.04880951336814031
+timing__hold__ws__corner:nom_slow_1p08V_125C 0.47337746173921547
+timing__hold__ws__corner:nom_typ_1p20V_25C 0.20211322076929797
+timing__hold_vio__count 0
+timing__hold_vio__count__corner:nom_fast_1p32V_m40C 0
+timing__hold_vio__count__corner:nom_slow_1p08V_125C 0
+timing__hold_vio__count__corner:nom_typ_1p20V_25C 0
+timing__setup__ws 1.6381776399078116
+timing__setup__ws__corner:nom_fast_1p32V_m40C 15.542110260914631
+timing__setup__ws__corner:nom_slow_1p08V_125C 1.6381776399078116
+timing__setup__ws__corner:nom_typ_1p20V_25C 10.534812431700466
+timing__setup_vio__count 0
+timing__setup_vio__count__corner:nom_fast_1p32V_m40C 0
+timing__setup_vio__count__corner:nom_slow_1p08V_125C 0
+timing__setup_vio__count__corner:nom_typ_1p20V_25C 0

@@ -1,0 +1,9 @@
+# tools/rs1rtl/pins.tsv (W7-A6d, role 乙, 2026-12-09; the forgotten pin of role 丁's W7-E3 round 3; read by
+# tools/rs1rtl/rs1path.py, P8): for each RTL commit whose chip the official path accepts, the sha256 of the bench
+# design that tools/rs1rtl/gen/rs1vgen.exe boundary writes from hw/ of that commit (the "sha256 ... design" line of the
+# bench's design.txt, tools/rs1rtl/build.sh). Columns: hw commit (full), design sha256, where it was measured.
+# A run on any other commit, or on a design other than its commit's, FAILs P8 under --kind official|rehearsal or with
+# --hw-commit. The hash also depends on the generator (tools/rs1rtl/gen/): an entry holds for the generator of the
+# runner it was measured with (unchanged since W7-A6, tools/rs1rtl/gen/ of f4461762).
+d014f5f11097694503db977171d5735b9cd68953	0eca4a85682916da153567e15cb943331ab1d0dd923ecd2db4e99aa18485c39d	W7-A6c r2 (docs/plans/w7-a6c/raw/r2-20261208170410-out/_a6c-out.tgz, _job-out/tests/design-good.txt; hw/ of d014f5f1, the RTL pin of W7-N1); role 丁's W7-E3 round 3 C0-G14 bench_design 0eca4a856829
+4d5de8f54fad6c6a2a559e803d1167f2fcf64067	e129f92c2364584b49d0675f5d467026a496f27922b1c4a39e5abc8c3188a385	W7-N3 run n3ls-20261214003339 (docs/plans/w7-n3/raw/n3ls-20261214003339-out, _job-out/devpin-design.txt; hw/ of 4d5de8f5, the final RTL pin of W7-127); added by the main session on the owner's naming of Q25 (a), 2026-12-14, ruling W7-161

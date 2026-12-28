@@ -1,0 +1,2 @@
+      if applies && n.stuff_cnt = sn - 1 then begin
+        (* row 1: stuff slot *)

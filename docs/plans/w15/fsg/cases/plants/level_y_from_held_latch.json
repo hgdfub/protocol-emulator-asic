@@ -1,0 +1,11 @@
+{
+ "name": "level_y_from_held_latch",
+ "what": "W15 fsg case (2026-12-28): Shadow pin 0: at the start of driving the predicted level is the output latch as held in the cycle, not its value after the instruction (hw/rtl/shadow.ml y3 for ev_level: md instead of mn; net _13527). Right for SETD after SETV, wrong for SETX, which writes level and enable at one edge. Run: after reset (out = 0, oe = 0), CHECK pin 0, SETX #1: predicted 0, the pad goes to 1: LATE in s at t + 3 + L.",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign _13527 = _13520 ? _3093 : _13526;\n",
+   "replacement": "    assign _13527 = _3097 ? _3092 : (_13520 ? _3093 : _13526);\n"
+  }
+ ]
+}

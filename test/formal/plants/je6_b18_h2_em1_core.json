@@ -1,0 +1,11 @@
+{
+ "name": "je6_b18_h2_em1_core",
+ "what": "B18: hif_pop_core (2 bits, XFER pop commit) written in e-1 of WCFG frame 7: must make @H2-AFTER (h2_q line) fail at e. W7-JUDGE-E6 (role 丁) blind case, docs/plans/w7-judge-e6/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "                u_host_if$hif_pop_core <= _656;\n",
+   "replacement": "                u_host_if$hif_pop_core <= ((u_host_if$hif_cs1 & ~u_host_if$hif_cs_s) & (u_host_if$hif_cmd == 8'h23)) ? ~u_host_if$hif_pop_core : _656;  // PLANT JE6-B18\n"
+  }
+ ]
+}

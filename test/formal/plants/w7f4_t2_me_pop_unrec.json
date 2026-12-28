@@ -1,0 +1,3 @@
+{"note": "W7-F4 T2 minimum example (v1:251 'POP_RX not recorded'; t2.md): the recorder's host_present term reads hif_op_valid instead of the OP-bus valid (hif_pop_now | hif_op_valid), so an XFER pop OP (type 4) gets no HOST_OP record (recorder.ml host_present; chip _5894) [W7-F4 round 3, W定14: anchors re-anchored to pin 4d5de8f5 (chip sha256 6853e64e...7b3180) by structure: each numbered net mapped to the net of the new chip whose cone to named signals is identical (a duplicate resolved by its users); cd8edb4b anchors in git history]",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [{"anchor": "    assign _5895 = _1783 | _5894;\n", "replacement": "    assign _5895 = u_host_if$hif_op_valid | _5894;\n"}]}

@@ -1,0 +1,5 @@
+# A START of a core that is not HALTED is rejected (OP_REJ, isa A.8).
+load 256 0 park.hex
+op 300 start 0
+op 301 start 0
+run 310

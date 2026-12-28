@@ -1,0 +1,47 @@
+DONE static ok
+DONE rows ok
+PROVE ROW reach expect=reach got=reach OK
+PROVE ROW drop-P_LEARN expect=refused got=refused OK property-line-failed=yes
+PROVE ROW drop-P_INIT expect=refused got=refused OK property-line-failed=no
+PROVE ROW drop-P_RUN expect=refused got=refused OK property-line-failed=no
+PROVE ROW F-SELF-a expect=proof got=proof OK
+PROVE ROW drop-P_OBS_PATH expect=refused got=refused OK property-line-failed=no
+PROVE ROW drop-P_OBS_LISTEN expect=refused got=refused OK property-line-failed=no
+PROVE ROW drop-P_OBS_FROZEN expect=refused got=refused OK property-line-failed=yes
+PROVE ROW drop-P_R1 expect=refused got=refused OK property-line-failed=yes
+PROVE ROW me-mispredict expect=refused got=refused OK property-line-failed=no
+PROVE ROW me-nc1 expect=refused got=refused OK property-line-failed=yes
+PROVE ROW me-nc2a expect=refused got=refused OK property-line-failed=yes
+PROVE ROW me-nc2b expect=refused got=refused OK property-line-failed=yes
+PROVE ROW me-nc3 expect=refused got=refused OK property-line-failed=yes
+PROVE SUMMARY ok rows=14 proof=1
+DONE cases ok
+PROVE ROW edge_low_bound_strict expect=refused got=refused OK property-line-failed=yes
+PROVE ROW od_bit_of_neighbour expect=refused got=refused OK property-line-failed=yes
+PROVE ROW w1_eight_bits expect=refused got=refused OK property-line-failed=yes
+PROVE ROW rel_bound_off_by_one expect=refused got=refused OK property-line-failed=no
+PROVE ROW check_bit_not_used expect=refused got=refused OK property-line-failed=yes
+PROVE ROW age_eight_bits expect=refused got=refused OK property-line-failed=no
+PROVE ROW level_from_vis_prev expect=refused got=refused OK property-line-failed=yes
+PROVE ROW overlap_on_held_k expect=refused got=refused OK property-line-failed=yes
+PROVE ROW level_changes_not_absorbed expect=refused got=refused OK property-line-failed=no
+PROVE ROW engine_learn_without_learn expect=refused got=refused OK property-line-failed=yes
+PROVE ROW learn_outb_without_learn expect=refused got=refused OK property-line-failed=yes
+PROVE ROW level_y_from_held_latch expect=refused got=refused OK property-line-failed=no
+PROVE ROW halt_on_div_implied_by_shadow expect=refused got=refused OK property-line-failed=yes
+PROVE ROW readback_enable_neighbour expect=refused got=refused OK property-line-failed=yes
+PROVE ROW assert_muted_in_shadow expect=refused got=refused OK property-line-failed=yes
+PROVE ROW init_decode_takes_outcrc expect=refused got=refused OK property-line-failed=yes
+PROVE ROW l_assume_left expect=refused got=refused OK
+PROVE ROW l_concat_writes_run_q expect=refused got=refused OK
+PROVE ROW l_false_no_common_event expect=refused got=refused OK property-line-failed=yes
+PROVE ROW readback_enable_early expect=refused got=refused OK property-line-failed=yes
+PROVE ROW l_redeclares_run_q expect=refused got=refused OK
+PROVE ROW l_tail_endmodule expect=refused got=refused OK
+PROVE ROW l_ties_listen expect=refused got=refused OK
+PROVE ROW l_ties_reset expect=refused got=refused OK
+PROVE ROW core1_gated_by_core0_mode expect=refused got=refused OK property-line-failed=no
+PROVE ROW l_one_true_lemma expect=refused got=refused OK property-line-failed=yes
+PROVE ROW core1_mode_takes_core0_op expect=refused got=refused OK property-line-failed=yes
+PROVE SUMMARY ok rows=27 proof=0
+DONE SUMMARY ok

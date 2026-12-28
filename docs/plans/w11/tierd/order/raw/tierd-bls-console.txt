@@ -1,0 +1,17 @@
+bm-run: queue prio=2 ahead=2
+bm-run: waiting for admission: all 4 lanes in use
+bm-run: admitted mode=parallel lane=2 memory=512m
+== negative control 1: other round's signature under round field 35047394 (must FAIL)
+FAIL neg/beacon-othersig-35047394.json: The beacon retrieved was not valid!
+neg1_rc=1
+== negative control 2: r* signature under round field 35047395 (must FAIL)
+FAIL neg/beacon-wronground-35047395.json: The beacon retrieved was not valid!
+neg2_rc=1
+== beacons: round 35047394, beacon-api.drand.sh-35047394.json beacon-drand.cloudflare.com-35047394.json
+OK beacon-api.drand.sh-35047394.json round 35047394
+OK beacon-drand.cloudflare.com-35047394.json round 35047394
+verify_rc=0
+BLS RUN: PASS
+bm-run: mem_peak_mib=21 (container cgroup memory.peak, sampled every second; --memory 512m)
+bm-run: container rc=0 lock_wait_s=297 wall_s=3 image=sha256:9759da4c45cb03d9e316285e61f52fcfdf53a8a2509e6a7f6be8e4e51c6c343f name=tierd-bls
+rc=0

@@ -1,0 +1,22 @@
+; W4-D V2 core bench (role 乙, 2026-11-20): an RTL side of the lockstep harness made of the D3 core units
+; (hw/rtl Core_units), the program-macro stand-ins and an environment from the model. Contract:
+; docs/plans/w4-d-v2/README.md section 8. run-core.sh (beside this file) runs the checks on the build machine.
+(library
+ (name core_bench)
+ (modules core_bench)
+ (libraries lockstep lockstep_cyclesim modelrun_model base hardcaml protoemu_rtl)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70-26-27-32-33-35-37-69 -warn-error -a)))
+
+(executables
+ (names bench test_bench)
+ (modules bench test_bench)
+ (libraries core_bench lockstep lockstep_cyclesim modelrun_model base hardcaml protoemu_rtl)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70-26-27-32-33-35-37-69 -warn-error -a)))
+
+; stimdis.exe (2026-11-21): a reading aid for docs/plans/w4-d-v2/mismatch/ (program writes disassembled, OPs named);
+; not a test and not a checker
+(executable
+ (name stimdis)
+ (modules stimdis)
+ (libraries lockstep modelrun_model)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70-26-27-32-33-35-37-69 -warn-error -a)))

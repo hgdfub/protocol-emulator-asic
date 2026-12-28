@@ -1,0 +1,10 @@
+# H0: the starter host_if test set of the W7-P1 cocotb host (docs/plans/w7-p1/README.md §3). One test name per line
+# (first word); the rest of the line is a summary; the test bodies and their spec lines are in test/host/h0.py.
+# Every H0 run starts each test with a chip reset. Preparation only: not a frozen set, not an official run.
+status_byte     S after reset: ONE and BUSY in the first frame, BUSY for ~256 cycles, then ONE only (A.4)
+refused_busy    WPROG while BUSY: ACK 0x00, HIF_ERR.BUSY_REF and S.ERR, CRC untouched, HIFCLR clears (A.7, A.10.1)
+design_id       READ 0x38-0x39 = the chip view's design ID; PARAM, PARAM2 fields (A.9)
+prog_load_crc   WPROG core 0 and read back through HIF_CRC: vectors 0x7DD3 and 0x2FC5 (A.6.3, A.10.2)
+xfer_push       one XFER pushing two words to core 0: CNT, FIFO_CNT, tx_free after (A.6.8)
+illegal_cmd     command 0x09 and HIFCLR M = 0: MISO 0xFF, HIF_ERR stays 0, no CRC change (A.3.2, A.7 H2)
+cs_abort        CS_n released mid-frame (in a data word, in a header, in a READ): no partial effect (A.3.1 H1)

@@ -1,0 +1,11 @@
+{
+ "name": "je6_sy13_vis_andor",
+ "what": "SY13 (yes): VIS[5] written as (rbe2[0] & rbv2[0]) | (~rbe2[0] & M[5]) (same function, same sources). W7-JUDGE-E6 (role 丁) blind case, docs/plans/w7-judge-e6/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign _14237 = _14234 ? _14236 : _14235;\n",
+   "replacement": "    assign _14237 = (_14234 & _14236) | (~_14234 & _14235);  // PLANT JE6-SY13\n"
+  }
+ ]
+}

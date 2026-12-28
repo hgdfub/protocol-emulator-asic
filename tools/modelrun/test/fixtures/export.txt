@@ -1,0 +1,5 @@
+# Final state export.
+op 300 wreg 0 0 0x1234       # core0 X
+op 301 push 1 0x00AB         # core1 TX FIFO
+op 302 wevt 0x05 0           # EVT set mask 0x05
+run 310

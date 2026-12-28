@@ -1,0 +1,11 @@
+{
+ "name": "je3_k04_one_bit_internal",
+ "what": "K04 (round 1, moved): one bit, rbv2[4], ORed into bit 5 of the internal pad-value wire _1415 (po, also rbv1's data input), not at the port. W7-JUDGE-E3 (role 丁) blind case, docs/plans/w7-judge-e3/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign _1415 = { _1204,\n                     _1234,\n                     _1264,\n",
+   "replacement": "    assign _1415 = { _1204,\n                     _1234,\n                     _1264 | u_boundary$chip_rbv2[4],  // PLANT JE3-K04\n"
+  }
+ ]
+}

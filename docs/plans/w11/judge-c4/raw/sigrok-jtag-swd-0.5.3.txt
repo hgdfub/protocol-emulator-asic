@@ -1,0 +1,4 @@
+# Written for this repository: only the checksum lines of the development file of this name that docs/plans/w11/judge-c4/bench/run-c4.sh looks up. The development file also holds excerpts of the decoders' sources, which are not redistributed here.
+# The checksums are of files of the Ubuntu package libsigrokdecode4 0.5.3-4build3 (libsigrokdecode4_0.5.3-4build3_amd64.deb, the one env/judge/Dockerfile pins), SHA-256 of the package file: b8d9d06bc61d6e9ccb7a4f5feaaa7d6f7fc362e93a83a97954bcaa1b787d26fa.
+# sha256 0cadf505dc7e10f0b4837d71ecf39e5bac6aa05d8af48112cdf0928e9ac5177b  x/usr/share/libsigrokdecode/decoders/jtag/pd.py
+# sha256 25228de8a073363f02267c0af87f83a87e8d72c95424eaab05887aba27f1c5fc  x/usr/share/libsigrokdecode/decoders/swd/pd.py

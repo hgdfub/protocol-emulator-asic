@@ -1,0 +1,4 @@
+# Written for this repository: only the checksum lines of the development file of this name that docs/plans/w11/judge-d2/bench/run-d2.sh looks up. The development file also holds excerpts of the decoders' sources, which are not redistributed here.
+# The checksums are of files of the Ubuntu package libsigrokdecode4 0.5.3-4build3 (libsigrokdecode4_0.5.3-4build3_amd64.deb, the one env/judge/Dockerfile pins), SHA-256 of the package file: b8d9d06bc61d6e9ccb7a4f5feaaa7d6f7fc362e93a83a97954bcaa1b787d26fa.
+# sha256 454fe125da0c6a7afdab6b6a885de5b0450fe62379b631bc4230b057884e7733  x/usr/share/libsigrokdecode/decoders/sdcard_sd/pd.py
+# sha256 2a01e40f87b226e01757fbf3c966779387766574977120433a466bdf6772a82e  x/usr/share/libsigrokdecode/decoders/iec/pd.py

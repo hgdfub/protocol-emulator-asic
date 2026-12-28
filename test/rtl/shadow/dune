@@ -1,0 +1,8 @@
+; W6-B1 V1 Cyclesim tests of the shadow unit (hw/rtl/shadow.ml; interface hw/README-shadow.md). test_shadow.exe
+; prints its failed assertions and one line "RESULT <name>: checks=N failures=M PASS|FAIL"; exit 0 iff M = 0, 1
+; otherwise, 2 on a usage error. gen_shadow.exe DIR writes the measure-only chip views at SHD_PRESENT 0b000 and
+; 0b111 and the unflattened views for route A (never committed). test/rtl/shadow/run.sh runs them.
+; W6-B2: test_learn.exe, the LEARN tests (hw/README-shadow.md section 9), same contract.
+(executables
+ (names test_shadow gen_shadow test_learn)
+ (libraries hardcaml protoemu_rtl))

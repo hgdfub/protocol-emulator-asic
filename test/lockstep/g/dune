@@ -1,0 +1,6 @@
+; W4-G directed V2 run set G (W4 chip V2 round 1, role 乙, 2026-11-21): gset.exe gen | bad. Contract:
+; docs/plans/w4-chip-v2/README.md section 3. docs/plans/w4-chip-v2/run-chip.sh runs it with tools/lockstep/bin/lockstep.exe.
+(executable
+ (name gset)
+ (libraries lockstep modelrun_model)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70-26-27-32-33-35-37-69 -warn-error -a)))

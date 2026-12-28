@@ -1,0 +1,15 @@
+# W7-A1 chip tests of the cocotb host (test/host/a1.py; docs/plans/w7-a1/README.md). One test per line, each run in its
+# own Icarus simulation by run-host.sh step a1. The last four are red cases (a1.EXPECT_RED): they must fail.
+ff_payload
+hifclr_illegal_mask
+reccfg_illegal
+mark_refused
+xfer_depth_from_param
+reload
+rx_uart
+rx_spi
+rx_i2c
+od_contention
+od_x
+spi_no_cs_name
+i2c_no_stretch

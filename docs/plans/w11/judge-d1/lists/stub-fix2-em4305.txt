@@ -1,0 +1,3 @@
+# W11-JUDGE-D1 list repair 2 (2026-12-23): the stub rows of the new rows alone (the tail of stub-em4305.txt).
+st-E33-s23-dis docs/plans/w11/judge-d1/plans/stub-park.json disable --tim 55,18,23 --want red:seq
+st-E34-s23-sp-q docs/plans/w11/judge-d1/plans/stub-park.json read:1 disable read:6:q --tim 55,18,23 --want red:seq

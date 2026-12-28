@@ -1,0 +1,1 @@
+write_a 0; if diff o then write_b (if n.slot_cnt = 0 then 1 else 0);

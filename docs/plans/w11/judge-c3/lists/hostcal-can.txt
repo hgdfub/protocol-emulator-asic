@@ -1,0 +1,14 @@
+# W11-JUDGE-C3 bench calibration of the CAN receiver (bench step hostcal; can_peer.RefTx; PROFILE.md 4).
+# The chip runs the silent stub; a bench-side reference transmitter sends the row's frames (--sp = its ACK sample
+# point in percent of the slot: 56 and 96 are the ends of the conformant range, 5/9 to 24/25); hostcal_check.py moves
+# its recorded pulls onto the chip's pad in a copy of the dump and runs the whole CAN judge on it.
+hc-ack     docs/plans/w11/judge-c3/plans/stub-park.json f:123:DEADBEEF f:456:01:q f:64C:350D439E
+hc-nak     docs/plans/w11/judge-c3/plans/stub-park.json f:123:DEADBEEF:nak f:456:01:q f:2AA:55:nak
+hc-eflag   docs/plans/w11/judge-c3/plans/stub-park.json f:123:DEADBEEF:nak:eflag f:456:01:q
+hc-late56  docs/plans/w11/judge-c3/plans/stub-park.json f:123:DEADBEEF:late f:456:01:q --sp 56
+hc-late96  docs/plans/w11/judge-c3/plans/stub-park.json f:123:DEADBEEF:late f:456:01:q --sp 96
+hc-glit56  docs/plans/w11/judge-c3/plans/stub-park.json f:123:DEADBEEF:glitch f:456:01:q --sp 56
+hc-glit96  docs/plans/w11/judge-c3/plans/stub-park.json f:123:DEADBEEF:glitch f:456:01:q --sp 96
+hc-fast    docs/plans/w11/judge-c3/plans/stub-park.json f:000:0000000000000000 f:01F:FFFFFFFFFFFFFFFF:nak f:2AA:55:q --rate 1000
+hc-slow    docs/plans/w11/judge-c3/plans/stub-park.json f:555:AA55 f:456:01:nak --rate 125
+hc-badcrc  docs/plans/w11/judge-c3/plans/stub-park.json f:123:DEADBEEF f:456:01 --badcrc 0 --want red:seq

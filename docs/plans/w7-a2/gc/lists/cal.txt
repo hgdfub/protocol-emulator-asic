@@ -1,0 +1,44 @@
+# W7-A2 calibration rows (DISPATCH items 2, 3): v1:272 CPOL-inverted firmware (mutants_spi.py W09-cpol, target n4) on every W-09
+# run, wanted red with n4 among the red judges; v1:214 I2C tLOW edge: configured tLOW = UM10204 Table 10 minimum - 50 ns
+# (Fm 1250, Sm 4650) wanted red with c8; just inside (Fm 1300, Sm 4700) wanted green; tHIGH = design period - tLOW (gci2c.plan).
+# The UART edge (+1 NCO LSB red, just-inside green) is W-02c of the matrix (uart.txt).
+cpol.W-09.m0.msb.w8.p20 W-09.m0.msb.w8.p20 --mut-fw W09-cpol --want red:n4
+cpol.W-09.m0.msb.w8.p25 W-09.m0.msb.w8.p25 --mut-fw W09-cpol --want red:n4
+cpol.W-09.m0.msb.w16.p20 W-09.m0.msb.w16.p20 --mut-fw W09-cpol --want red:n4
+cpol.W-09.m0.msb.w16.p25 W-09.m0.msb.w16.p25 --mut-fw W09-cpol --want red:n4
+cpol.W-09.m0.lsb.w8.p20 W-09.m0.lsb.w8.p20 --mut-fw W09-cpol --want red:n4
+cpol.W-09.m0.lsb.w8.p25 W-09.m0.lsb.w8.p25 --mut-fw W09-cpol --want red:n4
+cpol.W-09.m0.lsb.w16.p20 W-09.m0.lsb.w16.p20 --mut-fw W09-cpol --want red:n4
+cpol.W-09.m0.lsb.w16.p25 W-09.m0.lsb.w16.p25 --mut-fw W09-cpol --want red:n4
+cpol.W-09.m1.msb.w8.p20 W-09.m1.msb.w8.p20 --mut-fw W09-cpol --want red:n4
+cpol.W-09.m1.msb.w8.p25 W-09.m1.msb.w8.p25 --mut-fw W09-cpol --want red:n4
+cpol.W-09.m1.msb.w16.p20 W-09.m1.msb.w16.p20 --mut-fw W09-cpol --want red:n4
+cpol.W-09.m1.msb.w16.p25 W-09.m1.msb.w16.p25 --mut-fw W09-cpol --want red:n4
+cpol.W-09.m1.lsb.w8.p20 W-09.m1.lsb.w8.p20 --mut-fw W09-cpol --want red:n4
+cpol.W-09.m1.lsb.w8.p25 W-09.m1.lsb.w8.p25 --mut-fw W09-cpol --want red:n4
+cpol.W-09.m1.lsb.w16.p20 W-09.m1.lsb.w16.p20 --mut-fw W09-cpol --want red:n4
+cpol.W-09.m1.lsb.w16.p25 W-09.m1.lsb.w16.p25 --mut-fw W09-cpol --want red:n4
+cpol.W-09.m2.msb.w8.p20 W-09.m2.msb.w8.p20 --mut-fw W09-cpol --want red:n4
+cpol.W-09.m2.msb.w8.p25 W-09.m2.msb.w8.p25 --mut-fw W09-cpol --want red:n4
+cpol.W-09.m2.msb.w16.p20 W-09.m2.msb.w16.p20 --mut-fw W09-cpol --want red:n4
+cpol.W-09.m2.msb.w16.p25 W-09.m2.msb.w16.p25 --mut-fw W09-cpol --want red:n4
+cpol.W-09.m2.lsb.w8.p20 W-09.m2.lsb.w8.p20 --mut-fw W09-cpol --want red:n4
+cpol.W-09.m2.lsb.w8.p25 W-09.m2.lsb.w8.p25 --mut-fw W09-cpol --want red:n4
+cpol.W-09.m2.lsb.w16.p20 W-09.m2.lsb.w16.p20 --mut-fw W09-cpol --want red:n4
+cpol.W-09.m2.lsb.w16.p25 W-09.m2.lsb.w16.p25 --mut-fw W09-cpol --want red:n4
+cpol.W-09.m3.msb.w8.p20 W-09.m3.msb.w8.p20 --mut-fw W09-cpol --want red:n4
+cpol.W-09.m3.msb.w8.p25 W-09.m3.msb.w8.p25 --mut-fw W09-cpol --want red:n4
+cpol.W-09.m3.msb.w16.p20 W-09.m3.msb.w16.p20 --mut-fw W09-cpol --want red:n4
+cpol.W-09.m3.msb.w16.p25 W-09.m3.msb.w16.p25 --mut-fw W09-cpol --want red:n4
+cpol.W-09.m3.lsb.w8.p20 W-09.m3.lsb.w8.p20 --mut-fw W09-cpol --want red:n4
+cpol.W-09.m3.lsb.w8.p25 W-09.m3.lsb.w8.p25 --mut-fw W09-cpol --want red:n4
+cpol.W-09.m3.lsb.w16.p20 W-09.m3.lsb.w16.p20 --mut-fw W09-cpol --want red:n4
+cpol.W-09.m3.lsb.w16.p25 W-09.m3.lsb.w16.p25 --mut-fw W09-cpol --want red:n4
+tlow1250.W-11.Fm.p20 W-11.Fm.p20 --tlow-ns 1250 --want red:c8
+tlow1300.W-11.Fm.p20 W-11.Fm.p20 --tlow-ns 1300
+tlow1250.W-11.Fm.p25 W-11.Fm.p25 --tlow-ns 1250 --want red:c8
+tlow1300.W-11.Fm.p25 W-11.Fm.p25 --tlow-ns 1300
+tlow4650.W-11.Sm.p20 W-11.Sm.p20 --tlow-ns 4650 --want red:c8
+tlow4700.W-11.Sm.p20 W-11.Sm.p20 --tlow-ns 4700
+tlow4650.W-11.Sm.p25 W-11.Sm.p25 --tlow-ns 4650 --want red:c8
+tlow4700.W-11.Sm.p25 W-11.Sm.p25 --tlow-ns 4700

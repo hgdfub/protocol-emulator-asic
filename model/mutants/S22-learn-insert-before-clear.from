@@ -1,0 +1,4 @@
+let isr', cnt', bitc', push = isr_insert o ~isr:n.isr ~cnt:n.isr_cnt b in
+       n.isr <- isr'; n.isr_cnt <- cnt'; n.bitc <- bitc';
+       match push with
+       | Some w -> if rx_full then begin n.overrun <- true; r.set_over <- true end else r.rx_push <- Some w

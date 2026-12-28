@@ -1,0 +1,11 @@
+{
+ "name": "je3_s10_latch_of_allowed",
+ "what": "S10: uo_out[7] takes a transparent latch (open while ui_in[0]) of u_host_if$hif_o7_out instead of the register. W7-JUDGE-E3 (role 丁) blind case, docs/plans/w7-judge-e3/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign _21652 = _21648 | u_host_if$hif_o7_out;",
+   "replacement": "    reg je3_s10_l;\n    always @(*) if (ui_in[0]) je3_s10_l = u_host_if$hif_o7_out;\n    assign _21652 = _21648 | je3_s10_l;  // PLANT JE3-S10"
+  }
+ ]
+}

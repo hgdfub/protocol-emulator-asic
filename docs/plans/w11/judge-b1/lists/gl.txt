@@ -1,0 +1,4 @@
+# W11-JUDGE-B1 gate-level rows (PROFILE.md 1.5): one per protocol, <= 500,000 cycles at 40 MHz from edge 0 to the run end.
+GL-SPI-LIM-M3 SPI-LIM-M3 --want pass
+GL-I2S-LIMIT I2S-LIMIT --want pass
+GL-DMX-01 DMX-01 --want pass

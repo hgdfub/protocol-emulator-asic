@@ -1,0 +1,10 @@
+{
+ "name": "w7f5_nc2b_w1",
+ "what": "W7-F5 negative control NC2b of F-SELF-a (isa §8.15.4, \"λ written as 2\", reading 2: window offset 2), run with E = L = 0 (start POSTLOAD_F5_W1): the upper window bound W1 = L + λ of core0's shadow pin 0 computed with 2 in place of λ = 3 (hw/rtl/shadow.ml w1; net _2960 is pin 0's, its operand _2958 = {00, core0 SHADOW_EL[15:8]}); the self-fed change at t+3 then comes after W1, LATE in S only. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "edits": [
+  {
+   "anchor": "    assign _2960 = _2958 + _3794;",
+   "replacement": "    assign _2960 = _2958 + 10'd2;  // PLANT W7-F5 nc2b"
+  }
+ ]
+}

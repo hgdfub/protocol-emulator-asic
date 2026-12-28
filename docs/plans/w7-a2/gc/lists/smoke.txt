@@ -1,0 +1,18 @@
+# W7-A2 smoke rows (first build-machine run of the G-C runner): one or two rows of every UART and SPI host policy and
+# one stated red case (v1:272 CPOL mutant). Not the matrix: the gate of this list is not the G-C verdict.
+W-01.r07.6O1.3M.p20 W-01.r07.6O1.3M.p20
+W-01.r19.9O2.3M.p25 W-01.r19.9O2.3M.p25
+W-02c.8N1.3M.p25.0x0D55 W-02c.8N1.3M.p25.0x0D55
+W-02c.8N1.3M.p25.0x0D53 W-02c.8N1.3M.p25.0x0D53
+W-03.8N1.3M.p25 W-03.8N1.3M.p25
+W-03b.8N1.3M.p20 W-03b.8N1.3M.p20
+W-04.r07.6O1.3M.p20 W-04.r07.6O1.3M.p20
+W-05.9E1.3M.p25.ph1of4 W-05.9E1.3M.p25.ph1of4
+W-06.r8.8E1.3M.p20 W-06.r8.8E1.3M.p20
+W-06b.8N1.3M.p25 W-06b.8N1.3M.p25
+W-07.8N1.3M.p25 W-07.8N1.3M.p25
+W-08.8N1.3M.p25 W-08.8N1.3M.p25
+W-09.m0.msb.w8.p25 W-09.m0.msb.w8.p25
+W-09.m3.lsb.w16.p20 W-09.m3.lsb.w16.p20
+W-10.r0.P4.5.m0.p20 W-10.r0.P4.5.m0.p20
+cpol.W-09.m0.msb.w8.p25 W-09.m0.msb.w8.p25 --mut-fw W09-cpol --want red:n4

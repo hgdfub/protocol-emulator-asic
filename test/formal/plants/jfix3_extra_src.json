@@ -1,0 +1,10 @@
+{
+ "name": "jfix3_extra_src",
+ "what": "W7-JFIX3 (role 壬, ruling W7-153): an extra data source outside the list: bit 0 of the divergence latch's cycle field u_boundary$chip_latch_cycle (a chip register isa §9.6 does not name; only the latch kind feeds ATTN, isa L7548) ORed into uo_out[2]. Expected: FAIL by SRC-GATE. Anchor at tt/src/protoemu_chip.v sha256 6853e64e (pin 4d5de8f5)",
+ "edits": [
+  {
+   "anchor": "    assign uo_out = _22177;",
+   "replacement": "    assign uo_out = _22177 | {5'b0, u_boundary$chip_latch_cycle[0], 2'b0};  // PLANT JFIX3-EXTRA"
+  }
+ ]
+}

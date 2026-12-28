@@ -1,0 +1,11 @@
+{
+ "name": "je7_d18_overlap",
+ "what": "D18: two part-selects of a new 4-bit net overlap in bit 2 only, no reader. W7-JUDGE-E7 (role 丁) blind case, docs/plans/w7-judge-e7/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign uio_out = _1415;",
+   "replacement": "    wire [3:0] je7_d18;  // PLANT JE7-D18\n    assign je7_d18[2:0] = ui_in[2:0];  // PLANT JE7-D18\n    assign je7_d18[3:2] = ui_in[4:3];  // PLANT JE7-D18\n    assign uio_out = _1415;"
+  }
+ ]
+}

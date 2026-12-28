@@ -1,0 +1,11 @@
+{
+ "name": "je6_b09_h2_d3_snap",
+ "what": "B09 (control): the frame-state register hif_snap (XFER count snapshot) written at d_3 of WCFG frame 7: must pass (frame state is exempt). W7-JUDGE-E6 (role 丁) blind case, docs/plans/w7-judge-e6/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "                u_host_if$hif_snap <= _663;\n",
+   "replacement": "                u_host_if$hif_snap <= ((u_host_if$hif_bdone & (u_host_if$hif_bytec == 3'd3)) & (u_host_if$hif_cmd == 8'h23)) ? ~u_host_if$hif_snap : _663;  // PLANT JE6-B09\n"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "note": "W15 ind case (2026-12-28), property t4p_bmc3_k7: In BOOT the write address is the STREAM write pointer instead of REC_WCNT (recorder.ml waddr; chip _7705). The pointer does not advance in BOOT, so every BOOT word goes to one address. T4-P-ADDR is violated: STREAM tape closed and drained, ARM accepted; the first two BOOT writes have delivery index 0 and 1 but the same address, so at least one of them differs from its index. The boot image read back over SPI is one overwritten word.",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign _7705 = _1421 ? u_recorder$rec_wp : _7704;\n",
+   "replacement": "    assign _7705 = u_recorder$rec_wp;\n"
+  }
+ ]
+}

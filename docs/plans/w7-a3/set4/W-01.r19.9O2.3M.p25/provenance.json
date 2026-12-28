@@ -1,0 +1,186 @@
+{
+ "schema": "w6c5-prov-2",
+ "test": "W-01.r19.9O2.3M.p25",
+ "mode": "STREAM",
+ "capture_method": "trace-port",
+ "chip_v": {
+  "path": "docs/plans/w7-a3/P/protoemu_chip.v",
+  "sha256": "e3aa0895768c6cb6a98b54035f96beebafe03268dd778df6de9d5739b6c306bf"
+ },
+ "wrap_v": {
+  "path": "tt/src/tt_um_hgdfub_protoemu.v",
+  "sha256": "17552734a63a82400de96f43dc85c86162352fac9333c64e8899acf39666d4de"
+ },
+ "w6_commit": "2c7cfeddbd73b0d36548ddc12c3fc9cf07d28252",
+ "bench_version": "79ecdca468a43afb1606c506bdec8428c373d20d42d6988a45846f99e4e57e9e",
+ "driver_version": "w7a3-gc-2",
+ "registry_sha256": "eb552c40ae6b490ebc1a5dd04db8809d46466ba6449be5d4c28b3d78c2c60fef",
+ "spec": {
+  "sha256": "93cd2ce8930a2178dc9e69358f102d43010774842ddf08b4d34b93134111fab2",
+  "spec": {
+   "W": 4,
+   "cfg0": 269,
+   "cfg1": 0,
+   "family": "default",
+   "frame_pads": [
+    0
+   ],
+   "host": "a24",
+   "host_seed": 20261206,
+   "k_trace": 1,
+   "kind": "gc",
+   "max_cycles": 810804,
+   "mode": "STREAM",
+   "name": "W-01.r19.9O2.3M.p25",
+   "options": [],
+   "period_ns": 25,
+   "run": "W-01.r19.9O2.3M.p25",
+   "source": "gc:W-01.r19.9O2.3M.p25",
+   "steps": [
+    {
+     "cycles": 10,
+     "op": "reset"
+    },
+    {
+     "gap": 16,
+     "max": 32,
+     "op": "nop_until_ready"
+    },
+    {
+     "args": [
+      269,
+      0
+     ],
+     "kind": "reccfg",
+     "label": "RECCFG",
+     "mark": "reccfg",
+     "op": "frame"
+    },
+    {
+     "args": [
+      3,
+      0,
+      [
+       17935,
+       19474
+      ]
+     ],
+     "kind": "wcfg",
+     "label": "map",
+     "mark": "map",
+     "op": "frame"
+    },
+    {
+     "n": 2,
+     "op": "read",
+     "ra": 56,
+     "save": "id"
+    },
+    {
+     "label": "the G-C host's frames",
+     "max": 4000,
+     "op": "host_frames"
+    },
+    {
+     "kind": "recclose",
+     "label": "RECCLOSE",
+     "mark": "recclose",
+     "op": "frame"
+    },
+    {
+     "gap": 64,
+     "label": "REC_STAT until STATE 2 and CHAIN_EMPTY",
+     "mask": 15,
+     "max": 400,
+     "op": "poll",
+     "ra": 66,
+     "save": "rec_stat_end",
+     "value": 10
+    },
+    {
+     "cycles": 20,
+     "op": "idle"
+    }
+   ],
+   "trace_pads": {
+    "0": [
+     1
+    ],
+    "1": [
+     2
+    ],
+    "2": [
+     3
+    ],
+    "3": [
+     5
+    ]
+   }
+  }
+ },
+ "config": {
+  "cfg0": 269,
+  "cfg1": 0,
+  "W": 4,
+  "k_trace": 1,
+  "P_STREAM": 12,
+  "P_BOOT": 8,
+  "frame_pads": [
+   0
+  ],
+  "trace_pads": {
+   "0": [
+    1
+   ],
+   "1": [
+    2
+   ],
+   "2": [
+    3
+   ],
+   "3": [
+    5
+   ]
+  },
+  "listen_pin": "ui_in[4] held 0",
+  "period_ns": 25,
+  "deframe_window": [
+   800,
+   null
+  ],
+  "pins_mapping": "FRAME uo_out[0], TRACE[0] uo_out[1], TRACE[1] uo_out[2], TRACE[2] uo_out[3], TRACE[3] uo_out[5]"
+ },
+ "cycles": {
+  "sim_cycles": 18615,
+  "R_sim": 17,
+  "origin_sim": 17,
+  "e": 18168,
+  "cnt0": null,
+  "words": 245,
+  "scheduled_checkpoints": 4,
+  "host_ops": 74
+ },
+ "design_id": 1144823210,
+ "files": {
+  "pins": "c0841301a4b4764e51413d50fda74daba7f5c5752f815640eebc1a189ff7ba64",
+  "tape": "a341a9dae6cc81cf98ef24db2602a8c161c0bf052aebb839ca70fbb67335b8d1",
+  "frames": "554b82258044d1c4d20c0a6d1eb365d3909168b3567c04d9cabd6fbc296e4c41",
+  "result": "019a937019d141523f217ffd8da311dd7cf260f9a85d3309935a4a92571c7c41",
+  "spec": "0ead819faf6208e538b3ceb9fc44b14cf21ba3848250322ac1ec516a61b2bb79",
+  "probe": "0e479fe3abe7cfebfd3de9f7a48cdc44548ed99245d1776c05b4bffac5acecb3"
+ },
+ "file_names": {
+  "pins": "pins.txt.gz",
+  "tape": "tape.words",
+  "frames": "frames.json",
+  "result": "result.json",
+  "spec": "spec.json",
+  "probe": "probe.txt.gz"
+ },
+ "tools": {
+  "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0-dirty)",
+  "cocotb": "2.0.1",
+  "image": "protoemu-judge:w3"
+ },
+ "verdict": "RECVERDICT PASS W-01.r19.9O2.3M.p25: R = sim cycle 17 (first rs_sync = 1 in sim cycle 17); STREAM tape: 245 words, e = 18168, 4 scheduled checkpoints, 74 HOST_OPs"
+}

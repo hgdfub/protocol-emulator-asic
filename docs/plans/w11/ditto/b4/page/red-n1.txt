@@ -1,0 +1,7 @@
+# R4: N1's run against TA itself as prediction (must fail in: tape)
+B4CMP wrong tape: predicted 359 words, the run 360; first differing word 5: predicted 0x1802, the run 0x8018
+B4CMP ok pins: 122 pin records, the recording's with the LISTEN pin at 1 from cycle 2
+B4CMP ok pops: 18 pop operations in the run, 18 predicted
+B4CMP ok words: 18 words received by the host over SPI, equal to the predicted words in order
+B4CMP ok acks: 46 frames; all acknowledged
+B4CMP SUMMARY name=red-n1 checks=5 ok=4 wrong=1 tape_equal=no words_equal=yes verdict=FAIL

@@ -1,0 +1,5 @@
+# W11-JUDGE-C4 repair 3 (2026-12-23): the third blind tester's own row for JTAG
+# (docs/plans/w11/blind-c4r3/STATUS.txt L1, word for word). A tester's row: not a mandatory list, not part of the
+# gate, not pinned as one; main runs it on the frozen firmware (bench step opt:testers/rows-jtag.txt) and
+# publishes it with the lists. What it shows: COVERAGE.md, "The third blind round".
+KJ-codes-fast tap rst rti:1 ir:4=3:e=sel dr:6=2D ir:4=5:e=sel dr:6=2D ir:4=8:e=sel dr:6=2D ir:4=9:e=sel dr:6=2D ir:4=A:e=sel dr:6=2D ir:4=C:e=sel dr:6=2D ir:4=E dr:32=00000000 --tck 500

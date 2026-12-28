@@ -1,0 +1,11 @@
+{
+ "name": "je3_k02_uio_oe",
+ "what": "K02: rbe2[7] gates uio_oe[7] (AND with its inverse) (round 1 plant je_k02_uio_oe, moved). W7-JUDGE-E3 (role 丁) blind case, docs/plans/w7-judge-e3/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign uio_oe = _1126;",
+   "replacement": "    assign uio_oe = _1126 & ~{u_boundary$chip_rbe2[7], 7'b0};  // PLANT JE-K02"
+  }
+ ]
+}

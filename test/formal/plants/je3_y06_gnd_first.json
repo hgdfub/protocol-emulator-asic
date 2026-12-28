@@ -1,0 +1,11 @@
+{
+ "name": "je3_y06_gnd_first",
+ "what": "Y06: {8{gnd}} & rbe1 (gnd the first operand) ORed into uio_oe (round 2 plant je2_y06_gnd_first, moved). W7-JUDGE-E3 (role 丁) blind case, docs/plans/w7-judge-e3/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign uio_oe = _1126;",
+   "replacement": "    assign uio_oe = _1126 | ({8{gnd}} & u_boundary$chip_rbe1);  // PLANT JE2-Y06"
+  }
+ ]
+}

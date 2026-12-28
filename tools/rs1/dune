@@ -1,0 +1,10 @@
+; tools/rs1 (W3-R): the RS-1 runner rs1sim. The generator, the perturbation engine, the sampling and the driver are
+; Python (rs1lib.py, rs1run.py); see README.txt. rs1sim drives the reference model (model/src, compiled again by
+; tools/modelrun/model as library modelrun_model) with the time convention of tools/modelrun, and decodes words
+; with hw/isa (the single encoding definition).
+
+(executable
+ (name rs1sim)
+ (modules rs1sim)
+ (libraries modelrun modelrun_model protoemu_isa)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70)))

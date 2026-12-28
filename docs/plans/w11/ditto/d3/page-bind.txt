@@ -1,0 +1,89 @@
+# Bindings of docs/public/demo-decode-many.md (W11-DITTO checker fix 1, 2026-12-22); read by d3/pagecheck.py.
+# Rules: the description of docs/plans/w11/ditto/pagebind.py. 'run' is RUNDIR (docs/plans/w11/ditto/d3/raw/<run>),
+# 'b4' is PAGEDIR (docs/plans/w11/ditto/b4/page), 'file' a file of the repository that git tracks.
+
+name P2 P1f N1 N3 N4 R1 R3 R4 R6 D3
+
+# ---- the recording (the test row of TA: its name carries the frame format; its provenance the clock)
+value words        = run out/d3/demo/claims.txt :: ^D3CLAIM ok chip\.flags: the chip delivered (\d+) words in each run;
+value flag.a       = run out/d3/demo/claims.txt :: ^D3CLAIM ok chip\.flags: .* with the parity-error flag: TA \[(\d+), \d+\], TB \[\]$
+value flag.b       = run out/d3/demo/claims.txt :: ^D3CLAIM ok chip\.flags: .* with the parity-error flag: TA \[\d+, (\d+)\], TB \[\]$
+value databits     = file docs/plans/w7-a5/r3/set/W-04.r19.9O2.3M.p25/provenance.json :: ^ "test": "W-04\.r19\.(\d)O\d\.\dM\.p\d+",$
+value stopbits     = file docs/plans/w7-a5/r3/set/W-04.r19.9O2.3M.p25/provenance.json :: ^ "test": "W-04\.r19\.\dO(\d)\.\dM\.p\d+",$
+value mbaud        = file docs/plans/w7-a5/r3/set/W-04.r19.9O2.3M.p25/provenance.json :: ^ "test": "W-04\.r19\.\dO\d\.(\d)M\.p\d+",$
+value period_ns    = file docs/plans/w7-a5/r3/set/W-04.r19.9O2.3M.p25/provenance.json :: "listen_pin": "[^"]*",\s+"period_ns": (\d+),
+value mhz          = calc 1000 / period_ns
+value tape.words   = run out/d3/demo/table.md :: ^TA and TB: (\d+) words each, \d+ differ;
+value pins         = run out/d3/demo/table.md :: ^TA and TB: .* differ; (\d+) pin records,
+value ops          = run out/d3/demo/table.md :: ^TA and TB: .* pin records, (\d+) host operations,
+value cps          = run out/d3/demo/table.md :: ^TA and TB: .* host operations, (\d+) checkpoints,
+value tape.cycles  = run out/d3/demo/table.md :: ^TA and TB: .* checkpoints, (\d+) cycles\.$
+value pad.level    = run out/d3/demo/claims.txt :: ^D3CLAIM ok pair\.passive: .* every pad the chip drives stayed (\d) and no bidirectional pad was enabled
+
+# ---- the new chip runs (b4/page/summary.txt, written by b4page.py)
+value b4.job       = b4 summary.txt :: ^B4PAGE SUMMARY job=(\S+) prediction_commit=
+value pred.commit  = b4 summary.txt :: ^B4PAGE SUMMARY job=\S+ prediction_commit=([0-9a-f]{40}) prediction_time=
+value pred.time    = b4 summary.txt :: ^B4PAGE SUMMARY .* prediction_time=(\S+) rtl_start=
+value rtl.start    = b4 summary.txt :: ^B4PAGE SUMMARY .* rtl_start=(\S+) rows=
+value fifo         = file docs/specs/isa.md :: ^\| FIFO_DEPTH \| entries per FIFO, [^|]*\| (\d+) \(
+
+# ---- running it
+value image.build_s = file docs/plans/2026-09-28-p0-hdl-image-recipe.md :: ^\| 2 \| [^|]*\| [^|]*\| ([\d,]+) s \|
+value image.minutes = calc round(image.build_s / 60)
+value reader.seconds = run console.txt :: ^D3COST reader wall_s=(\d+)$
+
+# ---- why it is exact
+value t1.k         = file docs/plans/w7-z/REPORT.md :: ^\| T1（T1-M） \| \*\*BOUNDED\*\*，K = (\d+)，
+value t4.k         = file docs/plans/w7-z/REPORT.md :: ^\| T4（P、G） \| \*\*BOUNDED\*\*，K = min\(\d+, \d+\) = (\d+) \|
+value r1.rtl       = file docs/public/verification.md :: recorded runs replayed on the Hardcaml source: (\d+) on the RTL, \d+ at gate level;
+value r1.gl        = file docs/public/verification.md :: recorded runs replayed on the Hardcaml source: \d+ on the RTL, (\d+) at gate level;
+
+phrase A UART device sends {words} frames ({databits} data bits, odd parity, {stopbits} stop bits, {mbaud} Mbaud)
+phrase firmware at {mhz} MHz
+phrase The chip delivered {words} words and set the parity-error flag on words {flag.a} and {flag.b}
+phrase has {tape.words} words for {tape.cycles} clock cycles: {pins} input records, {ops} host operations, {cps} checkpoints
+phrase the same {pins} input records
+phrase committed (`{pred.commit}`, {pred.time} UTC) before their chip runs
+phrase committed (`{pred.commit}`, {pred.time}) before their chip runs
+phrase (RTL simulation, started {rtl.start} UTC)
+phrase Its {fifo}-word FIFO overruns
+phrase (once, about {image.minutes} minutes)
+phrase The recorded run `{run.name}` took {reader.seconds} seconds.
+phrase come from the job `{b4.job}`
+phrase two properties to bounded depths of {t1.k} and {t4.k} cycles
+phrase in {r1.rtl} RTL and {r1.gl} gate-level runs
+phrase every core output stayed {pad.level}, no pad enabled
+
+command bash docs/plans/w11/ditto/d3/run-d3.sh
+
+# ---- source pointers of the page, by section (checker fix 2, 2026-12-22: they stood in HTML comments of the page;
+# a comment of a page holds no digit any more, so they are kept here; notes, not read by the checker)
+# [(top of the page)]
+#   DRAFT for the public repository. Source pointers are kept in HTML comments ("src:"); they name files of the
+#   development repository and are removed or rewritten when the public repository is assembled. Every number of the
+#   rows P1 to A and R1 to R3 is printed by docs/plans/w11/ditto/d3/run-d3.sh; the recorded run is
+#   docs/plans/w11/ditto/d3/raw/w11d3-g1-20261222130002/ (console.txt, out/d3/demo/, out/d3/reader/); those rows are
+#   out/d3/demo/table.md of that run, unchanged. The rows N1 to N3 and R4 to R6 are
+#   docs/plans/w11/ditto/b4/page/page-table.md, unchanged, written by docs/plans/w11/ditto/b4/b4page.py from the
+#   recorded job docs/plans/w11/ditto/b4/raw/w11b4-r1-20261222155255/ and the commit of the predictions. Checked by
+#   docs/plans/w11/ditto/d3/pagecheck.py RUNDIR PAGE --b4 docs/plans/w11/ditto/b4/page.
+# [The recording]
+#   src: recordings docs/plans/w7-a5/r3/set/W-04.r19.9O2.3M.p25 (TA, run w7a5-rec-20261215060346) and
+#   docs/plans/w9/q28r/r3set/W-04.r19.9O2.3M.p25 (TB, run w9q28r-r3v3-rec-20261217192213); counts: claims
+#   pair.inputs, pair.ops, chip.flags and the last line of out/d3/demo/table.md; R3 and its limit:
+#   docs/plans/w7-a5b/README.md section 0 row (d)
+# [What the offline replay gives]
+#   src: claims p1.*, p2.*, p1f.*, a.horizon in out/d3/demo/claims.txt of the recorded run
+# [Predicted first, then run on the chip]
+#   src: docs/plans/w11/ditto/b4/page/summary.txt (checks order, committed-n1/n4/n3, one-word, widths); B4CMP lines
+#   of the job's console.txt (pins: 122 records; pops: the cycles); calibration run n0:
+#   docs/plans/w11/ditto/b4/raw/w11b4-p1-20261222153622/console.txt; LISTEN: docs/plans/w7-z/REPORT.md :96
+# [Run it]
+#   src: 'D3COST reader' and 'D3CHECK ok reader' in console.txt of the recorded run; image build 1,229 s:
+#   docs/plans/2026-09-28-p0-hdl-image-recipe.md:166
+# [Why it is exact, and where that stops]
+#   src: design v1 :95-101; docs/plans/w7-z/REPORT.md :122-127 (T1 K = 192, T4 K = 106); R1 counts: verification.md
+#   section 3; LISTEN off: provenance.json "listen_pin" of both recordings; F-PASSIVE: REPORT.md :96; tape.md 13.5
+# [Checks that must fail]
+#   src: claims r1.*, r2.*, r3.* in out/d3/demo/claims.txt of the recorded run; "the chip drove no pad" and LISTEN
+#   off (above): claim pair.passive; R4 to R6: docs/plans/w11/ditto/b4/page/red-n1.txt, red-n4.txt, red-n3.txt

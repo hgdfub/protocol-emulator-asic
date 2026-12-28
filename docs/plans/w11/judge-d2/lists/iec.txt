@@ -1,0 +1,19 @@
+# W11-JUDGE-D2 serial bus controller rows (PROFILE.md §3.9). KEY PLAN STEP... [switch...] [--want W]
+C01-listen bus a:28 a:62/r d:48 d:45 d:4C/e a:3F/i
+C02-talk bus a:48 a:62/t a:5F/i say=4F,4B,0D
+C03-both bus a:28 a:6F/r d:24/e a:3F/i a:48 a:6F/t a:5F/i say=00,FF
+C04-bytes bus a:28/r d:00 d:FF d:55 d:AA d:01 d:80/e a:3F/i
+C05-talk6 bus a:48 a:60/t a:5F/i say=00,FF,55,AA,80,01
+C06-eoi1 bus a:5E a:6F/t a:5F/i a:3E/r d:7F/e a:3F/i dev=30 say=A7
+C07-fastdev bus a:28 a:6F/r d:24/e a:3F/i a:48 a:6F/t a:5F/i say=00,FF tat=0 th=0 tf=0 tye=200 tei=80 tdc=0 tda=80 tne=0 try=0 ts=20 tv=60 tbb=100 tfr=60
+C08-slow-l bus a:28 a:62/r d:48 d:45 d:4C/e a:3F/i tat=990 th=3000 tf=990 tye=600 tei=400
+C09-slow-t bus a:48 a:62/t a:5F/i say=4F,4B,0D tat=990 th=1500 tf=990 tdc=800 tda=800 tne=190 try=60 ts=200 tv=200 tbb=1500 tfr=600
+C10-nodev-l bus a:28 a:62/r d:41/e a:3F/i dev=none
+C11-nodev-t bus a:48 a:62/t a:5F/i dev=none
+C12-other bus a:29 a:62/r a:3F/i a:28 a:61/r d:5A/e a:3F/i
+C13-fast bus-fast a:28 a:6F/r d:24/e a:3F/i a:48 a:6F/t a:5F/i say=00,FF rate=fast
+C14-gl bus a:48 a:62/t a:5F/i say=C5 tat=20
+C15-talk2 bus a:48 a:62/t a:5F/i a:48 a:63/t a:5F/i say=41,42 ts=20 tbb=100 tdc=0 tne=0 try=0
+C16-tf999 bus a:28 a:62/r a:3F/i tf=999
+C17-talk7 bus a:48 a:62/t a:5F/i say=01,02,04,08,10,20,C0
+C18-talk2slow bus a:48 a:62/t a:5F/i a:48 a:63/t a:5F/i say=41,42 try=60 tne=190

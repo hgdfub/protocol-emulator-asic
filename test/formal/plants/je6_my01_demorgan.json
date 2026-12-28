@@ -1,0 +1,11 @@
+{
+ "name": "je6_my01_demorgan",
+ "what": "MY01 (yes): M = ~(~V | {rbe2, 0}). W7-JUDGE-E6 (role 丁) blind case, docs/plans/w7-judge-e6/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign chip_m = chip_sync2 & _765;\n",
+   "replacement": "    assign chip_m = ~(~chip_sync2 | _764);  // PLANT JE6-MY01\n"
+  }
+ ]
+}

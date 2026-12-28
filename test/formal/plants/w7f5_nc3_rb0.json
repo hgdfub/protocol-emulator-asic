@@ -1,0 +1,14 @@
+{
+ "name": "w7f5_nc3_rb0",
+ "what": "W7-F5 negative control NC3 of F-SELF-a (isa §8.15.4, readback not delayed): VIS of uio[0] reads the pad's own output and gated OE of the same cycle (uio_out[0], chip_sd[0]) instead of rbv2, rbe2. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "edits": [
+  {
+   "anchor": "    assign _14236 = u_boundary$chip_rbv2[0:0];",
+   "replacement": "    assign _14236 = uio_out[0:0];  // PLANT W7-F5 nc3"
+  },
+  {
+   "anchor": "    assign _14234 = u_boundary$chip_rbe2[0:0];",
+   "replacement": "    assign _14234 = u_boundary$chip_sd[0:0];  // PLANT W7-F5 nc3"
+  }
+ ]
+}

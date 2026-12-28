@@ -1,0 +1,1 @@
+let tick_d = (tick || (tick5 && rephase)) && not !owned in

@@ -1,0 +1,1 @@
+let learned = match !lrn_ins_dir with Some b -> Some b | None -> !lrn_ins_eng in

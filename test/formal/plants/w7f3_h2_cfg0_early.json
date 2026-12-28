@@ -1,0 +1,11 @@
+{
+ "name": "w7f3_h2_cfg0_early",
+ "what": "H2 minimum example (v1:250 RECCFG 在判出非法前先提交 REC_CFG0): REC_CFG0 is also committed (from the address register) at every byte completion of a RECCFG frame, before byte 4 is judged. Red: @H2-MON when the illegal byte 4 completes, from F3_H2RC. Anchor at RTL cd8edb4b (round 4; at d014f5f1 the same term had wire numbers one lower, see git history) Round 5 (ROUND5.md item 2, W定14): anchor moved to pin 4d5de8f5 (chip sha256 6853e64e...3180), found by the structure of the cd8edb4b anchor (assign _17606 = _17604 ? _17605 : u_host_if$hif_rec_cfg0;) to depth 8, one candidate (raw/r5-local.txt); keyed by chip_sha256: f3_pinrun.py refuses the plant on any other chip.",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign _10646 = _10644 ? _10645 : u_host_if$hif_rec_cfg0;",
+   "replacement": "    assign _10646 = (_10644 | (u_host_if$hif_bdone & (u_host_if$hif_cmd == 8'h05))) ? _10645 : u_host_if$hif_rec_cfg0;  // PLANT H2-ME: REC_CFG0 committed early"
+  }
+ ]
+}

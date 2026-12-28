@@ -1,0 +1,4 @@
+{"program":"i2c_master_shadow","tw":8,"prog_depth":256,"r":0.8,"total_words":65,"words_per_class":{"JMP":14,"WAIT":20,"LDI":3,"ALU":3,"OUTB":1,"INB":1,"PULLPUSH":7,"SETV":8,"SETX":1,"EXT":1,"MOV":4,"CTL":1,"INIT":1},"macro_expansions":6,"reserved_rows_used":0,"budget":204,"headroom":139}
+i2c_master_shadow.s:99: warning: [jmp-in-timeout-slot] JMP in the timeout slot of the WAIT at 0x0B costs the timeout path 1 cycle (in macro SCLHI at i2c_master_shadow.s:118)
+i2c_master_shadow.s:99: warning: [jmp-in-timeout-slot] JMP in the timeout slot of the WAIT at 0x19 costs the timeout path 1 cycle (in macro SCLHI at i2c_master_shadow.s:131)
+i2c_master_shadow.s:99: warning: [jmp-in-timeout-slot] JMP in the timeout slot of the WAIT at 0x2D costs the timeout path 1 cycle (in macro SCLHI at i2c_master_shadow.s:149)

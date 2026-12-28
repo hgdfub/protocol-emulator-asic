@@ -1,0 +1,9 @@
+# part 2a run 8: test tick.anchor_H0_second_tick_at_d_plus_5 added; first run with mutant M3 (red expected), then on the real model (green expected)
+# date: 2026-10-04T07:02:00Z
+## with mutant M3
+FAIL tick.anchor_H0_second_tick_at_d_plus_5: core0.pc at h+8: got 3 (0x3), want 2 (0x2)
+SUMMARY: 223 tests, 222 passed, 1 failed
+bm-run: container rc=1 lock_wait_s=0 wall_s=1 image=sha256:fc7d60f1733422ebb99951c71badc854d6be5f6f9fef6bae492b2e597d6035ca name=wp7-20261004
+## real model
+SUMMARY: 223 tests, 223 passed, 0 failed
+bm-run: container rc=0 lock_wait_s=0 wall_s=1 image=sha256:fc7d60f1733422ebb99951c71badc854d6be5f6f9fef6bae492b2e597d6035ca name=wp7-20261004

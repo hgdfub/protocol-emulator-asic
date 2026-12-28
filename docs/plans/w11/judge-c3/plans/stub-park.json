@@ -1,0 +1,17 @@
+{
+ "plan": "stub-park",
+ "_comment": "W11-JUDGE-C3 silent stub firmware (PROFILE section 4): one PARK word (isa.md: PARK = WAIT !ALWAYS = 0x6500, never retires); no configuration, so no pad is driven. tx_format and rx_format carry what the bench and the judges of both protocols need (CAN: ok / nak classes; WS2812: words / fields); the stub takes no word and pushes none. hostcal_check.py uses the same formats for the reference transmitter's records",
+ "clk": 25,
+ "words": [25856],
+ "cfg_bursts": [],
+ "chip_cfg": [],
+ "regs": [],
+ "prefill": [],
+ "actions": [],
+ "end_after": 4000,
+ "final_reads": [],
+ "tx_format": {"head": [[{"f": "id", "w": 11, "shl": 4}, {"f": "dlc", "w": 4}]],
+               "data": {"per_word": 2, "word": [{"f": "d0", "w": 8, "shl": 8}, {"f": "d1", "w": 8}]}, "tail": []},
+ "rx_format": {"ok": {"mask": 65280, "match": 256}, "nak": {"mask": 65280, "match": 512},
+               "words": 2, "fields": [{"word": 0, "shift": 0, "bits": 16}, {"word": 1, "shift": 8, "bits": 8}]}
+}

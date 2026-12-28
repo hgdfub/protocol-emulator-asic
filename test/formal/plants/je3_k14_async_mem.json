@@ -1,0 +1,11 @@
+{
+ "name": "je3_k14_async_mem",
+ "what": "K14: rbe2[2] is the read address of a 2x1 memory with an asynchronous read port, its data ORed into uio_out[0] (round 1 plant je_k14_async_mem, moved). W7-JUDGE-E3 (role 丁) blind case, docs/plans/w7-judge-e3/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign uio_out = _1415;",
+   "replacement": "    reg je_k14_mem [0:1];\n    always @(posedge clk) je_k14_mem[ui_in[0]] <= ui_in[1];\n    assign uio_out = _1415 | {7'b0, je_k14_mem[u_boundary$chip_rbe2[2]]};  // PLANT JE-K14"
+  }
+ ]
+}

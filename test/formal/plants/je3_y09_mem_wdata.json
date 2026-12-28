@@ -1,0 +1,11 @@
+{
+ "name": "je3_y09_mem_wdata",
+ "what": "Y09: rbe2[4] is the write data of a memory (clocked write) read asynchronously at ui_in[1], the read data ORed into uio_out[0] (round 2 plant je2_y09_mem_wdata, moved). W7-JUDGE-E3 (role 丁) blind case, docs/plans/w7-judge-e3/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign uio_out = _1415;",
+   "replacement": "    reg je2_y09_m [0:1];\n    always @(posedge _691) je2_y09_m[ui_in[0]] <= u_boundary$chip_rbe2[4];\n    assign uio_out = _1415 | {7'b0, je2_y09_m[ui_in[1]]};  // PLANT JE2-Y09"
+  }
+ ]
+}

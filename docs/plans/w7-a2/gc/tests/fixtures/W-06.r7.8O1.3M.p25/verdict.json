@@ -1,0 +1,151 @@
+{
+ "run": "W-06.r7.8O1.3M.p25",
+ "proto": "uart",
+ "verdict": "PASS",
+ "want": "pass",
+ "as_wanted": true,
+ "fails": [],
+ "expect_fail": [],
+ "judges": {
+  "rc": [
+   "PASS",
+   []
+  ],
+  "ill": [
+   "PASS",
+   []
+  ],
+  "rej": [
+   "PASS",
+   []
+  ],
+  "mw": [
+   "n/a",
+   []
+  ],
+  "od": [
+   "n/a",
+   []
+  ],
+  "v1": [
+   "PASS",
+   []
+  ],
+  "c6": [
+   "PASS",
+   []
+  ],
+  "n9d": [
+   "PASS",
+   []
+  ],
+  "c7": [
+   "PASS",
+   []
+  ],
+  "n9a": [
+   "PASS",
+   []
+  ],
+  "n3": [
+   "PASS",
+   []
+  ],
+  "n8": [
+   "n/a",
+   []
+  ],
+  "ov": [
+   "n/a",
+   []
+  ],
+  "s0": [
+   "n/a",
+   []
+  ],
+  "sp": [
+   "n/a",
+   []
+  ],
+  "sm": [
+   "n/a",
+   []
+  ],
+  "7c": [
+   "n/a",
+   []
+  ],
+  "n1": [
+   "n/a",
+   []
+  ],
+  "n2": [
+   "n/a",
+   []
+  ],
+  "pre": [
+   "n/a",
+   []
+  ]
+ },
+ "info": {
+  "rx_decoded": [
+   "55/pe",
+   "AA",
+   "55/fe",
+   "AA",
+   "00/pe/fe/brk",
+   "55",
+   "00/pe/fe/brk",
+   "AA",
+   "55/pe",
+   "AA",
+   "55/fe",
+   "AA",
+   "00/pe/fe/brk",
+   "55",
+   "00/pe/fe/brk",
+   "AA"
+  ],
+  "pops": 16,
+  "overrun": 0,
+  "frames_sent": 16,
+  "shift_ns": 221250,
+  "ex2_exemption": null,
+  "ex2": [
+   {
+    "start_ns": 266678,
+    "kind": "short_low",
+    "sign": "+",
+    "selected": true,
+    "D_ns": 3568,
+    "lower_ns": 270228,
+    "margin_lower_ns": 18,
+    "break_min": 3586,
+    "D_samples": 3568,
+    "margin_upper_samples": 18,
+    "reasons": []
+   },
+   {
+    "start_ns": 302760,
+    "kind": "short_low",
+    "sign": "-",
+    "selected": true,
+    "D_ns": 3665,
+    "lower_ns": 306310,
+    "margin_lower_ns": 115,
+    "break_min": 3752,
+    "D_samples": 3665,
+    "margin_upper_samples": 87,
+    "reasons": []
+   }
+  ],
+  "n9a_recorded": [
+   "EX2 frame 6 at 266678 ns (short_low): selected (D = 3568 ns; S_stop,max + m_c = t0 + 3550 ns, margin 18 ns = 0.72 cycles; break_min_sample_count 3586, margin 18 samples); sigrok classes ['rx-data', 'rx-parity-err', 'rx-warnings']; isa 7.9 FE + BRK, sigrok's Break class waived: recorded, not counted (EX2); judged by clause (b)",
+   "EX2 frame 6 at 302760 ns (short_low): selected (D = 3665 ns; S_stop,max + m_c = t0 + 3550 ns, margin 115 ns = 4.60 cycles; break_min_sample_count 3752, margin 87 samples); sigrok classes ['rx-data', 'rx-parity-err', 'rx-warnings']; isa 7.9 FE + BRK, sigrok's Break class waived: recorded, not counted (EX2); judged by clause (b)"
+  ]
+ },
+ "mutant": "",
+ "cycles": 12879,
+ "judge_wall_s": 0.9
+}

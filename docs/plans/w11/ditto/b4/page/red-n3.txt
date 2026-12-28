@@ -1,0 +1,7 @@
+# R6: N3's run against fast-host words (must fail in: pops, words)
+B4CMP ok tape: 288 words, equal word for word; sha256 ee3804916c5650f61c60ed63566fbe92a5d3742da86b664fceeef46d9b34d10c
+B4CMP ok pins: 122 pin records, the recording's with the LISTEN pin at 1 from cycle 2
+B4CMP wrong pops: 28 pop operations in the run, 119 predicted
+B4CMP wrong words: the host received 28 words, 119 predicted; first difference at word 8: received 0x0041, predicted 0x0006
+B4CMP ok acks: 37 frames; all acknowledged
+B4CMP SUMMARY name=red-n3 checks=5 ok=3 wrong=2 tape_equal=yes words_equal=no verdict=FAIL

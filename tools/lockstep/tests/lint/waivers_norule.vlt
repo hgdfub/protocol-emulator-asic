@@ -1,0 +1,3 @@
+// lint.sh fixture: malformed, the waiver names no rule (expected ERROR)
+`verilator_config
+lint_off -file "*/waived.v" // reason: fixture; a waiver must name the rule it waives

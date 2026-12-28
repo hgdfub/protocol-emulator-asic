@@ -1,0 +1,1 @@
+if !eng <> ENone || !fw_isr = FwInsPush then begin n.overrun <- true; r.set_over <- true end

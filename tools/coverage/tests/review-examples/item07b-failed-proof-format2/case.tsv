@@ -1,0 +1,5 @@
+note	review section 2 (1) 7 in receipt format 2 (C.21): the fixed PASS line is not in the receipt
+args	--receipts receipts2.tsv runs
+old-args	-
+closure	INVALID
+check	receipts

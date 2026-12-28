@@ -1,0 +1,11 @@
+{
+ "name": "je3_k11_x_and_notx",
+ "what": "K11: rbe2 & ~rbe2 (logically 0, structurally a path) ORed into uio_out (round 1 plant je_k11_x_and_notx, moved). W7-JUDGE-E3 (role 丁) blind case, docs/plans/w7-judge-e3/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign uio_out = _1415;",
+   "replacement": "    assign uio_out = _1415 | (u_boundary$chip_rbe2 & ~u_boundary$chip_rbe2);  // PLANT JE-K11"
+  }
+ ]
+}

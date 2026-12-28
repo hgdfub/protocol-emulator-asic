@@ -1,0 +1,1 @@
+let b = if v = vp_b o && rx_en o then o.rxbit else vbit s.vis_prev (insel o v) in

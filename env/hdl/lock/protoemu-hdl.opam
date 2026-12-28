@@ -1,0 +1,23 @@
+# Meta-package: the OCaml side of the protoemu-hdl image. Nothing is built from it; the
+# Dockerfile installs its dependencies (`opam install --deps-only`) and `opam lock` turns
+# the solved set into protoemu-hdl.opam.locked, which is committed next to this file.
+# Once the .locked file exists, image builds install exactly that set (`--locked`) and
+# fail if a fresh lock differs from the committed one.
+# Version choices (opam-repository @ bbc4314c, read 2026-09-28): hardcaml/ppx_hardcaml
+# v0.17.1 need ocaml >= 5.3.0; hardcaml_waveterm v0.17.0 needs notty, and notty 0.2.3
+# (the newest) needs ocaml < 5.4; 5.3.0 is the only 5.3.x release -> ocaml 5.3.0.
+opam-version: "2.0"
+name: "protoemu-hdl"
+version: "0"
+synopsis: "protoemu HDL toolchain (meta-package, nothing to build)"
+maintainer: "protoemu"
+license: "Apache-2.0"
+depends: [
+  "ocaml-base-compiler" {= "5.3.0"}
+  "ocaml" {= "5.3.0"}
+  "hardcaml" {= "v0.17.1"}
+  "ppx_hardcaml" {= "v0.17.1"}
+  "hardcaml_waveterm" {= "v0.17.0"}
+  "ppx_expect" {>= "v0.17" & < "v0.18~"}
+  "dune" {>= "3.11"}
+]

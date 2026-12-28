@@ -1,0 +1,19 @@
+{
+ "driver_version": "w6c5-driver-1+simout-bg",
+ "saved": {
+  "id": [
+   17468,
+   40362
+  ],
+  "rec_stat_end": 10
+ },
+ "marks": {
+  "rst_release": 3237,
+  "ready": 3724,
+  "reccfg": 10,
+  "map": 11,
+  "recclose": 14
+ },
+ "end_cycle": 6003,
+ "frames": 16
+}

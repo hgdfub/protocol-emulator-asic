@@ -1,0 +1,117 @@
+{
+ "run": "W-07.8N1.3M.p25",
+ "proto": "uart",
+ "verdict": "PASS",
+ "want": "pass",
+ "as_wanted": true,
+ "fails": [],
+ "expect_fail": [],
+ "judges": {
+  "rc": [
+   "PASS",
+   []
+  ],
+  "ill": [
+   "PASS",
+   []
+  ],
+  "rej": [
+   "PASS",
+   []
+  ],
+  "mw": [
+   "n/a",
+   []
+  ],
+  "od": [
+   "n/a",
+   []
+  ],
+  "v1": [
+   "PASS",
+   []
+  ],
+  "c6": [
+   "PASS",
+   []
+  ],
+  "n9d": [
+   "PASS",
+   []
+  ],
+  "c7": [
+   "PASS",
+   []
+  ],
+  "n9a": [
+   "PASS",
+   []
+  ],
+  "n3": [
+   "PASS",
+   []
+  ],
+  "n8": [
+   "n/a",
+   []
+  ],
+  "ov": [
+   "PASS",
+   []
+  ],
+  "s0": [
+   "n/a",
+   []
+  ],
+  "sp": [
+   "n/a",
+   []
+  ],
+  "sm": [
+   "n/a",
+   []
+  ],
+  "7c": [
+   "n/a",
+   []
+  ],
+  "n1": [
+   "n/a",
+   []
+  ],
+  "n2": [
+   "n/a",
+   []
+  ],
+  "pre": [
+   "n/a",
+   []
+  ]
+ },
+ "info": {
+  "rx_decoded": [
+   "55",
+   "AA",
+   "00",
+   "FF",
+   "55",
+   "AA",
+   "00",
+   "FF",
+   "55",
+   "AA",
+   "00",
+   "FF"
+  ],
+  "pops": 12,
+  "overrun": 1,
+  "frames_sent": 16,
+  "shift_ns": 221250,
+  "ex2_exemption": null,
+  "ex2": [],
+  "n9a_recorded": []
+ },
+ "mutant": "",
+ "cycles": 13868,
+ "judge_wall_s": 0.6
+}

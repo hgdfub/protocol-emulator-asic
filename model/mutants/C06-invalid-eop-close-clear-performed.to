@@ -1,0 +1,1 @@
+let close_vs_clear = !close_flags <> None && !fw_isr = FwClear && !eng = ENone && ps = 0 in

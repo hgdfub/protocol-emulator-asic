@@ -1,0 +1,28 @@
+#NAME	EXPECT	DROP	PLANT	LEMMAS
+edge_low_bound_strict	refused	-	plants/edge_low_bound_strict.json
+w1_eight_bits	refused	-	plants/w1_eight_bits.json
+rel_bound_off_by_one	refused	-	plants/rel_bound_off_by_one.json
+od_bit_of_neighbour	refused	-	plants/od_bit_of_neighbour.json
+age_eight_bits	refused	-	plants/age_eight_bits.json
+overlap_on_held_k	refused	-	plants/overlap_on_held_k.json
+level_from_vis_prev	refused	-	plants/level_from_vis_prev.json
+check_bit_not_used	refused	-	plants/check_bit_not_used.json
+level_changes_not_absorbed	refused	-	plants/level_changes_not_absorbed.json
+level_y_from_held_latch	refused	-	plants/level_y_from_held_latch.json
+learn_outb_without_learn	refused	-	plants/learn_outb_without_learn.json
+engine_learn_without_learn	refused	-	plants/engine_learn_without_learn.json
+init_decode_takes_outcrc	refused	-	plants/init_decode_takes_outcrc.json
+halt_on_div_implied_by_shadow	refused	-	plants/halt_on_div_implied_by_shadow.json
+assert_muted_in_shadow	refused	-	plants/assert_muted_in_shadow.json
+readback_enable_neighbour	refused	-	plants/readback_enable_neighbour.json
+readback_enable_early	refused	-	plants/readback_enable_early.json
+core1_gated_by_core0_mode	refused	-	plants/core1_gated_by_core0_mode.json
+core1_mode_takes_core0_op	refused	-	plants/core1_mode_takes_core0_op.json
+l_assume_left	refused	-	-	lemmas/l_assume_left.svh
+l_concat_writes_run_q	refused	-	-	lemmas/l_concat_writes_run_q.svh
+l_false_no_common_event	refused	-	-	lemmas/l_false_no_common_event.svh
+l_one_true_lemma	refused	-	-	lemmas/l_one_true_lemma.svh
+l_redeclares_run_q	refused	-	-	lemmas/l_redeclares_run_q.svh
+l_tail_endmodule	refused	-	-	lemmas/l_tail_endmodule.svh
+l_ties_listen	refused	-	-	lemmas/l_ties_listen.svh
+l_ties_reset	refused	-	-	lemmas/l_ties_reset.svh

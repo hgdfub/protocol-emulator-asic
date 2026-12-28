@@ -1,0 +1,10 @@
+{
+ "note": "W15 ind case (2026-12-28), property l6_pdr_f3: The STREAM write pointer is incremented in its low 8 bits only (recorder.ml wp_d; chip _7679; left from the 256-word buffer), so after address 255 it goes back to 0. L6-SRAM is violated after 256 words: word index 256 is written at address 0, the read pointer goes on to address 256, which was never written. Needs a STREAM tape of more than 256 words from reset.",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign _7679 = u_recorder$rec_wp + _7678;\n",
+   "replacement": "    assign _7679 = { u_recorder$rec_wp[8:8], u_recorder$rec_wp[7:0] + _7678[7:0] };\n"
+  }
+ ]
+}

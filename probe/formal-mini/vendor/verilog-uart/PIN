@@ -1,0 +1,8 @@
+source   https://github.com/alexforencich/verilog-uart
+commit   1b867e53af738e4a8bc7c839ca2f1c07f40382dc   (v1 6.3 V10 pins 1b867e53af73; "Add deprecation notice", 2025-02-27)
+license  MIT (COPYING, copied verbatim)
+files    rtl/uart_tx.v, rtl/uart_rx.v copied verbatim (not modified); scripts/run_mini.py re-checks these sha256 before every N1 job
+sha256   e9559ddebf124f8fbface06bf7091296baa78c7acab95a36b40a919663349d34  uart_tx.v
+sha256   e686104e5ff2d25fa1504e8d08259cef508f2ec9c9e8cfa63364f3fcb39b9f5c  uart_rx.v
+sha256   e976f1560229f2e4259c993745637435e2d8f969c91bf73651443aea4438d142  COPYING
+fetched  2026-09-28, git clone + git checkout 1b867e53af73 (git rev-parse HEAD printed the full hash above)

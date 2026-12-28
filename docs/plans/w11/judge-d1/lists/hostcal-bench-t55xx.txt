@@ -1,0 +1,11 @@
+# W11-JUDGE-D1 monitor calibration on the bench, T55xx (PROFILE.md 4; bench step hostcal): the rows of
+# hostcal-t55xx.txt that are simulated; step cal runs every row of that file on the synthetic wave.
+hc-T-read docs/plans/w11/judge-d1/plans/stub-park.json read:0:5
+hc-T-pages docs/plans/w11/judge-d1/plans/stub-park.json page:0 page:1:q
+hc-T-max docs/plans/w11/judge-d1/plans/stub-park.json read:1:7 reset:q --tim 50,20,32,64
+hc-T-f149 docs/plans/w11/judge-d1/plans/stub-park.json read:0:1 --per 268
+hc-T-sgap7 docs/plans/w11/judge-d1/plans/stub-park.json read:0:5 --bad sgap7 --want red:tim
+hc-T-wgap21 docs/plans/w11/judge-d1/plans/stub-park.json read:0:5 --bad wgap21 --want red:tim
+hc-T-bitflip docs/plans/w11/judge-d1/plans/stub-park.json read:0:5 --bad bitflip --want red:seq
+hc-T-pause docs/plans/w11/judge-d1/plans/stub-park.json reset read:0:1:q --bad pause-1 --want red:tim
+hc-T-half27 docs/plans/w11/judge-d1/plans/stub-park.json read:0:5 --bad half27 --want red:car

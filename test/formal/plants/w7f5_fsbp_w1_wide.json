@@ -1,0 +1,14 @@
+{
+ "name": "w7f5_fsbp_w1_wide",
+ "what": "W7-F5B minimum example of F-SELF-b on the product view (DISPATCH-B item 4; v1:256 \"≤ changed to <\"; hw/rtl/shadow.ml Variant W1_wide as a text edit): the EDGE LATE and LEVEL resolution comparisons of core0's shadow pin 0, ge_w1_el a0 = (A >= W1) (nets _2969 = ~(_2967 < _2960) in edge_late _2970, _2975 = ~(_2973 < _2960) in level_res _2976; _2967 = _2973 = {0, A}, _2960 = W1 = {00, SHADOW_EL[15:8]} + 3), made A > W1: a LATE is reported one cycle after t + λ + L. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "edits": [
+  {
+   "anchor": "    assign _2969 = ~ _2968;",
+   "replacement": "    assign _2969 = _2960 < _2967;  // PLANT W7-F5B fsbp_w1_wide"
+  },
+  {
+   "anchor": "    assign _2975 = ~ _2974;",
+   "replacement": "    assign _2975 = _2960 < _2973;  // PLANT W7-F5B fsbp_w1_wide"
+  }
+ ]
+}

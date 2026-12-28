@@ -1,0 +1,32 @@
+
+
+W11-DITTO B7 stage 2: the first shadow runs on the two sessions (2026-12-22). A fact file: b7s2-incont.sh reads the
+line "run = " (a job that finds it is a repeat and says so), pagecheck.py is given that job's directory with --first.
+
+run = w11b7s2-a1-20261222170351
+job_start = 2026-12-22T17:03:51Z
+shadow_runs_begin = 2026-12-22T17:06:15Z
+staged_commit = ec9546287efc720a4604e95e9c6d16af455a6288 (2026-12-22T16:10:06Z)
+recording_commit = c35bc901a8a3483155861e662af69ed370ed7857 (2026-12-22T15:10:26Z)
+expectation_commit = 8b12a7be350427a82cca25809b6cb72757984c70 (2026-12-22T15:38:11Z)
+record = docs/plans/w11/ditto/b7/raw/w11b7s2-a1-20261222170351/ (console.txt, out/b7s2)
+
+What that job showed, as it is (B7S2 SUMMARY ok=51 wrong=6):
+- offline replay (Cyclesim of the RTL): defect 18 fields equal, 0 different, 3 not observable; control 4 equal, 0
+  different, 2 not observable.
+- on chip (RTL simulation): defect 17 equal, 0 different, 4 not observable; control 4 equal, 0 different, 2 not
+  observable. The on-chip tapes equal, byte for byte, the tapes the offline replay predicts from the passive tapes.
+- reference model: both sessions ran. Final state, defect: LATCH.KIND 1 (LATE), CYCLE 0x5387 = 21383, CORE 0, PC 0x14,
+  VPIN 0, EXPECTED 0, OBSERVED 1, ERR 2, CODE 0, DIVCNT 16; control: every latch field 0, DIVCNT 0. Its two
+  field-by-field comparisons were NOT made: the job script kept the model's per-cycle states with a shell filter that
+  dropped every LATCH line, and b7obs.py refused them (console.txt: B7OBS REFUSED ... no 'LATCH.KIND'). 4 of the 6
+  wrong checks follow from that (the two comparisons, their two red checks, the table of four runs instead of six).
+- the reader's command (run-b7.sh) failed: started from a copy nested in the job's own tree, its dune build went to
+  the outer tree's _build and the copy found no tools (1 wrong check).
+No field differed between the expectation, the offline replay, the on-chip run and the model's final state.
+
+What was changed after it, and nothing else: the filter (now b7session.py keep, with a test that was red first:
+raw/b7keep-red.txt), `dune build --root .`, the wording of the "SHADOW RUNS" line of a repeat, pagecheck.py --first.
+Not changed: the program and its one INIT line, the configuration, E, L, the windows, the session and its cycles,
+EXPECT.txt, the comparison rules of b7cmp.py, the passive tapes. The six comparisons of the page's table are from the
+repeat job named on the page; this file and the first job's record stay as they are.

@@ -1,0 +1,2 @@
+MODEL-ONLY-RUN run=p3 stim=s/p3.stim md5=0123456789abcdef0123456789abcdef build=x rows=1000
+RESULT PASS (1000 rows)

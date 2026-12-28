@@ -1,0 +1,3 @@
+bm-run: queue prio=2 ahead=3
+bm-run: waiting for admission: memory: running jobs declare 6144 MiB, this job 1024 MiB, machine cap 6917 MiB
+rc=124

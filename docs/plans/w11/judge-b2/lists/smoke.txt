@@ -1,0 +1,6 @@
+# W11-JUDGE-B2 bench smoke: the gate-level rows on the silent stub
+G.NTX-GL NTX-GL --want red:spec
+G.NRX-GL NRX-GL --want red:spec
+G.WG-GL WG-GL --want red:spec
+G.QD-01 QD-01 --want red:spec
+G.PC-01 PC-01 --want red:contract

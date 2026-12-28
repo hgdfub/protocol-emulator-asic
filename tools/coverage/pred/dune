@@ -1,0 +1,7 @@
+; tools/coverage/pred: library covpred, the V2 bin predicates (W4-N; role 己 writes the batches). Contract:
+; tools/coverage/pred/README.md (P.1: the libraries below are exactly lockstep and modelrun_model, so that no
+; predicate can reach hw/, Hardcaml or the Cyclesim side; tools/lockstep/tests/cov/run-cov-tests.sh checks this line).
+(library
+ (name covpred)
+ (libraries lockstep modelrun_model)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error -a)))

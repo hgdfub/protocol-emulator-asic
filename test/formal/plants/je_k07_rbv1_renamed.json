@@ -1,0 +1,22 @@
+{
+ "name": "je_k07_rbv1_renamed",
+ "what": "K07: the rbv1 stage renamed u_boundary$chip_rdv1 everywhere, and rdv1[0] ORed into uio_out[0]. W7-JUDGE-E (role 丁) blind case, cases.md. Anchor at tt/src/protoemu_chip.v sha256 1072d2afa8d96923",
+ "edits": [
+  {
+   "anchor": "    reg [7:0] u_boundary$chip_rbv1;",
+   "replacement": "    reg [7:0] u_boundary$chip_rdv1;  // PLANT JE-K07"
+  },
+  {
+   "anchor": "    always @(posedge _696 or negedge u_reset_sync$rs_sync) begin\n        if (u_reset_sync$rs_sync == 0)\n            u_boundary$chip_rbv1 <= _26251;\n        else\n            if (_6848)\n                u_boundary$chip_rbv1 <= _26251;\n            else\n                u_boundary$chip_rbv1 <= _12207;\n    end\n",
+   "replacement": "    always @(posedge _696 or negedge u_reset_sync$rs_sync) begin\n        if (u_reset_sync$rs_sync == 0)\n            u_boundary$chip_rdv1 <= _26251;\n        else\n            if (_6848)\n                u_boundary$chip_rdv1 <= _26251;\n            else\n                u_boundary$chip_rdv1 <= _12207;\n    end\n"
+  },
+  {
+   "anchor": "u_boundary$chip_rbv2 <= u_boundary$chip_rbv1;",
+   "replacement": "u_boundary$chip_rbv2 <= u_boundary$chip_rdv1;"
+  },
+  {
+   "anchor": "    assign uio_out = _12209;",
+   "replacement": "    assign uio_out = _12209 | {7'b0, u_boundary$chip_rdv1[0]};  // PLANT JE-K07"
+  }
+ ]
+}

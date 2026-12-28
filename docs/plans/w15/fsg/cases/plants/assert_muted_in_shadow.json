@@ -1,0 +1,11 @@
+{
+ "name": "assert_muted_in_shadow",
+ "what": "W15 fsg case (2026-12-28): A failed ASSERT of core 0 makes no FW event in SHADOW (hw/rtl/div_latch.ml instruction event of core 0; net _4022), as if only the shadow unit reported there. Run: an ASSERT whose condition is false retires in core 0: d writes the latch (kind FW, code k) and counts 1, s does nothing: chip_latch_kind and chip_divcnt differ.",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign _4022 = _228 | u_boundary$core0_assert_fail;\n",
+   "replacement": "    assign _4022 = _228 | (u_boundary$core0_assert_fail & ~ _613);\n"
+  }
+ ]
+}

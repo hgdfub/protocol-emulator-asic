@@ -1,0 +1,98 @@
+# Bindings of docs/public/demo-time-travel.md (W11-DITTO checker fix 1, 2026-12-22); read by d1/pagecheck.py.
+# Rules: the description of docs/plans/w11/ditto/pagebind.py. 'run output' is the recorded output file the checker is
+# given first (docs/plans/w11/ditto/d1/raw/d1-j4/out/d1/d1-fresh.txt for the committed page).
+
+name T0 D1 P2
+
+# ---- the recording
+value frames       = run output :: ^D1 SUMMARY tape=TA (\d+) words, flagged:
+value databits     = run output :: ^D1 test row \S+ UART receive, (\d+) data bits,
+value stopbits     = run output :: ^D1 test row .*, (\d+) stop bits,
+value mbaud        = run output :: ^D1 test row .*, (\d+) Mbaud,
+value period       = run output :: ^D1 test row .*, clock period (\d+) ns$
+value flag.a       = run output :: ^D1 SUMMARY tape=TA \d+ words, flagged: (\d+),\d+;
+value flag.b       = run output :: ^D1 SUMMARY tape=TA \d+ words, flagged: \d+,(\d+);
+value flag.bit     = run output :: ^D1 WALK \d+ \|[^|]*\| 0D INBC !CRCOK\s+\| 02AA \|.*\| flag = not crc_ok, into bit (\d+) of isr$
+value w14.ta       = run output :: ^D1 WORDS 14 \|\s+\d+\s+([0-9A-F]{4})\s
+value w15.ta       = run output :: ^D1 WORDS 15 \|\s+\d+\s+([0-9A-F]{4})\s
+value w14.t0       = run output :: ^D1 WORDS 14 \|[^|]*\|\s+\d+\s+([0-9A-F]{4})\s
+value w15.t0       = run output :: ^D1 WORDS 15 \|[^|]*\|\s+\d+\s+([0-9A-F]{4})\s
+value tape.words   = run output :: ^D1 freeze-test: FREEZE-TEST WROTE .* words=(\d+) cycles=
+value tape.cycles  = run output :: ^D1 freeze-test: FREEZE-TEST WROTE .* cycles=(\d+) checkpoints=
+value checkpoints  = run output :: ^D1 freeze-test: FREEZE-TEST WROTE .* checkpoints=(\d+) expected=
+value expected.cp  = run output :: ^D1 freeze-test: FREEZE-TEST WROTE .* expected="all (\d+) checkpoints match"$
+value total.s      = run output :: ^D1 SUMMARY .*; build \d+ s, queries \d+ s, total (\d+) s; verdict=
+value expect.n     = run output :: ^D1 SUMMARY .*; expect=(\d+)/\d+ cause=
+
+# ---- the walk back from word 14 (its table has isr 00AA / 02AA in these rows, the table of word 15 has 0000 / 0200)
+value w14.push     = run output :: ^D1 WORDS 14 \|\s+(\d+)\s
+value w15.push     = run output :: ^D1 WORDS 15 \|\s+(\d+)\s
+value w14.inbc     = run output :: ^D1 WALK (\d+) \|[^|]*\| 0D INBC !CRCOK\s+\| 02AA \|
+value w14.sample   = run output :: ^D1 WALK (\d+) \|[^|]*\|[^|]*\| 00AA \|.*\| engine tick: it samples rx for the parity verdict$
+value w14.rx_smp   = run output :: ^D1 WALK \d+ \|\s+(\d)\s[^|]*\|[^|]*\| 00AA \|.*\| engine tick: it samples rx for the parity verdict$
+value w14.inb      = run output :: ^D1 WALK (\d+) \|[^|]*\| 08 INB vp1\s+\| 00AA \|
+value w14.rx_inb   = run output :: ^D1 WALK \d+ \|\s+(\d)\s[^|]*\| 08 INB vp1\s+\| 00AA \|
+value w14.rise     = run output :: ^D1 the last change of the receive input before cycle \d+: lastchange \S+ before \d+: cycle (\d+) 0 -> 1$
+value w15.sample   = run output :: ^D1 WALK (\d+) \|[^|]*\|[^|]*\| 0000 \|.*\| engine tick: it samples rx for the parity verdict$
+value rx.index     = run output :: ^ext\[(\d+)\]\s
+# T0: the expectation as committed; the run compared it with the replay (expect-walk, and run-green asks expect=N/N)
+value w14.t0rise   = file docs/plans/w11/ditto/d1/EXPECT.txt :: ^E walk T0 14 rx_rise_cycle (\d+)\s
+value w14.t0smp    = file docs/plans/w11/ditto/d1/EXPECT.txt :: ^E walk T0 14 rx_at_engine_sample (\d+)\s
+
+# ---- T0 against TA, the cause
+value cmp.pins     = run output :: ^D1 CMP T0 against TA: pin records (\d+)/\d+,
+value cmp.ops      = run output :: ^D1 CMP .*; host operations (\d+), equal: yes;
+value cmp.later    = run output :: ^D1 CMP .* in the same cycle, (\d+) one cycle later in TA;
+# the tool counts the input value at the start of the tape as the first of its pin records; the decode-many page
+# counts the records after it (its 'pins'): one tape, cmp.pins = that number + 1 (checker fix 2, Q5)
+value cmp.records  = calc cmp.pins - 1
+value c14.from     = run output :: ^D1CHECK ok cause-14 edited input move-pin:(\d+):\d+:
+value c14.to       = run output :: ^D1CHECK ok cause-14 edited input move-pin:\d+:(\d+):
+value c14.word     = run output :: ^D1CHECK ok cause-14 edited input \S+ word 14 = ([0-9A-F]{4}) \(recorded
+value c14.others   = run output :: ^D1CHECK ok cause-14 edited input .*\), the other (\d+) words as recorded;
+value c15.from     = run output :: ^D1CHECK ok cause-15 edited input move-pin:(\d+):\d+:
+value ctl.from     = run output :: ^D1CHECK ok control edited input move-pin:(\d+):\d+:
+
+phrase A UART device sends {frames} frames ({databits} data bits, odd parity, {stopbits} stop bits, {mbaud} Mbaud)
+phrase the clock period is {period} ns
+phrase Words {flag.a} and {flag.b} arrived as {w14.ta} and {w15.ta}: bit {flag.bit}, the parity-error flag
+phrase has {tape.words} words for {tape.cycles} cycles
+phrase its two words are {w14.t0} and {w15.t0}
+phrase ({total.s} seconds in the recorded run, build included)
+phrase The recorded run is `{run.name}`, its output `{run.output}`; both are kept in the development repository
+phrase compares every checkpoint (all {checkpoints} match)
+phrase The firmware pushes {w14.ta} to the host FIFO in cycle {w14.push}
+phrase **Why bit {flag.bit}?**
+phrase shows `INBC !CRCOK` in cycle {w14.inbc}
+phrase at its tick in cycle {w14.sample} and read {w14.rx_smp}
+phrase `INB` in cycle {w14.inb}, read {w14.rx_inb}: `rx` rose in cycle {w14.rise}
+phrase In T0 the edge is recorded in cycle {w14.t0rise} and both samples read {w14.t0smp}
+phrase The tapes hold the same {cmp.pins} input values (the starting value and {cmp.records} input records) and {cmp.ops} host operations; {cmp.later} values come one cycle later in TA, and only words {flag.a} and {flag.b} differ
+phrase (`ext[{rx.index}]` is `rx`)
+phrase Word {flag.b} repeats this from cycle {w15.sample} to {w15.push}
+phrase moves that one input record from cycle {c14.from} to {c14.to} and replays: word {flag.a} becomes {c14.word}, the other {c14.others} words stay as recorded
+phrase Moving the record of cycle {c15.from} clears word {flag.b}
+phrase unrelated one (cycle {ctl.from}) changes nothing
+phrase holds the {tape.words} tape words
+phrase expects `all {expected.cp} checkpoints match`
+phrase the script compares {expect.n} of them with the replay
+phrase the edited tapes still pass all {checkpoints}
+
+# ---- the fenced blocks
+command bash docs/plans/w11/ditto/d1/run-d1.sh
+excerpt table word 14. :: rows cycle 13496 13497 13498 13503 13513
+excerpt block # dq wave: :: lines 7
+
+# ---- "written down before the query tool existed"
+order docs/plans/w11/ditto/d1/EXPECT.txt before tools/ditto/dq/dq.ml tools/ditto/dq/dq_cli.ml
+tape TA docs/plans/w7-a5/r3/set/W-04.r19.9O2.3M.p25/tape.words
+tape T0 docs/plans/w7-a3/set/W-04.r19.9O2.3M.p25/tape.words
+require before the query tool existed (by commit times in the development repository; nothing was published in between)
+
+# ---- source pointers of the page, by section (checker fix 2, 2026-12-22: they stood in HTML comments of the page;
+# a comment of a page holds no digit any more, so they are kept here; notes, not read by the checker)
+# [(top of the page)]
+#   DRAFT for the public repository; removed on assembly. Recorded run: docs/plans/w11/ditto/d1/raw/d1-j4
+#   (out/d1/d1-fresh.txt holds every number, the table and the waveform; check:
+#   docs/plans/w11/ditto/d1/pagecheck.py). Tapes: docs/plans/w7-a5/r3/set/W-04.r19.9O2.3M.p25 (TA),
+#   docs/plans/w7-a3/set/W-04.r19.9O2.3M.p25 (T0). Expectation: docs/plans/w11/ditto/d1/EXPECT.txt.

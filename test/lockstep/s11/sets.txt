@@ -1,0 +1,10 @@
+# W7-S11 lockstep set (test/lockstep/s11/s11set.exe gen; docs/plans/w7-s11/README.md). Columns: set name cores kind seed rows md5.
+s11 pk-u 3 dir - 14007 36edfa4e582860d5972b5643aace0ac5
+s11 s11-rs50 3 dir - 32013 b5156cc093de85e3c45f01d221c7e1cb
+s11 s11-rs40 3 dir - 26596 a2de16dc816ebb3bf47e20cf6dd39f62
+s11 s11-sh28 3 dir - 458 9d141e03319957e7a1571a723e7fa7cf
+s11 s11-sf18 3 dir - 545 d6c51d7d2c77432fea530bcb1539e1c5
+s11 s11-sh29d 3 dir - 2430 6f0dceb812c480ffabdd9462531cc89f
+s11 s11-sh29 3 dir - 2430 b891aaf9f0db15aedb9208792a187abe
+s11 s11-i26-400 3 dir - 7653 fa1ed8f99a09c315ceca70804fe951f1
+s11 s11-i26-100 3 dir - 15503 ceccf480bfe0a2660fd6bbc212c1ea38

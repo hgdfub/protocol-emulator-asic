@@ -1,0 +1,10 @@
+{
+ "note": "W15 ind case (2026-12-28), property t1m_bmc3_k7: The third LONG_PIN of the ARM origin record takes the held M(b-1) instead of the live M(b) (recorder.ml arm_words slot 7: lm prev_m instead of lm i.m; chip _7289), so M(b) is in no record. T1-M is violated in the ARM cycle itself: STREAM tape closed by RECCLOSE, chain drained by the trace port, ARM accepted in both copies in the same cycle b, equal pins up to b-1, different pins in b; the 9 origin words' pin parts are identical and M_A(b) != M_B(b). Needs a REC_CFG0 write, a RECCLOSE, a full drain and an ARM frame first.",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign _7289 = { _5073,\n                     chip_m };\n",
+   "replacement": "    assign _7289 = { _5073,\n                     u_recorder$rec_prev_m };\n"
+  }
+ ]
+}

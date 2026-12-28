@@ -1,0 +1,6 @@
+replay: tape closed (RECCLOSE): replay covers cycles [origin, 25856)
+replay: design ID 0x443C9DAA (registered, = compiled ID)
+replay: cycles replayed: 25856
+replay: checkpoints in the tape: 7; compared and matching: 7
+replay: per-cycle pad compare with the Verilog run: 25856 cycles, 0 mismatches (reference has 26285 cycles)
+R1REPLAY RESULT PASS tape=/work/w11b7-s1b-20261222143304/src/out/b7/records/b7-defect-passive/tape.words standin=good id=0x443C9DAA cycles=25856 checkpoints=7/7 padcycles=25856 padmismatch=0 ovf=0 close=RECCLOSE wk=4,1 family=default judge=self-model

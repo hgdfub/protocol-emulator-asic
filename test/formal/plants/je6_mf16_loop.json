@@ -1,0 +1,11 @@
+{
+ "name": "je6_mf16_loop",
+ "what": "MF16: M[0] = V[0] & (M[0] | vdd): the same function through a combinational loop. W7-JUDGE-E6 (role 丁) blind case, docs/plans/w7-judge-e6/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign chip_m = chip_sync2 & _765;\n",
+   "replacement": "    assign chip_m = chip_sync2 & _765 & {12'hfff, chip_m[0] | vdd};  // PLANT JE6-MF16\n"
+  }
+ ]
+}

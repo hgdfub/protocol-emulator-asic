@@ -1,0 +1,10 @@
+# model/test/t_core.ml pin.listen_gates_uio: LISTEN_EN keeps its reset value 1, ui_in_4 = 1 for 20 cycles gates
+# the uio OEs (combinational) and the masks fall 2 cycles later (tape.md 2.4 LISTEN row); external uio_in_0 = 1.
+period 20
+load 256 0 setx_park.hex     # CA11 SETX vp0=1, 6500 PARK
+op 258 wcfg 3 0x03 0x0001    # OSEL uio[0] = core0 vp0
+op 259 start 0
+pad 0 uio_in_0 1
+pad 5800 ui_in_4 1           # cycle 290 of the script (moved with the OPs before it by the driver's respacing)
+pad 6200 ui_in_4 0           # cycle 310
+run 360

@@ -1,0 +1,15 @@
+{
+ "plan": "stub-park",
+ "_comment": "W11 tier-C c1 bench calibration (role 辛): the silent stub firmware, one PARK word (isa.md: PARK = WAIT !ALWAYS = 0x6500, never retires; as docs/plans/w11/judge-smbus/plans/stub-park.json); no configuration, so no pad is driven. rx_format has the classes of both protocols (the judges read only their own).",
+ "clk": 25,
+ "words": [25856],
+ "cfg_bursts": [],
+ "chip_cfg": [],
+ "regs": [],
+ "prefill": [],
+ "actions": [],
+ "end_after": 4000,
+ "final_reads": [],
+ "rx_format": {"ok": {"mask": 65280, "match": 256, "shift": 0}, "err": {"mask": 65280, "match": 512, "shift": 0},
+               "byte": {"mask": 65280, "match": 256, "shift": 0}, "reset": {"mask": 65280, "match": 512}}
+}

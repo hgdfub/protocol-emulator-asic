@@ -1,0 +1,82 @@
+# W9-U calibration rows on the RTL path (DISPATCH item 3), fixed before any RTL run.
+# (a) v1:214 USB rate edge on the device's transmit judge tx (usb_line.tx_findings, +/-1.5 %): the device NCO set
+#     for 1.5 Mbit/s x (1 +/- 1.6 %) (usbplan.nco_codes: NCO_PER = round(256 f_clk / f_bit), H = 3 NCO_PER - 1024)
+#     wanted red with tx; x (1 +/- 1.4 %) wanted green (every judge); U-01 (8-byte DATA1 reply), host rate 0, both clocks.
+# (b) the firmware mutants of test/usb_model/mutants_fw.py on every run of their target cases (2 clocks x 3 host
+#     rates; M4 also U-09's second run), wanted red with the judge the W3 matrix names for the case
+#     (docs/plans/2026-11-14-w3-judge-calibration.md section 5): U-03/U-04 sigrok (sig), U-05..U-09 no-reply (nr),
+#     U-10 keep-alive (ka).
+rate+1.6.U-01_p20_r+0.0 U-01_p20_r+0.0 --nco-dev 0.016 --want red:tx
+rate+1.4.U-01_p20_r+0.0 U-01_p20_r+0.0 --nco-dev 0.014 --want pass
+rate-1.6.U-01_p20_r+0.0 U-01_p20_r+0.0 --nco-dev -0.016 --want red:tx
+rate-1.4.U-01_p20_r+0.0 U-01_p20_r+0.0 --nco-dev -0.014 --want pass
+rate+1.6.U-01_p25_r+0.0 U-01_p25_r+0.0 --nco-dev 0.016 --want red:tx
+rate+1.4.U-01_p25_r+0.0 U-01_p25_r+0.0 --nco-dev 0.014 --want pass
+rate-1.6.U-01_p25_r+0.0 U-01_p25_r+0.0 --nco-dev -0.016 --want red:tx
+rate-1.4.U-01_p25_r+0.0 U-01_p25_r+0.0 --nco-dev -0.014 --want pass
+M1.U-03_p20_r-1.5 U-03_p20_r-1.5 --mut-fw M1 --want red:sig
+M1.U-03_p20_r+0.0 U-03_p20_r+0.0 --mut-fw M1 --want red:sig
+M1.U-03_p20_r+1.5 U-03_p20_r+1.5 --mut-fw M1 --want red:sig
+M1.U-03_p25_r-1.5 U-03_p25_r-1.5 --mut-fw M1 --want red:sig
+M1.U-03_p25_r+0.0 U-03_p25_r+0.0 --mut-fw M1 --want red:sig
+M1.U-03_p25_r+1.5 U-03_p25_r+1.5 --mut-fw M1 --want red:sig
+M1.U-04_p20_r-1.5 U-04_p20_r-1.5 --mut-fw M1 --want red:sig
+M1.U-04_p20_r+0.0 U-04_p20_r+0.0 --mut-fw M1 --want red:sig
+M1.U-04_p20_r+1.5 U-04_p20_r+1.5 --mut-fw M1 --want red:sig
+M1.U-04_p25_r-1.5 U-04_p25_r-1.5 --mut-fw M1 --want red:sig
+M1.U-04_p25_r+0.0 U-04_p25_r+0.0 --mut-fw M1 --want red:sig
+M1.U-04_p25_r+1.5 U-04_p25_r+1.5 --mut-fw M1 --want red:sig
+M2.U-08a_p20_r-1.5 U-08a_p20_r-1.5 --mut-fw M2 --want red:nr
+M2.U-08a_p20_r+0.0 U-08a_p20_r+0.0 --mut-fw M2 --want red:nr
+M2.U-08a_p20_r+1.5 U-08a_p20_r+1.5 --mut-fw M2 --want red:nr
+M2.U-08a_p25_r-1.5 U-08a_p25_r-1.5 --mut-fw M2 --want red:nr
+M2.U-08a_p25_r+0.0 U-08a_p25_r+0.0 --mut-fw M2 --want red:nr
+M2.U-08a_p25_r+1.5 U-08a_p25_r+1.5 --mut-fw M2 --want red:nr
+M2.U-08b_p20_r-1.5 U-08b_p20_r-1.5 --mut-fw M2 --want red:nr
+M2.U-08b_p20_r+0.0 U-08b_p20_r+0.0 --mut-fw M2 --want red:nr
+M2.U-08b_p20_r+1.5 U-08b_p20_r+1.5 --mut-fw M2 --want red:nr
+M2.U-08b_p25_r-1.5 U-08b_p25_r-1.5 --mut-fw M2 --want red:nr
+M2.U-08b_p25_r+0.0 U-08b_p25_r+0.0 --mut-fw M2 --want red:nr
+M2.U-08b_p25_r+1.5 U-08b_p25_r+1.5 --mut-fw M2 --want red:nr
+M3a.U-05a_p20_r-1.5 U-05a_p20_r-1.5 --mut-fw M3a --want red:nr
+M3a.U-05a_p20_r+0.0 U-05a_p20_r+0.0 --mut-fw M3a --want red:nr
+M3a.U-05a_p20_r+1.5 U-05a_p20_r+1.5 --mut-fw M3a --want red:nr
+M3a.U-05a_p25_r-1.5 U-05a_p25_r-1.5 --mut-fw M3a --want red:nr
+M3a.U-05a_p25_r+0.0 U-05a_p25_r+0.0 --mut-fw M3a --want red:nr
+M3a.U-05a_p25_r+1.5 U-05a_p25_r+1.5 --mut-fw M3a --want red:nr
+M3a.U-05b_p20_r-1.5 U-05b_p20_r-1.5 --mut-fw M3a --want red:nr
+M3a.U-05b_p20_r+0.0 U-05b_p20_r+0.0 --mut-fw M3a --want red:nr
+M3a.U-05b_p20_r+1.5 U-05b_p20_r+1.5 --mut-fw M3a --want red:nr
+M3a.U-05b_p25_r-1.5 U-05b_p25_r-1.5 --mut-fw M3a --want red:nr
+M3a.U-05b_p25_r+0.0 U-05b_p25_r+0.0 --mut-fw M3a --want red:nr
+M3a.U-05b_p25_r+1.5 U-05b_p25_r+1.5 --mut-fw M3a --want red:nr
+M3b.U-06a_p20_r-1.5 U-06a_p20_r-1.5 --mut-fw M3b --want red:nr
+M3b.U-06a_p20_r+0.0 U-06a_p20_r+0.0 --mut-fw M3b --want red:nr
+M3b.U-06a_p20_r+1.5 U-06a_p20_r+1.5 --mut-fw M3b --want red:nr
+M3b.U-06a_p25_r-1.5 U-06a_p25_r-1.5 --mut-fw M3b --want red:nr
+M3b.U-06a_p25_r+0.0 U-06a_p25_r+0.0 --mut-fw M3b --want red:nr
+M3b.U-06a_p25_r+1.5 U-06a_p25_r+1.5 --mut-fw M3b --want red:nr
+M3b.U-06b_p20_r-1.5 U-06b_p20_r-1.5 --mut-fw M3b --want red:nr
+M3b.U-06b_p20_r+0.0 U-06b_p20_r+0.0 --mut-fw M3b --want red:nr
+M3b.U-06b_p20_r+1.5 U-06b_p20_r+1.5 --mut-fw M3b --want red:nr
+M3b.U-06b_p25_r-1.5 U-06b_p25_r-1.5 --mut-fw M3b --want red:nr
+M3b.U-06b_p25_r+0.0 U-06b_p25_r+0.0 --mut-fw M3b --want red:nr
+M3b.U-06b_p25_r+1.5 U-06b_p25_r+1.5 --mut-fw M3b --want red:nr
+M4.U-09_p20_r-1.5 U-09_p20_r-1.5 --mut-fw M4 --want red:nr
+M4.U-09_p20_r-1.5_ack U-09_p20_r-1.5_ack --mut-fw M4 --ack-of M4.U-09_p20_r-1.5 --want red:nr
+M4.U-09_p20_r+0.0 U-09_p20_r+0.0 --mut-fw M4 --want red:nr
+M4.U-09_p20_r+0.0_ack U-09_p20_r+0.0_ack --mut-fw M4 --ack-of M4.U-09_p20_r+0.0 --want red:nr
+M4.U-09_p20_r+1.5 U-09_p20_r+1.5 --mut-fw M4 --want red:nr
+M4.U-09_p20_r+1.5_ack U-09_p20_r+1.5_ack --mut-fw M4 --ack-of M4.U-09_p20_r+1.5 --want red:nr
+M4.U-09_p25_r-1.5 U-09_p25_r-1.5 --mut-fw M4 --want red:nr
+M4.U-09_p25_r-1.5_ack U-09_p25_r-1.5_ack --mut-fw M4 --ack-of M4.U-09_p25_r-1.5 --want red:nr
+M4.U-09_p25_r+0.0 U-09_p25_r+0.0 --mut-fw M4 --want red:nr
+M4.U-09_p25_r+0.0_ack U-09_p25_r+0.0_ack --mut-fw M4 --ack-of M4.U-09_p25_r+0.0 --want red:nr
+M4.U-09_p25_r+1.5 U-09_p25_r+1.5 --mut-fw M4 --want red:nr
+M4.U-09_p25_r+1.5_ack U-09_p25_r+1.5_ack --mut-fw M4 --ack-of M4.U-09_p25_r+1.5 --want red:nr
+M5.U-10_p20_r-1.5 U-10_p20_r-1.5 --mut-fw M5 --want red:ka
+M5.U-10_p20_r+0.0 U-10_p20_r+0.0 --mut-fw M5 --want red:ka
+M5.U-10_p20_r+1.5 U-10_p20_r+1.5 --mut-fw M5 --want red:ka
+M5.U-10_p25_r-1.5 U-10_p25_r-1.5 --mut-fw M5 --want red:ka
+M5.U-10_p25_r+0.0 U-10_p25_r+0.0 --mut-fw M5 --want red:ka
+M5.U-10_p25_r+1.5 U-10_p25_r+1.5 --mut-fw M5 --want red:ka

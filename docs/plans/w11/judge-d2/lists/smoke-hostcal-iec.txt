@@ -1,0 +1,3 @@
+# W11-JUDGE-D2 smoke list (bench bring-up): two rows of hostcal-iec.txt
+hc-C10-nodev-l docs/plans/w11/judge-d2/plans/stub-park.json a:28 a:62/r d:41/e a:3F/i dev=none
+hc-C14-gl docs/plans/w11/judge-d2/plans/stub-park.json a:48 a:62/t a:5F/i say=C5 tat=20

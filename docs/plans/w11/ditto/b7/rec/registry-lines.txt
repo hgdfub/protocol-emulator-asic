@@ -1,0 +1,2 @@
+b7-defect-passive bc226fba6c3bcf44ac1eca4021286e044f292daddf2adb896fbee67ce22c11a3 w11-ditto-b7
+b7-control-passive 35fe5a2dedc58a66568fdc4f58dcbfd3b99cde64e14be00c77b4345b8e6f35ea w11-ditto-b7

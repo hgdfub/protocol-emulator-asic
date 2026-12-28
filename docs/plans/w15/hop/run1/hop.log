@@ -1,0 +1,9 @@
+bm-run: queue prio=6 ahead=0
+bm-run: admitted mode=parallel lane=3 memory=6g
+HOP INSIDE staged=d838b4e2a472bda56ce14ddd71edb72bceaf7bf0 hop.py=08a25d392976317271444b2c53171374c2ba6d20a557241e3e654ffbd2c06d89 Yosys 0.69+154 (git sha1 30d62572e-dirty, Release, Clang /usr/bin/clang++ 21.1.8) 2026-12-28T05:41:18Z
+HOP RUN planted rc=0 cycles=558 bindings=754 failed=@HOP-REG chip_osel_uo_0 covers=@COVER-HOP_MDIFF,@COVER-HOP_OP,@COVER-HOP_PRE OK
+HOP RUN good rc=0 cycles=558 bindings=754 failed=- covers=@COVER-HOP_MDIFF,@COVER-HOP_OP,@COVER-HOP_PRE OK
+HOP SUMMARY ok runs=2
+bm-run: mem_peak_mib=784 (container cgroup memory.peak, sampled every second; --memory 6g)
+bm-run: container rc=0 lock_wait_s=1 wall_s=107 image=sha256:fc7d60f1733422ebb99951c71badc854d6be5f6f9fef6bae492b2e597d6035ca name=w16-hop
+rc=0

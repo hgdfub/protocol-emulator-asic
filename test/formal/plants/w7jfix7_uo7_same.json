@@ -1,0 +1,11 @@
+{
+ "name": "w7jfix7_uo7_same",
+ "what": "pad output uo_out[7] driven a second time by the same value _21652 (an $or output). W7-JFIX7 (role 壬) red plant, docs/plans/w7-jfix7/cases.txt. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign uio_oe = _1126;",
+   "replacement": "    assign uo_out[7] = _21652;  // PLANT W7JFIX7-UO7-SAME\n    assign uio_oe = _1126;"
+  }
+ ]
+}

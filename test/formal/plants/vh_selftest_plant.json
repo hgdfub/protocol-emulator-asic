@@ -1,0 +1,2 @@
+{"note": "self-test only (selftest/test_view_hashes.py, W7-M1b N1): one edit on the test's stand-in chip text; never used on the product chip",
+ "edits": [{"anchor": "  wire w; // VIEWHASH-ANCHOR\n", "replacement": "  wire w; // VIEWHASH-ANCHOR planted\n"}]}

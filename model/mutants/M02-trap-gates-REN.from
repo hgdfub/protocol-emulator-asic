@@ -1,0 +1,1 @@
+if not stall then n.dout <- Some s.mem.(i).(addr);

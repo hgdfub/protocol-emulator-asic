@@ -1,0 +1,11 @@
+{
+ "name": "p6_me1_push_high_once",
+ "what": "minimum example ME1 of P6 (design v1 §6.4 'push high once'; test/formal/props/p6.md): an open-drain uio pad driven high for one cycle at the release edge; sanity demonstration, not calibration (v1:213, 235). W7-F2 round 4 (ROUND4.md item 1): re-anchored on RTL 4d5de8f5 (chip sha256 6853e64e...) by structure, each net paired top-down from the same named register or pad with an equal expression form (_12209 -> _1415, _11918 -> _1126); f2_pin.py refuses this plant on any chip other than chip_sha256.",
+ "edits": [
+  {
+   "anchor": "    assign uio_out = _1415;\n    assign uio_oe = _1126;",
+   "replacement": "    // PLANT ME1 (minimum example \"push high once\", design v1 §6.4 P6; test/formal/plants/p6_me1_push_high_once.json):\n    // when an open-drain vpin selected on uio[j] goes from out = 0 to out = 1 with oe = 1 (the release edge), the pad\n    // is driven high (uio_oe = 1, uio_out = 1) for that one cycle.\n    reg [11:0] plant_prev_out = 12'd0;\n    wire [11:0] plant_out = {\\u_boundary$core2_out , \\u_boundary$core1_out , \\u_boundary$core0_out };\n    wire [11:0] plant_oe = {\\u_boundary$core2_oe , \\u_boundary$core1_oe , \\u_boundary$core0_oe };\n    wire [11:0] plant_od = {\\u_boundary$core2_cfg_0x12 , \\u_boundary$core1_cfg_0x12 , \\u_boundary$core0_cfg_0x12 };\n    wire [31:0] plant_sel = {\\u_boundary$chip_osel_uio_7 , \\u_boundary$chip_osel_uio_6 , \\u_boundary$chip_osel_uio_5 ,\n                             \\u_boundary$chip_osel_uio_4 , \\u_boundary$chip_osel_uio_3 , \\u_boundary$chip_osel_uio_2 ,\n                             \\u_boundary$chip_osel_uio_1 , \\u_boundary$chip_osel_uio_0 };\n    always @(posedge clk) plant_prev_out <= plant_out;\n    wire [7:0] plant_hi;\n    genvar plant_j;\n    generate for (plant_j = 0; plant_j < 8; plant_j = plant_j + 1) begin : plant_g\n      wire [3:0] s = plant_sel[4 * plant_j +: 4];\n      wire [3:0] v = s - 4'd1;\n      assign plant_hi[plant_j] = s >= 4'd1 && s <= 4'd12 && ((({4'd0, plant_od & plant_oe & plant_out & ~plant_prev_out}) >> v) & 16'd1) != 16'd0;\n    end endgenerate\n    assign uio_out = _1415 | plant_hi;\n    assign uio_oe = _1126 | plant_hi;"
+  }
+ ],
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180"
+}

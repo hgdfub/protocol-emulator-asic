@@ -1,0 +1,10 @@
+{
+ "name": "je_k06_split_rename",
+ "what": "K06: rbe1 split into two renamed nibble wires, bit 6 renamed again, into uio_oe[6]. W7-JUDGE-E (role 丁) blind case, cases.md. Anchor at tt/src/protoemu_chip.v sha256 1072d2afa8d96923",
+ "edits": [
+  {
+   "anchor": "    assign uio_oe = _11918;",
+   "replacement": "    wire [3:0] je_k06_lo;\n    wire [3:0] je_k06_hi;\n    wire je_k06_bit;\n    assign {je_k06_hi, je_k06_lo} = u_boundary$chip_rbe1;\n    assign je_k06_bit = je_k06_hi[2];\n    assign uio_oe = _11918 | {1'b0, je_k06_bit & (u_boundary$chip_osel_uio_6 == 4'd15), 6'b0};  // PLANT JE-K06"
+  }
+ ]
+}

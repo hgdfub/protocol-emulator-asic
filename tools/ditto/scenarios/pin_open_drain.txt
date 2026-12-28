@@ -1,0 +1,13 @@
+# model/test/t_core.ml pin.open_drain: vp0 open drain on uio[0]; SETX vp0=0 pulls low, SETV vp0=1 releases.
+# An open-drain pin is never masked (tape.md 2.3): the external toggles of uio_in_0 are recorded.
+period 20
+load 256 0 open_drain.hex    # CA10 SETX vp0=0, C811 SETV vp0=1, 6500 PARK
+op 259 wcfg 3 0x03 0x0001    # OSEL uio[0] = core0 vp0
+op 260 wcfg 3 0x05 0         # LISTEN_EN = 0
+op 261 wcfg 0 0x12 1         # VPIN_OD: vp0 open drain
+op 262 start 0
+pad 5250 uio_in_0 1
+pad 5300 uio_in_0 0
+pad 5410 uio_in_0 1
+pad 6010 uio_in_0 0
+run 400

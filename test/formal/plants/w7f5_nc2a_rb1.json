@@ -1,0 +1,14 @@
+{
+ "name": "w7f5_nc2a_rb1",
+ "what": "W7-F5 negative control NC2a of F-SELF-a (isa §8.15.4, \"λ written as 2\", reading 1): VIS of uio[0] reads the first readback stage (rbv1, rbe1) instead of rbv2, rbe2 (hw/rtl/crossbar.ml variant Readback_one, here for the CHECK pad uio[0] only). Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "edits": [
+  {
+   "anchor": "    assign _14236 = u_boundary$chip_rbv2[0:0];",
+   "replacement": "    assign _14236 = u_boundary$chip_rbv1[0:0];  // PLANT W7-F5 nc2a"
+  },
+  {
+   "anchor": "    assign _14234 = u_boundary$chip_rbe2[0:0];",
+   "replacement": "    assign _14234 = u_boundary$chip_rbe1[0:0];  // PLANT W7-F5 nc2a"
+  }
+ ]
+}

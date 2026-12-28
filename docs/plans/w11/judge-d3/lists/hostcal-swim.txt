@@ -1,0 +1,13 @@
+# W11-JUDGE-D3 SWIM, calibration of the peer (PROFILE §4.3; bench step hostcal): the silent stub chip, the
+# reference device d3swim_ref pulling the pad from outside, the judge on its recorded pulls. Every mandatory row
+# runs the same way offline (tests); these rows show the bench glue on the pads.
+S01-gl docs/plans/w11/judge-d3/plans/stub-park.json ent w:007F80:A0 r:007F80:1
+S12-arb docs/plans/w11/judge-d3/plans/stub-park.json ent r:000300:4/a1 w:000300:99 r:000300:2/a0 r:000301:2
+S15-rstread docs/plans/w11/judge-d3/plans/stub-park.json ent r:000400:4/c1 rst idle:400 r:000400:1 r:000404:3/c0 rst:8500 idle:400 srst
+S23-dec docs/plans/w11/judge-d3/plans/stub-park.json ent w:00C3A5:5A,A5,0F r:00C3A5:3 per=2200 t1=925 t0=1200
+# r4: the peer's new forms (arb=250; a break of 8,500 ns at every place of a byte)
+S28-arb250 docs/plans/w11/judge-d3/plans/stub-park.json ent r:000300:4/a1 w:000300:99 r:000300:2/a0 r:000301:2 arb=250
+S32-brkbyte docs/plans/w11/judge-d3/plans/stub-park.json ent w:000020:11,22/b1.0.8500 r:000020:2/b1.1.8500 w:000020:11,22/b2.2.8500 r:000020:2/b3.3.8500 w:000020:11,22/b4.4.8500 w:000020:AA,BB/b5.5.8500 w:000020:CC,DD/b6.6.8500 r:000020:2/b4.7.8500 w:000020:EE,FF/b6.8.8500 w:000022:5A,A5/b6.9.8500 r:000020:4 srst
+# r5: rows added after the second blind round (the shortest ends with resets, cancels and an arbitration; per=3000)
+S38-fast1 docs/plans/w11/judge-d3/plans/stub-park.json ent rst:8500 rst:8500 srst rst:8500 w:000060:5A rst:8500 r:000060:1 rst:8500 r:000060:2/c0 srst r:000060:3/c1 srst r:000060:3/c1 rst:8500 w:000061:A5,C3/b1.0.8500 r:000060:2/a0 srst r:000060:3/a1 srst lead=300 per=2200 t1=200 t0=1200 arb=1
+S40-slow250 docs/plans/w11/judge-d3/plans/stub-park.json ent w:000070:5A,A5,80 r:000070:3 w:000071:FF/p0 rst r:000070:2/c0 r:000070:3/c1 w:000072:81 r:000070:1 rst w:000073:7E/p2 r:000070:2/a0 w:000074:C3 r:000070:3/a1 r:000070:1 per=3000 t1=150 t0=2500 arb=250

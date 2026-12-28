@@ -1,0 +1,15 @@
+protoemu-coverage-manifest 1
+model	1111111111111111111111111111111111111111
+rtl	2222222222222222222222222222222222222222
+sides	cyclesim,verilator
+build	FIFO_DEPTH	8
+build	PKT_HW	7
+build	LATCH_PRESENT	1
+build	SHD_PRESENT	1
+build	INIT_RTL	1
+build	FOLLOW_RTL	0
+build	REC_DEPTH_LOG2	9
+pin	cases	tools/coverage/cases.tsv	6f9403b552fd7f1317f2aa4d094343388b2fe2e88c6037c56a6d2e5c24f186bb
+pin	reviewed	tools/coverage/reviewed.tsv	3ef88b2aa404115466a25c3599a0e76f4a5a1ef49a0d7b0f4c7bad99bbb13e68
+pin	changes	tools/coverage/changes.tsv	0bc18cb41fcee71156f31a6e5d6e9e856512cedfa314e4ab94ff21a27a97a342
+run	a1	lockstep	runs/a1.cov	bfc8a4ec5010fdfffff24d6fc94f2c7434c7181639e0c7d6e843a1db48829c1e	raw/a1.out	95e49cb533f00dfabbe5bb1a290512ea82477fc48d99ac0788f14df17e0a4531	3	0123456789abcdef0123456789abcdef	cyclesim

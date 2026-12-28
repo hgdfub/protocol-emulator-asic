@@ -1,0 +1,9 @@
+# OPs land in the cycles the script names.
+period 20
+load 256 0 setx_park.hex     # WPROG core0 pc 0, 1 in cycles 256, 257
+op 258 wcfg 3 0x05 0         # LISTEN_EN = 0
+op 270 start 0               # refetch 271, first issue 272 (SETX vp0=1), vp0 driven from 273 (not routed yet)
+op 290 wcfg 3 0x03 0x0001    # OSEL uio[0] = core0 vp0: effective from cycle 291
+load 300 1 three.hex 5       # WPROG core1 pc 5, 6, 7 in cycles 300, 301, 302
+op 310 wprog 2 9 0xABCD
+run 320

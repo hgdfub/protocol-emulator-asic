@@ -1,0 +1,10 @@
+{
+  "//": "P2-C density-load run (plan 13-3): PROBE_FILL_W 32-bit LFSR words in probe_core.v g_fill.",
+  "//": "93 words is an ESTIMATE for about 45% standard-cell density outside the macros (v1 3.12 model:",
+  "//": "placed = 1.1 x synth area + 19.05 x flip-flops, D = placed / (902,417 - 129,691) um2); derivation in",
+  "//": "docs/plans/2026-09-28-p0-sram-probe-impl-receipt.md. Re-derive from the first harden's metrics before running.",
+  "//": "run-probe.sh passes the same define to the RTL tests (apply_variant.py --print-rtl-defines).",
+  "variant": "p2c-fill",
+  "set": { "VERILOG_DEFINES": ["PROBE_FILL_W=93"] },
+  "delete": []
+}

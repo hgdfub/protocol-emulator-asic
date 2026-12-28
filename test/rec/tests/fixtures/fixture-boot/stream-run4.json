@@ -1,0 +1,59 @@
+{
+ "bench_version": "9fc42f1698a514911198553c79a6749371633602146579a587ec00d449a5c969",
+ "capture_method": "trace-port",
+ "chip_v": {
+  "path": "tt/src/protoemu_chip.v",
+  "sha256": "ca58e9ed6ceb4bab6840104955a0f43d0e1438be8bb656339d9e3d0403b55edd"
+ },
+ "config": {
+  "P_BOOT": 8,
+  "P_STREAM": 12,
+  "W": 4,
+  "cfg0": 269,
+  "cfg1": 0,
+  "deframe_window": [
+   830,
+   3366
+  ],
+  "frame_pads": [
+   0
+  ],
+  "k_trace": 1,
+  "listen_pin": "ui_in[4] held 0",
+  "period_ns": 20,
+  "pins_mapping": "FRAME uo_out[0], TRACE[0-3] uo_out[1-4]",
+  "trace_pads": {
+   "0": [
+    1
+   ],
+   "1": [
+    2
+   ],
+   "2": [
+    3
+   ],
+   "3": [
+    4
+   ]
+  }
+ },
+ "cycles": {
+  "R_sim": 11,
+  "cnt0": null,
+  "e": 2947,
+  "host_ops": 7,
+  "origin_sim": 11,
+  "scheduled_checkpoints": 0,
+  "sim_cycles": 9132,
+  "words": 31
+ },
+ "design_id": 0,
+ "mode": "STREAM",
+ "test": "fixture-boot-stream",
+ "verdict": "RECVERDICT PASS fixture-boot: R = sim cycle 11 (first rs_sync = 1 in sim cycle 11); STREAM tape: 31 words, e = 2947, 0 scheduled checkpoints, 7 HOST_OPs; BOOT tape: 24 words, b = sim 4162, e = 611, 2 scheduled checkpoints (P_BOOT 8), REC_CFG0 at ARM 0x10D",
+ "w6_commit": "615597f02ecfd3a7a78215576c81b41e1cf71f58",
+ "wrap_v": {
+  "path": "tt/src/tt_um_hgdfub_protoemu.v",
+  "sha256": "17552734a63a82400de96f43dc85c86162352fac9333c64e8899acf39666d4de"
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "name": "je3_y05_and_gnd",
+ "what": "Y05: rbv2 & {8{gnd}} ORed into uio_out (the W7-128 exception itself) (round 2 plant je2_y05_and_gnd, moved). W7-JUDGE-E3 (role 丁) blind case, docs/plans/w7-judge-e3/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign uio_out = _1415;",
+   "replacement": "    assign uio_out = _1415 | (u_boundary$chip_rbv2 & {8{gnd}});  // PLANT JE2-Y05"
+  }
+ ]
+}

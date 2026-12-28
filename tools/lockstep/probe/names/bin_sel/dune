@@ -1,0 +1,4 @@
+; observe only (W4-A2 task 4): Cyclesim with a selective is_internal_port instead of trace_all
+(executable
+ (name cyc_sel)
+ (libraries base stdio hardcaml lockstep_probe_names))

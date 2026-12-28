@@ -1,0 +1,152 @@
+# Binding file of docs/public/demo-run.md (W11-DITTO "after B9", E1, 2026-12-23), read by
+# docs/plans/w11/ditto/run/pagecheck.py (the rules are the description of docs/plans/w11/ditto/pagebind.py).
+#
+# BOUND TO THE RUN OF RECORD (2026-12-23, agent B9): the timings and the four output lines of the page are those of
+# job w11b9-rec5-20261223070510 (docs/plans/w11/ditto/b9/raw/), the one command on a fresh clone at commit ef15def89
+# after the changes of "after B9"; every step of that job is ok ('B9RUN SUMMARY ok=15 wrong=0'). The page checker
+# is given that job's directory (the one command itself gives it: run-demos.sh, 'step run page'). Earlier bindings:
+# the reader's job w11b9-rec2-20261222221344, then w11b9-rec4-20261223055120 (the same run at commit 3d7be7aa7; one
+# check wrong in a step that is not this page's, two cases of the wrapper's own test: main ruled that the page is
+# not bound to a job whose summary says wrong; docs/plans/w11/ditto/b9/STATUS.txt). The page checker itself reads
+# only the step 'green' of a job. The patterns below read the one command's own console as the job kept it
+# (out/b9/green.console.txt: the lines 'DEMO <name> step <step> rc=N seconds=S:', 'DEMO <name> run=...' and
+# 'DEMOS SUMMARY ...') and, for the machine and the clone, the job's console.txt; if the run of record keeps them
+# elsewhere, the patterns change.
+#
+# Sources: 'run' = the job directory given to the checker; 'file' = a committed file of this repository.
+# src of the sections: docs/plans/w11/ditto/b9/RUN-DEMOS.md (sections 1 to 6, by the first reader who was not an
+# author) and b9/READER-NOTES.md part 3 (E1, E2); the image recipe env/hdl/Dockerfile and env/versions.env.
+
+# Last text round (2026-12-23, docs/plans/w11/ditto/DISPATCH-last-text.md): the name of time travel's run is bound
+# (value d1.rec, read from the one command as the other run names are; before, d1-j4 was a declared name and bound
+# to nothing: finding F1 of the third blind round, docs/plans/w11/blind-demo-r3/STATUS.txt; the red and the green
+# run of this binding are in docs/plans/w11/ditto/b9/raw/last-text/). This binding was added after the third blind
+# round and was not blind-tested. The section "Limits of the page checks" is bound at the end of this file. The
+# page stays bound to the run of record named above: the one command gives that directory to this checker, and the
+# one command is not changed in this round.
+
+name d1 d3 b7 b4 b9 w11 R4 R6
+
+# the machine of the recorded job
+value cpus          = run console.txt :: ^=== B9 run of record, .*; (\d+) CPUs;
+value mem.kb        = run console.txt :: ^MemTotal:\s+(\d+) kB$
+value mem.gb        = calc round(mem.kb / 1024 / 1024)
+phrase like that of the recorded job: {cpus} CPU threads and {mem.gb} GB of memory
+
+# the image build (the same value and pattern as d3/page-bind.txt)
+value image.build_s = file docs/plans/2026-09-28-p0-hdl-image-recipe.md :: ^\| 2 \| [^|]*\| [^|]*\| ([\d,]+) s \|
+value image.minutes = calc round(image.build_s / 60)
+phrase it took {image.build_s} seconds, about {image.minutes} minutes
+
+# the two blocks as printed, on a fresh GitHub Actions machine (2026-12-25, rehearsal repository, run 51715297769;
+# docs/plans/w14-rehearsal/). disk.mib is the free disk when the build began less the least free disk seen (df -Pm,
+# MiB), after the image's self-check; the page asks for that in GB, rounded, and 5 more. A first try, on such a
+# machine with less than that free, lost its machine during the build (run 51711770357).
+value disk.mib      = file docs/plans/w14-rehearsal/raw/trial2-51715297769.txt :: ^03:36:07 \| TRIAL RESOURCES .* used_at_most=(\d+) mem_
+value disk.gb       = calc round(disk.mib * 1.048576 / 1000)
+value disk.ask      = calc disk.gb + 5
+phrase {disk.ask} GB of free disk; building the image used {disk.gb} GB
+value fresh.s       = file docs/plans/w14-rehearsal/raw/trial2-51715297769.txt :: ^03:41:21 \| DEMOS SUMMARY demos=3 pass=3 fail=0 red_checks=run page_checks=skipped seconds=(\d+) verdict=PASS$
+phrase all three demonstrations passed, in {fresh.s} seconds
+# its date (W9-Q124 F4-4, 2026-12-28): the head line of the same record
+value fresh.date    = file docs/plans/w14-rehearsal/raw/trial2-51715297769.txt :: ^# rehearsal-a6, branch trial-docker, commit \w+, run \d+, (\d+-\d+-\d+): lines picked
+phrase On {fresh.date} both blocks ran as printed
+
+# the timings of the recorded job
+value d1.all        = run out/b9/green.console.txt :: ^DEMO d1 run=ok red=3/3 page=ok seconds=(\d+) verdict=PASS$
+value d1.run        = run out/b9/green.console.txt :: ^DEMO d1 step run rc=0 seconds=(\d+): 
+value d1.red.expect = run out/b9/green.console.txt :: ^DEMO d1 step red-expect rc=1 seconds=(\d+): 
+value d1.red.cause  = run out/b9/green.console.txt :: ^DEMO d1 step red-cause rc=1 seconds=(\d+): 
+value d1.red.tape   = run out/b9/green.console.txt :: ^DEMO d1 step red-tape rc=1 seconds=(\d+): 
+value d1.page       = run out/b9/green.console.txt :: ^DEMO d1 step page rc=0 seconds=(\d+): 
+value d3.all        = run out/b9/green.console.txt :: ^DEMO d3 run=ok red=in-run page=ok seconds=(\d+) verdict=PASS$
+value d3.run        = run out/b9/green.console.txt :: ^DEMO d3 step run rc=0 seconds=(\d+): 
+value d3.page       = run out/b9/green.console.txt :: ^DEMO d3 step page rc=0 seconds=(\d+): 
+value b7.all        = run out/b9/green.console.txt :: ^DEMO b7 run=ok red=in-run page=ok seconds=(\d+) verdict=PASS$
+value b7.run        = run out/b9/green.console.txt :: ^DEMO b7 step run rc=0 seconds=(\d+): 
+value b7.page       = run out/b9/green.console.txt :: ^DEMO b7 step page rc=0 seconds=(\d+): 
+value all           = run out/b9/green.console.txt :: ^DEMOS SUMMARY demos=3 pass=3 fail=0 red_checks=run page_checks=run seconds=(\d+) verdict=PASS$
+value all.minutes   = calc round(all / 60)
+value short         = calc d1.all + d3.all
+value short.nored   = calc d1.run + d1.page + d3.all
+phrase `d1`: {d1.all} seconds (the run {d1.run}, its three red checks {d1.red.expect}, {d1.red.cause} and {d1.red.tape}, the page check {d1.page})
+phrase `d3`: {d3.all} seconds (the run {d3.run}, the page check {d3.page})
+phrase `b7`: {b7.all} seconds (the run {b7.run}, the page check {b7.page})
+phrase `all`: {all} seconds, about {all.minutes} minutes. `short`: {short} seconds, and {short.nored} with `--no-red`
+
+# the recorded runs the pages quote: the directories the one command gives to the page checkers, and the job of the
+# second table of "record once, decode many"
+value d1.rec        = file docs/plans/w11/ditto/run-demos.sh :: --raw "\$W/d1/raw/([\w\-]+)/out/d1/d1-fresh\.txt"
+value d3.rec        = file docs/plans/w11/ditto/run-demos.sh :: "\$W/d3/raw/([\w\-]+)" docs/public/demo-decode-many\.md
+value b7.rec        = file docs/plans/w11/ditto/run-demos.sh :: "\$W/b7/raw/([\w\-]+)" docs/public/demo-shadow-defect\.md
+value b7.first      = file docs/plans/w11/ditto/run-demos.sh :: --first "\$W/b7/raw/([\w\-]+)"
+value b4.job        = file docs/plans/w11/ditto/b4/page/summary.txt :: ^B4PAGE SUMMARY job=(\S+) prediction_commit=
+phrase the recorded job `{run.name}` printed
+phrase Time travel: `{d1.rec}`
+phrase Record once, decode many: `{d3.rec}`
+phrase are the job `{b4.job}`
+phrase the first shadow runs are `{b7.first}` and the repeat its table is from is `{b7.rec}`
+phrase This page: `{run.name}`
+
+# The form the page prints for a reader of the public repository (2026-12-24, docs/plans/w11/ditto/DISPATCH-pub.md):
+# the one command with --no-page-checks. Its expected last line is read from a recorded job of that form,
+# w11b9-pubform-20261224054140 (driver b9/record-reader.sh: a fresh clone, the command as the page prints it after
+# the docker line, every step ok: B9READER SUMMARY ok=9 wrong=0). The four fenced output lines stay those of the
+# job the checker is given (the form with the page checks): the checker holds them to that job's console.
+value pf.job        = file docs/plans/w11/ditto/b9/raw/w11b9-pubform-20261224054140/console.txt :: ^# W11-DITTO B9 build-machine run ([\w\-]+), start 
+value pf.demos      = file docs/plans/w11/ditto/b9/raw/w11b9-pubform-20261224054140/out/b9/reader.console.txt :: ^DEMOS SUMMARY demos=(\d+) pass=\d+ fail=\d+ red_checks=run page_checks=skipped seconds=\d+ verdict=PASS$
+value pf.pass       = file docs/plans/w11/ditto/b9/raw/w11b9-pubform-20261224054140/out/b9/reader.console.txt :: ^DEMOS SUMMARY demos=\d+ pass=(\d+) fail=\d+ red_checks=run page_checks=skipped seconds=\d+ verdict=PASS$
+value pf.fail       = file docs/plans/w11/ditto/b9/raw/w11b9-pubform-20261224054140/out/b9/reader.console.txt :: ^DEMOS SUMMARY demos=\d+ pass=\d+ fail=(\d+) red_checks=run page_checks=skipped seconds=\d+ verdict=PASS$
+value pf.seconds    = file docs/plans/w11/ditto/b9/raw/w11b9-pubform-20261224054140/out/b9/reader.console.txt :: ^DEMOS SUMMARY demos=\d+ pass=\d+ fail=\d+ red_checks=run page_checks=skipped seconds=(\d+) verdict=PASS$
+phrase In the recorded job of this form, `{pf.job}`
+phrase `DEMOS SUMMARY demos={pf.demos} pass={pf.pass} fail={pf.fail} red_checks=run page_checks=skipped seconds={pf.seconds} verdict=PASS`
+
+# the fenced blocks: the image build, the one command (the four output lines are the run's own, see the checker)
+command set -a && . env/versions.env && set +a
+command docker build \
+command --build-arg OCAML_OPAM_IMAGE --build-arg UV_IMAGE --build-arg OPAM_BIN \
+command --build-arg OPAM_REPO_COMMIT --build-arg OPAM_REPO_SHA256 \
+command --build-arg OSS_CAD_SUITE_DATE --build-arg OSS_CAD_SUITE_URL --build-arg OSS_CAD_SUITE_SHA256 \
+command --build-arg IVERILOG_DEB_URL --build-arg IVERILOG_DEB_SHA256 --build-arg TT_IVERILOG_VERSION \
+command --build-arg PYTHON_VERSION --build-arg COCOTB_VERSION --build-arg PYTEST_VERSION \
+command --build-arg PY_EXCLUDE_NEWER --build-arg VERILATOR_MIN \
+command -t protoemu-hdl env/hdl
+command docker run --rm protoemu-hdl bash /opt/protoemu/selfcheck.sh
+command docker run --rm --network none -v "$PWD":/src:ro -w /src protoemu-hdl \
+command bash docs/plans/w11/ditto/run-demos.sh --no-page-checks all
+
+# the three blind rounds on the page checks (section "Limits of the page checks"; last text round, 2026-12-23).
+# Every number of the paragraph is read from docs/plans/w11/ditto/b9/raw/last-text/blind-counts.txt: the counts made
+# again from the three rounds' own result tables (docs/plans/w11/blind-demo, blind-demo-r2, blind-demo-r3:
+# raw/table.tsv) by docs/plans/w11/ditto/b9/blind-counts.sh. That record gives the git blob of each table, the ids of
+# the cases behind each count and the lines of the rounds' STATUS.txt that state the same numbers. The values are
+# not read from those STATUS.txt directly, because the checkers' own clone tests check out docs/plans/w11/ditto and
+# not the rounds' directories (test_fix2_clone.py, SPARSE): a value read outside would be red there.
+# Denominators (main, 2026-12-23): the wrong cases that passed are counted against the cases that had to be red, the
+# right cases called wrong against the cases that had to be green, each as the round's table has it.
+value r1.exp        = file docs/plans/w11/ditto/b9/raw/last-text/blind-counts.txt :: ^r1 expected red: (\d+)$
+value r1.miss       = file docs/plans/w11/ditto/b9/raw/last-text/blind-counts.txt :: ^r1 expected red and not red: (\d+)$
+value r1.green      = file docs/plans/w11/ditto/b9/raw/last-text/blind-counts.txt :: ^r1 expected green: (\d+)$
+value r1.fr         = file docs/plans/w11/ditto/b9/raw/last-text/blind-counts.txt :: ^r1 expected green and not green: (\d+)$
+value r2.exp        = file docs/plans/w11/ditto/b9/raw/last-text/blind-counts.txt :: ^r2 expected red: (\d+)$
+value r2.miss       = file docs/plans/w11/ditto/b9/raw/last-text/blind-counts.txt :: ^r2 expected red and not red: (\d+)$
+value r2.green      = file docs/plans/w11/ditto/b9/raw/last-text/blind-counts.txt :: ^r2 expected green: (\d+)$
+value r2.fr         = file docs/plans/w11/ditto/b9/raw/last-text/blind-counts.txt :: ^r2 expected green and not green: (\d+)$
+value r3.exp        = file docs/plans/w11/ditto/b9/raw/last-text/blind-counts.txt :: ^r3 expected red: (\d+)$
+value r3.miss       = file docs/plans/w11/ditto/b9/raw/last-text/blind-counts.txt :: ^r3 expected red and not red: (\d+)$
+value r3.green      = file docs/plans/w11/ditto/b9/raw/last-text/blind-counts.txt :: ^r3 expected green: (\d+)$
+value r3.fr         = file docs/plans/w11/ditto/b9/raw/last-text/blind-counts.txt :: ^r3 expected green and not green: (\d+)$
+value r3.old.exp    = file docs/plans/w11/ditto/b9/raw/last-text/blind-counts.txt :: ^r3 those, expected red: (\d+)$
+value r3.old.red    = file docs/plans/w11/ditto/b9/raw/last-text/blind-counts.txt :: ^r3 those, expected red and red: (\d+)$
+value probe.n       = file docs/plans/w11/ditto/b9/raw/last-text/blind-counts.txt :: ^r3 open probes of that kind: (\d+)$
+value probe.pass    = file docs/plans/w11/ditto/b9/raw/last-text/blind-counts.txt :: ^r3 open probes of that kind that passed: (\d+)$
+phrase Of the wrong cases, {r1.miss} of {r1.exp}, then {r2.miss} of {r2.exp}, then {r3.miss} of {r3.exp} passed, not counting {probe.n} open probes
+phrase of which {probe.pass} passed
+phrase of the right ones, {r1.fr} of {r1.green}, then {r2.fr} of {r2.green}, then {r3.fr} of {r3.green} were called wrong
+phrase were red on {r3.old.red} of {r3.old.exp}
+
+# the reconciliation by hand (2026-12-28): docs/plans/w15/recon/RESULT.md
+value recon.n       = file docs/plans/w15/recon/RESULT.md :: ^planted: (\d+)$
+value recon.found   = file docs/plans/w15/recon/RESULT.md :: ^planted and found: (\d+)$
+value recon.real    = file docs/plans/w15/recon/RESULT.md :: ^real errors found: (\d+)$
+phrase they found {recon.found} of {recon.n} planted errors and {recon.real} real ones

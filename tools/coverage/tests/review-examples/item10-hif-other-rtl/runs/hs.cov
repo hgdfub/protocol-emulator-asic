@@ -1,0 +1,22 @@
+protoemu-coverage 1
+run	hs
+test	test-hs
+seed	-
+source	rtl-sim
+build	FIFO_DEPTH	8
+build	PKT_HW	7
+build	LATCH_PRESENT	1
+build	SHD_PRESENT	1
+build	INIT_RTL	1
+build	FOLLOW_RTL	0
+build	REC_DEPTH_LOG2	9
+design	hw@2222222222222222222222222222222222222222
+cycles	1000
+judge	hostif-ref	PASS
+judge	t7-decode	PASS
+judge	replay	PASS
+verdict	PASS
+stimulus	s/hs.stim@md5:0123456789abcdef0123456789abcdef
+declare	HIF-001	list:a,b
+hit	HIF-001	a	cmp	1	1
+end	1	1

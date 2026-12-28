@@ -1,0 +1,11 @@
+; test/lockstep/s11: the W7-S11 lockstep set (role 乙, 2026-12-16; docs/plans/w7-s11/README.md): batch stimuli of
+; b18-pkrx (pk-u: PKRX-074, 075, 077; ruling W6-39 (3)) and b24-s11, written as .stim files for RTL runs with
+; coverage. s11set.exe gen DIR; run-s11.sh (beside this file) runs the set. The predicate files are copied from
+; tools/coverage/pred (only their stimuli are used here).
+(copy_files# ../../../tools/coverage/pred/{pv,pv2,pusb,b18_pkrx,b19_shd,b22_pktx,b24_s11}.ml)
+
+(executable
+ (name s11set)
+ (modules s11set pv pv2 pusb b18_pkrx b19_shd b22_pktx b24_s11)
+ (libraries lockstep modelrun_model)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error -a)))

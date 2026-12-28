@@ -1,0 +1,4 @@
+; WP8a optional probe (tape.md 16 item 8, 13.4 step 3): direct register write in hardcaml v0.17.1 Cyclesim.
+(executable
+ (name probe_reg)
+ (libraries base stdio hardcaml))

@@ -1,0 +1,10 @@
+{
+ "note": "W15 ind case (2026-12-28), property l6_pdr_f3: One entry of the FF queue does not shift when the head leaves (position 5 keeps its own word instead of taking position 6; copy-and-edit slip in recorder.ml kept; chip _7558). L6-FFQ is violated: LONG_PIN changes in consecutive cycles after reset raise q to 7 or more; in a write cycle with q >= 7 the word at position 5 is written twice to the SRAM later and the word of position 6 never.",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign _7558 = _6025 ? u_recorder$rec_ffq_6 : u_recorder$rec_ffq_5;\n",
+   "replacement": "    assign _7558 = u_recorder$rec_ffq_5;\n"
+  }
+ ]
+}

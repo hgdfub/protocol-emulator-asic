@@ -1,0 +1,73 @@
+1. NAME: SD memory card native bus, 1-bit mode (CLK/CMD/DAT0)
+   ROLE: Card (slave); the chip emulates an SD card
+   REFERENCE: SD Association, *SD Specifications Part 1: Physical Layer Simplified Specification* (bus protocol, command/response format, Ncr/Nid timing)
+   LINES: 3: CLK in; CMD bidirectional (in, or push-pull out while responding, tri-stated otherwise); DAT0 bidirectional (in, or push-pull out while sending data or busy)
+   LEVELS: Two-level 3.3 V CMOS logic directly at the card pins, with no transceiver
+   RATE: 400 kHz host clock, kept at identification-mode speed for the whole test. The spec allows 100–400 kHz in identification and 0–25 MHz in default speed; the host is set to stay ≤ 1 MHz.
+   CLOCK: The other device (host) drives CLK
+   RESPONSE: The command's end bit (bit 47, after CRC7) decides it. The command index and argument pick the response type (R1/R2/R3/R6/R7, or none). The chip starts the response start bit Ncr = 2 clocks after the end bit, which the spec allows in the range 2–64. Delay ≈ 2 bit times.
+   WHY: Simple synchronous command/response with generous µs-scale setup/hold at 400 kHz; no listed protocol shares its 48-bit CRC7 command framing.
+
+2. NAME: SSI (Synchronous Serial Interface, absolute-encoder interface)
+   ROLE: Slave (encoder/sensor side)
+   REFERENCE: Stegmann / SICK SSI description; also documented in encoder datasheets and the iC-Haus and Hengstler SSI application notes
+   LINES: 2: CLOCK in (logic side of an RS-422 receiver); DATA push-pull out (logic side of an RS-422 driver)
+   LEVELS: Two-level 3.3 V logic on the logic side of the RS-422 transceivers
+   RATE: 500 kHz clock. Typical allowed range is about 100 kHz–1.5 MHz.
+   CLOCK: The other device (master) drives the clock
+   RESPONSE: The first falling clock edge after idle decides it. The chip latches its position word and drives the MSB on the next rising edge, ≤ 1 bit time later. After the last bit, the chip holds DATA low for the monoflop time (~15–20 µs), then releases it high.
+   WHY: Very simple, slow and tolerant; the chip reacts to the master's edges and to the monoflop timeout.
+
+3. NAME: BiSS-C (point-to-point)
+   ROLE: Slave (sensor)
+   REFERENCE: iC-Haus, *BiSS C Protocol Description* (open, published at biss-interface.com)
+   LINES: 2: MA (clock) in (logic side of an RS-422 receiver); SLO (data) push-pull out (logic side of an RS-422 driver)
+   LEVELS: Two-level 3.3 V logic on the logic side of the RS-422 transceivers
+   RATE: 1 MHz MA clock. The protocol allows roughly 62.5 kHz–10 MHz.
+   CLOCK: The other device (master) drives MA
+   RESPONSE: The 1st and 2nd MA edges decide it. The chip answers ACK (SLO low) within ~1 bit, then a start bit and CDS. The MA level during the CDM timeout decides the control-channel response bit in the next frame. Delay ≤ 1–2 bit times.
+   WHY: Open spec with an explicit slave ACK and start handshake, using line-delay-compensated timing that is generous at 1 MHz.
+
+4. NAME: EnDat 2.2
+   ROLE: Encoder (slave)
+   REFERENCE: HEIDENHAIN, *EnDat 2.2 – Bidirectional Interface for Position Encoders* (technical information brochure)
+   LINES: 4: CLOCK in; DATA_RX in; DATA_TX push-pull out; DATA_DE push-pull out (driver enable). All are on the logic side of RS-485 transceivers.
+   LEVELS: Two-level 3.3 V logic on the logic side of the RS-485 transceivers
+   RATE: 500 kHz clock. EnDat allows ≤ 2 MHz without propagation-delay compensation, and up to 16 MHz with it.
+   CLOCK: The other device (subsequent electronics) drives the clock
+   RESPONSE: The 6-bit mode command (last mode bit) decides it, for example position read versus parameter access. The chip turns the bus around and begins its calculation-time phase. It drives the start bit after the encoder's processing time, which the chip can make about 2 clock periods. Delay ≈ 2–3 bit times.
+   WHY: A true command/turnaround/reply protocol with a well-documented public description.
+
+5. NAME: ISO 7816-10 synchronous memory-card protocol ("2-wire bus", e.g. SLE 4442-style)
+   ROLE: Card (slave)
+   REFERENCE: ISO/IEC 7816-10 (answer-to-reset for synchronous cards); Infineon SLE 4432/4442 datasheet (command, outgoing-data and processing modes)
+   LINES: 3: RST in; CLK in; I/O open-drain with external pull-up
+   LEVELS: Two-level 3.3 V logic; I/O is open-drain with a pull-up
+   RATE: 20–50 kHz clock. The datasheet allows roughly 7–50 kHz.
+   CLOCK: The other device (reader) drives CLK
+   RESPONSE: There are two cases.
+   - At reset, the RST pulse with a clock decides it. The chip outputs the first answer-to-reset bit on I/O at once, within 1 bit time.
+   - After a 3-byte command, the stop condition after the last command bit decides it. In outgoing-data mode the chip drives the first data bit on the next CLK falling edge (≤ 1 bit time). In processing mode it holds I/O low at once (≤ 1 bit time).
+   WHY: Slow, open-drain, clearly documented, with immediate card responses.
+
+6. NAME: Sensirion SHT1x/SHT7x 2-wire sensor interface
+   ROLE: Sensor (slave)
+   REFERENCE: Sensirion SHT1x datasheet ("Transmission Start" sequence, ACK, measurement-ready and CRC handling)
+   LINES: 2: SCK in; DATA open-drain with external pull-up
+   LEVELS: Two-level 3.3 V logic; DATA is open-drain with a pull-up
+   RATE: 100 kHz SCK. The datasheet allows up to 1 MHz at 3.3 V.
+   CLOCK: The other device (MCU) drives SCK
+   RESPONSE: There are two cases.
+   - The 8th command bit (address 000 plus command) decides the ACK. The chip pulls DATA low after the falling edge of the 8th SCK, ready for the 9th clock (≤ 1 bit).
+   - Completion of a measurement command decides the data-ready response: DATA is pulled low. This is not clock-bounded, but the chip can do it promptly.
+   WHY: A simple handshake with an ACK. Its "transmission start" framing is a distinct protocol, not I²C-compatible.
+
+7. NAME: Apple Desktop Bus (ADB)
+   ROLE: Device (slave, e.g. emulated keyboard or mouse)
+   REFERENCE: Apple, *Guide to the Macintosh Family Hardware*, ADB chapter; Apple Tech Note HW01
+   LINES: 1: ADB data, open-drain with external pull-up (5 V bus through a level shifter or 5 V-tolerant open-drain)
+   LEVELS: Two-level digital open-drain logic
+   RATE: About 10 kbit/s (100 µs bit cell); the rate is fixed by the protocol
+   CLOCK: No clock line; the host times commands and the chip self-times its reply
+   RESPONSE: The last command bit and the stop bit (address plus Talk command) decide it. The chip drives its start bit after Tlt = 140–260 µs, which is ≈ 1.4–2.6 bit times.
+   WHY: A slow, single-line command/response bus with a well-documented host/device turnaround. Its tolerances are in microseconds.

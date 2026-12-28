@@ -1,0 +1,1 @@
+n.acc <- min (max (acc_star - (256 * err))

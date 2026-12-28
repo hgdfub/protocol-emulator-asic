@@ -1,0 +1,67 @@
+; pasm listing: program i2c_master_shadow, TW 8, PROG_DEPTH 256
+; addr word file:line [macro invocations, innermost first] | source line
+00 CA33 i2c_master_shadow.s:107 | SETX vp0=1, vp1=1           ; out = 1 and OE = 1 on both open-drain lines, same edge: bus released
+01 C620 i2c_master_shadow.s:109 | cmd:    PULL X                      ; next command (stalls: bus idle, or SCL held low between bytes)
+02 CF18 i2c_master_shadow.s:110 | MOV  OSR, X                 ; bits [15:7] go out MSB first (OSR_THR = 16)
+03 4510 i2c_master_shadow.s:111 | ANCHOR                      ; a stall leaves the tick phase unknown: tick 0 at +H, then every P
+04 4000 i2c_master_shadow.s:112 | WAIT TICK                   ; tick 0: SDA hold after our last SCL fall >= H
+05 CF08 i2c_master_shadow.s:103 [TESTF@i2c_master_shadow.s:113] | MOV  Y, X
+06 B401 i2c_master_shadow.s:104 [TESTF@i2c_master_shadow.s:113] | AND  Y, #flag
+07 0714 i2c_master_shadow.s:114 | JMP  YZ, bit                ; no START: first data bit
+08 4000 i2c_master_shadow.s:116 | WAIT TICK
+09 4000 i2c_master_shadow.s:117 | WAIT TICK                   ; SCL low >= H + 2P >= tLOW,min; after a STOP also tBUF (see .md)
+0A C811 i2c_master_shadow.s:97 [SCLHI@i2c_master_shadow.s:118] | SETV vp0=1                  ; anchor the NCO at the observed rise; the slot is the stretch timeout
+0B 4930 i2c_master_shadow.s:98 [SCLHI@i2c_master_shadow.s:118] | WAIT P0, TR, ANC
+0C 0539 i2c_master_shadow.s:99 [SCLHI@i2c_master_shadow.s:118] | JMP  tmo
+0D 4000 i2c_master_shadow.s:119 | WAIT TICK                   ; tSU;STA = H + 4 cycles (= tHIGH)
+0E D301 i2c_master_shadow.s:120 | INIT vp1, LOW               ; W3-P SHADOW build: wait for the peer's START (isa 8.11.3), the only added line
+0F C820 i2c_master_shadow.s:121 | SETV vp1=0                  ; START: SDA falls while SCL is high
+10 4000 i2c_master_shadow.s:122 | WAIT TICK
+11 4000 i2c_master_shadow.s:123 | WAIT TICK
+12 4000 i2c_master_shadow.s:124 | WAIT TICK                   ; tHD;STA = 3P = tLOW (Sm: 4.7 us >= 4.0 us)
+13 C810 i2c_master_shadow.s:125 | SETV vp0=0                  ; SCL low
+14 4000 i2c_master_shadow.s:127 | bit:    WAIT TICK                   ; P after the SCL fall: data hold = P, data valid by P + tr
+15 C420 i2c_master_shadow.s:128 | OUTB vp1                    ; SDA <- next bit (1 = release)
+16 4000 i2c_master_shadow.s:129 | WAIT TICK
+17 4000 i2c_master_shadow.s:130 | WAIT TICK                   ; end of tLOW (3P): data setup = 2P
+18 C811 i2c_master_shadow.s:97 [SCLHI@i2c_master_shadow.s:131] | SETV vp0=1                  ; anchor the NCO at the observed rise; the slot is the stretch timeout
+19 4930 i2c_master_shadow.s:98 [SCLHI@i2c_master_shadow.s:131] | WAIT P0, TR, ANC
+1A 0539 i2c_master_shadow.s:99 [SCLHI@i2c_master_shadow.s:131] | JMP  tmo
+1B 4000 i2c_master_shadow.s:132 | WAIT TICK                   ; end of tHIGH
+1C C530 i2c_master_shadow.s:133 | INB  vp1, ss vp0.OUT=0      ; sample SDA (edge c-1), then SCL low (edge c+1)
+1D 2D14 i2c_master_shadow.s:134 | JMP  !BITC, bit             ; ISR_THR = 9
+1E CF08 i2c_master_shadow.s:103 [TESTF@i2c_master_shadow.s:136] | MOV  Y, X
+1F B404 i2c_master_shadow.s:104 [TESTF@i2c_master_shadow.s:136] | AND  Y, #flag
+20 2723 i2c_master_shadow.s:137 | JMP  !YZ, done              ; read byte: the ACK bit is our own
+21 CE10 i2c_master_shadow.s:138 | EXT  Y, 1                   ; ACK bit sampled from the slave
+22 2734 i2c_master_shadow.s:139 | JMP  !YZ, nack              ; 1 = NACK
+23 C680 i2c_master_shadow.s:140 | done:   PUSH ISR                    ; result word (stalls with SCL held low while the RX FIFO is full)
+24 CF08 i2c_master_shadow.s:103 [TESTF@i2c_master_shadow.s:141] | MOV  Y, X
+25 B402 i2c_master_shadow.s:104 [TESTF@i2c_master_shadow.s:141] | AND  Y, #flag
+26 0701 i2c_master_shadow.s:142 | JMP  YZ, cmd
+27 4510 i2c_master_shadow.s:144 | stop:   ANCHOR                      ; the PUSH above may have stalled
+28 4000 i2c_master_shadow.s:145 | WAIT TICK                   ; SDA hold after the SCL fall
+29 C820 i2c_master_shadow.s:146 | SETV vp1=0                  ; SDA low while SCL is low
+2A 4000 i2c_master_shadow.s:147 | WAIT TICK
+2B 4000 i2c_master_shadow.s:148 | WAIT TICK                   ; SCL low >= H + 2P; SDA setup 2P
+2C C811 i2c_master_shadow.s:97 [SCLHI@i2c_master_shadow.s:149] | SETV vp0=1                  ; anchor the NCO at the observed rise; the slot is the stretch timeout
+2D 4930 i2c_master_shadow.s:98 [SCLHI@i2c_master_shadow.s:149] | WAIT P0, TR, ANC
+2E 0539 i2c_master_shadow.s:99 [SCLHI@i2c_master_shadow.s:149] | JMP  tmo
+2F 4000 i2c_master_shadow.s:150 | WAIT TICK                   ; tSU;STO = H + 4 cycles (= tHIGH)
+30 C822 i2c_master_shadow.s:151 | SETV vp1=1                  ; STOP: SDA rises while SCL is high (tBUF: next START path)
+31 2601 i2c_master_shadow.s:152 | JMP  !XZ, cmd               ; X = 0 only on the STOP that follows a NACK
+32 C620 i2c_master_shadow.s:154 | errfl:  PULL X                      ; stalls while the TX FIFO is empty (bus released)
+33 2632 i2c_master_shadow.s:155 | JMP  !XZ, errfl             ; a stale command: drop it; 0x0000: resync, next transfer
+34 C680 i2c_master_shadow.s:158 | nack:   PUSH ISR                    ; result of the NACKed byte
+35 8C01 i2c_master_shadow.s:159 | LDI  Y, #ERR_NACK
+36 C6C0 i2c_master_shadow.s:160 | PUSH Y
+37 8000 i2c_master_shadow.s:161 | LDI  X, #0                  ; mark: after the STOP take the error exit (tmo tests it too)
+38 0527 i2c_master_shadow.s:162 | JMP  stop
+39 C833 i2c_master_shadow.s:164 | tmo:    SETV vp0=1, vp1=1           ; release both lines; no STOP while a slave holds SCL low
+3A D104 i2c_master_shadow.s:165 | CTL  CLR_ISR                ; drop the partial byte
+3B 8C02 i2c_master_shadow.s:166 | LDI  Y, #ERR_TMO
+3C C6C0 i2c_master_shadow.s:167 | PUSH Y
+3D 2632 i2c_master_shadow.s:168 | JMP  !XZ, errfl             ; one error word: one drop
+3E C620 i2c_master_shadow.s:169 | tmo2:   PULL X                      ; X = 0: the timeout came in the STOP after a NACK, two error words
+3F 263E i2c_master_shadow.s:170 | JMP  !XZ, tmo2              ; (ERR_NACK, ERR_TMO): drop up to the first resync word here,
+40 0532 i2c_master_shadow.s:171 | JMP  errfl                  ; and up to the second one in errfl

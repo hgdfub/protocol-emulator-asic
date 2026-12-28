@@ -1,0 +1,21 @@
+Fixtures for tools/gates/tests/test_rr_sta.py (2026-09-28). Real outputs; nothing here is hand-written.
+
+probe-iter2/  P0-2 SRAM probe, iteration 2 run on the build host (/work/probe/ttproj/runs/wokwi, read-only
+              mount; its final/metrics.json is byte-identical to ../iter2/final/metrics.json, sha256 db2c1598...)
+  *.log.gz            stdout of `sta -no_splash -exit tools/gates/rr_sta.tcl` (OpenSTA 2.7.0 in
+                      ghcr.io/librelane/librelane:3.1.0.dev3), one per corner:
+                        <corner>.log.gz                  clean
+                        <corner>-inject-recovery.log.gz  RR_INJECT recovery 40 ns (negative control)
+                        <corner>-inject-removal.log.gz   RR_INJECT removal 40 ns (negative control)
+                        nom_typ_1p20V_25C-checks-disabled.log.gz  the same script with
+                                                         sta_recovery_removal_checks_enabled 0 (what a
+                                                         report with the checks off looks like)
+                      The vars files were written by a throwaway capture script (not rr_sta.py prepare):
+                      final/nl, final/sdc, final/spef/nom and, per corner, the stdcell + io + both SRAM
+                      macro liberties; async pin list nom_slow_1p08V_125C.async.txt (awk scan of the full
+                      slow stdcell liberty; the fast/typ lists were identical).
+  lib-excerpt.lib     verbatim cell groups (buf_1, dfrbpq_1, dlhr_1, sdfbbp_1, tiehi) of
+                      sg13cmos5l_stdcell_slow_1p08V_125C.lib, IHP-Open-PDK 2bbec755 (full file sha256
+                      3ee222c5...), plus the library header line and a closing brace.
+  resolved.json, stapostpnr-state_in.json, metrics.json   copies from that run directory.
+  SHA256SUMS          sha256 of every file above as pulled from the build host.

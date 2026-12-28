@@ -1,0 +1,10 @@
+{
+ "note": "W15 ind case (2026-12-28), property t1m_bmc3_k7: The write enable of the last FF-queue entry (position 11) leaves out the case where the first word of a bundle lands there (recorder.ml ffq hit for jj = 11, term k = 0; chip _6740), so the entry keeps its shifted-in value 0 while rec_q counts the word. T1-M is violated: LONG_PIN changes in every cycle after reset raise q to 12 in both copies (2 words in, 1 out per cycle), then in one cycle with q = 12 and h = 1 copy A changes pin j alone and copy B pin k alone; both one-word bundles land at position 11 and read back as 16'h0000 = SHORT_PIN(0, 0) in both copies, so the pin parts are identical while M differs.",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign _6740 = _6734 | _6739;\n",
+   "replacement": "    assign _6740 = _6739;\n"
+  }
+ ]
+}

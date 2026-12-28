@@ -1,0 +1,10 @@
+{
+ "name": "w7f5_fsbp_claim_strict",
+ "what": "W7-F5B minimum example of F-SELF-b on the product view, a false report for (NF) (DISPATCH-B item 4, review §1.4; v1:256 \"≤ changed to <\"): the claim window of core0's shadow pin 0, a_ok a2 = (A + λ <= E) (net _3184 = ~(_3176 < _3182), _3182 = {0, a2} + 3, _3176 = {00, SHADOW_EL[7:0]}; ok = claim & (ICLAIM | _3184)), made A + λ < E: an early arrival of age E − λ, admissible (isa §8.5.4: matched if t − e <= E − λ), is reported EXTRA. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "edits": [
+  {
+   "anchor": "    assign _3184 = ~ _3183;",
+   "replacement": "    assign _3184 = _3182 < _3176;  // PLANT W7-F5B fsbp_claim_strict"
+  }
+ ]
+}

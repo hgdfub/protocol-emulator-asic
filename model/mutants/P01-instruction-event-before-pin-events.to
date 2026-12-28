@@ -1,0 +1,4 @@
+                (match r.ev with
+                    | Some (code, isa) -> [ (i, (if isa then `Assert else `Trap), fill { latch_empty with kind = 3; code }) ]
+                    | None -> [])
+                @ List.map (fun e -> (i, `Pin, fill e)) r.pin_evs)

@@ -1,0 +1,11 @@
+{
+ "name": "p6_me6_scrub_flag_stuck",
+ "what": "red check of @P6-SCRUB (the scrub window counted in p6.svh; isa:2302-2304): the scrub flag also holds at address 256, so it never clears (and no OP is ever accepted). Anchor in tt/src/protoemu_chip.v at RTL 73915844. Sanity demonstration, not calibration (v1:213, 235). W7-F2 round 4 (ROUND4.md item 1): re-anchored on RTL 4d5de8f5 (chip sha256 6853e64e...) by structure, each net paired top-down from the same named register or pad with an equal expression form (_674 -> _669, _7079 -> _1784); f2_pin.py refuses this plant on any chip other than chip_sha256.",
+ "edits": [
+  {
+   "anchor": "    assign u_boundary$chip_scrub_active = _669 < _1784;",
+   "replacement": "    assign u_boundary$chip_scrub_active = _669 <= _1784;  // PLANT ME6: scrub flag stuck at address 256"
+  }
+ ],
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180"
+}

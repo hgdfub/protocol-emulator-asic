@@ -1,0 +1,11 @@
+{
+ "name": "w7jfix7_uoe_dup",
+ "what": "pad output uio_oe driven twice by the same whole-word assign (the existing line repeated). W7-JFIX7 (role 壬) red plant, docs/plans/w7-jfix7/cases.txt. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign uio_oe = _1126;",
+   "replacement": "    assign uio_oe = _1126;  // PLANT W7JFIX7-UOE-DUP\n    assign uio_oe = _1126;"
+  }
+ ]
+}

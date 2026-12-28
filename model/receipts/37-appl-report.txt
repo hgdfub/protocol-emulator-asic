@@ -1,0 +1,33 @@
+# delivery 3 run 37: the applicability report (WP7_APPL set): U rows, I2C master rows with the judge timing, I2Cs/SPIs self-test offsets, USB pair skew, INIT anchor lag, engine learn; model unchanged since run 28
+# command: env/remote/bm-run.sh --src <pkg>/model --name wp7-20261115 -- 'dune build ./test/test_all.exe; time WP7_APPL=1 ./_build/default/test/test_all.exe | grep -v ^PASS'
+# date: 2026-11-15T00:34:36Z
+APPL U3M 50 MHz peer +-2%: E = L = 6: reports 0 (frames 32+32, ACCEPTs 356), err -6 ... 3; at E = L = 5 (max |err| - 1): reports 10 [c=1128 core0 k2 v0 exp0 obs1 err-6 code0x00 pc8]
+APPL U3M 40 MHz peer +-2%: E = L = 5: reports 0 (frames 32+32, ACCEPTs 356), err -5 ... 2; at E = L = 4 (max |err| - 1): reports 16 [c=1029 core0 k2 v0 exp1 obs0 err-5 code0x00 pc5]
+APPL U1M 50 MHz peer +-2%: E = L = 23: reports 0 (frames 32+32, ACCEPTs 356), err -12 ... 11; at E = L = 11 (max |err| - 1): reports 24 [c=1984 core0 k2 v0 exp0 obs1 err-12 code0x00 pc8]
+APPL U1M 40 MHz peer +-2%: E = L = 18: reports 0 (frames 32+32, ACCEPTs 356), err -10 ... 8; at E = L = 9 (max |err| - 1): reports 22 [c=1727 core0 k2 v0 exp0 obs1 err-10 code0x00 pc8]
+APPL U115k 50 MHz peer +-2%: E = L = 211: reports 0 (frames 32+32, ACCEPTs 356), err -96 ... 96; at E = L = 95 (max |err| - 1): reports 44 [c=31005 core0 k2 v0 exp0 obs1 err-96 code0x00 pc8]
+APPL U115k 40 MHz peer +-2%: E = L = 168: reports 0 (frames 32+32, ACCEPTs 356), err -77 ... 77; at E = L = 76 (max |err| - 1): reports 34 [c=9625 core0 k2 v0 exp0 obs1 err-77 code0x00 pc8]
+APPL I2C master Standard mode 50 MHz: E = L = 98: reports 0, clean over 4 phases x stretch {0, 37} true; smallest clean L (E = 98) 22, smallest clean E (L = 98) 1; half-frequency defect: 11 reports, latched kind 1 vpin 0 at 1790, reference cycle t = 1689
+APPL I2C master Standard mode 40 MHz: E = L = 78: reports 0, clean over 4 phases x stretch {0, 37} true; smallest clean L (E = 78) 17, smallest clean E (L = 78) 1; half-frequency defect: 11 reports, latched kind 1 vpin 0 at 1572, reference cycle t = 1491
+APPL I2C master Fast mode 50 MHz: E = L = 13: reports 0, clean over 4 phases x stretch {0, 37} true; smallest clean L (E = 13) 12, smallest clean E (L = 13) 1; half-frequency defect: 20 reports, latched kind 1 vpin 0 at 955, reference cycle t = 939
+APPL I2C master Fast mode 40 MHz: E = L = 10: reports 0, clean over 4 phases x stretch {0, 37} true; smallest clean L (E = 10) 9, smallest clean E (L = 10) 1; half-frequency defect: 20 reports, latched kind 1 vpin 0 at 904, reference cycle t = 891
+APPL I2Cs Sm 50 MHz self-test E = L = 98: reports 0, ACCEPTs 9 err 0..0, reaction offset (anchor to output write) 1 cycles
+APPL I2Cs Sm 40 MHz self-test E = L = 78: reports 0, ACCEPTs 9 err 0..0, reaction offset (anchor to output write) 1 cycles
+APPL I2Cs Fm 50 MHz self-test E = L = 13: reports 0, ACCEPTs 9 err 0..0, reaction offset (anchor to output write) 1 cycles
+APPL I2Cs Fm 40 MHz self-test E = L = 10: reports 0, ACCEPTs 9 err 0..0, reaction offset (anchor to output write) 1 cycles
+APPL SPIs SCK=clk/8 50 MHz self-test E = L = 2: reports 0, ACCEPTs 9 err 0..0, reaction offset (anchor to output write) 1 cycles
+APPL SPIs SCK=clk/8 40 MHz self-test E = L = 2: reports 0, ACCEPTs 9 err 0..0, reaction offset (anchor to output write) 1 cycles
+APPL USB pair skew 50 MHz E = L = 14 (self-fed packet, D- delayed): reports per skew 0:0 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:0 12:0 13:0 14:0 15:24 16:24; largest skew with no report 14
+APPL USB pair skew 40 MHz E = L = 11 (self-fed packet, D- delayed): reports per skew 0:0 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:0 12:24 13:24; largest skew with no report 11
+APPL INIT anchor lag (ANCHOR; INIT): reports 0, ACCEPT err -2..-2 over 7 edges; model k report: core1: INIT anchor lag k = 2 (isa 8.11.3) | core0: INIT anchor lag k = 2 (isa 8.11.3)
+APPL INIT anchor lag (ANCHOR; NOP; INIT): reports 0, ACCEPT err -3..-3 over 7 edges; model k report: core1: INIT anchor lag k = 3 (isa 8.11.3) | core0: INIT anchor lag k = 3 (isa 8.11.3)
+APPL engine learn P = 8.5, E = 1, L = 3 (R1 holds): overwrite reported false
+APPL engine learn P = 8.5, E = 1, L = 4 (R1 holds): overwrite reported false
+APPL engine learn P = 8.5, E = 1, L = 5 (R1 violated): overwrite reported true
+SUMMARY: 448 tests, 448 passed, 0 failed
+
+real	0m12.935s
+user	0m12.883s
+sys	0m0.018s
+bm-run: container rc=0 lock_wait_s=1047 wall_s=16 image=sha256:fc7d60f1733422ebb99951c71badc854d6be5f6f9fef6bae492b2e597d6035ca name=wp7-20261115
+# exit: 0

@@ -1,0 +1,7 @@
+# W11-JUDGE-B1 I2S rows with the silent stub firmware (bench/b1_stub.s, provider bench/stubplan.py): every row red in column spec (PROFILE.md 1.5).
+STUB-I2S-01 I2S-01 --want red:spec
+STUB-I2S-02 I2S-02 --want red:spec
+STUB-I2S-03 I2S-03 --want red:spec
+STUB-I2S-04 I2S-04 --want red:spec
+STUB-I2S-UNDER I2S-UNDER --want red:spec
+STUB-I2S-LIMIT I2S-LIMIT --want red:spec

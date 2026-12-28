@@ -1,0 +1,10 @@
+; The reference model sources (model/src, another author's work package), compiled again for this tool.
+; model/ is its own dune project and its library protoemu_model is private to that project, so a library of
+; the root project cannot name it (dune 3.24.2: 'Library "protoemu_model" not found'; bm-run probe 2026-11-14).
+; copy_files copies model/src/*.ml into the build directory at build time; nothing of model/ is edited or kept
+; here, so the runner always runs the model sources of the checked-out commit. Flags as model/src/dune.
+(copy_files# ../../../model/src/*.ml)
+
+(library
+ (name modelrun_model)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70)))

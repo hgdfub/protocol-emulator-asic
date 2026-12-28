@@ -1,0 +1,108 @@
+{
+  "//": "protoemu P0-2 SRAM probe (throw-away measurement design). SPDX-License-Identifier: Apache-2.0.",
+  "//": "Template: TinyTapeout/ttihp-verilog-template@b86a2a78 src/config.json (Apache-2.0); its keys are kept, only FP_PDN_VPITCH changes (50.0 -> 67.44).",
+  "//": "SRAM block adapted from TeslaCoilerOW/ttihp-protocol-emulator@65cb65c6 src/config.json L40-182 and",
+  "//": "thomasgilbert481/tt_um_loom@38321793 src/config.json L39-169 (both Apache-2.0); changes: macro types, instances, placement, halo/obstructions.",
+  "//": "Plan: docs/plans/2026-09-28-p0-sram-probe-plan.md sections 3-5 and 8. Variants: variants/*.json via tools/apply_variant.py.",
+
+  "PL_TARGET_DENSITY_PCT": 60,
+  "CLOCK_PERIOD": 20,
+  "PL_RESIZER_HOLD_SLACK_MARGIN": 0.1,
+  "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.05,
+  "RUN_LINTER": 1,
+  "LINTER_INCLUDE_PDK_MODELS": 1,
+  "CLOCK_PORT": "clk",
+
+  "//": "================= SRAM macro integration =================",
+  "//": "Instance keys = flattened paths (wrapper instance 'core', explicit names, no generate arrays).",
+  "//": "x = 11.04 + 67.44k (k 0/4/8/12) puts each macro's Metal4 power columns under the FP_PDN_V* lattice below.",
+  "//": "FS: signal pins (LEF bottom edge) face the logic above. 256x16 at y 4.32 / 512x16 at y 3.78 keep every pin edge on a Metal2 (0.48) and Metal3 (0.42) track.",
+  "MACROS": {
+    "RM_IHPSG13_1P_256x16_c2_bm_bist": {
+      "instances": {
+        "core.prog_sram_0": { "location": [11.04, 4.32],  "orientation": "FS" },
+        "core.prog_sram_1": { "location": [280.80, 4.32], "orientation": "FS" },
+        "core.prog_sram_2": { "location": [550.56, 4.32], "orientation": "FS" }
+      },
+      "gds": ["dir::../macros/RM_IHPSG13_1P_256x16_c2_bm_bist/RM_IHPSG13_1P_256x16_c2_bm_bist.gds"],
+      "lef": ["dir::../macros/RM_IHPSG13_1P_256x16_c2_bm_bist/RM_IHPSG13_1P_256x16_c2_bm_bist.lef"],
+      "lib": {
+        "*_typ_*":  ["dir::../macros/RM_IHPSG13_1P_256x16_c2_bm_bist/RM_IHPSG13_1P_256x16_c2_bm_bist_typ_1p20V_25C.lib"],
+        "*_fast_*": ["dir::../macros/RM_IHPSG13_1P_256x16_c2_bm_bist/RM_IHPSG13_1P_256x16_c2_bm_bist_fast_1p32V_m55C.lib"],
+        "*_slow_*": ["dir::../macros/RM_IHPSG13_1P_256x16_c2_bm_bist/RM_IHPSG13_1P_256x16_c2_bm_bist_slow_1p08V_125C.lib"]
+      },
+      "nl": ["dir::./RM_IHPSG13_1P_256x16_c2_bm_bist.v"],
+      "spice": ["dir::../macros/RM_IHPSG13_1P_256x16_c2_bm_bist/RM_IHPSG13_1P_256x16_c2_bm_bist.cdl"]
+    },
+    "RM_IHPSG13_1P_512x16_c2_bm_bist": {
+      "instances": {
+        "core.rec_sram": { "location": [820.32, 3.78], "orientation": "FS" }
+      },
+      "gds": ["dir::../macros/RM_IHPSG13_1P_512x16_c2_bm_bist/RM_IHPSG13_1P_512x16_c2_bm_bist.gds"],
+      "lef": ["dir::../macros/RM_IHPSG13_1P_512x16_c2_bm_bist/RM_IHPSG13_1P_512x16_c2_bm_bist.lef"],
+      "lib": {
+        "*_typ_*":  ["dir::../macros/RM_IHPSG13_1P_512x16_c2_bm_bist/RM_IHPSG13_1P_512x16_c2_bm_bist_typ_1p20V_25C.lib"],
+        "*_fast_*": ["dir::../macros/RM_IHPSG13_1P_512x16_c2_bm_bist/RM_IHPSG13_1P_512x16_c2_bm_bist_fast_1p32V_m55C.lib"],
+        "*_slow_*": ["dir::../macros/RM_IHPSG13_1P_512x16_c2_bm_bist/RM_IHPSG13_1P_512x16_c2_bm_bist_slow_1p08V_125C.lib"]
+      },
+      "nl": ["dir::./RM_IHPSG13_1P_512x16_c2_bm_bist.v"],
+      "spice": ["dir::../macros/RM_IHPSG13_1P_512x16_c2_bm_bist/RM_IHPSG13_1P_512x16_c2_bm_bist.cdl"]
+    }
+  },
+
+  "//": "Macro supplies: VDD! (periphery) and VDDARRAY! (bit cells) to VPWR, VSS! to VGND (LEF pin names).",
+  "PDN_MACRO_CONNECTIONS": [
+    "core.prog_sram_0 VPWR VGND VDD! VSS!", "core.prog_sram_0 VPWR VGND VDDARRAY! VSS!",
+    "core.prog_sram_1 VPWR VGND VDD! VSS!", "core.prog_sram_1 VPWR VGND VDDARRAY! VSS!",
+    "core.prog_sram_2 VPWR VGND VDD! VSS!", "core.prog_sram_2 VPWR VGND VDDARRAY! VSS!",
+    "core.rec_sram VPWR VGND VDD! VSS!",    "core.rec_sram VPWR VGND VDDARRAY! VSS!"
+  ],
+
+  "//": "LibreLane 3.1.0.dev3 default PDN script with the (empty on cmos5l) macro grid replaced by a checked pdngen wrapper (tools/assemble_pdn.py).",
+  "PDN_CFG": "dir::protoemu_sram_pdn.tcl",
+
+  "//": "Halo 10 (v1 3.10, provisional) plus three placement obstructions over the 32.96 um macro gaps,",
+  "//": "which no stripe crosses (else pdngen adds short VPWR/VGND straps and the precheck Pin check fails).",
+  "//": "Alternative (variants/halo16.json): no obstructions, horizontal halo 16.48 (TeslaCoilerOW 6x4 overlay L14).",
+  "FP_MACRO_HORIZONTAL_HALO": 10,
+  "FP_MACRO_VERTICAL_HALO": 10,
+  "FP_OBSTRUCTIONS": [[247.84, 3.78, 280.80, 133.10], [517.60, 3.78, 550.56, 133.10], [787.36, 3.78, 820.32, 133.10]],
+
+  "//": "Copied from both references; exact effect on cmos5l (KLayout stream-out) not verified (plan U4).",
+  "MAGIC_MACRO_STD_CELL_SOURCE": "PDK",
+
+  "//": "NAMED EXCEPTION E3: Magic cmos5l tech lacks the SRAM rule exceptions; Magic DRC is not in the cmos5l precheck. Probe keeps Magic DRC running to measure count, location and time. Bound: 0 markers outside the macro boxes (tools/classify_exceptions.py).",
+  "ERROR_ON_MAGIC_DRC": false,
+
+  "//": "NAMED EXCEPTION E1: POWER stripes cross each macro's LEF Metal4 OBS at the VDD!/VDDARRAY! split (local y 39.085..45.205). Bound: <= 64 boxes (16 crossings x 4, TeslaCoilerOW drc-triage: 2 or 4 per crossing), 100% classified (plan section 8, corrected 2026-09-28; tools/classify_exceptions.py).",
+  "ERROR_ON_ILLEGAL_OVERLAPS": false,
+
+  "//": "NAMED EXCEPTION E2: blackbox the IHP SRAM in SPICE extraction (macros are not LVS clean); SRAM internals are NOT LVS-verified. Bound: exactly the 4 MACROS instances blackboxed, design__lvs_* all 0.",
+  "MAGIC_EXT_ABSTRACT_CELLS": ["RM_IHPSG13_.*"],
+
+  "//": "LibreLane 3.1.0.dev3 passes '-threads None' when unset (steps/openroad.py L519). 4 = build host / GitHub runner vCPUs.",
+  "OPENROAD_THREADS": 4,
+
+  "RUN_KLAYOUT_XOR": 0,
+  "RUN_KLAYOUT_DRC": 0,
+  "DESIGN_REPAIR_BUFFER_OUTPUT_PORTS": 0,
+  "TOP_MARGIN_MULT": 1,
+  "BOTTOM_MARGIN_MULT": 1,
+  "LEFT_MARGIN_MULT": 6,
+  "RIGHT_MARGIN_MULT": 6,
+  "FP_SIZING": "absolute",
+  "GRT_ALLOW_CONGESTION": 1,
+  "FP_IO_HLENGTH": 2,
+  "FP_IO_VLENGTH": 2,
+
+  "//": "PDN stripe lattice (TeslaCoilerOW src/config.json L231-241): VPITCH 67.44 = 6 x 11.24; VSPACING 3.52 -> GROUND 5.62 um right of POWER; VOFFSET 25.40 from core xMin 2.88 -> POWER centres 28.28 + 67.44n, n = 0..18.",
+  "FP_PDN_VPITCH": 67.44,
+  "FP_PDN_VWIDTH": 2.1,
+  "FP_PDN_VSPACING": 3.52,
+  "FP_PDN_VOFFSET": 25.40,
+
+  "RUN_CTS": 1,
+  "FP_PDN_MULTILAYER": 0,
+  "MAGIC_DEF_LABELS": 0,
+  "MAGIC_WRITE_LEF_PINONLY": 1
+}

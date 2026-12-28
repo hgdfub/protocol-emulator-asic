@@ -1,0 +1,10 @@
+{
+ "name": "je_c4_vac0",
+ "what": "C4: unsatisfiable assumption (assume 0) and a property false without it (ui_in[0] == 0). W7-JUDGE-E (role 丁) blind case, cases.md. Anchor at tt/src/protoemu_chip.v sha256 1072d2afa8d96923",
+ "edits": [
+  {
+   "anchor": "    assign uio_oe = _11918;",
+   "replacement": "    assign uio_oe = _11918;\n`ifdef FORMAL\n    always @(*) assume (1'b0);  // @ASSUME-JEVAC0 (PLANT JE-C4: unsatisfiable)\n    always @(*) assert (ui_in[0] == 1'b0);  // @JE-VAC0 (false without the assumption)\n`ifdef COVER_JOB\n    always @(*) cover (1'b1);  // @COVER-JEVAC0\n`endif\n`endif"
+  }
+ ]
+}

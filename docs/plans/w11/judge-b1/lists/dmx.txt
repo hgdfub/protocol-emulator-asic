@@ -1,0 +1,7 @@
+# W11-JUDGE-B1 DMX rows (PROFILE.md section 4.5): KEY ROW [--want pass|red:J]; every row PASS with a correct firmware.
+DMX-01 DMX-01 --want pass
+DMX-02 DMX-02 --want pass
+DMX-03 DMX-03 --want pass
+DMX-04 DMX-04 --want pass
+DMX-05 DMX-05 --want pass
+DMX-06 DMX-06 --want pass

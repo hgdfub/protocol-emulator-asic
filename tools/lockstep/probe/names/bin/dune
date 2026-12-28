@@ -1,0 +1,3 @@
+(executables
+ (names gen cyc)
+ (libraries base stdio hardcaml lockstep_probe_names))

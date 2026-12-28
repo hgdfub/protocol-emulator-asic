@@ -1,0 +1,6 @@
+(library
+ (name expect_good)
+ (libraries base stdio hardcaml counter4)
+ (inline_tests)
+ (preprocess
+  (pps ppx_jane)))

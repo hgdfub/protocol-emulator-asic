@@ -1,0 +1,11 @@
+{
+ "name": "rel_bound_off_by_one",
+ "what": "W15 fsg case (2026-12-28): All four shadow pins: the REL check ends at W0 instead of W0 - 1 (hw/rtl/shadow.ml le_w0m1/ge_w0m1 with lambda instead of lambda - 1; constant _3043, used only there), so the first cycle in which the released pad can show another level is still checked. Visible only with E = 0. Run: E = 0, a CHECK pin driven by core 0 and settled, SETD releases it in cycle t, the free pad input has the other level from t + 1: the change arrives at t + 3 with A = 3 <= 3: EXTRA in s.",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign _3043 = 10'b0000000010;\n",
+   "replacement": "    assign _3043 = 10'b0000000011;\n"
+  }
+ ]
+}

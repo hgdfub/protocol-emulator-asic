@@ -1,0 +1,4 @@
+D22-vca9 init pat=A7 bad=vca:9
+D23-busy12 init pat=AA busy=12
+D24-rs5 init pat=DA ccs=0 busy=4 ncr=19,17 rca=5B84 cid=285490EDEC57A4B885CFEC4ECBB681 bad=bit:55:16:5
+D25-none55-3 init pat=36 busy=3 bad=none:55:3

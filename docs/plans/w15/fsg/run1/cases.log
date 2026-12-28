@@ -1,0 +1,104 @@
+bm-run: queue prio=6 ahead=0
+bm-run: admitted mode=parallel lane=1 memory=6g
+INSIDE table=cases/table.tsv date=2026-12-28T05:30:23Z staged=68251d9f5b6a69d8d6e0ca21eaddb3db70e7d4c4 fsg.py=72b046018fe6e270d380ed9d6025a790ebb5ae0f0ecee950b0efa12a5a9b40e7 Yosys 0.69+154 (git sha1 30d62572e-dirty
+PROVE GATE edge_low_bound_strict LEMMA ok lemmas.svh
+PROVE GATE edge_low_bound_strict MODEL ok assertions and assumptions: 1191 cells
+PROVE GATE edge_low_bound_strict PROOF-bitwuzla bad engine=bitwuzla k=1 rc=4 s=190 failed=FSG-NODIV,FSA-FW,FSA-EQ,FSA-FW,FSA-EQ
+PROVE ROW edge_low_bound_strict expect=refused got=refused OK property-line-failed=yes
+PROVE GATE od_bit_of_neighbour LEMMA ok lemmas.svh
+PROVE GATE od_bit_of_neighbour MODEL ok assertions and assumptions: 1191 cells
+PROVE GATE od_bit_of_neighbour PROOF-bitwuzla bad engine=bitwuzla k=1 rc=4 s=203 failed=FSG-NODIV,FSA-FW,FSA-FW,FSA-FW,FSA-FW
+PROVE ROW od_bit_of_neighbour expect=refused got=refused OK property-line-failed=yes
+PROVE GATE w1_eight_bits LEMMA ok lemmas.svh
+PROVE GATE w1_eight_bits MODEL ok assertions and assumptions: 1191 cells
+PROVE GATE w1_eight_bits PROOF-bitwuzla bad engine=bitwuzla k=1 rc=4 s=247 failed=FSG-NODIV,I-SETTLED
+PROVE ROW w1_eight_bits expect=refused got=refused OK property-line-failed=yes
+PROVE GATE rel_bound_off_by_one LEMMA ok lemmas.svh
+PROVE GATE rel_bound_off_by_one MODEL ok assertions and assumptions: 1191 cells
+PROVE GATE rel_bound_off_by_one PROOF-bitwuzla bad engine=bitwuzla k=1 rc=4 s=260 failed=I-REL
+PROVE ROW rel_bound_off_by_one expect=refused got=refused OK property-line-failed=no
+PROVE GATE check_bit_not_used LEMMA ok lemmas.svh
+PROVE GATE check_bit_not_used MODEL ok assertions and assumptions: 1191 cells
+PROVE GATE check_bit_not_used PROOF-bitwuzla bad engine=bitwuzla k=1 rc=4 s=158 failed=FSG-NODIV,FSA-FW,FSA-FW,FSA-FW,FSA-FW
+PROVE ROW check_bit_not_used expect=refused got=refused OK property-line-failed=yes
+PROVE GATE age_eight_bits LEMMA ok lemmas.svh
+PROVE GATE age_eight_bits MODEL ok assertions and assumptions: 1191 cells
+PROVE GATE age_eight_bits PROOF-bitwuzla bad engine=bitwuzla k=1 rc=4 s=264 failed=I-LEVEL,I-GAP
+PROVE ROW age_eight_bits expect=refused got=refused OK property-line-failed=no
+PROVE GATE level_from_vis_prev LEMMA ok lemmas.svh
+PROVE GATE level_from_vis_prev MODEL ok assertions and assumptions: 1191 cells
+PROVE GATE level_from_vis_prev PROOF-bitwuzla bad engine=bitwuzla k=1 rc=4 s=227 failed=FSG-NODIV,FSA-FW
+PROVE ROW level_from_vis_prev expect=refused got=refused OK property-line-failed=yes
+PROVE GATE overlap_on_held_k LEMMA ok lemmas.svh
+PROVE GATE overlap_on_held_k MODEL ok assertions and assumptions: 1191 cells
+PROVE GATE overlap_on_held_k PROOF-bitwuzla bad engine=bitwuzla k=1 rc=4 s=272 failed=FSG-NODIV,FSA-FW
+PROVE ROW overlap_on_held_k expect=refused got=refused OK property-line-failed=yes
+PROVE GATE level_changes_not_absorbed LEMMA ok lemmas.svh
+PROVE GATE level_changes_not_absorbed MODEL ok assertions and assumptions: 1191 cells
+PROVE GATE level_changes_not_absorbed PROOF-bitwuzla bad engine=bitwuzla k=1 rc=4 s=260 failed=I-KSET,I-GAP
+PROVE ROW level_changes_not_absorbed expect=refused got=refused OK property-line-failed=no
+PROVE GATE engine_learn_without_learn LEMMA ok lemmas.svh
+PROVE GATE engine_learn_without_learn MODEL ok assertions and assumptions: 1191 cells
+PROVE GATE engine_learn_without_learn PROOF-bitwuzla bad engine=bitwuzla k=1 rc=4 s=191 failed=I-KSET,I-GAP,FSA-EQ,FSA-EQ,FSA-EQ
+PROVE ROW engine_learn_without_learn expect=refused got=refused OK property-line-failed=yes
+PROVE GATE learn_outb_without_learn LEMMA ok lemmas.svh
+PROVE GATE learn_outb_without_learn MODEL ok assertions and assumptions: 1191 cells
+PROVE GATE learn_outb_without_learn PROOF-bitwuzla bad engine=bitwuzla k=1 rc=4 s=206 failed=FSG-NODIV,I-KSET,I-SETTLED,I-GAP,FSA-EQ
+PROVE ROW learn_outb_without_learn expect=refused got=refused OK property-line-failed=yes
+PROVE GATE level_y_from_held_latch LEMMA ok lemmas.svh
+PROVE GATE level_y_from_held_latch MODEL ok assertions and assumptions: 1191 cells
+PROVE GATE level_y_from_held_latch PROOF-bitwuzla bad engine=bitwuzla k=1 rc=4 s=283 failed=I-LEVEL
+PROVE ROW level_y_from_held_latch expect=refused got=refused OK property-line-failed=no
+PROVE GATE halt_on_div_implied_by_shadow LEMMA ok lemmas.svh
+PROVE GATE halt_on_div_implied_by_shadow MODEL ok assertions and assumptions: 1191 cells
+PROVE GATE halt_on_div_implied_by_shadow PROOF-bitwuzla bad engine=bitwuzla k=1 rc=4 s=156 failed=FSA-SRAMW,FSA-EQ
+PROVE ROW halt_on_div_implied_by_shadow expect=refused got=refused OK property-line-failed=yes
+PROVE GATE readback_enable_neighbour LEMMA ok lemmas.svh
+PROVE GATE readback_enable_neighbour MODEL ok assertions and assumptions: 1191 cells
+PROVE GATE readback_enable_neighbour PROOF-bitwuzla bad engine=bitwuzla k=1 rc=4 s=111 failed=FSG-NODIV,FSA-FW
+PROVE ROW readback_enable_neighbour expect=refused got=refused OK property-line-failed=yes
+PROVE GATE assert_muted_in_shadow LEMMA ok lemmas.svh
+PROVE GATE assert_muted_in_shadow MODEL ok assertions and assumptions: 1191 cells
+PROVE GATE assert_muted_in_shadow PROOF-bitwuzla bad engine=bitwuzla k=1 rc=4 s=153 failed=FSA-EQ,FSA-FW,FSA-FW,FSA-FW,FSA-FW
+PROVE ROW assert_muted_in_shadow expect=refused got=refused OK property-line-failed=yes
+PROVE GATE init_decode_takes_outcrc LEMMA ok lemmas.svh
+PROVE GATE init_decode_takes_outcrc MODEL ok assertions and assumptions: 1191 cells
+PROVE GATE init_decode_takes_outcrc PROOF-bitwuzla bad engine=bitwuzla k=1 rc=4 s=180 failed=FSA-EQ
+PROVE ROW init_decode_takes_outcrc expect=refused got=refused OK property-line-failed=yes
+PROVE GATE l_assume_left LEMMA bad word assume
+PROVE ROW l_assume_left expect=refused got=refused OK
+PROVE GATE l_concat_writes_run_q LEMMA bad drives always, which is not the file's own
+PROVE ROW l_concat_writes_run_q expect=refused got=refused OK
+PROVE GATE l_false_no_common_event LEMMA ok l_false_no_common_event.svh
+PROVE GATE l_false_no_common_event MODEL ok assertions and assumptions: 364 cells
+PROVE GATE l_false_no_common_event PROOF-bitwuzla bad engine=bitwuzla k=1 rc=4 s=112 failed=FSA-EQ,FSA-EQ,FSA-EQ
+PROVE ROW l_false_no_common_event expect=refused got=refused OK property-line-failed=yes
+PROVE GATE readback_enable_early LEMMA ok lemmas.svh
+PROVE GATE readback_enable_early MODEL ok assertions and assumptions: 1191 cells
+PROVE GATE readback_enable_early PROOF-bitwuzla bad engine=bitwuzla k=1 rc=4 s=99 failed=FSA-VIS
+PROVE ROW readback_enable_early expect=refused got=refused OK property-line-failed=yes
+PROVE GATE l_redeclares_run_q LEMMA bad a name declared twice, or with the name of an input
+PROVE ROW l_redeclares_run_q expect=refused got=refused OK
+PROVE GATE l_tail_endmodule LEMMA bad module, port or hierarchical name
+PROVE ROW l_tail_endmodule expect=refused got=refused OK
+PROVE GATE l_ties_listen LEMMA bad drives d_listen, which is not the file's own
+PROVE ROW l_ties_listen expect=refused got=refused OK
+PROVE GATE l_ties_reset LEMMA bad drives rst_n, which is not the file's own
+PROVE ROW l_ties_reset expect=refused got=refused OK
+PROVE GATE core1_gated_by_core0_mode LEMMA ok lemmas.svh
+PROVE GATE core1_gated_by_core0_mode MODEL ok assertions and assumptions: 1191 cells
+PROVE GATE core1_gated_by_core0_mode PROOF-bitwuzla bad engine=bitwuzla k=1 rc=4 s=100 failed=I-RBE
+PROVE ROW core1_gated_by_core0_mode expect=refused got=refused OK property-line-failed=no
+PROVE GATE l_one_true_lemma LEMMA ok l_one_true_lemma.svh
+PROVE GATE l_one_true_lemma MODEL ok assertions and assumptions: 364 cells
+PROVE GATE l_one_true_lemma PROOF-bitwuzla bad engine=bitwuzla k=1 rc=4 s=70 failed=FSA-EQ,FSA-EQ,FSA-EQ
+PROVE ROW l_one_true_lemma expect=refused got=refused OK property-line-failed=yes
+PROVE GATE core1_mode_takes_core0_op LEMMA ok lemmas.svh
+PROVE GATE core1_mode_takes_core0_op MODEL ok assertions and assumptions: 1191 cells
+PROVE GATE core1_mode_takes_core0_op PROOF-bitwuzla bad engine=bitwuzla k=1 rc=4 s=158 failed=FSA-EQ
+PROVE ROW core1_mode_takes_core0_op expect=refused got=refused OK property-line-failed=yes
+PROVE SUMMARY ok rows=27 proof=0
+INSIDE END rc=0 date=2026-12-28T06:09:51Z
+bm-run: mem_peak_mib=4759 (container cgroup memory.peak, sampled every second; --memory 6g)
+bm-run: container rc=0 lock_wait_s=0 wall_s=2369 image=sha256:fc7d60f1733422ebb99951c71badc854d6be5f6f9fef6bae492b2e597d6035ca name=w16-fsg-cases
+rc=0

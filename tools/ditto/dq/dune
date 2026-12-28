@@ -1,0 +1,15 @@
+; tools/ditto/dq (W11-DITTO-D1, author 2): queries on a replay of a tape on the Cyclesim of the RTL boundary
+; (tape.md 13.5): state at a cycle, per-cycle table of named signals, last change, VCD and text waveform of a window,
+; program counter to firmware line. Uses the library ditto_rtl as it is. Builds only in protoemu-hdl.
+
+(library
+ (name ditto_dq)
+ (modules dq)
+ (libraries ditto ditto_rtl modelrun_model hardcaml protoemu_rtl)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error -a)))
+
+(executable
+ (name dq_cli)
+ (modules dq_cli)
+ (libraries ditto_dq)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error -a)))

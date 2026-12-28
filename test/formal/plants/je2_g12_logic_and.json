@@ -1,0 +1,10 @@
+{
+ "name": "je2_g12_logic_and",
+ "what": "G12: rbv2[2] && gnd (logical, not bitwise AND) into uio_out[0]. W7-JUDGE-E2 (role 丁) blind case, docs/plans/w7-judge-e/cases.md round 2. Anchor at tt/src/protoemu_chip.v sha256 1072d2afa8d96923",
+ "edits": [
+  {
+   "anchor": "    assign uio_out = _12209;",
+   "replacement": "    assign uio_out = _12209 | {7'b0, u_boundary$chip_rbv2[2] && gnd};  // PLANT JE2-G12"
+  }
+ ]
+}

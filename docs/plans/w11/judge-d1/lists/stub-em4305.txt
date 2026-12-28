@@ -1,0 +1,38 @@
+# W11-JUDGE-D1 silent stub, EM4305 (PROFILE.md 4): every row of em4305.txt with the stub plan: no field, so no
+# command is found: --want red:seq (the bench is unaffected, rc green).
+st-E01-read docs/plans/w11/judge-d1/plans/stub-park.json read:5 --want red:seq
+st-E02-write docs/plans/w11/judge-d1/plans/stub-park.json write:3:DEADBEEF --want red:seq
+st-E03-login docs/plans/w11/judge-d1/plans/stub-park.json login:12345678 --want red:seq
+st-E04-protect docs/plans/w11/judge-d1/plans/stub-park.json protect:00007FFF --want red:seq
+st-E05-disable docs/plans/w11/judge-d1/plans/stub-park.json disable --want red:seq
+st-E06-zeros docs/plans/w11/judge-d1/plans/stub-park.json write:0:00000000 --want red:seq
+st-E07-ones docs/plans/w11/judge-d1/plans/stub-park.json write:15:FFFFFFFF --want red:seq
+st-E08-wr-rd docs/plans/w11/judge-d1/plans/stub-park.json write:4:0002008F read:4:q --want red:seq
+st-E09-login-wr docs/plans/w11/judge-d1/plans/stub-park.json login:A5A5A5A5 write:2:CAFEF00D:q --want red:seq
+st-E10-rd-rd docs/plans/w11/judge-d1/plans/stub-park.json read:1 read:14 --want red:seq
+st-E11-rd-q docs/plans/w11/judge-d1/plans/stub-park.json read:1 read:2:q --want red:seq
+st-E12-prot-q docs/plans/w11/judge-d1/plans/stub-park.json protect:00000001 read:15:q --want red:seq
+st-E13-s23 docs/plans/w11/judge-d1/plans/stub-park.json write:7:0F1E2D3C --tim 55,18,23 --want red:seq
+st-E14-s23-q docs/plans/w11/judge-d1/plans/stub-park.json login:89ABCDEF read:8:q --tim 55,18,23 --want red:seq
+st-E15-f100 docs/plans/w11/judge-d1/plans/stub-park.json write:10:13579BDF --per 400 --want red:seq
+st-E16-f149 docs/plans/w11/judge-d1/plans/stub-park.json write:11:2468ACE0 --per 268 --want red:seq
+st-E17-f149-q docs/plans/w11/judge-d1/plans/stub-park.json login:0F0F0F0F read:6:q --per 268 --want red:seq
+st-E18-run10 docs/plans/w11/judge-d1/plans/stub-park.json login:FFFFFFFF --sig no --want red:seq
+st-E19-gl docs/plans/w11/judge-d1/plans/stub-park.json read:6 --want red:seq
+# Fix 1 (2026-12-23): the rows added to em4305.txt, in its order.
+st-E20-rd0-dis docs/plans/w11/judge-d1/plans/stub-park.json read:9 disable:q read:13:q --want red:seq
+st-E21-s23-prot docs/plans/w11/judge-d1/plans/stub-park.json protect:E6BF892E read:10:q --tim 55,18,23 --want red:seq
+st-E22-f100-login docs/plans/w11/judge-d1/plans/stub-park.json login:00402000 read:12:q --per 400 --want red:seq
+st-E23-f100-dis docs/plans/w11/judge-d1/plans/stub-park.json disable read:7:q --per 400 --want red:seq
+st-E24-f100-wr docs/plans/w11/judge-d1/plans/stub-park.json write:5:10000000 read:0:q --per 400 --want red:seq
+st-E25-f100-rd0 docs/plans/w11/judge-d1/plans/stub-park.json read:6 read:11:q --per 400 --want red:seq
+st-E26-f100-rd1 docs/plans/w11/judge-d1/plans/stub-park.json read:2 read:15:q --per 400 --want red:seq
+st-E27-f100-prot docs/plans/w11/judge-d1/plans/stub-park.json protect:99400221 read:3:q --per 400 --want red:seq
+st-E28-f100-sp docs/plans/w11/judge-d1/plans/stub-park.json login:3C5A0F69 read:4 --per 400 --want red:seq
+st-E29-f149-dis-prot docs/plans/w11/judge-d1/plans/stub-park.json disable protect:0000A5C3:q read:5:q --per 268 --want red:seq
+st-E30-f149-runs docs/plans/w11/judge-d1/plans/stub-park.json login:FF7FEFFE login:FFFEFFF8:q login:FFF7FFFD --per 268 --sig no --want red:seq
+st-E31-f149-wr docs/plans/w11/judge-d1/plans/stub-park.json write:9:5AC3E187 read:10:q --per 268 --want red:seq
+st-E32-f149-rd docs/plans/w11/judge-d1/plans/stub-park.json read:8 read:12:q read:14:q --per 268 --want red:seq
+# List repair 2: the stub rows of the new rows.
+st-E33-s23-dis docs/plans/w11/judge-d1/plans/stub-park.json disable --tim 55,18,23 --want red:seq
+st-E34-s23-sp-q docs/plans/w11/judge-d1/plans/stub-park.json read:1 disable read:6:q --tim 55,18,23 --want red:seq

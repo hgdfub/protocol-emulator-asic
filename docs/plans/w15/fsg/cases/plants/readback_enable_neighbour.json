@@ -1,0 +1,11 @@
+{
+ "name": "readback_enable_neighbour",
+ "what": "W15 fsg case (2026-12-28): VIS of uio[5] is switched to the readback value by the enable of uio[4] (index slip in hw/rtl/crossbar.ml vis; net _14214). Run: uio[4] selects a push-pull vpin of core 0 that drives, uio[5] selects nothing, the free level on uio[5] is 1: d reads its own (idle, 0) output value on uio[5], s, whose pads of core 0 are gated, reads the pad, 1: @FSA-VIS. No CHECK pin is needed.",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign _14214 = u_boundary$chip_rbe2[5:5];\n",
+   "replacement": "    assign _14214 = u_boundary$chip_rbe2[4:4];\n"
+  }
+ ]
+}

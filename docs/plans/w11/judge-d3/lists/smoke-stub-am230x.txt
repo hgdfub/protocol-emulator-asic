@@ -1,0 +1,2 @@
+# W11-JUDGE-D3 smoke: one stub row and one peer-calibration row of AM2302 (the bench itself)
+M01-gl docs/plans/w11/judge-d3/plans/stub-park.json rd:0292:010D --want red:seq --budget 5000

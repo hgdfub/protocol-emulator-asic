@@ -1,0 +1,14 @@
+# W11-J calibration rows on the RTL: every row of lists/manchester.txt with the silent stub firmware (stub/silent.s,
+# a calibration fixture, not a protocol firmware), each wanted red by the reply column (every row has a valid frame).
+S-V00   M-V00   --want red:reply --fwplan docs/plans/w11/judge-manchester/stub/silent.json
+S-VFF   M-VFF   --want red:reply --fwplan docs/plans/w11/judge-manchester/stub/silent.json
+S-VA5   M-VA5   --want red:reply --fwplan docs/plans/w11/judge-manchester/stub/silent.json
+S-V3C   M-V3C   --want red:reply --fwplan docs/plans/w11/judge-manchester/stub/silent.json
+S-PAR   M-PAR   --want red:reply --fwplan docs/plans/w11/judge-manchester/stub/silent.json
+S-CUT5  M-CUT5  --want red:reply --fwplan docs/plans/w11/judge-manchester/stub/silent.json
+S-CUT12 M-CUT12 --want red:reply --fwplan docs/plans/w11/judge-manchester/stub/silent.json
+S-RM2   M-RM2   --want red:reply --fwplan docs/plans/w11/judge-manchester/stub/silent.json
+S-RP2   M-RP2   --want red:reply --fwplan docs/plans/w11/judge-manchester/stub/silent.json
+S-B2B   M-B2B   --want red:reply --fwplan docs/plans/w11/judge-manchester/stub/silent.json
+S-ABA   M-ABA   --want red:reply --fwplan docs/plans/w11/judge-manchester/stub/silent.json
+S-ABB   M-ABB   --want red:reply --fwplan docs/plans/w11/judge-manchester/stub/silent.json

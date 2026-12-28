@@ -1,0 +1,8 @@
+; tools/lockstep/hifdiff/src: library lockstep_hifdiff, the host_if differential bench (W4-I part 2, role 乙,
+; 2026-11-21; contract docs/plans/w4-i/diff/README.md). The RTL host_if (Protoemu_rtl.Host_if.circuit, Cyclesim)
+; against the reference model tools/hif-ref (Hif_ref.Chip), every cycle.
+(library
+ (name lockstep_hifdiff)
+ (modules hifdiff stims variant_policy)
+ (libraries hardcaml protoemu_rtl hif_ref)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error -a)))

@@ -1,0 +1,10 @@
+{
+ "note": "W15 ind case (2026-12-28), property l5_r2pdr: The capacity rule counts only the words in the record SRAM, not those waiting in the FF queue (recorder.ml o without q; chip _6043). L5-RES is violated in the full-FIFO state: trace port off, 512 words in the SRAM, then one-word bundles; each is accepted while q + 1 <= 12 because 512 + 1 <= 517, and after the sixth the chain holds 518 words, more than CAP - 7 = 517. The 7 words kept for closing are used up. No shorter run shows it, the rule matters only near 517 words.",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign _6043 = _6040 + _6042;\n",
+   "replacement": "    assign _6043 = _6042;\n"
+  }
+ ]
+}

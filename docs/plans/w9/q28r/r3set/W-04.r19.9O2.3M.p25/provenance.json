@@ -1,0 +1,187 @@
+{
+ "schema": "w6c5-prov-2",
+ "test": "W-04.r19.9O2.3M.p25",
+ "mode": "STREAM",
+ "capture_method": "trace-port",
+ "chip_v": {
+  "path": "docs/plans/w7-a3/P/protoemu_chip.v",
+  "sha256": "e3aa0895768c6cb6a98b54035f96beebafe03268dd778df6de9d5739b6c306bf"
+ },
+ "wrap_v": {
+  "path": "tt/src/tt_um_hgdfub_protoemu.v",
+  "sha256": "17552734a63a82400de96f43dc85c86162352fac9333c64e8899acf39666d4de"
+ },
+ "w6_commit": "5293f89190a7e045bc64bd7d44c83c55fb5dc2de",
+ "bench_version": "2a97cf1045f97b9265f70f42cba0c9030bb9a79f72ffad3bbd5786d3b83e4ffa",
+ "driver_version": "w7a3-gc-2",
+ "registry_sha256": "40d9b51737f4346abda9cb708214f7f22db7e391a23fe9f9a6b714cc47267c9b",
+ "spec": {
+  "sha256": "578fa4ba1ab98241236a9da80109166d531256900af6e1a20a3fd484ff1472e9",
+  "spec": {
+   "W": 4,
+   "cfg0": 269,
+   "cfg1": 0,
+   "family": "default",
+   "frame_pads": [
+    0
+   ],
+   "host": "a24",
+   "host_seed": 20261206,
+   "k_trace": 1,
+   "kind": "gc",
+   "max_cycles": 704457,
+   "mode": "STREAM",
+   "name": "W-04.r19.9O2.3M.p25",
+   "options": [],
+   "period_ns": 25,
+   "run": "W-04.r19.9O2.3M.p25",
+   "source": "gc:W-04.r19.9O2.3M.p25",
+   "steps": [
+    {
+     "cycles": 10,
+     "op": "reset"
+    },
+    {
+     "gap": 16,
+     "max": 32,
+     "op": "nop_until_ready"
+    },
+    {
+     "args": [
+      269,
+      0
+     ],
+     "kind": "reccfg",
+     "label": "RECCFG",
+     "mark": "reccfg",
+     "op": "frame"
+    },
+    {
+     "args": [
+      3,
+      0,
+      [
+       17935,
+       19474
+      ]
+     ],
+     "kind": "wcfg",
+     "label": "map",
+     "mark": "map",
+     "op": "frame"
+    },
+    {
+     "n": 2,
+     "op": "read",
+     "ra": 56,
+     "save": "id"
+    },
+    {
+     "label": "the G-C host's frames",
+     "max": 4000,
+     "op": "host_frames"
+    },
+    {
+     "kind": "recclose",
+     "label": "RECCLOSE",
+     "mark": "recclose",
+     "op": "frame"
+    },
+    {
+     "gap": 64,
+     "label": "REC_STAT until STATE 2 and CHAIN_EMPTY",
+     "mask": 15,
+     "max": 400,
+     "op": "poll",
+     "ra": 66,
+     "save": "rec_stat_end",
+     "value": 10
+    },
+    {
+     "cycles": 20,
+     "op": "idle"
+    }
+   ],
+   "trace_pads": {
+    "0": [
+     1
+    ],
+    "1": [
+     2
+    ],
+    "2": [
+     3
+    ],
+    "3": [
+     5
+    ]
+   }
+  }
+ },
+ "config": {
+  "cfg0": 269,
+  "cfg1": 0,
+  "W": 4,
+  "k_trace": 1,
+  "P_STREAM": 12,
+  "P_BOOT": 8,
+  "frame_pads": [
+   0
+  ],
+  "trace_pads": {
+   "0": [
+    1
+   ],
+   "1": [
+    2
+   ],
+   "2": [
+    3
+   ],
+   "3": [
+    5
+   ]
+  },
+  "listen_pin": "ui_in[4] held 0",
+  "period_ns": 25,
+  "deframe_window": [
+   800,
+   null
+  ],
+  "pins_mapping": "FRAME uo_out[0], TRACE[0] uo_out[1], TRACE[1] uo_out[2], TRACE[2] uo_out[3], TRACE[3] uo_out[5]"
+ },
+ "cycles": {
+  "sim_cycles": 34706,
+  "R_sim": 17,
+  "origin_sim": 17,
+  "e": 34259,
+  "cnt0": null,
+  "words": 359,
+  "scheduled_checkpoints": 8,
+  "host_ops": 68
+ },
+ "design_id": 1144823210,
+ "files": {
+  "pins": "5e8871d5d2417eebf109995a7f2cbfc76a795daab386a8f150b0127928165aac",
+  "tape": "5541f7ff55553e847eec1f42e439293f34e29bc618b0188c511ca0035f8d7638",
+  "frames": "bff4d1c7aa90d983ce83e67158961bdb5748190afb720014485c1592b7408ddf",
+  "result": "8a11b9a4e543cb25b57f7f9d5a4592779400b40d603a6de8a5676a988d6d9213",
+  "spec": "65c10381f43b4062e5694d5a2a68c9ba8edf52db37ae5193450d4103f45cf05d",
+  "probe": "da31063b949d3d4b7d996105d81d7ca13a9f5db75483950c1469e88fb69967fa"
+ },
+ "file_names": {
+  "pins": "pins.txt.gz",
+  "tape": "tape.words",
+  "frames": "frames.json",
+  "result": "result.json",
+  "spec": "spec.json",
+  "probe": "probe.txt.gz"
+ },
+ "tools": {
+  "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0-dirty)",
+  "cocotb": "2.0.1",
+  "image": "protoemu-judge:w3",
+  "r3": "tools/r3/tb_rec_r3.v"
+ },
+ "verdict": "RECVERDICT PASS W-04.r19.9O2.3M.p25: R = sim cycle 17 (first rs_sync = 1 in sim cycle 17); STREAM tape: 359 words, e = 34259, 8 scheduled checkpoints, 68 HOST_OPs"
+}

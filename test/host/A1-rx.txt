@@ -1,0 +1,4 @@
+# W7-A1: the three RX tests only (their pin dumps feed the adapter check)
+rx_uart
+rx_spi
+rx_i2c

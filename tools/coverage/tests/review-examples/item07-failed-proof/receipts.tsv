@@ -1,0 +1,3 @@
+id	property	method	bound	commit	date	receipt
+PIN-034	rb-outside-pad-cone	k-induction	unbounded	abc1234	2026-12-02	proofs/p34.txt
+RUN-036	halted-op-lemma	k-induction	unbounded	abc1234	2026-12-02	proofs/r36.txt

@@ -1,0 +1,4 @@
+Written for this repository: only the checksum lines of the development file of this name that docs/plans/w11/judge-d3/bench/run-d3.sh looks up. The development file also holds excerpts of the decoders' sources, which are not redistributed here.
+The checksums are of files of the Ubuntu package libsigrokdecode4 0.5.3-4build3 (libsigrokdecode4_0.5.3-4build3_amd64.deb, the one env/judge/Dockerfile pins), SHA-256 of the package file: b8d9d06bc61d6e9ccb7a4f5feaaa7d6f7fc362e93a83a97954bcaa1b787d26fa.
+6219541e73998cf02d1e578cda5e0475f44a18a89822de4690fc5c47d1b96db6  decoders/swim/pd.py
+0dbefc37b9d1f211f7d6d70669427042a862dcd4cf99574150dd386972149362  decoders/am230x/pd.py

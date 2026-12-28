@@ -1,0 +1,100 @@
+{
+ "W": 4,
+ "cfg0": 269,
+ "cfg1": 0,
+ "family": "default",
+ "frame_pads": [
+  0
+ ],
+ "host": "a24",
+ "host_seed": 20261206,
+ "k_trace": 1,
+ "kind": "gc",
+ "max_cycles": 810804,
+ "mode": "STREAM",
+ "name": "W-01.r19.9O2.3M.p25",
+ "options": [],
+ "period_ns": 25,
+ "run": "W-01.r19.9O2.3M.p25",
+ "source": "gc:W-01.r19.9O2.3M.p25",
+ "steps": [
+  {
+   "cycles": 10,
+   "op": "reset"
+  },
+  {
+   "gap": 16,
+   "max": 32,
+   "op": "nop_until_ready"
+  },
+  {
+   "args": [
+    269,
+    0
+   ],
+   "kind": "reccfg",
+   "label": "RECCFG",
+   "mark": "reccfg",
+   "op": "frame"
+  },
+  {
+   "args": [
+    3,
+    0,
+    [
+     17935,
+     19474
+    ]
+   ],
+   "kind": "wcfg",
+   "label": "map",
+   "mark": "map",
+   "op": "frame"
+  },
+  {
+   "n": 2,
+   "op": "read",
+   "ra": 56,
+   "save": "id"
+  },
+  {
+   "label": "the G-C host's frames",
+   "max": 4000,
+   "op": "host_frames"
+  },
+  {
+   "kind": "recclose",
+   "label": "RECCLOSE",
+   "mark": "recclose",
+   "op": "frame"
+  },
+  {
+   "gap": 64,
+   "label": "REC_STAT until STATE 2 and CHAIN_EMPTY",
+   "mask": 15,
+   "max": 400,
+   "op": "poll",
+   "ra": 66,
+   "save": "rec_stat_end",
+   "value": 10
+  },
+  {
+   "cycles": 20,
+   "op": "idle"
+  }
+ ],
+ "trace_pads": {
+  "0": [
+   1
+  ],
+  "1": [
+   2
+  ],
+  "2": [
+   3
+  ],
+  "3": [
+   5
+  ]
+ }
+}

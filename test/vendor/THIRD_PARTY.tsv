@@ -1,0 +1,57 @@
+name	path	upstream	commit	license	archive_sha256	files	modified
+cocotbext-i2c	test/vendor/cocotbext-i2c/	https://github.com/alexforencich/cocotbext-i2c	a1a4d5da1cffe7b317a0ca2f3aff15e72df35bea	MIT	737f33e617290a9fd80ad7a9719fbb3ba154e5fb69c5a631f39ac7ae15224d0d	14	no
+valentyusb	test/vendor/valentyusb/	https://github.com/im-tomu/valentyusb	e8f08aae553e8fd7ae40ac62439d37360b9d1d67	BSD-3-Clause; three files inside carry a BSD-2-Clause or MIT notice of their own	5ec3f514834215a8a24bc7a14bfec9c1dd6323753277441b3ff7e2a4d025d244	105	no
+verilog-uart	test/formal/n1uart/vendor/	https://github.com/alexforencich/verilog-uart	1b867e53af738e4a8bc7c839ca2f1c07f40382dc	MIT	-	4	no; PIN is the project's own
+verilog-uart	probe/formal-mini/vendor/verilog-uart/	https://github.com/alexforencich/verilog-uart	1b867e53af738e4a8bc7c839ca2f1c07f40382dc	MIT	-	4	no; PIN is the project's own
+IHP-Open-PDK	test/models/	https://github.com/IHP-GmbH/IHP-Open-PDK	2bbec755dc67ca3db0261c3d6163e15735d66710	Apache-2.0	-	5	no; NOTICE is the project's own
+IHP-Open-PDK	probe/sram/macros/	https://github.com/IHP-GmbH/IHP-Open-PDK	2bbec755dc67ca3db0261c3d6163e15735d66710	Apache-2.0	-	13	no; PDK-2bbec755.sha256 is the project's own
+IHP-Open-PDK	probe/sram/test/models/	https://github.com/IHP-GmbH/IHP-Open-PDK	2bbec755dc67ca3db0261c3d6163e15735d66710	Apache-2.0	-	5	no; NOTICE is the project's own
+IHP-Open-PDK	probe/sram/src/RM_IHPSG13_1P_256x16_c2_bm_bist.v	https://github.com/IHP-GmbH/IHP-Open-PDK	2bbec755dc67ca3db0261c3d6163e15735d66710	Apache-2.0	-	1	yes: the port list only
+IHP-Open-PDK	probe/sram/src/RM_IHPSG13_1P_512x16_c2_bm_bist.v	https://github.com/IHP-GmbH/IHP-Open-PDK	2bbec755dc67ca3db0261c3d6163e15735d66710	Apache-2.0	-	1	yes: the port list only
+IHP-Open-PDK	test/rtl/lint/views/	https://github.com/IHP-GmbH/IHP-Open-PDK	2bbec755dc67ca3db0261c3d6163e15735d66710	Apache-2.0	-	2	yes: the port lists only
+IHP-Open-PDK	tools/gates/tests/fixtures/rr/probe-iter2/lib-excerpt.lib	https://github.com/IHP-GmbH/IHP-Open-PDK	2bbec755dc67ca3db0261c3d6163e15735d66710	Apache-2.0	-	1	yes: an excerpt
+IHP-Open-PDK	gds/	https://github.com/IHP-GmbH/IHP-Open-PDK	2bbec755dc67ca3db0261c3d6163e15735d66710	Apache-2.0	-	1	the project's layout
+IHP-Open-PDK	lef/	https://github.com/IHP-GmbH/IHP-Open-PDK	2bbec755dc67ca3db0261c3d6163e15735d66710	Apache-2.0	-	1	the project's abstract
+IHP-Open-PDK	gl/	https://github.com/IHP-GmbH/IHP-Open-PDK	2bbec755dc67ca3db0261c3d6163e15735d66710	Apache-2.0	-	1	the project's netlist
+tt-support-tools	test/tt/fixtures/tt_block_8x4_pgvdd.def	https://github.com/TinyTapeout/tt-support-tools	d66cf179e7bc4d296362ab7e2e3b344dc3c4f665	Apache-2.0	-	1	no
+tt-support-tools	probe/sram/tools/tests/fixtures/tt_block_6x4_pgvdd.def	https://github.com/TinyTapeout/tt-support-tools	d66cf179e7bc4d296362ab7e2e3b344dc3c4f665	Apache-2.0	-	1	no
+ttihp-analog-template	LICENSE	https://github.com/TinyTapeout/ttihp-analog-template	6b03e2a3bfd0e0154966a90d21701eacd84ae44b	Apache-2.0	-	1	no
+ttihp-analog-template	.gitignore	https://github.com/TinyTapeout/ttihp-analog-template	6b03e2a3bfd0e0154966a90d21701eacd84ae44b	Apache-2.0	-	1	yes: two lines removed
+ttihp-analog-template	.github/workflows/gds.yaml	https://github.com/TinyTapeout/ttihp-analog-template	6b03e2a3bfd0e0154966a90d21701eacd84ae44b	Apache-2.0	-	1	yes
+ttihp-verilog-template, commit 3b87b05b	.github/workflows/docs.yaml	https://github.com/TinyTapeout/ttihp-verilog-template	3b87b05b738e62103995470f655c4d218d6407fb	Apache-2.0	-	1	no
+ttihp-verilog-template, commit 3b87b05b	.github/workflows/test.yaml	https://github.com/TinyTapeout/ttihp-verilog-template	3b87b05b738e62103995470f655c4d218d6407fb	Apache-2.0	-	1	yes
+ttihp-verilog-template, commit b86a2a78	info.yaml	https://github.com/TinyTapeout/ttihp-verilog-template	b86a2a781484bcab7ba522dc5de540086695a430	Apache-2.0	-	1	yes: filled in
+ttihp-verilog-template, commit b86a2a78	tt/info.yaml	https://github.com/TinyTapeout/ttihp-verilog-template	b86a2a781484bcab7ba522dc5de540086695a430	Apache-2.0	-	1	yes: filled in
+ttihp-verilog-template, commit b86a2a78	test/Makefile	https://github.com/TinyTapeout/ttihp-verilog-template	b86a2a781484bcab7ba522dc5de540086695a430	Apache-2.0	-	1	yes
+ttihp-verilog-template, commit b86a2a78	test/tt/gl/Makefile	https://github.com/TinyTapeout/ttihp-verilog-template	b86a2a781484bcab7ba522dc5de540086695a430	Apache-2.0	-	1	yes
+ttihp-verilog-template, commit b86a2a78	test/tb.v	https://github.com/TinyTapeout/ttihp-verilog-template	b86a2a781484bcab7ba522dc5de540086695a430	Apache-2.0	-	1	yes
+ttihp-verilog-template, commit b86a2a78	test/tt/gl/tb.v	https://github.com/TinyTapeout/ttihp-verilog-template	b86a2a781484bcab7ba522dc5de540086695a430	Apache-2.0	-	1	yes
+ttihp-verilog-template, commit b86a2a78	test/requirements.txt	https://github.com/TinyTapeout/ttihp-verilog-template	b86a2a781484bcab7ba522dc5de540086695a430	Apache-2.0	-	1	no
+ttihp-verilog-template, commit b86a2a78	test/tt/gl/requirements.txt	https://github.com/TinyTapeout/ttihp-verilog-template	b86a2a781484bcab7ba522dc5de540086695a430	Apache-2.0	-	1	no
+ttihp-verilog-template, commit b86a2a78	probe/sram/LICENSE	https://github.com/TinyTapeout/ttihp-verilog-template	b86a2a781484bcab7ba522dc5de540086695a430	Apache-2.0	-	1	no
+ttihp-verilog-template, commit b86a2a78	probe/sram/src/config.json	https://github.com/TinyTapeout/ttihp-verilog-template	b86a2a781484bcab7ba522dc5de540086695a430	Apache-2.0	-	1	yes
+ttihp-verilog-template, commit b86a2a78	tt/harden/config.json	https://github.com/TinyTapeout/ttihp-verilog-template	b86a2a781484bcab7ba522dc5de540086695a430	Apache-2.0	-	1	yes
+LibreLane	probe/sram/src/protoemu_sram_pdn.tcl	https://github.com/librelane/librelane	ca6adb1e2982cd75445a68b632d461213d8ca421	Apache-2.0	-	1	yes: 167 lines verbatim in a file of the project
+LibreLane	tt/harden/protoemu_pdn.tcl	https://github.com/librelane/librelane	ca6adb1e2982cd75445a68b632d461213d8ca421	Apache-2.0	-	1	yes: 167 lines verbatim in a file of the project
+LibreLane	probe/sram/tools/upstream/librelane-ca6adb1e-pdn_cfg.tcl	https://github.com/librelane/librelane	ca6adb1e2982cd75445a68b632d461213d8ca421	Apache-2.0	-	1	no
+LibreLane	probe/sram/tools/upstream/teslacoilerow-65cb65c6-sram_pdn_cfg.tcl	https://github.com/librelane/librelane	ca6adb1e2982cd75445a68b632d461213d8ca421	Apache-2.0	-	1	changed by ttihp-protocol-emulator
+ttihp-protocol-emulator	probe/sram/src/protoemu_sram_pdn.tcl	https://github.com/TeslaCoilerOW/ttihp-protocol-emulator	65cb65c6ada81236a3339ddebde88eb307c66400	Apache-2.0	-	1	yes: parts, changed
+ttihp-protocol-emulator	tt/harden/protoemu_pdn.tcl	https://github.com/TeslaCoilerOW/ttihp-protocol-emulator	65cb65c6ada81236a3339ddebde88eb307c66400	Apache-2.0	-	1	yes: parts, changed
+ttihp-protocol-emulator	probe/sram/src/config.json	https://github.com/TeslaCoilerOW/ttihp-protocol-emulator	65cb65c6ada81236a3339ddebde88eb307c66400	Apache-2.0	-	1	yes: parts, changed
+ttihp-protocol-emulator	tt/harden/config.json	https://github.com/TeslaCoilerOW/ttihp-protocol-emulator	65cb65c6ada81236a3339ddebde88eb307c66400	Apache-2.0	-	1	yes: parts, changed
+tt_um_loom	probe/sram/src/protoemu_sram_pdn.tcl	https://github.com/thomasgilbert481/tt_um_loom	38321793ba9117411a74474187ae3a31c12bd55d	Apache-2.0	-	1	yes: parts, changed
+tt_um_loom	tt/harden/protoemu_pdn.tcl	https://github.com/thomasgilbert481/tt_um_loom	38321793ba9117411a74474187ae3a31c12bd55d	Apache-2.0	-	1	yes: parts, changed
+tt_um_loom	probe/sram/src/config.json	https://github.com/thomasgilbert481/tt_um_loom	38321793ba9117411a74474187ae3a31c12bd55d	Apache-2.0	-	1	yes: parts, changed
+tt_um_loom	tt/harden/config.json	https://github.com/thomasgilbert481/tt_um_loom	38321793ba9117411a74474187ae3a31c12bd55d	Apache-2.0	-	1	yes: parts, changed
+ttihp-protocol-emulator	probe/sram/tools/upstream/teslacoilerow-65cb65c6-sram_pdn_cfg.tcl	https://github.com/TeslaCoilerOW/ttihp-protocol-emulator	65cb65c6ada81236a3339ddebde88eb307c66400	Apache-2.0	-	1	no
+ttihp-protocol-emulator	probe/sram/tools/assemble_pdn.py	https://github.com/TeslaCoilerOW/ttihp-protocol-emulator	65cb65c6ada81236a3339ddebde88eb307c66400	Apache-2.0	-	1	yes: parts, changed
+ttihp-protocol-emulator	probe/sram/tools/pdn_assembly.diff	https://github.com/TeslaCoilerOW/ttihp-protocol-emulator	65cb65c6ada81236a3339ddebde88eb307c66400	Apache-2.0	-	1	yes: parts, changed
+ttihp-protocol-emulator	probe/sram/variants/halo16.json	https://github.com/TeslaCoilerOW/ttihp-protocol-emulator	65cb65c6ada81236a3339ddebde88eb307c66400	Apache-2.0	-	1	yes: one setting
+tt_um_loom	probe/sram/tools/upstream/teslacoilerow-65cb65c6-sram_pdn_cfg.tcl	https://github.com/thomasgilbert481/tt_um_loom	38321793ba9117411a74474187ae3a31c12bd55d	Apache-2.0	-	1	changed by ttihp-protocol-emulator
+tt_um_loom	test/Makefile	https://github.com/thomasgilbert481/tt_um_loom	38321793ba9117411a74474187ae3a31c12bd55d	Apache-2.0	-	1	yes: a pattern
+tt_um_loom	test/tt/gl/Makefile	https://github.com/thomasgilbert481/tt_um_loom	38321793ba9117411a74474187ae3a31c12bd55d	Apache-2.0	-	1	yes: a pattern
+tt_um_loom	probe/sram/src/RM_IHPSG13_1P_256x16_c2_bm_bist.v	https://github.com/thomasgilbert481/tt_um_loom	38321793ba9117411a74474187ae3a31c12bd55d	Apache-2.0	-	1	yes: the layout of the view
+tt_um_loom	probe/sram/src/RM_IHPSG13_1P_512x16_c2_bm_bist.v	https://github.com/thomasgilbert481/tt_um_loom	38321793ba9117411a74474187ae3a31c12bd55d	Apache-2.0	-	1	yes: the layout of the view
+tt_um_loom	test/rtl/lint/views/	https://github.com/thomasgilbert481/tt_um_loom	38321793ba9117411a74474187ae3a31c12bd55d	Apache-2.0	-	2	yes: the layout of the views
+opam package descriptions	env/hdl/lock/	https://github.com/ocaml/opam-repository	bbc4314c37cbe5902ab659460c440b099fe729a3	CC0-1.0 (README.md of the repository at this commit)	-	5	written by opam and pip
+npm package list	env/drand/package-lock.json	https://registry.npmjs.org	not applicable: the lock file names package versions, not a commit	not applicable: names, versions and checksums only, no file of a package	-	1	written by npm

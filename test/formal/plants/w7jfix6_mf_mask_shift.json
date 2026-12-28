@@ -1,0 +1,11 @@
+{
+ "name": "w7jfix6_mf_mask_shift",
+ "what": "W7-JFIX6 round 2 (ruling W7-190): the mask shifted by one bit: chip_m[i] = V[i] & ~rbe2[i-4] for i = 5..11, chip_m[12] = V[12] (rbe2[0] leaves M). Already red on the judge of 63f8772e (M-CONE and STAGE-FANOUT are bit-exact: rbe2[i-4] is not an allowed input of M[i]). Violates tape.md:280 (M = V AND NOT mask, mask = rbe2). Expected: FAIL by M-FUNC. Anchor at tt/src/protoemu_chip.v sha256 6853e64e (pin 4d5de8f5)",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign chip_m = chip_sync2 & _765;\n",
+   "replacement": "    assign chip_m = chip_sync2 & ~{1'b0, u_boundary$chip_rbe2[7:1], 5'b0};  // PLANT W7JFIX6-MF-SHIFT\n"
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "name": "w7jfix6_m4_rbv2",
+ "what": "W7-JFIX6 (ruling W7-188), companion of w7jfix6_vis4_rbv2: M[4] = V[4] ^ rbv2[0] (chip_m[4], which the LISTEN gate reads, tt/src L29045, and VIS[4] = M[4]). Shows whether the main pad cone stops at M: LISTEN gates the uio pad OEs in the same cycle (isa L2210). Expected: FAIL; READBACK FAIL if the pad cone does not stop at M; M-CONE and STAGE-FANOUT red too. Anchor at tt/src/protoemu_chip.v sha256 6853e64e (pin 4d5de8f5)",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign chip_m = chip_sync2 & _765;\n",
+   "replacement": "    assign chip_m = (chip_sync2 & _765) ^ {8'b0, u_boundary$chip_rbv2[0], 4'b0};  // PLANT W7JFIX6-M4\n"
+  }
+ ]
+}

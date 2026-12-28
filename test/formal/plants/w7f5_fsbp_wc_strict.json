@@ -1,0 +1,10 @@
+{
+ "name": "w7f5_fsbp_wc_strict",
+ "what": "W7-F5B minimum example of F-SELF-b on the product view (DISPATCH-B item 4; v1:256 \"≤ changed to <\"; hw/rtl/shadow.ml Variant Wc_strict as a text edit): the claim expiry of core0's shadow pin 0, ge_wc a3 = (A + λ >= E) (net _3223 = ~(_3219 < _3221), _3219 = {0, a3} + 3, _3221 = {00, SHADOW_EL[7:0]}; _3224 = (K3 == CLAIM) & _3223) made strict, A + λ > E: an unmatched change is reported one cycle after e + WC. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "edits": [
+  {
+   "anchor": "    assign _3223 = ~ _3222;",
+   "replacement": "    assign _3223 = _3221 < _3219;  // PLANT W7-F5B fsbp_wc_strict"
+  }
+ ]
+}

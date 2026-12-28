@@ -1,0 +1,11 @@
+{
+ "name": "w7f2_hop_vis_gate",
+ "what": "RUN-036 halted-OP lemma red check (hfreeze.md HOP; isa:2505 minimal example 'a configuration write whose result is gated by VIS'): the value an accepted OSEL_UO_A write gives SEL_UO[0] is ANDed with V[0] (chip_sync2[0], a synchronized input). Applied to both copies of the two-copy view. Red: @HOP-REG chip_osel_uo_0. Anchor at RTL cd8edb4b (chip sha256 1072d2af...; W7-F2 round 3, ROUND3.md item 1: checked or re-anchored on the new pin). W7-F2 round 4 (ROUND4.md item 1): re-anchored on RTL 4d5de8f5 (chip sha256 6853e64e...) by structure, each net paired top-down from the same named register or pad with an equal expression form (_25373 -> _20697, _25371 -> _20695, _25372 -> _20696, _602 -> _597); f2_pin.py refuses this plant on any chip other than chip_sha256.",
+ "edits": [
+  {
+   "anchor": "    assign _20697 = _20695 ? _20696 : _597;",
+   "replacement": "    assign _20697 = _20695 ? (_20696 & {5{chip_sync2[0]}}) : _597;  // PLANT HOP: write gated by V[0]"
+  }
+ ],
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180"
+}

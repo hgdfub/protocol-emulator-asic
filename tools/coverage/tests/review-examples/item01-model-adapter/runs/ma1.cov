@@ -1,0 +1,25 @@
+protoemu-coverage 1
+run	ma1
+test	test-ma1
+seed	-
+source	lockstep
+build	FIFO_DEPTH	8
+build	PKT_HW	7
+build	LATCH_PRESENT	1
+build	SHD_PRESENT	1
+build	INIT_RTL	1
+build	FOLLOW_RTL	0
+build	REC_DEPTH_LOG2	9
+model	1111111111111111111111111111111111111111
+design	model-adapter
+cycles	1000
+compared	1000
+mismatches	0
+verdict	PASS
+stimulus	s/ma1.stim@md5:0123456789abcdef0123456789abcdef
+declare	META-001	none
+declare	DEC-003	none
+declare	FIFO-014	none
+hit	DEC-003	-	cmp	1	3
+hit	FIFO-014	-	cmp	1	4
+end	3	2

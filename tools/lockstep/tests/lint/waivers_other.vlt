@@ -1,0 +1,3 @@
+// lint.sh fixture: malformed, a configuration command other than lint_off (expected ERROR)
+`verilator_config
+public -module "*"

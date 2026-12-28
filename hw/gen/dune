@@ -1,0 +1,5 @@
+; Verilog generator of the product RTL (W4 plan 定1): `gen.exe product DIR` writes the committed
+; product Verilog (tt/src/protoemu_chip.v), `gen.exe test DIR` the M1 pairs and planted-defect chips.
+(executable
+ (name gen)
+ (libraries base stdio hardcaml protoemu_rtl))

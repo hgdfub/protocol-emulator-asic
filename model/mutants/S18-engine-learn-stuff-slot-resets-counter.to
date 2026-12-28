@@ -1,0 +1,1 @@
+owned := true; n.stuff_cnt <- 0; emit_bit siv;

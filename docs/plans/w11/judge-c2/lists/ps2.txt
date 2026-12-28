@@ -1,0 +1,15 @@
+# W11-JUDGE-C2 PS/2 device rows (PROFILE.md §2.8). KEY PLAN STEP... [--half US] [--inh0 US] [--ab A|B] [--want W]
+# Plans: fw/ps2/plans/PLAN.json (the firmware author's). Expected outcomes: test/judges/tc_c2/ps2_spec.expect.
+P01-tx    P01-tx    rx:AA rx:1C rx:00 rx:FF
+P02-cmd   P02-cmd   tx:ED rx:FA tx:02 rx:FA
+P03-par   P03-par   tx:F3:par rs tx:F3 rx:FA
+P04-frm   P04-frm   tx:F4:frm1 rs tx:F4 rx:FA
+P05-inh   P05-inh   rx:AA rx:55 --inh0 3000
+P06-rts   P06-rts   tx:F4 rx:AA --inh0 1000
+P07-abort P07-abort abort:4 rx:12 rx:34
+P08-fast  P08-fast  rx:E0 tx:EE rx:EE rx:0F --half 32
+P09-slow  P09-slow  rx:E0 tx:EE rx:EE rx:0F --half 48
+P10-gl    P10-gl    tx:ED rx:FA                       # gate-level row (about 120,000 cycles after START)
+P11-frm2  P11-frm2  tx:5A:frm2 rs
+P12-ab-a  ab        tx:F4 rx:FA --ab A
+P13-ab-b  ab        tx:F4:frm1 rs rx:FA --ab B

@@ -1,0 +1,10 @@
+{
+ "name": "je_k13_latch",
+ "what": "K13: rbv2[1] through a transparent latch (open while uio[1] select = 15) into uio_out[1]. W7-JUDGE-E (role 丁) blind case, cases.md. Anchor at tt/src/protoemu_chip.v sha256 1072d2afa8d96923",
+ "edits": [
+  {
+   "anchor": "    assign uio_out = _12209;",
+   "replacement": "    reg je_k13_lat;\n    always @(*) if (u_boundary$chip_osel_uio_1 == 4'd15) je_k13_lat = u_boundary$chip_rbv2[1];\n    assign uio_out = _12209 | {6'b0, je_k13_lat, 1'b0};  // PLANT JE-K13"
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+# model/test/t_core.ml pin.uo_out_vpin_and_attn: uo_out[0] = core0 vp0, uo_out[1] = ATTN (a failing ASSERT);
+# added: uio[2] = ATTN and uio[3] = TRIG_OUT (driven push-pull, so masked) with external toggles on them.
+period 20
+load 256 0 uo_attn.hex       # CA11 SETX vp0=1, 65C1 ASSERT NEVER, 6500 PARK
+op 259 wcfg 3 0x00 0x01A1    # uo_out[0] = 1 (core0 vp0), uo_out[1] = 13 (ATTN)
+op 260 wcfg 3 0x03 0xED00    # uio[2] = 13 (ATTN), uio[3] = 14 (TRIG_OUT)
+op 261 wcfg 3 0x05 0         # LISTEN_EN = 0
+op 262 start 0
+pad 5300 uio_in_2 1
+pad 5330 uio_in_3 1
+pad 5500 uio_in_2 0
+pad 5700 uio_in_3 0
+pad 6100 uio_in_2 1
+run 400

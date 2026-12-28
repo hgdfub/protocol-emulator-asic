@@ -1,0 +1,10 @@
+# W11-J SSI G-D rows with the silent stub firmware (bench/ssi_stub.s, provider bench/stubplan.py): every row red in
+# column ssi (PROFILE.md §4).
+SSI-01 SSI-01 --want red:ssi
+SSI-02 SSI-02 --want red:ssi
+SSI-03 SSI-03 --want red:ssi
+SSI-04 SSI-04 --want red:ssi
+SSI-05 SSI-05 --want red:ssi
+SSI-06 SSI-06 --want red:ssi
+SSI-AB-A SSI-AB-A --want red:ssi
+SSI-AB-B SSI-AB-B --want red:ssi

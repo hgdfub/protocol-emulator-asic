@@ -1,0 +1,4 @@
+id	batch	batch_sha256	lib_sha256	reviewer	date	verdict	record	plant
+DEC-003	pred/b99_t.ml	eda677768f9cbc281f62919617b9702b167c7f1b0a8f935a5a3acc2bb0e769e8	d38e489b0ace268a71ca7bae150a58d03e1eab76abcbc0e48fad6ac7cbaacc45	geng	2026-12-02	AGREE	rev/records.txt:1	rev/records.txt:4
+HIF-001	pred/b99_t.ml	eda677768f9cbc281f62919617b9702b167c7f1b0a8f935a5a3acc2bb0e769e8	d38e489b0ace268a71ca7bae150a58d03e1eab76abcbc0e48fad6ac7cbaacc45	geng	2026-12-02	AGREE	rev/records.txt:2	rev/records.txt:5
+META-001	pred/b99_t.ml	eda677768f9cbc281f62919617b9702b167c7f1b0a8f935a5a3acc2bb0e769e8	d38e489b0ace268a71ca7bae150a58d03e1eab76abcbc0e48fad6ac7cbaacc45	geng	2026-12-02	AGREE	rev/records.txt:3	rev/records.txt:6

@@ -1,0 +1,10 @@
+id	property	source
+RUN-036	halted-op-lemma	bins.tsv RUN-036, bins.txt section 5: halted-OP lemma, proved in the H-FREEZE k-induction (isa 3.15.5)
+RUN-036	ran0-rbout0	bins.tsv RUN-036, bins.txt section 5: RAN = 0 on every core => RB_OUT = 0 on every self-driven pad (tape 8.5 premises 2 and 3)
+PIN-009	i1-od-write-rejected	bins.tsv PIN-009, bins.txt section 5: unreachable from reset by invariant I1 (both write orders rejected, CFG-017, CFG-018)
+PIN-009	p6-i2-backstop	bins.tsv PIN-009, bins.txt section 5: the backstop itself is invariant I2 of P6 (k-induction)
+PIN-034	rb-outside-pad-cone	bins.tsv PIN-034, bins.txt section 5: rbv/rbe outside the cone of uio_oe, uio_out, uo_out (structural cone check in the P8 and F-PASSIVE proofs, isa 3.11.3)
+LONG-008	t4-lemma-l9	bins.tsv LONG-008, bins.txt section 5: lemma L9 of the T4 proof (k-induction); the T7 BOOT tapes the bin also names are test evidence, not a property (docs/plans/w6-c3/STATUS.txt for_main)
+T-011	p1-timeout-path	model/bins-reclass.tsv T-011: the P1 timeout-path proof (isa 3.15.1 item 1)
+LONG-010	boundary-counter-wrap-32	model/bins-reclass.tsv LONG-010: a proof of the boundary 32-bit counter wrap
+LAT-022	latch-cycle-field-wrap	model/bins-reclass.tsv LAT-022: a proof of the latch cycle field across the wrap

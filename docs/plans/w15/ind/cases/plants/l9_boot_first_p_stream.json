@@ -1,0 +1,10 @@
+{
+ "note": "W15 ind case (2026-12-28), property l9_r3pdr: At ARM the schedule is loaded with the P of the mode held in the ARM cycle (still STREAM) instead of P_BOOT (recorder.ml p_sched_d: p_next instead of i.p_boot; chip _10649). L9-SCHED is violated: STREAM tape closed and drained, ARM with P_BOOT = 15 and P_STREAM = 12 (the reset values); after the window a tape cycle with CNT = 2^12 has a CHECKPOINT that the schedule of 2^15 does not have. A second ARM from state 3 is right, so only the first BOOT tape is wrong.",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign _10649 = _5724 ? _6904 : _10648;\n",
+   "replacement": "    assign _10649 = _5724 ? _6905 : _10648;\n"
+  }
+ ]
+}

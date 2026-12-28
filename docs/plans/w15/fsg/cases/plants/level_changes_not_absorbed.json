@@ -1,0 +1,11 @@
+{
+ "name": "level_changes_not_absorbed",
+ "what": "W15 fsg case (2026-12-28): Shadow pin 0: a change of the line while a LEVEL prediction is pending is treated as unexplained (hw/rtl/shadow.ml level_used missing; net _3022). Run: CHECK pin 0 undriven with free pad level 0, SETX drives 1 in t: the line changes at t + 3 on a pin that the model drives; the change becomes a claim that no event can match before it expires at t + E or, for E <= 3, at once: EXTRA in s. The next event is at least E + L + 3 cycles after t, too late to match it.",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign _3022 = _2964 | _3021;\n",
+   "replacement": "    assign _3022 = _2964;\n"
+  }
+ ]
+}

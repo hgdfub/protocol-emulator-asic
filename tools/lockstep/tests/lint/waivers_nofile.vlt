@@ -1,0 +1,3 @@
+// lint.sh fixture: malformed, the waiver names no file (a global waiver) (expected ERROR)
+`verilator_config
+lint_off -rule UNUSEDSIGNAL // reason: fixture; a waiver must name the file it applies to

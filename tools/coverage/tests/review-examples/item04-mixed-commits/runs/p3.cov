@@ -1,0 +1,20 @@
+protoemu-coverage 1
+run	p3
+test	test-p3
+seed	-
+source	model-only
+build	FIFO_DEPTH	8
+build	PKT_HW	7
+build	LATCH_PRESENT	1
+build	SHD_PRESENT	1
+build	INIT_RTL	1
+build	FOLLOW_RTL	0
+build	REC_DEPTH_LOG2	9
+model	4444444444444444444444444444444444444444
+cycles	1000
+verdict	PASS
+stimulus	s/p3.stim@md5:0123456789abcdef0123456789abcdef
+declare	META-001	none
+declare	DIAG-021	none
+hit	DIAG-021	-	cmp	1	1
+end	2	1

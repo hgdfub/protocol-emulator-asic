@@ -1,0 +1,3 @@
+// lint.sh fixture: malformed, the reason is too short (expected ERROR)
+`verilator_config
+lint_off -rule UNUSEDSIGNAL -file "*/waived.v" // reason: ok

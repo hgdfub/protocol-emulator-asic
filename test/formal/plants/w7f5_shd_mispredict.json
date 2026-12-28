@@ -1,0 +1,10 @@
+{
+ "name": "w7f5_shd_mispredict",
+ "what": "W7-F5 minimum example of F-SELF-a (DISPATCH: a shadow that mispredicts one bit): core0's shadow unit stores the predicted level Y of vpin 0 inverted (every write of u_boundary$core0_shd_0_y outside reset). Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "edits": [
+  {
+   "anchor": "                u_boundary$core0_shd_0_y <= _13531;",
+   "replacement": "                u_boundary$core0_shd_0_y <= ~_13531;  // PLANT W7-F5 shd_mispredict"
+  }
+ ]
+}

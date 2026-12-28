@@ -1,0 +1,530 @@
+
+Magic 8.3 revision 674 - Compiled on Sat Jul 11 12:11:55 UTC 2026.
+Starting magic under Tcl interpreter
+Using the terminal as the console.
+Using NULL graphics device.
+Processing system .magicrc file
+Switching to WIRING tool.
+Switching to NETLIST tool.
+Switching to PICK tool.
+Switching to BOX tool.
+Sourcing design .magicrc for technology ihp-sg13cmos5l ...
+2 Magic internal units = 1 Lambda
+Input style sg13cmos5l(): scaleFactor=2, multiplier=2
+The following types are not handled by extraction and will be treated as non-electrical types:
+    pblock pbase sealcont difffill sealvia1 sealvia2 sealvia3 sealvia4 seal glass thruvia inductor 
+Scaled tech values by 2 / 1 to match internal grid scaling
+Loading ihp-sg13cmos5l Device Generator Menu ...
+Loading "/nix/store/6a08ghhhzl5a07nr0ly762yh1ah6m5bj-python3-3.13.13-env/lib/python3.13/site-packages/librelane/scripts/magic/wrapper.tcl" from command line.
+Warning: Calma reading is not undoable!  I hope that's OK.
+Library written using GDS-II Release 6.0
+Library name: LIB
+Reading "M1_GatPoly_CDNS_7564812118448".
+Saving contents of cell M1_GatPoly_CDNS_7564812118448
+Reading "VIA_M1_Activ_db_0x02835b9b$1".
+Reading "M1_GatPoly_CDNS_7564811192548".
+Saving contents of cell M1_GatPoly_CDNS_7564811192548
+Reading "VIA_M1_Activ_db_0x02835b9b".
+Reading "lvsres_db_0x0283509a$1".
+Reading "lvsres_db_0x02834b9a$1".
+Reading "RM_IHPSG13_1P_BITKIT_CELL_SUB$1".
+Reading "lvsres_db_0x0283509a".
+Reading "lvsres_db_0x02834b9a".
+Reading "RM_IHPSG13_1P_BITKIT_CELL_SUB".
+Reading "RM_IHPSG13_1P_BITKIT_CELL$1".
+Reading "RM_IHPSG13_1P_BITKIT_CELL".
+Reading "RM_IHPSG13_1P_BITKIT_TAP$1".
+Reading "RM_IHPSG13_1P_BITKIT_CELL_2x1$1".
+Reading "RM_IHPSG13_1P_BITKIT_TAP".
+Reading "RM_IHPSG13_1P_BITKIT_CELL_2x1".
+Reading "M2_M1_CDNS_7564812118411".
+Saving contents of cell M2_M1_CDNS_7564812118411
+Reading "M2_M1_CDNS_7564812118418".
+Saving contents of cell M2_M1_CDNS_7564812118418
+Reading "RSC_IHPSG13_FILLCAP4$1".
+Reading "RSC_IHPSG13_CINVX2$1".
+Reading "RSC_IHPSG13_DFPQD_MSAFFX2N_half$1".
+Reading "viagen23_CDNS_7564812118420".
+Saving contents of cell viagen23_CDNS_7564812118420
+Reading "viagen12_CDNS_7564812118421".
+Saving contents of cell viagen12_CDNS_7564812118421
+Reading "viagen12_CDNS_7564812118422".
+Saving contents of cell viagen12_CDNS_7564812118422
+Reading "M2_M1_CDNS_7564812118423".
+Saving contents of cell M2_M1_CDNS_7564812118423
+Reading "viagen23_CDNS_7564812118424".
+Saving contents of cell viagen23_CDNS_7564812118424
+Reading "viagen23_CDNS_7564812118425".
+Saving contents of cell viagen23_CDNS_7564812118425
+Reading "viagen12_CDNS_7564812118426".
+Saving contents of cell viagen12_CDNS_7564812118426
+Reading "viagen12_CDNS_7564812118427".
+Saving contents of cell viagen12_CDNS_7564812118427
+Reading "viagen23_CDNS_7564812118428".
+Saving contents of cell viagen23_CDNS_7564812118428
+Reading "viagen12_CDNS_7564812118429".
+Saving contents of cell viagen12_CDNS_7564812118429
+Reading "RSC_IHPSG13_INVX2$1".
+Reading "RSC_IHPSG13_INVX4$1".
+Reading "RSC_IHPSG13_FILL1$1".
+Reading "viagen23_CDNS_7564812118432".
+Saving contents of cell viagen23_CDNS_7564812118432
+Reading "viagen34_CDNS_7564812118434".
+Saving contents of cell viagen34_CDNS_7564812118434
+Reading "viagen34_CDNS_7564812118435".
+Saving contents of cell viagen34_CDNS_7564812118435
+Reading "M3_M2_CDNS_7564812118436".
+Saving contents of cell M3_M2_CDNS_7564812118436
+Reading "RSC_IHPSG13_FILL2$1".
+Reading "M3_M2_CDNS_7564812118439".
+Saving contents of cell M3_M2_CDNS_7564812118439
+Reading "RSC_IHPSG13_FILLCAP8$1".
+Reading "RSC_IHPSG13_NAND2X2$1".
+Reading "lvsres_db_0x04007e9a$1".
+Reading "M3_M2_CDNS_7564812118446".
+Saving contents of cell M3_M2_CDNS_7564812118446
+Reading "RSC_IHPSG13_NAND3X2$1".
+Reading "RSC_IHPSG13_LHPQX2$1".
+Reading "RSC_IHPSG13_NOR3X2$1".
+Reading "lvsres_db_0x0400b71a$1".
+Reading "viagen23_CDNS_7564812118447".
+Saving contents of cell viagen23_CDNS_7564812118447
+Reading "RM_IHPSG13_1P_BITKIT_EDGE_LR$1".
+Reading "RM_IHPSG13_1P_BITKIT_CELL_CORNER$1".
+Reading "viagen34_CDNS_7564812118449".
+Saving contents of cell viagen34_CDNS_7564812118449
+Reading "RM_IHPSG13_1P_BITKIT_16x2_SRAM$1".
+Reading "RM_IHPSG13_1P_BITKIT_16x2_TAP".
+Reading "RM_IHPSG13_1P_BITKIT_16x2_EDGE_TB$1".
+Reading "M2_M1_CDNS_7564811192511".
+Saving contents of cell M2_M1_CDNS_7564811192511
+Reading "M2_M1_CDNS_7564811192518".
+Saving contents of cell M2_M1_CDNS_7564811192518
+Reading "RSC_IHPSG13_FILLCAP4".
+Reading "RSC_IHPSG13_CINVX2".
+Reading "RSC_IHPSG13_DFPQD_MSAFFX2N_half".
+Reading "viagen23_CDNS_7564811192520".
+Saving contents of cell viagen23_CDNS_7564811192520
+Reading "viagen12_CDNS_7564811192521".
+Saving contents of cell viagen12_CDNS_7564811192521
+Reading "viagen12_CDNS_7564811192522".
+Saving contents of cell viagen12_CDNS_7564811192522
+Reading "M2_M1_CDNS_7564811192523".
+Saving contents of cell M2_M1_CDNS_7564811192523
+Reading "viagen23_CDNS_7564811192524".
+Saving contents of cell viagen23_CDNS_7564811192524
+Reading "viagen23_CDNS_7564811192525".
+Saving contents of cell viagen23_CDNS_7564811192525
+Reading "viagen12_CDNS_7564811192526".
+Saving contents of cell viagen12_CDNS_7564811192526
+Reading "viagen12_CDNS_7564811192527".
+Saving contents of cell viagen12_CDNS_7564811192527
+Reading "viagen23_CDNS_7564811192528".
+Saving contents of cell viagen23_CDNS_7564811192528
+Reading "viagen12_CDNS_7564811192529".
+Saving contents of cell viagen12_CDNS_7564811192529
+Reading "RSC_IHPSG13_INVX2".
+Reading "RSC_IHPSG13_INVX4".
+Reading "RSC_IHPSG13_FILL1".
+Reading "viagen23_CDNS_7564811192532".
+Saving contents of cell viagen23_CDNS_7564811192532
+Reading "viagen34_CDNS_7564811192534".
+Saving contents of cell viagen34_CDNS_7564811192534
+Reading "viagen34_CDNS_7564811192535".
+Saving contents of cell viagen34_CDNS_7564811192535
+Reading "M3_M2_CDNS_7564811192536".
+Saving contents of cell M3_M2_CDNS_7564811192536
+Reading "RSC_IHPSG13_FILL2".
+Reading "M3_M2_CDNS_7564811192539".
+Saving contents of cell M3_M2_CDNS_7564811192539
+Reading "RSC_IHPSG13_FILLCAP8".
+Reading "RSC_IHPSG13_NAND2X2".
+Reading "M3_M2_CDNS_7564811192546".
+Saving contents of cell M3_M2_CDNS_7564811192546
+Reading "RSC_IHPSG13_NAND3X2".
+Reading "RSC_IHPSG13_LHPQX2".
+Reading "RSC_IHPSG13_NOR3X2".
+Reading "lvsres_db_0x0400b71a".
+Reading "viagen23_CDNS_7564811192547".
+Saving contents of cell viagen23_CDNS_7564811192547
+Reading "lvsres_db_0x04007e9a".
+Reading "RM_IHPSG13_1P_BITKIT_EDGE_LR".
+Reading "RM_IHPSG13_1P_BITKIT_CELL_CORNER".
+Reading "viagen34_CDNS_7564811192549".
+Saving contents of cell viagen34_CDNS_7564811192549
+Reading "RM_IHPSG13_1P_BITKIT_16x2_SRAM".
+Reading "RM_IHPSG13_1P_BITKIT_16x2_EDGE_TB".
+Reading "viagen12_CDNS_756481211840".
+Saving contents of cell viagen12_CDNS_756481211840
+Reading "M2_M1_CDNS_756481211841".
+Saving contents of cell M2_M1_CDNS_756481211841
+Reading "M2_M1_CDNS_756481211842".
+Saving contents of cell M2_M1_CDNS_756481211842
+Reading "M2_M1_CDNS_756481211843".
+Saving contents of cell M2_M1_CDNS_756481211843
+Reading "viagen23_CDNS_756481211844".
+Saving contents of cell viagen23_CDNS_756481211844
+Reading "M3_M2_CDNS_756481211845".
+Saving contents of cell M3_M2_CDNS_756481211845
+Reading "M3_M2_CDNS_756481211846".
+Saving contents of cell M3_M2_CDNS_756481211846
+Reading "M2_M1_CDNS_756481211847".
+Saving contents of cell M2_M1_CDNS_756481211847
+Reading "viagen23_CDNS_756481211848".
+Saving contents of cell viagen23_CDNS_756481211848
+Reading "viagen34_CDNS_756481211849".
+Saving contents of cell viagen34_CDNS_756481211849
+Reading "M3_M2_CDNS_7564812118410".
+Saving contents of cell M3_M2_CDNS_7564812118410
+Reading "M2_M1_CDNS_7564812118412".
+Saving contents of cell M2_M1_CDNS_7564812118412
+Reading "M3_M2_CDNS_7564812118413".
+Saving contents of cell M3_M2_CDNS_7564812118413
+Reading "M3_M2_CDNS_7564812118414".
+Saving contents of cell M3_M2_CDNS_7564812118414
+Reading "viagen23_CDNS_7564812118415".
+Saving contents of cell viagen23_CDNS_7564812118415
+Reading "viagen23_CDNS_7564812118416".
+Saving contents of cell viagen23_CDNS_7564812118416
+Reading "M3_M2_CDNS_7564812118417".
+Saving contents of cell M3_M2_CDNS_7564812118417
+Reading "viagen12_CDNS_7564812118419".
+Saving contents of cell viagen12_CDNS_7564812118419
+Reading "RSC_IHPSG13_DFNQMX2IX1$1".
+Reading "RSC_IHPSG13_AND2X2$1".
+Reading "RSC_IHPSG13_DFPQD_MSAFFX2N$1".
+Reading "lvsres_db_0x0283151a$1".
+Reading "RSC_IHPSG13_NOR2X2$1".
+Reading "RSC_IHPSG13_CINVX4_WN$1".
+Reading "RM_IHPSG13_1P_BLDRV$1".
+CIF file read warning: CIF style sg13cmos5l(): units rescaled by factor of 5 / 1
+Reading "RSC_IHPSG13_TIEH$1".
+Reading "RSC_IHPSG13_CBUFX2$1".
+Reading "viagen23_CDNS_7564812118430".
+Saving contents of cell viagen23_CDNS_7564812118430
+Reading "M3_M2_CDNS_7564812118431".
+Saving contents of cell M3_M2_CDNS_7564812118431
+Reading "M3_M2_CDNS_7564812118433".
+Saving contents of cell M3_M2_CDNS_7564812118433
+Reading "viagen12_CDNS_7564812118437".
+Saving contents of cell viagen12_CDNS_7564812118437
+Reading "viagen12_CDNS_7564812118438".
+Saving contents of cell viagen12_CDNS_7564812118438
+Reading "RSC_IHPSG13_CINVX8$1".
+Reading "RSC_IHPSG13_CDLYX2$1".
+Reading "RSC_IHPSG13_MX2X2$1".
+Reading "RSC_IHPSG13_CGATEPX4$1".
+Reading "RSC_IHPSG13_CINVX4$1".
+Reading "RSC_IHPSG13_XOR2X2$1".
+Reading "RSC_IHPSG13_DFNQX2$1".
+Reading "RSC_IHPSG13_CNAND2X2$1".
+Reading "RSC_IHPSG13_OA12X1$1".
+Reading "RSC_IHPSG13_TIEL$1".
+Reading "RSC_IHPSG13_CBUFX8$1".
+Reading "RSC_IHPSG13_MX2IX1$1".
+Reading "RSC_IHPSG13_CDLYX1$1".
+Reading "RSC_IHPSG13_CDLYX1_DUMMY$1".
+Reading "viagen23_CDNS_7564812118440".
+Saving contents of cell viagen23_CDNS_7564812118440
+Reading "M3_M2_CDNS_7564812118441".
+Saving contents of cell M3_M2_CDNS_7564812118441
+Reading "RSC_IHPSG13_CBUFX4$1".
+Reading "M3_M2_CDNS_7564812118442".
+Saving contents of cell M3_M2_CDNS_7564812118442
+Reading "M3_M2_CDNS_7564812118443".
+Saving contents of cell M3_M2_CDNS_7564812118443
+Reading "M2_M1_CDNS_7564812118444".
+Saving contents of cell M2_M1_CDNS_7564812118444
+Reading "viagen12_CDNS_7564812118445".
+Saving contents of cell viagen12_CDNS_7564812118445
+Reading "RSC_IHPSG13_WLDRVX4$1".
+Reading "RM_IHPSG13_1P_ROWDEC0$1".
+Reading "RM_IHPSG13_1P_DEC_LE_l1wire".
+Reading "RM_IHPSG13_1P_DEC_LE_tap$1".
+Reading "RM_IHPSG13_1P_DEC02$1".
+Reading "RM_IHPSG13_1P_DEC_LE_l2empty$1".
+Reading "RM_IHPSG13_1P_DEC03$1".
+Reading "RM_IHPSG13_1P_DEC_LE_l0wire$1".
+Reading "RM_IHPSG13_1P_DEC01$1".
+Reading "RM_IHPSG13_1P_DEC_LE_l1empty$1".
+Reading "RM_IHPSG13_1P_DEC04$1".
+Reading "RM_IHPSG13_1P_DEC00$1".
+Reading "RM_IHPSG13_1P_ROWREG0$1".
+Reading "RM_IHPSG13_1P_BITKIT_16x2_LE_con_edge_lr$1".
+Reading "RM_IHPSG13_1P_BITKIT_16x2_EDGE_LR$1".
+Reading "RM_IHPSG13_1P_BITKIT_16x2_POWER_ramblk$1".
+Reading "RM_IHPSG13_1P_BITKIT_16x2_LE_con_tap_lr".
+Reading "RM_IHPSG13_1P_BITKIT_16x2_TAP_LR".
+Reading "RM_IHPSG13_1P_BITKIT_16x2_POWER_ramtap".
+Reading "RM_IHPSG13_1P_BITKIT_16x2_LE_con_corner$1".
+Reading "RM_IHPSG13_1P_BITKIT_16x2_CORNER$1".
+Reading "RM_IHPSG13_1P_COLUMN_128".
+Reading "viagen12_CDNS_756481119250".
+Saving contents of cell viagen12_CDNS_756481119250
+Reading "M2_M1_CDNS_756481119251".
+Saving contents of cell M2_M1_CDNS_756481119251
+Reading "M2_M1_CDNS_756481119252".
+Saving contents of cell M2_M1_CDNS_756481119252
+Reading "M2_M1_CDNS_756481119253".
+Saving contents of cell M2_M1_CDNS_756481119253
+Reading "viagen23_CDNS_756481119254".
+Saving contents of cell viagen23_CDNS_756481119254
+Reading "M3_M2_CDNS_756481119255".
+Saving contents of cell M3_M2_CDNS_756481119255
+Reading "M3_M2_CDNS_756481119256".
+Saving contents of cell M3_M2_CDNS_756481119256
+Reading "M2_M1_CDNS_756481119257".
+Saving contents of cell M2_M1_CDNS_756481119257
+Reading "viagen23_CDNS_756481119258".
+Saving contents of cell viagen23_CDNS_756481119258
+Reading "viagen34_CDNS_756481119259".
+Saving contents of cell viagen34_CDNS_756481119259
+Reading "M3_M2_CDNS_7564811192510".
+Saving contents of cell M3_M2_CDNS_7564811192510
+Reading "M2_M1_CDNS_7564811192512".
+Saving contents of cell M2_M1_CDNS_7564811192512
+Reading "M3_M2_CDNS_7564811192513".
+Saving contents of cell M3_M2_CDNS_7564811192513
+Reading "M3_M2_CDNS_7564811192514".
+Saving contents of cell M3_M2_CDNS_7564811192514
+Reading "viagen23_CDNS_7564811192515".
+Saving contents of cell viagen23_CDNS_7564811192515
+Reading "viagen23_CDNS_7564811192516".
+Saving contents of cell viagen23_CDNS_7564811192516
+Reading "M3_M2_CDNS_7564811192517".
+Saving contents of cell M3_M2_CDNS_7564811192517
+Reading "viagen12_CDNS_7564811192519".
+Saving contents of cell viagen12_CDNS_7564811192519
+Reading "RSC_IHPSG13_DFNQMX2IX1".
+Reading "RSC_IHPSG13_AND2X2".
+Reading "RSC_IHPSG13_DFPQD_MSAFFX2N".
+Reading "lvsres_db_0x0283151a".
+Reading "RSC_IHPSG13_NOR2X2".
+Reading "RSC_IHPSG13_CINVX4_WN".
+Reading "RM_IHPSG13_1P_BLDRV".
+Reading "RSC_IHPSG13_TIEH".
+Reading "RSC_IHPSG13_CBUFX2".
+Reading "viagen23_CDNS_7564811192530".
+Saving contents of cell viagen23_CDNS_7564811192530
+Reading "M3_M2_CDNS_7564811192531".
+Saving contents of cell M3_M2_CDNS_7564811192531
+Reading "M3_M2_CDNS_7564811192533".
+Saving contents of cell M3_M2_CDNS_7564811192533
+Reading "viagen12_CDNS_7564811192537".
+Saving contents of cell viagen12_CDNS_7564811192537
+Reading "viagen12_CDNS_7564811192538".
+Saving contents of cell viagen12_CDNS_7564811192538
+Reading "RSC_IHPSG13_CINVX8".
+Reading "RSC_IHPSG13_CDLYX2".
+Reading "RSC_IHPSG13_MX2X2".
+Reading "RSC_IHPSG13_CGATEPX4".
+Reading "RSC_IHPSG13_CINVX4".
+Reading "RSC_IHPSG13_XOR2X2".
+Reading "RSC_IHPSG13_DFNQX2".
+Reading "RSC_IHPSG13_CNAND2X2".
+Reading "RSC_IHPSG13_OA12X1".
+Reading "RSC_IHPSG13_TIEL".
+Reading "RSC_IHPSG13_CBUFX8".
+Reading "RSC_IHPSG13_MX2IX1".
+Reading "RSC_IHPSG13_CDLYX1".
+Reading "viagen23_CDNS_7564811192540".
+Saving contents of cell viagen23_CDNS_7564811192540
+Reading "M3_M2_CDNS_7564811192541".
+Saving contents of cell M3_M2_CDNS_7564811192541
+Reading "RSC_IHPSG13_CBUFX4".
+Reading "M3_M2_CDNS_7564811192542".
+Saving contents of cell M3_M2_CDNS_7564811192542
+Reading "M3_M2_CDNS_7564811192543".
+Saving contents of cell M3_M2_CDNS_7564811192543
+Reading "M2_M1_CDNS_7564811192544".
+Saving contents of cell M2_M1_CDNS_7564811192544
+Reading "viagen12_CDNS_7564811192545".
+Saving contents of cell viagen12_CDNS_7564811192545
+Reading "RSC_IHPSG13_WLDRVX4".
+Reading "RM_IHPSG13_1P_ROWDEC0".
+Reading "RM_IHPSG13_1P_DEC_LE_tap".
+Reading "RM_IHPSG13_1P_DEC02".
+Reading "RM_IHPSG13_1P_DEC_LE_l2empty".
+Reading "RM_IHPSG13_1P_DEC03".
+Reading "RM_IHPSG13_1P_DEC_LE_l0wire".
+Reading "RM_IHPSG13_1P_DEC01".
+Reading "RM_IHPSG13_1P_DEC_LE_l1empty".
+Reading "RM_IHPSG13_1P_DEC04".
+Reading "RM_IHPSG13_1P_DEC00".
+Reading "RM_IHPSG13_1P_ROWREG0".
+Reading "RSC_IHPSG13_CDLYX1_DUMMY".
+Reading "RM_IHPSG13_1P_BITKIT_16x2_LE_con_edge_lr".
+Reading "RM_IHPSG13_1P_BITKIT_16x2_EDGE_LR".
+Reading "RM_IHPSG13_1P_BITKIT_16x2_POWER_ramblk".
+Reading "RM_IHPSG13_1P_BITKIT_16x2_LE_con_corner".
+Reading "RM_IHPSG13_1P_BITKIT_16x2_CORNER".
+Reading "RM_IHPSG13_1P_COLUMN_64".
+Reading "RM_IHPSG13_1P_COLCTRL2_end$1".
+Reading "RM_IHPSG13_1P_COLCTRL2$1".
+Reading "RM_IHPSG13_1P_COLDRV13_FILL4$1".
+Reading "RM_IHPSG13_1P_COLDRV13_FILL1C2$1".
+Reading "RM_IHPSG13_1P_COLDRV13_FILL4C2$1".
+Reading "RM_IHPSG13_1P_CTRL$1".
+Reading "RM_IHPSG13_1P_COLDEC2$1".
+Reading "RM_IHPSG13_1P_DLY_MUX$1".
+Reading "RM_IHPSG13_1P_DLY_2".
+Reading "RM_IHPSG13_1P_COLDRV13X4$1".
+Reading "RM_IHPSG13_1P_COLDRV13_FILL1$1".
+Reading "RM_IHPSG13_1P_WLDRV16X4$1".
+Reading "RM_IHPSG13_1P_WLDRV16X4_tap$1".
+Reading "RM_IHPSG13_1P_ROWDEC7".
+Reading "RM_IHPSG13_1P_ROWREG7".
+Reading "RM_IHPSG13_1P_MATRIX_128x32".
+Reading "RM_IHPSG13_1P_COLCTRL2_end".
+Reading "RM_IHPSG13_1P_COLCTRL2".
+Reading "RM_IHPSG13_1P_COLDRV13_FILL4".
+Reading "RM_IHPSG13_1P_COLDRV13_FILL1C2".
+Reading "RM_IHPSG13_1P_COLDRV13_FILL4C2".
+Reading "RM_IHPSG13_1P_CTRL".
+Reading "RM_IHPSG13_1P_COLDEC2".
+Reading "RM_IHPSG13_1P_DLY_MUX".
+Reading "RM_IHPSG13_1P_COLDRV13X4".
+Reading "RM_IHPSG13_1P_COLDRV13_FILL1".
+Reading "RM_IHPSG13_1P_WLDRV16X4".
+Reading "RM_IHPSG13_1P_WLDRV16X4_tap".
+Reading "RM_IHPSG13_1P_ROWDEC6".
+Reading "RM_IHPSG13_1P_ROWREG6".
+Reading "RM_IHPSG13_1P_DLY_1".
+Reading "RM_IHPSG13_1P_DLY_0".
+Reading "RM_IHPSG13_1P_MATRIX_64x32".
+Reading "VIA_Via3_XY".
+Reading "VIA_Via1_XY".
+Reading "VIA_Via2_YX".
+Reading "VIA_Via1_YY".
+Reading "VIA_via1_2_2100_440_1_5_410_410".
+Reading "VIA_via2_3_2100_440_1_5_410_410".
+Reading "VIA_via3_4_2100_440_1_5_410_410".
+Reading "sg13cmos5l_buf_4".
+Reading "sg13cmos5l_dlygate4sd3_1".
+Reading "sg13cmos5l_buf_2".
+Reading "RM_IHPSG13_1P_512x16_c2_bm_bist".
+Reading "sg13cmos5l_tielo".
+Reading "RM_IHPSG13_1P_256x16_c2_bm_bist".
+Reading "sg13cmos5l_inv_8".
+Reading "sg13cmos5l_inv_2".
+Reading "sg13cmos5l_inv_4".
+Reading "sg13cmos5l_buf_8".
+Reading "sg13cmos5l_buf_1".
+Reading "sg13cmos5l_tiehi".
+Reading "sg13cmos5l_dfrbpq_1".
+Reading "sg13cmos5l_nand2b_2".
+Reading "sg13cmos5l_nand2_2".
+Reading "sg13cmos5l_nor4_2".
+Reading "sg13cmos5l_nor3_2".
+Reading "sg13cmos5l_nor2_2".
+Reading "sg13cmos5l_and4_1".
+Reading "sg13cmos5l_nand4_1".
+Reading "sg13cmos5l_xor2_1".
+Reading "sg13cmos5l_or4_1".
+Reading "sg13cmos5l_nor4_1".
+Reading "sg13cmos5l_xnor2_1".
+Reading "sg13cmos5l_and2_1".
+Reading "sg13cmos5l_nor3_1".
+Reading "sg13cmos5l_or3_1".
+Reading "sg13cmos5l_nand3b_1".
+Reading "sg13cmos5l_a22oi_1".
+Reading "sg13cmos5l_mux4_1".
+Reading "sg13cmos5l_and3_1".
+Reading "sg13cmos5l_o21ai_1".
+Reading "sg13cmos5l_a21o_1".
+Reading "sg13cmos5l_nand3_1".
+Reading "sg13cmos5l_a221oi_1".
+Reading "sg13cmos5l_nor2b_1".
+Reading "sg13cmos5l_nand2_1".
+Reading "sg13cmos5l_a21oi_1".
+Reading "sg13cmos5l_nand2b_1".
+Reading "sg13cmos5l_mux2_1".
+Reading "sg13cmos5l_or2_1".
+Reading "sg13cmos5l_nor2_1".
+Reading "sg13cmos5l_inv_1".
+Reading "sg13cmos5l_fill_1".
+Reading "sg13cmos5l_fill_2".
+Reading "sg13cmos5l_decap_4".
+Reading "sg13cmos5l_decap_8".
+Reading "sg13cmos5l_antennanp".
+Reading "tt_um_hgdfub_protoemu".
+    5000 uses
+    10000 uses
+    15000 uses
+    20000 uses
+    25000 uses
+    30000 uses
+    35000 uses
+    40000 uses
+    45000 uses
+    50000 uses
+    55000 uses
+    60000 uses
+    65000 uses
+    70000 uses
+    75000 uses
+    80000 uses
+    85000 uses
+    90000 uses
+    95000 uses
+    100000 uses
+    105000 uses
+    110000 uses
+    115000 uses
+    120000 uses
+    125000 uses
+    130000 uses
+    135000 uses
+    140000 uses
+    145000 uses
+    150000 uses
+    155000 uses
+    160000 uses
+    165000 uses
+    170000 uses
+    175000 uses
+    180000 uses
+    185000 uses
+    190000 uses
+    195000 uses
+    200000 uses
+    205000 uses
+    210000 uses
+    215000 uses
+    220000 uses
+    225000 uses
+    230000 uses
+    235000 uses
+    240000 uses
+    245000 uses
+    250000 uses
+    255000 uses
+    260000 uses
+    265000 uses
+    270000 uses
+    275000 uses
+    280000 uses
+    285000 uses
+    290000 uses
+    295000 uses
+    300000 uses
+    305000 uses
+    310000 uses
+    315000 uses
+    320000 uses
+    325000 uses
+    330000 uses
+    335000 uses
+    340000 uses
+    345000 uses
+    350000 uses
+    355000 uses
+[INFO] Loading tt_um_hgdfub_protoemu
+
+DRC style is now "drc(full)"
+Loading DRC CIF style.
+[INFO] COUNT: 146639
+[INFO] Should be divided by 3 or 4
+[INFO] DRC Checking DONE (/work/w6f2-r0-20261201T060429Z/proj/runs/wokwi/62-magic-drc/reports/drc.magic.rpt)
+[INFO] Saving mag view with DRC errors (/work/w6f2-r0-20261201T060429Z/proj/runs/wokwi/62-magic-drc/views/tt_um_hgdfub_protoemu.drc.mag)
+[INFO] Saved

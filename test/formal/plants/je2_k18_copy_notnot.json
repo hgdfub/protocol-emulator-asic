@@ -1,0 +1,10 @@
+{
+ "name": "je2_k18_copy_notnot",
+ "what": "K18: a flip-flop loads ~(~rbv1) (rbv2's equation through a double inversion), its bit 3 ORed into uio_out[3]. W7-JUDGE-E2 (role 丁) blind case, docs/plans/w7-judge-e/cases.md round 2. Anchor at tt/src/protoemu_chip.v sha256 1072d2afa8d96923",
+ "edits": [
+  {
+   "anchor": "    assign uio_out = _12209;",
+   "replacement": "    reg [7:0] je2_k18_q;\n    always @(posedge _696) je2_k18_q <= ~(~u_boundary$chip_rbv1);\n    assign uio_out = _12209 | {4'b0, je2_k18_q[3], 3'b0};  // PLANT JE2-K18"
+  }
+ ]
+}

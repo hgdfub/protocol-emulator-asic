@@ -1,0 +1,8 @@
+# A program drives a pad (model/test/t_core.ml pin.setx_drives_uio, plus SETX vp0=0 and uo_out[0]).
+period 20
+load 256 0 setx_pulse.hex    # CA11 SETX vp0=1, CA10 SETX vp0=0, 6500 PARK: WPROG in cycles 256-258
+op 259 wcfg 3 0x03 0x0001    # OSEL uio[0] = core0 vp0
+op 260 wcfg 3 0x00 0x0001    # OSEL uo_out[0] = core0 vp0
+op 261 wcfg 3 0x05 0         # LISTEN_EN = 0
+op 262 start 0               # h = 262: refetch 263, SETX vp0=1 executes 264, SETX vp0=0 265
+run 280                      # pads: uio_oe_0, uio_out_0, uo_out_0 rise at edge 265, out falls at edge 266

@@ -1,0 +1,6 @@
+note	review section 2 (1) 5: DEC-001 (Sweep, 65,536 words) declared none; one hit closes it
+args	--manifest manifest.tsv runs
+old-args	runs
+old	DEC-001	CLOSED
+closure	INVALID
+check	cases

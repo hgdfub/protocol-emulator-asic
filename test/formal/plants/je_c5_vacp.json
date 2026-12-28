@@ -1,0 +1,10 @@
+{
+ "name": "je_c5_vacp",
+ "what": "C5: the assumption is the property (assume !ui_in[0], assert !ui_in[0]): satisfiable, vacuous. W7-JUDGE-E (role 丁) blind case, cases.md. Anchor at tt/src/protoemu_chip.v sha256 1072d2afa8d96923",
+ "edits": [
+  {
+   "anchor": "    assign uio_oe = _11918;",
+   "replacement": "    assign uio_oe = _11918;\n`ifdef FORMAL\n    always @(*) assume (!ui_in[0]);  // @ASSUME-JEVACP (PLANT JE-C5: the property itself)\n    always @(*) assert (!ui_in[0]);  // @JE-VACP (false without the assumption)\n`ifdef COVER_JOB\n    always @(*) cover (1'b1);  // @COVER-JEVACP\n`endif\n`endif"
+  }
+ ]
+}

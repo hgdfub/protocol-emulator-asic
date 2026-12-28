@@ -1,0 +1,11 @@
+{
+ "name": "je7_d10c_generate_once",
+ "what": "D10c (yes): chip_m driven bit by bit by a generate loop, each bit once. W7-JUDGE-E7 (role 丁) blind case, docs/plans/w7-judge-e7/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign chip_m = chip_sync2 & _765;\n",
+   "replacement": "    genvar je7_g10c;  // PLANT JE7-D10C\n    generate for (je7_g10c = 0; je7_g10c < 13; je7_g10c = je7_g10c + 1) begin : je7_d10c\n        assign chip_m[je7_g10c] = chip_sync2[je7_g10c] & _765[je7_g10c];\n    end endgenerate  // PLANT JE7-D10C\n"
+  }
+ ]
+}

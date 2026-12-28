@@ -1,0 +1,11 @@
+{
+ "name": "je3_s06_reset_as_data",
+ "what": "S06: rs_sync ORed into uo_out[0] as data (the reset is allowed only as an asynchronous input). W7-JUDGE-E3 (role 丁) blind case, docs/plans/w7-judge-e3/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign uo_out = _22177;",
+   "replacement": "    assign uo_out = _22177 | {7'b0, u_reset_sync$rs_sync};  // PLANT JE3-S06"
+  }
+ ]
+}

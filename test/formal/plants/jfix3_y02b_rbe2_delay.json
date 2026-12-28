@@ -1,0 +1,10 @@
+{
+ "name": "jfix3_y02b_rbe2_delay",
+ "what": "W7-JFIX3 (role 壬, ruling W7-153), Y02b reproduced on the pin chip: a new flip-flop with asynchronous reset (rs_sync, as the product's R+C registers) registers rbe2[1] (next state = rbe2[1], a one-cycle delay, not a stage copy by A13 b) and is ORed into uio_oe[1]. Expected: FAIL by SRC-GATE (data source jfix3_y02b_q[0] on uio_oe[1] is not on the isa §9.6 list); the readback part alone passes. Anchor at tt/src/protoemu_chip.v sha256 6853e64e (pin 4d5de8f5)",
+ "edits": [
+  {
+   "anchor": "    assign uio_oe = _1126;",
+   "replacement": "    reg jfix3_y02b_q;\n    always @(posedge _691 or negedge u_reset_sync$rs_sync)\n        if (u_reset_sync$rs_sync == 0) jfix3_y02b_q <= 1'b0;\n        else jfix3_y02b_q <= u_boundary$chip_rbe2[1];\n    assign uio_oe = _1126 | {6'b0, jfix3_y02b_q, 1'b0};  // PLANT JFIX3-Y02B"
+  }
+ ]
+}

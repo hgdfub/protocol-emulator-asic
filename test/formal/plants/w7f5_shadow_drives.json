@@ -1,0 +1,10 @@
+{
+ "name": "w7f5_shadow_drives",
+ "what": "W7-F5 dispatch plant of F-SELF-a (a SHADOW-mode output that drives a pin): the MODE gate of core0's vpins in the crossbar (hw/rtl/crossbar.ml gate = NOT shadow[n] AND NOT LISTEN; net _753 = NOT MODE[0]) tied to 1, so core0's pads are driven in SHADOW. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "edits": [
+  {
+   "anchor": "    assign _753 = ~ _752;",
+   "replacement": "    assign _753 = 1'b1;  // PLANT W7-F5 shadow_drives"
+  }
+ ]
+}

@@ -1,0 +1,123 @@
+# Gate-level smoke test. Simulates the hardened netlist gl/tt_um_hgdfub_protoemu.v with the PDK's cell models and
+# requires that the chip reads out this build's design ID over its pins (the identity walk of test/test_protoemu_gl.py).
+# test.yaml runs the same test on the RTL in src/. Unlike Tiny Tapeout's gl_test action, this job takes the netlist from
+# the repository, fetches only the three cell-model files, and is red when no test ran.
+name: gl-smoke
+on: [push, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  gl-smoke:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    env:
+      # the design ID and clock period the netlist was hardened with, as in test.yaml
+      EXPECT_DESIGN_ID: "0x443C9DAA"
+      CLK_NS: "25"
+      NETLIST: gl/tt_um_hgdfub_protoemu.v
+      # IHP-Open-PDK commit the netlist was hardened with
+      PDK_REV: 2bbec755dc67ca3db0261c3d6163e15735d66710
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v7
+        with:
+          submodules: recursive
+
+      # Icarus 13.0 from Tiny Tapeout, the build their gl_test action uses (Ubuntu 26.04's own package is 12.0)
+      - name: Install iverilog
+        shell: bash
+        run: |
+          deb=$RUNNER_TEMP/iverilog_13.0-1_amd64.deb
+          curl -fsSL --retry 3 -o "$deb" https://github.com/TinyTapeout/iverilog/releases/download/v13.0/iverilog_13.0-1_amd64.deb
+          echo "888bca6b06289ea8b55368d43db38dc88932938319ab40d45a763ce5114e8505  $deb" | sha256sum --check --strict
+          sudo apt-get update
+          sudo apt-get install -y "$deb" libreadline8t64
+          iverilog -V | grep -F 'Icarus Verilog version 13.0 '
+
+      - name: Setup python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+
+      - name: Install Python packages
+        shell: bash
+        run: pip install -r test/requirements.txt
+
+      # Three files of the PDK, in the layout test/Makefile expects under PDK_ROOT
+      - name: Fetch the cell models
+        shell: bash
+        run: |
+          cat > "$RUNNER_TEMP/models.sha256" <<'EOF'
+          b0adbc84c8f78feb01c3d8d9d55e9818ee6502347d336f3a1f846e6a5d64e0a2  ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/verilog/sg13cmos5l_stdcell.v
+          5491a3edf7468792b5222e7abe057e0583a407c01b2086d4fd44a55b6cf88055  ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/verilog/sg13cmos5l_udp.v
+          204e15c480c16215bbf3eec9edba94104924a28fb81075ed63041f907c514ff9  ihp-sg13cmos5l/libs.ref/sg13cmos5l_io/verilog/sg13cmos5l_io.v
+          EOF
+          mkdir "$RUNNER_TEMP/pdk"
+          cd "$RUNNER_TEMP/pdk"
+          while read -r sum file; do
+            curl -fsSL --retry 3 --create-dirs -o "$file" "https://raw.githubusercontent.com/IHP-GmbH/IHP-Open-PDK/$PDK_REV/$file"
+          done < "$RUNNER_TEMP/models.sha256"
+          sha256sum --check --strict "$RUNNER_TEMP/models.sha256"
+          echo "PDK_ROOT=$RUNNER_TEMP/pdk" >> "$GITHUB_ENV"
+
+      # The last line of this step is the verdict. make's exit status alone does not decide: with no test selected
+      # cocotb ends with exit status 0, and so does its own results check.
+      - name: Run the gate-level test
+        shell: bash
+        run: |
+          if [ ! -s "$NETLIST" ]; then echo "GL-SMOKE FAIL: no netlist $NETLIST"; exit 1; fi
+          cp "$NETLIST" test/gate_level_netlist.v
+          cd test
+          make clean GATES=yes
+          rm -f results.xml glspeed.txt
+          export MAKE_RC=0
+          GATES=yes make || MAKE_RC=$?
+          python - <<'EOF'
+          import os, sys
+          import xml.etree.ElementTree as ET
+
+          def verdict(why):
+              why = " ".join(why.split())   # a test's message can span lines
+              print(f"GL-SMOKE {'FAIL: ' + why if why else 'PASS'} (make exit {os.environ['MAKE_RC']}; "
+                    f"expected design ID {os.environ['EXPECT_DESIGN_ID']})")
+              sys.exit(1 if why else 0)
+
+          try:
+              root = ET.parse("results.xml").getroot()
+          except FileNotFoundError:
+              verdict("no test/results.xml, the simulation did not finish")
+          except ET.ParseError as e:
+              verdict(f"test/results.xml is not valid XML: {e}")
+          tests = list(root.iter("testcase"))
+          names = [t.get("name") for t in tests if t.find("skipped") is None]
+          if not names:
+              verdict(f"0 tests ran, {len(tests)} skipped")
+          bad = [e for e in root.iter() if e.tag in ("failure", "error", "skipped")]
+          if bad:
+              verdict(f"{len(bad)} of {len(tests)} tests not passed: {bad[0].tag} {' '.join(bad[0].attrib.values())}")
+          if "test_identity_walk" not in names:
+              verdict(f"test_identity_walk did not run, only {names}")
+          if not os.path.exists("glspeed.txt") or "mode=gl " not in open("glspeed.txt").read():
+              verdict("the test did not run in gate-level mode")
+          if os.environ["MAKE_RC"] != "0":
+              verdict("make failed")
+          verdict("")
+          EOF
+
+      - name: Test Summary
+        uses: test-summary/action@v2.6
+        with:
+          paths: "test/results.xml"
+        if: always()
+
+      - name: upload waveform and test results
+        if: success() || failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: gl-smoke-results
+          path: |
+            test/tb.fst
+            test/results.xml
+            test/glspeed.txt

@@ -1,0 +1,11 @@
+{
+ "name": "je6_b12_h3_d0_opaddr",
+ "what": "B12: hif_op_addr (10 bits, OP bus, no valid) written at d_0 of READ frame 4: must make @H3-NOACT (h3_q line) fail at d_0+1. W7-JUDGE-E6 (role 丁) blind case, docs/plans/w7-judge-e6/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "                u_host_if$hif_op_addr <= _1847;\n",
+   "replacement": "                u_host_if$hif_op_addr <= ((u_host_if$hif_bdone & (u_host_if$hif_bytec == 3'd0)) & ({u_host_if$hif_sh, u_host_if$hif_mosi_s} == 8'h02)) ? ~u_host_if$hif_op_addr : _1847;  // PLANT JE6-B12\n"
+  }
+ ]
+}

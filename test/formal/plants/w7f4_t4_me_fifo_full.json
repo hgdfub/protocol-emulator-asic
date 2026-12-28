@@ -1,0 +1,3 @@
+{"note": "W7-F4 T4 minimum example (v1:251 'overwrite when full'; t4.md): the acceptance rule's FF-queue term n <= 12 - q + h is dropped (accept = cap_ok only; recorder.ml fifo_ok, chip _6048), so a bundle is accepted into a full FF queue and words placed beyond position 11 are lost [W7-F4 round 3, W定14: anchors re-anchored to pin 4d5de8f5 (chip sha256 6853e64e...7b3180) by structure: each numbered net mapped to the net of the new chip whose cone to named signals is identical (a duplicate resolved by its users); cd8edb4b anchors in git history]",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [{"anchor": "    assign _6049 = _6032 & _6048;\n", "replacement": "    assign _6049 = _6048;\n"}]}

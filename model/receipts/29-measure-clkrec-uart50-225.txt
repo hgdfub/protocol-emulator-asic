@@ -1,0 +1,22 @@
+# delivery 2 run 29: measurement, CLKREC_ADV report and UART row 50 MHz +-2.25 % (all four r/loop configurations); model as of run 28
+# command: env/remote/bm-run.sh --src <pkg>/model --name wp7-20261114 -- 'dune build ./test/test_all.exe 2>&1 && time WP7_UART_MARGINS=clkrec,50-2.25 ./_build/default/test/test_all.exe 2>&1 | grep -v ^PASS'
+# date: 2026-11-14T23:38:13Z
+CLKREC 50 MHz single-ended CLKREC_ADV = 2: m = 15, sample position -1.6667 ... -0.6823 cycles from the bit centre (skew 0..0, 64 phases), first tick d+m for every transition true, all transitions seen true
+CLKREC 50 MHz single-ended CLKREC_ADV = 1: m = 16, sample position -0.6667 ... 0.3177 cycles from the bit centre (skew 0..0, 64 phases), first tick d+m for every transition true, all transitions seen true
+CLKREC 40 MHz single-ended CLKREC_ADV = 2: m = 12, sample position -1.3333 ... -0.3490 cycles from the bit centre (skew 0..0, 64 phases), first tick d+m for every transition true, all transitions seen true
+CLKREC 40 MHz single-ended CLKREC_ADV = 1: m = 13, sample position -0.3333 ... 0.6510 cycles from the bit centre (skew 0..0, 64 phases), first tick d+m for every transition true, all transitions seen true
+CLKREC 50 MHz pair CLKREC_ADV = 7: m = 10, sample position -6.6667 ... 4.3177 cycles from the bit centre (skew 0..10, 64 phases), first tick d+m for every transition true, all transitions seen true
+CLKREC 50 MHz pair CLKREC_ADV = 6: m = 11, sample position -5.6667 ... 5.3177 cycles from the bit centre (skew 0..10, 64 phases), first tick d+m for every transition true, all transitions seen true
+CLKREC 40 MHz pair CLKREC_ADV = 6: m = 8, sample position -5.3333 ... 3.6510 cycles from the bit centre (skew 0..8, 64 phases), first tick d+m for every transition true, all transitions seen true
+CLKREC 40 MHz pair CLKREC_ADV = 5: m = 9, sample position -4.3333 ... 4.6510 cycles from the bit centre (skew 0..8, 64 phases), first tick d+m for every transition true, all transitions seen true
+UART-ROW 50 MHz +-2.25% r=2 direct loop: best H = 4.6562 (0x0004A8), margin 3.45 cycles = 0.207 bit, r_max = 4 (formula) / 4 (model: r 2 + min slack 2), engine samples (k = 1..10) 1.50 cycles, 78 candidates, frames 1024+1024, formula true, words true
+UART-ROW 50 MHz +-2.25% r=1 direct loop: best H = 4.6562 (0x0004A8), margin 3.45 cycles = 0.207 bit, r_max = 4 (formula) / 4 (model: r 1 + min slack 3), engine samples (k = 1..10) 1.50 cycles, 90 candidates, frames 1024+1024, formula true, words true
+UART-ROW 50 MHz +-2.25% r=2 parity-enabled loop: best H = 6.3242 (0x000653), margin 2.60 cycles = 0.156 bit, r_max = 3 (formula) / 3 (model: r 2 + min slack 1), engine samples (k = 1..10) 3.50 cycles, 78 candidates, frames 1024+1024, formula true, words true
+UART-ROW 50 MHz +-2.25% r=1 parity-enabled loop: best H = 6.3242 (0x000653), margin 2.60 cycles = 0.156 bit, r_max = 3 (formula) / 3 (model: r 1 + min slack 2), engine samples (k = 1..10) 3.50 cycles, 90 candidates, frames 1024+1024, formula true, words true
+SUMMARY: 441 tests, 441 passed, 0 failed
+
+real	0m51.676s
+user	0m51.665s
+sys	0m0.010s
+bm-run: container rc=0 lock_wait_s=0 wall_s=54 image=sha256:fc7d60f1733422ebb99951c71badc854d6be5f6f9fef6bae492b2e597d6035ca name=wp7-20261114
+# exit: 0

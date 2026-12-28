@@ -1,0 +1,28 @@
+# W11-JUDGE-D1 monitor calibration, T55xx (PROFILE.md 4; bench step hostcal); as hostcal-em4305.txt.
+hc-T-read docs/plans/w11/judge-d1/plans/stub-park.json read:0:5
+hc-T-write docs/plans/w11/judge-d1/plans/stub-park.json write:0:0:DEADBEEF:3
+hc-T-pages docs/plans/w11/judge-d1/plans/stub-park.json page:0 page:1:q
+hc-T-min docs/plans/w11/judge-d1/plans/stub-park.json read:0:5 --tim 8,8,16,48
+hc-T-max docs/plans/w11/judge-d1/plans/stub-park.json read:1:7 reset:q --tim 50,20,32,64
+hc-T-f149 docs/plans/w11/judge-d1/plans/stub-park.json read:0:1 --per 268
+hc-T-f100 docs/plans/w11/judge-d1/plans/stub-park.json read:0:1 --per 400
+hc-T-sgap7 docs/plans/w11/judge-d1/plans/stub-park.json read:0:5 --bad sgap7 --want red:tim
+hc-T-sgap51 docs/plans/w11/judge-d1/plans/stub-park.json read:0:5 --bad sgap51 --want red:tim
+hc-T-wgap21 docs/plans/w11/judge-d1/plans/stub-park.json read:0:5 --bad wgap21 --want red:tim
+hc-T-d0-33 docs/plans/w11/judge-d1/plans/stub-park.json read:0:5 --bad d0-33 --want red:tim
+hc-T-wgap12 docs/plans/w11/judge-d1/plans/stub-park.json read:0:5 --bad wgap12 --want red:set
+hc-T-bitflip docs/plans/w11/judge-d1/plans/stub-park.json read:0:5 --bad bitflip --want red:seq
+hc-T-pause docs/plans/w11/judge-d1/plans/stub-park.json reset read:0:1:q --bad pause-1 --want red:tim
+hc-T-pu docs/plans/w11/judge-d1/plans/stub-park.json read:0:5 --bad pu-1 --want red:tim
+hc-T-half27 docs/plans/w11/judge-d1/plans/stub-park.json read:0:5 --bad half27 --want red:car
+# Fix 1 (2026-12-23): the pause as the reader's own work at the limit carriers, plain and one period short (the
+# reference reader's fault pause-1 = the pause behind the first command).
+hc-T-f149-q docs/plans/w11/judge-d1/plans/stub-park.json reset read:0:6:q --per 268
+hc-T-f149-pause docs/plans/w11/judge-d1/plans/stub-park.json reset read:0:6:q --per 268 --bad pause-1 --want red:tim
+hc-T-f149-wr-pause docs/plans/w11/judge-d1/plans/stub-park.json write:0:0:08000000:2 page:1:q --per 268 --bad pause-1 --want red:tim
+hc-T-f100-pause docs/plans/w11/judge-d1/plans/stub-park.json reset read:0:3:q --per 400 --bad pause-1 --want red:tim
+hc-T-pwr-pause docs/plans/w11/judge-d1/plans/stub-park.json pwrite:1:00000002:1:00000400:3 reset:q --bad pause-1 --want red:tim
+# List repair 2 (2026-12-23): the start gap of the new rows' commands (a 6-bit command at t55min), plain and one
+# period short (the reference reader's fault sgap7).
+hc-T-min-rd docs/plans/w11/judge-d1/plans/stub-park.json read:0:5 --tim 8,8,16,48
+hc-T-min-rd-sgap docs/plans/w11/judge-d1/plans/stub-park.json read:0:5 --tim 8,8,16,48 --bad sgap7 --want red:set

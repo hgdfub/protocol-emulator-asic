@@ -1,0 +1,8 @@
+# W11-JUDGE-C4 silent stub, JTAG optional rows (PROFILE §4, §7): every row of jtag-opt.txt with the stub plan;
+# they are functional rows too, so each must be red in bits. Run as a list step (in the gate of the stub run).
+st-J13-opt-thru   docs/plans/w11/judge-c4/plans/stub-park.json  rst rti:1 ir:8=AF dr:6=15 ir:4=E dr:40=5AC3F00F12 --want red:bits
+st-J14-opt-irrst  docs/plans/w11/judge-c4/plans/stub-park.json  rst rti:1 ir:4=F w:11000/00001 w:1/1 rst rti:1 dr:32=00000000 --want red:bits
+st-J15-opt-2m5    docs/plans/w11/judge-c4/plans/stub-park.json  rst rti:1 ir:4=F dr:8=A5 ir:4=E dr:32=00000000:p=16,1 ir:4=3 dr:6=2D --tck 400 --want red:bits
+st-J16-opt-3m3    docs/plans/w11/judge-c4/plans/stub-park.json  rst rti:1 ir:4=F dr:8=A5 ir:4=E dr:32=00000000:p=16,1 ir:4=3 dr:6=2D --tck 300 --want red:bits
+# ---- fix 1 (2026-12-22): the rows added to the row lists
+st-J28-opt-rstcap  docs/plans/w11/judge-c4/plans/stub-park.json  rst rti:1 ir:4=F w:11011111 rti:1 dr:8=FF --want red:bits

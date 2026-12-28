@@ -1,0 +1,3 @@
+{"note": "W7-F4 L6 minimum example (t4l6.md): a bundle's words are placed from position q instead of q - h, so in a cycle in which the head is written to the SRAM the queue does not close the gap (recorder.ml base; chip _6709) [W7-F4 round 3, W定14: anchors re-anchored to pin 4d5de8f5 (chip sha256 6853e64e...7b3180) by structure: each numbered net mapped to the net of the new chip whose cone to named signals is identical (a duplicate resolved by its users); cd8edb4b anchors in git history]",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [{"anchor": "    assign _6710 = u_recorder$rec_q - _6709;\n", "replacement": "    assign _6710 = u_recorder$rec_q;\n"}]}

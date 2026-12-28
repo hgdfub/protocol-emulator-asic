@@ -1,0 +1,6 @@
+note	review section 2 (1) 2: the file says verdict PASS, the run's RESULT line says ERROR
+args	--manifest manifest.tsv runs
+old-args	runs
+old	DEC-003	CLOSED
+closure	INVALID
+check	manifest

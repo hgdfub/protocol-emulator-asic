@@ -1,0 +1,11 @@
+{
+ "name": "w7f3_h3_no_chain_empty",
+ "what": "H3 minimum example 2 (round 4; isa A.6.14 L10555-10557 as amended by design v1 §13 S82): the RDBOOT refusal term drops CHAIN_EMPTY (refused only for REC_STAT.STATE != 3, the condition before S82, as host_if.ml variant Rdboot_no_chain_empty). Red: @H3-REC (a record-SRAM read request in an RDBOOT frame the S82 condition refuses) from the drain start F3R4_DRAIN62_NEW, where the BOOT tape overflows 4 cycles before d_0. Anchor at RTL cd8edb4b (the AND of STATE = 3 and chain_empty in host_if's ref0) Round 5 (ROUND5.md item 2, W定14): anchor moved to pin 4d5de8f5 (chip sha256 6853e64e...3180), found by the structure of the cd8edb4b anchor (assign _14208 = _14207 & _101;) to depth 8, one candidate (raw/r5-local.txt); keyed by chip_sha256: f3_pinrun.py refuses the plant on any other chip.",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign _4970 = _4969 & _96;",
+   "replacement": "    assign _4970 = _4969;  // PLANT H3-ME2: RDBOOT refusal ignores CHAIN_EMPTY"
+  }
+ ]
+}

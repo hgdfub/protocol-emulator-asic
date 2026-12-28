@@ -1,0 +1,207 @@
+{
+ "W": 4,
+ "cfg0": 269,
+ "cfg1": 0,
+ "frame_pads": [
+  0
+ ],
+ "k_trace": 1,
+ "max_cycles": 16000,
+ "mode": "BOOT",
+ "name": "fixture-boot",
+ "period_ns": 20,
+ "source": "turnaround",
+ "steps": [
+  {
+   "cycles": 8,
+   "op": "reset",
+   "ui": 64
+  },
+  {
+   "gap": 32,
+   "max": 40,
+   "op": "nop_until_ready"
+  },
+  {
+   "args": [
+    269,
+    0
+   ],
+   "kind": "reccfg",
+   "label": "RECCFG",
+   "mark": "reccfg",
+   "op": "frame"
+  },
+  {
+   "args": [
+    3,
+    0,
+    [
+     17935,
+     626
+    ]
+   ],
+   "kind": "wcfg",
+   "label": "map",
+   "mark": "map",
+   "op": "frame"
+  },
+  {
+   "n": 2,
+   "op": "read",
+   "ra": 56,
+   "save": "id"
+  },
+  {
+   "args": [
+    159
+   ],
+   "kind": "hifclr",
+   "label": "HIFCLR",
+   "op": "frame"
+  },
+  {
+   "args": [
+    0,
+    0,
+    [
+     18688,
+     51729,
+     25856
+    ]
+   ],
+   "kind": "wprog",
+   "label": "load wait_setx",
+   "op": "frame"
+  },
+  {
+   "args": [
+    3,
+    3,
+    [
+     1
+    ]
+   ],
+   "kind": "wcfg",
+   "label": "OSEL uio[0] = core0 vp0",
+   "op": "frame"
+  },
+  {
+   "args": [
+    3,
+    5,
+    [
+     0
+    ]
+   ],
+   "kind": "wcfg",
+   "label": "LISTEN_EN = 0",
+   "op": "frame"
+  },
+  {
+   "kind": "recclose",
+   "label": "RECCLOSE STREAM",
+   "mark": "recclose_stream",
+   "op": "frame"
+  },
+  {
+   "gap": 64,
+   "label": "REC_STAT until CHAIN_EMPTY",
+   "mask": 15,
+   "max": 100,
+   "op": "poll",
+   "ra": 66,
+   "save": "rec_stat_stream",
+   "value": 10
+  },
+  {
+   "args": [
+    3,
+    0,
+    [
+     0,
+     0
+    ]
+   ],
+   "kind": "wcfg",
+   "label": "unmap: restore the selects",
+   "mark": "unmap",
+   "op": "frame"
+  },
+  {
+   "n": 1,
+   "op": "read",
+   "ra": 68,
+   "save": "rec_cfg0_at_arm"
+  },
+  {
+   "kind": "arm",
+   "label": "ARM",
+   "mark": "arm",
+   "op": "frame"
+  },
+  {
+   "args": [
+    0,
+    1
+   ],
+   "kind": "ctrl",
+   "label": "START core0",
+   "mark": "start",
+   "op": "frame"
+  },
+  {
+   "anchor": "op:start",
+   "list": [
+    [
+     39,
+     "ui",
+     0,
+     1
+    ]
+   ],
+   "op": "events"
+  },
+  {
+   "cycles": 300,
+   "op": "idle"
+  },
+  {
+   "kind": "recclose",
+   "label": "RECCLOSE BOOT",
+   "mark": "recclose",
+   "op": "frame"
+  },
+  {
+   "gap": 32,
+   "label": "REC_STAT until STATE 3 and CHAIN_EMPTY",
+   "mask": 15,
+   "max": 50,
+   "op": "poll",
+   "ra": 66,
+   "save": "rec_stat_end",
+   "value": 11
+  },
+  {
+   "op": "rdboot"
+  },
+  {
+   "cycles": 20,
+   "op": "idle"
+  }
+ ],
+ "trace_pads": {
+  "0": [
+   1
+  ],
+  "1": [
+   2
+  ],
+  "2": [
+   3
+  ],
+  "3": [
+   4
+  ]
+ }
+}

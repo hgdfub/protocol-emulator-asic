@@ -1,0 +1,10 @@
+Unmodified reference copies of the two upstream files that tools/assemble_pdn.py
+combines into src/protoemu_sram_pdn.tcl (kept so the assembly and its diff can be
+re-run offline). Both Apache-2.0; see ../../NOTICE.
+
+librelane-ca6adb1e-pdn_cfg.tcl
+  https://raw.githubusercontent.com/librelane/librelane/ca6adb1e2982cd75445a68b632d461213d8ca421/librelane/scripts/openroad/common/pdn_cfg.tcl
+  SHA-256 a2f09f8b04c3f9fb7a39792c23d87081967aca7c10a210bbf47214f3c7c7bdfe
+teslacoilerow-65cb65c6-sram_pdn_cfg.tcl
+  https://raw.githubusercontent.com/TeslaCoilerOW/ttihp-protocol-emulator/65cb65c6ada81236a3339ddebde88eb307c66400/src/sram_pdn_cfg.tcl
+  SHA-256 ed18b3fefc0357055d3e373ce81970792df80cbb42f76874a74e970347d316d2

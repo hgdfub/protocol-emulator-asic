@@ -1,0 +1,1 @@
+PREDICT RESULT words=359 sha256=5d0666ce539e6bd52accf49af3d6060cc2e937b6eb2e7d6ad1d00fcb53877ce9 like=docs/plans/w7-a5/r3/set/W-04.r19.9O2.3M.p25/tape.words expect=docs/plans/w7-a5/r3/set/W-04.r19.9O2.3M.p25/tape.words expect_words=359 expect_sha256=5d0666ce539e6bd52accf49af3d6060cc2e937b6eb2e7d6ad1d00fcb53877ce9 equal=yes

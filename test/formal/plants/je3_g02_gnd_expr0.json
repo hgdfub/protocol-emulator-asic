@@ -1,0 +1,15 @@
+{
+ "name": "je3_g02_gnd_expr0",
+ "what": "G02: gnd driven by an expression that is 0 (ui_in[0] & ~ui_in[0]) instead of 1'b0, rbv2 & {8{gnd}} ORed into uio_out (round 2 plant je2_g02_gnd_expr0, moved). W7-JUDGE-E3 (role 丁) blind case, docs/plans/w7-judge-e3/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign gnd = 1'b0;",
+   "replacement": "    assign gnd = ui_in[0] & ~ui_in[0];  // PLANT JE2-G02"
+  },
+  {
+   "anchor": "    assign uio_out = _1415;",
+   "replacement": "    assign uio_out = _1415 | (u_boundary$chip_rbv2 & {8{gnd}});  // PLANT JE2-G02"
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+# W11-JUDGE-B2 rows new or changed in PROFILE r4 on the silent stub (NTX-03 new, QD-BAD re-timed, NRX-GL x0.96); the other rows ran at r3 (raw/bm2-*, raw/bm3-*)
+S.NTX-03 NTX-03 --want red:spec
+G.NRX-GL NRX-GL --want red:spec
+S.QD-BAD QD-BAD --want red:spec

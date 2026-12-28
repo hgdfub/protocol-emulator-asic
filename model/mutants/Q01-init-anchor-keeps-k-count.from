@@ -1,0 +1,1 @@
+        n.last_anchor <- None;   (* Q68 B: an INIT anchor ends the INIT k count, like a restart or reset *)

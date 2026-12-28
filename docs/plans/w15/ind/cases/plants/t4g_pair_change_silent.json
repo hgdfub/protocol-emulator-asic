@@ -1,0 +1,10 @@
+{
+ "note": "W15 ind case (2026-12-28), property t4g_bmc3_k7: The test 'does this RECCFG change the pair setting' compares only the enable bits (recorder.ml pair_rec; chip _5921), so moving an enabled pair to two other pins writes no PAIR record. T4-G-N is violated: a RECCFG that enables pair (3, 4), later a RECCFG that sets pair (5, 6) with the enable still 1, in a tape cycle; the spec has a 2-word PAIR record there (hlen 2), the bundle has none. Later SHORT_PIN(13) records are then decoded with the wrong pins.",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign _5921 = _5913 == _5920;\n",
+   "replacement": "    assign _5921 = _5913[9:9] == _5920[9:9];\n"
+  }
+ ]
+}

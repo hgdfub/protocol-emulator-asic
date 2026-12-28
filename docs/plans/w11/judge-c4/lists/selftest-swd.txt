@@ -1,0 +1,5 @@
+# W11-JUDGE-C4 self-test of the runner's step opt (run-c4.sh; PROFILE §7): one silent-stub row (as wanted) and
+# one row whose plan file does not exist (a row that cannot run is a FAIL with the reason, never left out).
+# Expected line: OPT lists/selftest-swd.txt rows=2 pass=1 fail=1 fails=xx-noplan, and the run not wrong by it.
+st-S15-opt-2m5  docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR rd:CTRLSTAT wr:CTRLSTAT=50000000 rd:CTRLSTAT wr:SELECT=00000000 rd:CTRLSTAT:par lr rd:DPIDR --swclk 400 --want red:bits
+xx-noplan       docs/plans/w11/judge-c4/plans/absent.json  lr rd:DPIDR

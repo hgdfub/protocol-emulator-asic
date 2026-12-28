@@ -1,0 +1,12 @@
+# model/test/t_core.ml pin.shadow_core_mute: core1 in SHADOW drives nothing (no CHECK bits set); its pin uio[0]
+# is not driven, so it is recorded (tape.md 2.3); external toggles of uio_in_0.
+period 20
+load 256 1 setx_park.hex     # CA11 SETX vp0=1, 6500 PARK
+op 258 wcfg 3 0x03 0x0005    # OSEL uio[0] = core1 vp0
+op 259 wcfg 3 0x05 0         # LISTEN_EN = 0
+op 260 mode_shadow 1
+op 261 start 1
+pad 5300 uio_in_0 1
+pad 5500 uio_in_0 0
+pad 6000 uio_in_0 1
+run 400

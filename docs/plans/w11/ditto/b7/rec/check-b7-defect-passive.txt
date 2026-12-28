@@ -1,0 +1,11 @@
+B7REC ok record: the bench's own verdict: RECVERDICT PASS b7-defect-passive: R = sim cycle 11 (first rs_sync = 1 in sim cycle 11); STREAM tape: 92 words, e = 25856, 6 scheduled checkpoints, 2 
+B7REC ok tape: one STREAM tape, closed by RECCLOSE, no OVERFLOW: 92 words, cycles [0, 25856), 6 scheduled checkpoints and the forced one
+B7REC ok design-id: design ID of the tape 0x443C9DAA; registry 0x443C9DAA
+B7REC ok listen: LISTEN pin in the bench's pin log: 'ui_in[4] held 1' (wanted: held 1 in every cycle)
+B7REC ok pins: pin records: 55 in the tape, 55 expected from the stimulus (R = bench cycle 11, base 20000)
+B7REC ok ops: host operations in the tape: cycle 1077: 1.300.460F, cycle 1205: 1.301.0272 (wanted only the two trace-port map writes: no program, no core control)
+B7REC ok passive: pads the chip drives (uo_out[6:0] without the trace port, uio_out, uio_oe) in the Verilog run: values seen 000000
+B7REC ok base: the driver was in bench cycle 19999 when it took the stimulus (wanted 19999: time 0 in cycle 20000)
+B7REC ok end: the tape ends in cycle 25856, the last bus change is in cycle 24991
+B7REC ok r1: replay on the Hardcaml source: R1REPLAY RESULT PASS tape=/work/w11b7-s1b-20261222143304/src/out/b7/records/b7-defect-passive/tape.words standin=good id=0x443C9DAA cycles=25856 checkpoints=7/7 padcycles=25856 padmismatch=0 ovf=0 close=RECCLOSE wk=4,1 family=default judge=self-model
+B7REC SUMMARY record=b7-defect-passive checks=10 ok=10 wrong=0 verdict=PASS

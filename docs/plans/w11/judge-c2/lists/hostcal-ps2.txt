@@ -1,0 +1,10 @@
+# W11-JUDGE-C2 bench calibration of the PS/2 host (bench step hostcal; ps2_host.RefDevice; Q-FC2-1, 2026-12-22).
+# The chip runs the silent stub; a bench-side reference device clocks each request-to-send and samples the host's
+# bits (hostcal_check.py). The rs steps end each row (the reference device sends nothing; --wait 500).
+# Parity-1 bytes under :frmN (5A, 00) are the cases of Q-FC2-1; F4 (parity 0), :par and plain frames are controls.
+hc-5A-frm2 docs/plans/w11/judge-c2/plans/stub-park.json tx:5A:frm2 rs --wait 500
+hc-5A-frm1 docs/plans/w11/judge-c2/plans/stub-park.json tx:5A:frm1 rs --wait 500
+hc-00-frm1 docs/plans/w11/judge-c2/plans/stub-park.json tx:00:frm1 rs --wait 500
+hc-F4-frm1 docs/plans/w11/judge-c2/plans/stub-park.json tx:F4:frm1 rs --wait 500
+hc-F3-par  docs/plans/w11/judge-c2/plans/stub-park.json tx:F3:par rs --wait 500
+hc-ED-5A   docs/plans/w11/judge-c2/plans/stub-park.json tx:ED tx:5A --wait 500

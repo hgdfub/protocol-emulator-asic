@@ -1,0 +1,1 @@
+if restart || (running && !anchor <> None) || rephase then begin n.tickp <- false;

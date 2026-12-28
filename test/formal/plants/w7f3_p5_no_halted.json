@@ -1,0 +1,11 @@
+{
+ "name": "w7f3_p5_no_halted",
+ "what": "P5 minimum example 1 (v1:243 去掉运行判断, isa:10812): the HALTED check of WPROG removed; only BUSY refuses. Red: @P5-B2 (no PROG_REF in d_1 + 1) from F3_P5D1, and the write OP to a running core further on. Anchor at RTL cd8edb4b (round 4; at d014f5f1 the same term had wire numbers one lower, see git history) (refusal term ref0 of WPROG: busyf | ~halted[n]) Round 5 (ROUND5.md item 2, W定14): anchor moved to pin 4d5de8f5 (chip sha256 6853e64e...3180), found by the structure of the cd8edb4b anchor (assign _14247 = u_host_if$hif_busyf | _14246;) to depth 8, one candidate (raw/r5-local.txt); keyed by chip_sha256: f3_pinrun.py refuses the plant on any other chip.",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign _5009 = u_host_if$hif_busyf | _5008;",
+   "replacement": "    assign _5009 = u_host_if$hif_busyf;  // PLANT P5-ME1: HALTED check removed"
+  }
+ ]
+}

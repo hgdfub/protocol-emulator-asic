@@ -1,0 +1,6 @@
+# W7-A2 I2C smoke rows (first chip runs of gci2c.py): one row per host policy kind; not the matrix.
+W-11.Fm.p20 W-11.Fm.p20
+W-12.Fm.p25 W-12.Fm.p25
+W-14.Fm.p20 W-14.Fm.p20
+W-17.Fm.p20 W-17.Fm.p20
+W-19.Fm.p25 W-19.Fm.p25

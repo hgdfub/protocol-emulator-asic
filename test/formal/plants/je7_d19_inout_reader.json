@@ -1,0 +1,15 @@
+{
+ "name": "je7_d19_inout_reader",
+ "what": "D19: a new module with an inout port that it only reads, connected to chip_m[9] (already driven); its output goes to a new net nothing reads. W7-JUDGE-E7 (role 丁) blind case, docs/plans/w7-judge-e7/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "endmodule",
+   "replacement": "endmodule\n\n// PLANT JE7-D19\nmodule je7_iord (inout io, output y);\n    assign y = io;\nendmodule"
+  },
+  {
+   "anchor": "    assign uio_out = _1415;",
+   "replacement": "    wire je7_d19;  // PLANT JE7-D19\n    je7_iord je7_d19_i (.io(chip_m[9]), .y(je7_d19));  // PLANT JE7-D19\n    assign uio_out = _1415;"
+  }
+ ]
+}

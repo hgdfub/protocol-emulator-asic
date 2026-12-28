@@ -1,0 +1,11 @@
+{
+ "name": "w7f2_pin034_rb_path",
+ "what": "PIN-034 mutant (fpassive.md): a combinational path from the readback stage rbv2 to uio_out (uio select 15). Red: CONE034 FAIL. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af (pin 4d5de8f5; re-anchored by structure W7-JFIX4: the chip's one assign of uio_out, as je3_r01; was _12209 at RTL d014f5f1)",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign uio_out = _1415;",
+   "replacement": "    assign uio_out = _1415 | (u_boundary$chip_rbv2 & {8{u_boundary$chip_osel_uio_0 == 4'd15}});  // PLANT PIN034: readback reaches a pad"
+  }
+ ]
+}

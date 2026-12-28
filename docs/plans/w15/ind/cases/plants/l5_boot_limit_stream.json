@@ -1,0 +1,10 @@
+{
+ "note": "W15 ind case (2026-12-28), property l5_r2pdr: The BOOT tape uses the STREAM capacity limit (517 instead of 505; recorder.ml cap_ok; chip _6035): the 12 queue entries were counted for BOOT, where they do not count. L5-RES is violated: STREAM tape closed and drained, ARM, then a BOOT tape of more than 505 words (the buffer is never read); a bundle that brings q + REC_WCNT to 506 is accepted. The closing words then have no room in the 512-word buffer.",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign _6035 = _1421 ? _6034 : _6033;\n",
+   "replacement": "    assign _6035 = _6034;\n"
+  }
+ ]
+}

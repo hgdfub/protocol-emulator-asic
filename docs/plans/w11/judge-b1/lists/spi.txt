@@ -1,0 +1,9 @@
+# W11-JUDGE-B1 SPI rows (PROFILE.md section 2.6): KEY ROW [--want pass|red:J]; every row PASS with a correct firmware.
+SPI-M0-01 SPI-M0-01 --want pass
+SPI-M0-02 SPI-M0-02 --want pass
+SPI-M3-01 SPI-M3-01 --want pass
+SPI-M3-02 SPI-M3-02 --want pass
+SPI-LIM-M0 SPI-LIM-M0 --want pass
+SPI-LIM-M3 SPI-LIM-M3 --want pass
+SPI-UNDER SPI-UNDER --want pass
+SPI-OVER SPI-OVER --want pass

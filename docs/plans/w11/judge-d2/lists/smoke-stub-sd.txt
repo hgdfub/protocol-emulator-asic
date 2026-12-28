@@ -1,0 +1,2 @@
+# W11-JUDGE-D2 smoke list (bench bring-up): one row of stub-sd.txt
+st-D01-nom docs/plans/w11/judge-d2/plans/stub-park.json pat=AA --want red:rx --budget 30000

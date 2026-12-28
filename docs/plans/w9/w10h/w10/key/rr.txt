@@ -1,0 +1,12 @@
+RR nom_fast_1p32V_m40C: recovery vio 1 WNS -32.9568 | removal vio 0 WNS 0.2051 | async pins 3129 (+0 tied), endpoints 3129/3129, untimed 0 | STA setup/hold WS -32.956792/0.04881
+RR nom_slow_1p08V_125C: recovery vio 1 WNS -40.1336 | removal vio 0 WNS 0.8459 | async pins 3129 (+0 tied), endpoints 3129/3129, untimed 0 | STA setup/hold WS -40.133579/0.473377
+RR nom_typ_1p20V_25C: recovery vio 1 WNS -35.7211 | removal vio 0 WNS 0.4322 | async pins 3129 (+0 tied), endpoints 3129/3129, untimed 0 | STA setup/hold WS -35.721059/0.202113
+RR NEGATIVE CONTROL RED (recovery) /work/w10-harden-20261218T121841Z/logs/rr-neg-recovery.json
+RR nom_fast_1p32V_m40C: recovery vio 0 WNS 19.5373 | removal vio 1 WNS -52.2931 | async pins 3129 (+0 tied), endpoints 3129/3129, untimed 0 | STA setup/hold WS -33.613035/-52.293137
+RR nom_slow_1p08V_125C: recovery vio 0 WNS 12.3613 | removal vio 1 WNS -51.6525 | async pins 3129 (+0 tied), endpoints 3129/3129, untimed 0 | STA setup/hold WS -41.945968/-51.652465
+RR nom_typ_1p20V_25C: recovery vio 0 WNS 16.7733 | removal vio 1 WNS -52.0661 | async pins 3129 (+0 tied), endpoints 3129/3129, untimed 0 | STA setup/hold WS -36.689131/-52.066076
+RR NEGATIVE CONTROL RED (removal) /work/w10-harden-20261218T121841Z/logs/rr-neg-removal.json
+RR nom_fast_1p32V_m40C: recovery vio 0 WNS 19.5373 | removal vio 0 WNS 0.2051 | async pins 3129 (+0 tied), endpoints 3129/3129, untimed 0 | STA setup/hold WS 15.54211/0.04881
+RR nom_slow_1p08V_125C: recovery vio 0 WNS 12.3613 | removal vio 0 WNS 0.8459 | async pins 3129 (+0 tied), endpoints 3129/3129, untimed 0 | STA setup/hold WS 1.638178/0.473377
+RR nom_typ_1p20V_25C: recovery vio 0 WNS 16.7733 | removal vio 0 WNS 0.4322 | async pins 3129 (+0 tied), endpoints 3129/3129, untimed 0 | STA setup/hold WS 10.534812/0.202113
+RR PASS /work/w10-harden-20261218T121841Z/logs/rr.json

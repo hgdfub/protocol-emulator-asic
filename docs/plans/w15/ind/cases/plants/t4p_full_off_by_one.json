@@ -1,0 +1,10 @@
+{
+ "note": "W15 ind case (2026-12-28), property t4p_bmc3_k7: The STREAM FIFO counts as full only above 512 words (count > 512 instead of count == 512; recorder.ml full; chip _6013). T4-P-WORD is violated in the full-FIFO state: trace port off (reset value of REC_CFG0 bit 0), pins changing until the FIFO holds 512 words; then wp = rp and the next queue head is written over the oldest unread word. When the host turns the trace port on, that address is read first and word 513 is delivered in place of word 1. Occupancy rule and FF queue stay within limits, so only the delivered word shows it.",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign _6013 = u_recorder$rec_count == _6012;\n",
+   "replacement": "    assign _6013 = _6012 < u_recorder$rec_count;\n"
+  }
+ ]
+}

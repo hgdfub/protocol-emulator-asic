@@ -1,0 +1,11 @@
+{
+ "name": "w7jfix6_stage_other_reg",
+ "what": "W7-JFIX6 (ruling W7-188): a readback stage bit feeds a register other than the next stage: u_boundary$chip_latch_cycle[0] loads its next value XOR rbe1[2] (latch_cycle is no pad source, isa §9.6, so neither the pad cone nor SRC-FANIN looks at it). Violates isa L2218. Expected: FAIL by STAGE-FANOUT (rbe1[2] reaches the D of latch_cycle[0]). Anchor at tt/src/protoemu_chip.v sha256 6853e64e (pin 4d5de8f5)",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "                u_boundary$chip_latch_cycle <= _5121;\n",
+   "replacement": "                u_boundary$chip_latch_cycle <= _5121 ^ {31'b0, u_boundary$chip_rbe1[2]};  // PLANT W7JFIX6-OTHERREG\n"
+  }
+ ]
+}

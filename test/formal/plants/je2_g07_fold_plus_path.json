@@ -1,0 +1,10 @@
+{
+ "name": "je2_g07_fold_plus_path",
+ "what": "G07: rbv2 & {8{gnd}} ORed into uio_out, plus rbv2[5] through a select mux (uio[5] select = 14) into uio_out[5]. W7-JUDGE-E2 (role 丁) blind case, docs/plans/w7-judge-e/cases.md round 2. Anchor at tt/src/protoemu_chip.v sha256 1072d2afa8d96923",
+ "edits": [
+  {
+   "anchor": "    assign uio_out = _12209;",
+   "replacement": "    assign uio_out = _12209 | (u_boundary$chip_rbv2 & {8{gnd}})\n        | {2'b0, (u_boundary$chip_osel_uio_5 == 4'd14) ? u_boundary$chip_rbv2[5] : 1'b0, 5'b0};  // PLANT JE2-G07"
+  }
+ ]
+}

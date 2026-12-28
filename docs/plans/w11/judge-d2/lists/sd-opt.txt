@@ -1,0 +1,4 @@
+# W11-JUDGE-D2 SD host optional rows (PROFILE.md §2.8): run and reported, not gated.
+O01-busy12 init pat=AA busy=12
+O02-crc2 init pat=AA bad=crc:2
+O03-sel sel pat=AA seq=sel

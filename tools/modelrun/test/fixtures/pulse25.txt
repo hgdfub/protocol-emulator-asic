@@ -1,0 +1,6 @@
+# V-13 at 40 MHz (edge c at c*25 ns).
+period 25
+pad 7500 uio_in_0 1   # edge 300 -> V from cycle 302 (7550 ns)
+pad 7625 uio_in_0 0   # edge 305 -> V from cycle 307 (7675 ns)
+pad 7510 ui_in_1  1   # inside cycle 300 -> V from cycle 302 (7550 ns)
+run 320

@@ -1,0 +1,11 @@
+{
+ "name": "w7jfix7_m3_v4",
+ "what": "chip_m[3] driven a second time by another value, V[4] (chip_m = chip_sync2 & _765, tt/src L29027). W7-JFIX7 (role 壬) red plant, docs/plans/w7-jfix7/cases.txt. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign uio_oe = _1126;",
+   "replacement": "    assign chip_m[3] = chip_sync2[4];  // PLANT W7JFIX7-M3-V4\n    assign uio_oe = _1126;"
+  }
+ ]
+}

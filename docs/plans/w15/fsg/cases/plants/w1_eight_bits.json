@@ -1,0 +1,11 @@
+{
+ "name": "w1_eight_bits",
+ "what": "W15 fsg case (2026-12-28): Shadow pin 2: the upper window bound W1 = L + 3 is computed in the 8 bits of L (hw/rtl/shadow.ml w1; net _3511), so for L = 253..255 it wraps to 0..2. Run: CHECK pin 2 on its own pad, L = 255, E = 0; the pin is driven, then one SETV: in the next cycle A = 1 >= W1 = 2 is not yet true, one cycle later it is, and LATE is reported before the change can arrive at t + 3. Every L up to 252 is right.",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign _3511 = _3509 + _3794;\n",
+   "replacement": "    assign _3511 = { _1453, _2957 + 8'b00000011 };\n"
+  }
+ ]
+}

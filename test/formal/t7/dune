@@ -1,0 +1,6 @@
+; W7-F4 T7-B (role 壬; test/formal/props/t7.md): the RTL encoder (the product chip, Cyclesim stand-ins) driven through
+; its pads with random pins and host frames; writes the words captured from the trace pads and the per-cycle M and OP
+; the recorder received, for the OCaml decoder (tools/ditto, a black box). Built and run in the judge image only.
+(executable
+ (name t7_bench)
+ (libraries hardcaml protoemu_rtl))

@@ -1,0 +1,6 @@
+; INIT's V2 directed run set (W4-D V2 core bench round 2, role 乙, 2026-11-21): initset.exe gen. Contract:
+; docs/plans/w4-d-v2/README.md 8.14. run-init.sh (beside this file) runs it with tools/lockstep/bin/lockstep.exe.
+(executable
+ (name initset)
+ (libraries lockstep modelrun_model)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70-26-27-32-33-35-37-69 -warn-error -a)))

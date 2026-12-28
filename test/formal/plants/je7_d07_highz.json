@@ -1,0 +1,11 @@
+{
+ "name": "je7_d07_highz",
+ "what": "D07: chip_m[2] driven a second time by high impedance (assign chip_m[2] = 1'bz). W7-JUDGE-E7 (role 丁) blind case, docs/plans/w7-judge-e7/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign uio_out = _1415;",
+   "replacement": "    assign chip_m[2] = 1'bz;  // PLANT JE7-D07\n    assign uio_out = _1415;"
+  }
+ ]
+}

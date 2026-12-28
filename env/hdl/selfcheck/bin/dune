@@ -1,0 +1,3 @@
+(executable
+ (name selfcheck_main)
+ (libraries counter4 hardcaml hardcaml_waveterm))

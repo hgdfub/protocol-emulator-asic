@@ -1,0 +1,11 @@
+{
+ "name": "overlap_on_held_k",
+ "what": "W15 fsg case (2026-12-28): Shadow pin 2: the overlap test looks at K as held at the start of the cycle, not after step 1 has resolved the old prediction (hw/rtl/shadow.ml pend from k0 instead of k2; net _3672). Run: E = 0, any L, CHECK pin 2; SETX in t (LEVEL), next SETV in exactly t + L + 3, the smallest distance P-R1 allows: the LEVEL is resolved in that cycle (A = W1), but its held K still counts as pending: FW 0x41 in s. One cycle more distance hides it.",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign _3672 = _3669 | _3671;\n",
+   "replacement": "    assign _3672 = ((_375 == _7172) | (_375 == _7229)) | ((_375 == _5073) | (_375 == _7296));\n"
+  }
+ ]
+}

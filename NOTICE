@@ -1,0 +1,168 @@
+protoemu
+Copyright 2026 hgdfub
+
+This repository is licensed under the Apache License, Version 2.0 (see LICENSE),
+except for the third-party material listed below, which keeps the license its
+own files state.
+
+One block per source. A line that is indented by two spaces begins with a path
+from the root of the repository. test/vendor/THIRD_PARTY.tsv gives, for each
+pair of source and path, the address, the commit and the license, and says
+whether the file was changed.
+
+cocotbext-i2c (alexforencich/cocotbext-i2c). MIT.
+  test/vendor/cocotbext-i2c/
+      A judge the I2C bench imports.
+
+valentyusb (im-tomu/valentyusb). BSD-3-Clause.
+  test/vendor/valentyusb/
+      The USB stimulus of the judges.
+    Three files keep notices of their own: sim/gtkwave-sigrok-filter.py (BSD-2-Clause),
+    valentyusb/usbcore/utils/CrcMoose3.py and valentyusb/usbcore/utils/sdiff.py (MIT).
+
+verilog-uart (alexforencich/verilog-uart). MIT.
+  test/formal/n1uart/vendor/
+      Two Verilog files, COPYING; PIN names the source.
+  probe/formal-mini/vendor/verilog-uart/
+      The same files, source of an entry of the judge ledger.
+
+IHP-Open-PDK (IHP-GmbH/IHP-Open-PDK). Apache License 2.0.
+  test/models/
+      Three SRAM simulation models and the license.
+  probe/sram/macros/
+      Layout, abstract, netlist and timing views of the two SRAM macros.
+  probe/sram/test/models/
+      The same models, where the harden job reads them.
+  probe/sram/src/RM_IHPSG13_1P_256x16_c2_bm_bist.v
+      Port-only view of an SRAM macro.
+  probe/sram/src/RM_IHPSG13_1P_512x16_c2_bm_bist.v
+      Port-only view of an SRAM macro.
+  test/rtl/lint/views/
+      Copies of the two views above for the lint step.
+  tools/gates/tests/fixtures/rr/probe-iter2/lib-excerpt.lib
+      Test fixture: part of a timing library.
+  gds/
+      Contains standard cells and SRAM macros of the PDK.
+  lef/
+      Made from that layout.
+  gl/
+      Instantiates those cells and macros.
+    Copyright 2023, 2025 IHP PDK Authors. See test/models/NOTICE, test/models/LICENSE.IHP-Open-PDK,
+    probe/sram/NOTICE and tt/harden/NOTICE.
+
+tt-support-tools (TinyTapeout/tt-support-tools). Apache License 2.0.
+  test/tt/fixtures/tt_block_8x4_pgvdd.def
+      The 8x4 tile outline.
+  probe/sram/tools/tests/fixtures/tt_block_6x4_pgvdd.def
+      The 6x4 tile outline, a test fixture.
+
+ttihp-analog-template (TinyTapeout/ttihp-analog-template). Apache License 2.0.
+  LICENSE
+      The text of the Apache License 2.0.
+  .gitignore
+      Ignore rules.
+  .github/workflows/gds.yaml
+      The custom-GDS workflow.
+
+ttihp-verilog-template, commit 3b87b05b (TinyTapeout/ttihp-verilog-template). Apache License 2.0.
+  .github/workflows/docs.yaml
+      The documentation workflow.
+  .github/workflows/test.yaml
+      The test workflow.
+
+ttihp-verilog-template, commit b86a2a78 (TinyTapeout/ttihp-verilog-template). Apache License 2.0.
+  info.yaml
+      The project file.
+  tt/info.yaml
+      The same file at its development path.
+  test/Makefile
+      The test Makefile.
+  test/tt/gl/Makefile
+      The same file at its development path.
+  test/tb.v
+      The test bench.
+  test/tt/gl/tb.v
+      The same file at its development path.
+  test/requirements.txt
+      Python requirements of the test.
+  test/tt/gl/requirements.txt
+      The same file at its development path.
+  probe/sram/LICENSE
+      The text of the Apache License 2.0.
+  probe/sram/src/config.json
+      Harden configuration of the SRAM probe.
+  tt/harden/config.json
+      Harden configuration, derived from the probe's.
+
+LibreLane (librelane/librelane). Apache License 2.0.
+  probe/sram/src/protoemu_sram_pdn.tcl
+      Power grid script; the file keeps the copyright header.
+  tt/harden/protoemu_pdn.tcl
+      The same for the product.
+  probe/sram/tools/upstream/librelane-ca6adb1e-pdn_cfg.tcl
+      The original of those lines.
+  probe/sram/tools/upstream/teslacoilerow-65cb65c6-sram_pdn_cfg.tcl
+      A file of the next source that begins with this one.
+    Copyright 2025 LibreLane Contributors; adapted from OpenLane, Copyright 2020-2022 Efabless
+    Corporation. See tt/harden/NOTICE and probe/sram/NOTICE.
+
+ttihp-protocol-emulator (TeslaCoilerOW/ttihp-protocol-emulator). Apache License 2.0.
+  probe/sram/src/protoemu_sram_pdn.tcl
+      The wrapper around the power grid commands, with its checks.
+  tt/harden/protoemu_pdn.tcl
+      The wrapper around the power grid commands, with its checks.
+  probe/sram/src/config.json
+      The SRAM macro settings.
+  tt/harden/config.json
+      The SRAM macro settings.
+  probe/sram/tools/upstream/teslacoilerow-65cb65c6-sram_pdn_cfg.tcl
+      The original of the wrapper.
+  probe/sram/tools/assemble_pdn.py
+      The program that adapts the wrapper; it quotes the changed lines.
+  probe/sram/tools/pdn_assembly.diff
+      The changes to the wrapper, as a diff.
+  probe/sram/variants/halo16.json
+      A floorplan overlay whose halo is taken from there.
+    Copyright 2026 TeslaCoilerOW. tt/harden/NOTICE and probe/sram/NOTICE carry its notices forward.
+
+tt_um_loom (thomasgilbert481/tt_um_loom). Apache License 2.0.
+  probe/sram/src/protoemu_sram_pdn.tcl
+      The pattern of that wrapper.
+  tt/harden/protoemu_pdn.tcl
+      The pattern of that wrapper.
+  probe/sram/src/config.json
+      The pattern of those settings.
+  tt/harden/config.json
+      The pattern of those settings.
+  probe/sram/tools/upstream/teslacoilerow-65cb65c6-sram_pdn_cfg.tcl
+      The wrapper is adapted from this source.
+  test/Makefile
+      How the SRAM models are compiled.
+  test/tt/gl/Makefile
+      The same file at its development path.
+  probe/sram/src/RM_IHPSG13_1P_256x16_c2_bm_bist.v
+      Port-only view of an SRAM macro.
+  probe/sram/src/RM_IHPSG13_1P_512x16_c2_bm_bist.v
+      Port-only view of an SRAM macro.
+  test/rtl/lint/views/
+      Copies of the two views above.
+    See tt/harden/NOTICE and probe/sram/NOTICE.
+
+opam package descriptions (ocaml/opam-repository). CC0 1.0 Universal.
+  env/hdl/lock/
+      Package names, versions, checksums, and descriptions with their maintainers.
+    The packages themselves are not in this repository.
+
+npm package list (registry.npmjs.org). No package file is here.
+  env/drand/package-lock.json
+      Package names, versions and checksums.
+    The packages themselves are not in this repository.
+
+Of the workflows in .github/workflows/, three come from the templates above. The
+fourth, gl-smoke.yaml, was written for this project and is not a Tiny Tapeout
+workflow. When it runs it fetches the Icarus Verilog package of Tiny Tapeout and
+three cell-model files of the PDK; they are not copied here.
+
+Not in this repository: the protocol decoders the judges call come with the
+sigrok packages the judge image installs (env/judge/Dockerfile); they are not
+copied here.

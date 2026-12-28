@@ -1,0 +1,7 @@
+; tools/rs1rtl/gen: rs1vgen.exe, the boundary Verilog the RS-1 RTL runner simulates (W7-A6; docs/plans/w7-a6/README.md
+; §design D.1): the product boundary as tools/lockstep/verilator/gen/vgen.ml writes it, or with one planted
+; Shadow.Variant for the calibration runs.
+(executable
+ (name rs1vgen)
+ (libraries base hardcaml protoemu_rtl)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error -a)))

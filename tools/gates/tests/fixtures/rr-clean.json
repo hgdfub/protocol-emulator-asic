@@ -1,0 +1,17 @@
+{
+  "format": "protoemu-rr-v1",
+  "note": "HAND-WRITTEN test template, not from any run (see README); the tests fill metrics_sha256 per run",
+  "metrics_sha256": "FILLED-IN-BY-THE-TEST",
+  "inject": null,
+  "corners": {
+    "nom_fast_1p32V_m40C": {"recovery_vio_count": 0, "removal_vio_count": 0, "recovery_ws": 1.0, "removal_ws": 0.5,
+                            "checks_enabled": 1, "async_pins": 3265, "async_pins_const": 0, "recovery_endpoints": 3265,
+                            "removal_endpoints": 3265, "untimed_async_pins": []},
+    "nom_slow_1p08V_125C": {"recovery_vio_count": 0, "removal_vio_count": 0, "recovery_ws": 2.0, "removal_ws": 0.7,
+                            "checks_enabled": 1, "async_pins": 3265, "async_pins_const": 0, "recovery_endpoints": 3265,
+                            "removal_endpoints": 3265, "untimed_async_pins": []},
+    "nom_typ_1p20V_25C": {"recovery_vio_count": 0, "removal_vio_count": 0, "recovery_ws": 1.5, "removal_ws": 0.6,
+                          "checks_enabled": 1, "async_pins": 3265, "async_pins_const": 0, "recovery_endpoints": 3265,
+                          "removal_endpoints": 3265, "untimed_async_pins": []}
+  }
+}

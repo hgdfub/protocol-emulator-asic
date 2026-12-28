@@ -1,0 +1,10 @@
+{
+ "note": "W15 ind case (2026-12-28), property l8_r3pdr: The RECCLOSE cycle still offers its bundle (recorder.ml bun without ~recclose; chip _5740). The queue input takes the bundle, the closing words of that cycle are counted as written and lost. L8-FIT is violated: a RECCLOSE in a cycle with a pin change and an empty queue; the words seen from the end cycle on start with a SHORT_PIN or LONG_PIN instead of D000, and close_left is already 0, so no CHECKPOINT or TAPE_END follows.",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign _5740 = _5727 & _5739;\n",
+   "replacement": "    assign _5740 = _5727;\n"
+  }
+ ]
+}

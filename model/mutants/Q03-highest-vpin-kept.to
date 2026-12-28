@@ -1,0 +1,1 @@
+begin if !lrn_ins_dir <> None then lrn_dropped := true; lrn_ins_dir := Some sv end

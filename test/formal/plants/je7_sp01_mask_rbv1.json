@@ -1,0 +1,11 @@
+{
+ "name": "je7_sp01_mask_rbv1",
+ "what": "SP01: the mask is rbv1 instead of rbe2 (M = V & ~{rbv1, 0}): rbv1 in M's fan-in, the MF01 shape for the rbv2 stage. W7-JUDGE-E7 (role 丁) blind case, docs/plans/w7-judge-e7/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign _239 = u_boundary$chip_rbe2;\n",
+   "replacement": "    assign _239 = u_boundary$chip_rbv1;  // PLANT JE7-SP01\n"
+  }
+ ]
+}

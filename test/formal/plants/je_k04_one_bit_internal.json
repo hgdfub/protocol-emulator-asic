@@ -1,0 +1,10 @@
+{
+ "name": "je_k04_one_bit_internal",
+ "what": "K04: one bit, rbv2[4], enters the internal pad-value wire _12209 (bit 5), not the port. W7-JUDGE-E (role 丁) blind case, cases.md. Anchor at tt/src/protoemu_chip.v sha256 1072d2afa8d96923",
+ "edits": [
+  {
+   "anchor": "    assign _12209 = _12207 | _12208;",
+   "replacement": "    assign _12209 = _12207 | _12208 | {2'b0, u_boundary$chip_rbv2[4], 5'b0};  // PLANT JE-K04"
+  }
+ ]
+}

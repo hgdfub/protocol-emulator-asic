@@ -1,0 +1,6 @@
+{"schema": "gd-manchester-fwplan/1",
+ "source": "docs/plans/w11/judge-manchester/stub/silent.s",
+ "cfg": [[17, 1]],
+ "chip_cfg": [[2, 1]],
+ "regs": [],
+ "prefill": []}

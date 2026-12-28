@@ -1,0 +1,11 @@
+{
+ "name": "je7_d16_two_consts",
+ "what": "D16: a new net assigned the same constant twice (assign x = 1'b0; assign x = 1'b0), no reader. W7-JUDGE-E7 (role 丁) blind case, docs/plans/w7-judge-e7/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign uio_out = _1415;",
+   "replacement": "    wire je7_d16;  // PLANT JE7-D16\n    assign je7_d16 = 1'b0;  // PLANT JE7-D16\n    assign je7_d16 = 1'b0;  // PLANT JE7-D16\n    assign uio_out = _1415;"
+  }
+ ]
+}

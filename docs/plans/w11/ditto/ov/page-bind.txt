@@ -1,0 +1,180 @@
+# ov/page-bind.txt: what the numbers of docs/public/ditto.md (the overview page of Ditto) are bound to.
+# Read by ov/pagecheck.py; the rules are in docs/plans/w11/ditto/pagebind.py and at the head of ov/pagecheck.py.
+# Sources: 'file' = a committed file of this repository; d1, d3, b4, b7 = the recorded runs of the three
+# demonstrations, named by the 'run' lines (the same runs the one command gives to the three page checks).
+# No value is read from the page itself.
+
+run d1 = docs/plans/w11/ditto/d1/raw/d1-j4/out/d1/d1-fresh.txt
+run d3 = docs/plans/w11/ditto/d3/raw/w11d3-g1-20261222130002
+run b4 = docs/plans/w11/ditto/b4/page
+run b7 = docs/plans/w11/ditto/b7/raw/w11b7s2-a3-20261222172435
+
+name T1 T2 T3 T4 T5 T6 T7 core0 I2C
+name docs/plans/w11/ditto/d1/run-d1.sh docs/plans/w11/ditto/d3/run-d3.sh docs/plans/w11/ditto/b7/run-b7.sh
+
+# placeholders that the page leaves open on purpose ("open TEXT", each on the page exactly once, or this file is
+# stale): none since 2026-12-24. The two the page had (freeze-test status; the image and a command for the RTL
+# replay) are filled: the first from its author's status lines, the second with what a reader of the public
+# repository can run. Deleting the first 'open' line came after the third blind round of the page checks and was
+# not blind-tested; nor was the second.
+
+# the fenced block of "Try it": the unit tests of the Ditto tools (run in the HDL image at the assembly of the
+# public tree, and in the recorded job of the reader's form, docs/plans/w11/ditto/b9/record-reader.sh, step tools)
+command bash tools/ditto/test/run_tests.sh
+
+# --- What is recorded (docs/specs/tape.md)
+held docs/specs/tape.md :: ui_in[4:0]
+held docs/specs/tape.md :: uio_in[7:0]
+held docs/specs/tape.md :: SHA-256
+value pins         = file docs/specs/tape.md :: ^protoemu is determined by exactly two inputs: the values of its (\d+) external input pins after the on-chip$
+value word.bits    = file docs/specs/tape.md :: ^two inputs as a stream of (\d+)-bit words, the \*\*tape\*\*\.
+value misr.bits    = file docs/specs/tape.md :: ^\| CHECKPOINT \| \d+ \| \d+ \| scheduled: by schedule; forced: no \| (\d+)-bit MISR \|$
+value id.bits      = file docs/specs/tape.md :: ^The design ID is the first (\d+) bits of the SHA-256 of the Hardcaml source tree,
+value w.one        = file docs/specs/tape.md :: ^\| W \| trace width, (\d+), \d+ or \d+ data lines \|$
+value w.two        = file docs/specs/tape.md :: ^\| W \| trace width, \d+, (\d+) or \d+ data lines \|$
+value w.four       = file docs/specs/tape.md :: ^\| W \| trace width, \d+, \d+ or (\d+) data lines \|$
+value rate.w       = file docs/specs/tape.md :: ^\| (\d+) \| [\d.]+ M / [\d.]+ M \| [\d.]+ M / 5\.0 M \| [\d.]+ M / [\d.]+ M \| [\d.]+ M / [\d.]+ M \|$
+value rate.mwords  = file docs/specs/tape.md :: ^\| 4 \| [\d.]+ M / [\d.]+ M \| [\d.]+ M / ([\d.]+) M \| [\d.]+ M / [\d.]+ M \| [\d.]+ M / [\d.]+ M \|$
+value rate.mhz     = file docs/specs/tape.md :: ^\(words/s at \d+ MHz / (\d+) MHz\)$
+value sram         = file docs/specs/tape.md :: ^\*\*Frozen at A1 \(second freeze; owner ruling \S+, A1 proposal item \d+\): record SRAM (\S+)$
+value boot.s       = file docs/specs/tape.md :: ^- BOOT mode is a short boot-segment recorder \(≈ ([\d.]+) s on an idle bus, less on an active one;
+phrase the values of its {pins} external input pins
+phrase as a stream of {word.bits}-bit words
+phrase a {misr.bits}-bit checksum (a MISR)
+phrase the *design ID*, the first {id.bits} bits of the
+phrase over a trace port of {w.one}, {w.two} or {w.four} TRACE lines plus FRAME
+phrase With {rate.w} lines at {rate.mhz} MHz that is {rate.mwords} million words per second
+phrase into a {sram} on-chip memory
+phrase It holds about {boot.s} s of an idle bus
+
+# --- Why that is enough (docs/specs/tape.md; docs/plans/w7-z/REPORT.md; docs/public/verification.md)
+held docs/specs/tape.md :: state(t+1) = f(state(t), M(t), OP(t))
+value t1.k         = file docs/plans/w7-z/REPORT.md :: ^\| T1（T1-M） \| \*\*BOUNDED\*\*，K = (\d+)，
+value t4.k         = file docs/plans/w7-z/REPORT.md :: ^\| T4（P、G） \| \*\*BOUNDED\*\*，K = min\(\d+, \d+\) = (\d+) \|
+value t7.qc        = file docs/plans/w7-z/REPORT.md :: ^\| T7 \| QuickCheck `T7QC ok=(\d+) bad=\d+`、`T7B ok=\d+ bad=\d+`
+value t7.b         = file docs/plans/w7-z/REPORT.md :: ^\| T7 \| QuickCheck `T7QC ok=\d+ bad=\d+`、`T7B ok=(\d+) bad=\d+`
+value t7.qc.bad    = file docs/plans/w7-z/REPORT.md :: ^\| T7 \| QuickCheck `T7QC ok=\d+ bad=(\d+)`、`T7B ok=\d+ bad=\d+`
+value t7.b.bad     = file docs/plans/w7-z/REPORT.md :: ^\| T7 \| QuickCheck `T7QC ok=\d+ bad=\d+`、`T7B ok=\d+ bad=(\d+)`
+value t7.bad       = calc t7.qc.bad + t7.b.bad
+value sec.replay   = file docs/public/verification.md :: ^## (\d+)\. Record and replay \(Ditto\)$
+value sec.shadow   = file docs/public/verification.md :: ^## (\d+)\. Shadow mode on the RTL \(RS-1\)$
+value sec.formal   = file docs/public/verification.md :: ^## (\d+)\. Formal properties$
+value sec.strength = file docs/public/verification.md :: ^## (\d+)\. How strong are the formal checks\?$
+value proof.date   = file docs/plans/w15/ind/SPEC.md :: ^# ind: T1, T4 and the recorder lemmas .*, (\d{4}-\d\d-\d\d)\)$
+value rel.read     = file docs/plans/w15/comp/RELATED.md :: ^Read on (\d{4}-\d\d-\d\d) from the public GitHub repositories
+value rel.wiredbg  = file docs/plans/w15/comp/RELATED.md :: ^\| wirespec \| \S+ \| time-travel debugger; .* \| \w+ \| (\S+) \|$
+value rel.wireprf  = file docs/plans/w15/comp/RELATED.md :: ^\| wirespec \| \S+ \| "Prove the replay record complete .* \| \w+ \| (\S+) \|$
+value rel.esc      = file docs/plans/w15/comp/RELATED.md :: ^\| escapement \| .* \| \w+ \| (\S+) \|$
+value rel.tdshd    = file docs/plans/w15/comp/RELATED.md :: ^\| TD-uT \| \S+ \| "Shadow mode: .* \| \w+ \| (\S+) \|$
+value rel.tdprf    = file docs/plans/w15/comp/RELATED.md :: ^\| TD-uT \| \S+ \| "Formal: Shadow proof, .* \| \w+ \| (\S+) \|$
+value rel.prot     = file docs/plans/w15/comp/RELATED.md :: ^\| proteus \| .* \| \w+ \| (\S+) \|$
+value rel.elg      = file docs/plans/w15/comp/RELATED.md :: ^\| tt-protocol-emulator \| .* \| \w+ \| (\S+) \|$
+phrase T1 and T4 were bounded ({t1.k} and {t4.k} cycles) until {proof.date}
+phrase GitHub repositories, read on {rel.read}
+phrase has a time-travel debugger ({rel.wiredbg})
+phrase were public on {rel.wireprf}, five days before
+phrase a digest with the board's ({rel.esc})
+phrase with time and program counter ({rel.tdshd})
+phrase followed on {rel.tdprf}; ours is of {proof.date}
+phrase `MikeKovetsky/proteus`, {rel.prot}) and `Elgoghel/tt-protocol-emulator` ({rel.elg})
+phrase QuickCheck: {t7.qc} and {t7.b} cases, {t7.bad} bad
+phrase [Verification, sections {sec.formal} and {sec.strength}]
+phrase its test is in [Verification, section {sec.shadow}]
+
+# --- Results (docs/plans/w9/g3/G3-DRAFT.md; docs/plans/w11/receipts/*/RECEIPT.md; docs/plans/w7-z/REPORT.md)
+value set4.tests   = file docs/plans/w9/g3/G3-DRAFT.md :: ^- `CLOSEDLOOP SUMMARY set=4 set_sha256=\S+ tests=(\d+) pass=\d+ fail=\d+ missing=\d+ skipped=\d+ header=ok chain=ok$
+value set4.pass    = file docs/plans/w9/g3/G3-DRAFT.md :: ^- `CLOSEDLOOP SUMMARY set=4 set_sha256=\S+ tests=\d+ pass=(\d+) fail=\d+ missing=\d+ skipped=\d+ header=ok chain=ok$
+value set4.cp      = file docs/plans/w9/g3/G3-DRAFT.md :: ^- All \d+ per-test lines are PASS with `padmismatch=\d+ ovf=\d+` and checkpoints n/n, ([\d,]+) checkpoints in all$
+value set4.mis     = file docs/plans/w9/g3/G3-DRAFT.md :: ^- All \d+ per-test lines are PASS with `padmismatch=(\d+) ovf=\d+` and checkpoints n/n, [\d,]+ checkpoints in all$
+value set.calib    = file docs/plans/w9/g3/G3-DRAFT.md :: ^  - the \d+ G-C keys of GC_LISTS\[\d+\] \(UART \d+, SPI \d+, I2C \d+, calibration (\d+)\);$
+value set.other    = file docs/plans/w9/g3/G3-DRAFT.md :: ^  - (\d+) other recorder tests\.$
+value rtl.protocol = calc set4.tests - set.calib - set.other
+value gl.frozen    = file docs/plans/w9/g3/G3-DRAFT.md :: ^- `GLGATE UNION SUMMARY … frozen=(\d+) listed=\d+ pass=\d+ fail=\d+ skip=\d+ … verdict=OK
+value gl.pass      = file docs/plans/w9/g3/G3-DRAFT.md :: ^\*\*At gate level: (\d+)/\d+ `GLR1 PASS`\*\*
+value gl.rows      = file docs/plans/w9/g3/G3-DRAFT.md :: ^\*\*At gate level: \d+/(\d+) `GLR1 PASS`\*\*
+value gl.cp        = file docs/plans/w9/g3/G3-DRAFT.md :: ^- ([\d,]+) checkpoints in all;$
+value gl.mis       = file docs/plans/w9/g3/G3-DRAFT.md :: ^- every line has `padmismatch=(\d+) ovf=\d+ close=RECCLOSE
+value ssi.rtl      = file docs/plans/w11/receipts/ssi/RECEIPT.md :: ^- R1 records on the RTL \(.*\): `GDGATE SUMMARY mode=rtlrec listed=(\d+) pass=\d+ fail=\d+ skip=\d+ extra=\d+ mismatch_total=\d+ verdict=OK`$
+value ssi.rtl.pass = file docs/plans/w11/receipts/ssi/RECEIPT.md :: ^- R1 records on the RTL \(.*\): `GDGATE SUMMARY mode=rtlrec listed=\d+ pass=(\d+) fail=\d+ skip=\d+ extra=\d+ mismatch_total=\d+ verdict=OK`$
+value ssi.rtl.mis  = file docs/plans/w11/receipts/ssi/RECEIPT.md :: ^- R1 records on the RTL \(.*\): `GDGATE SUMMARY mode=rtlrec listed=\d+ pass=\d+ fail=\d+ skip=\d+ extra=\d+ mismatch_total=(\d+) verdict=OK`$
+value ssi.gl       = file docs/plans/w11/receipts/ssi/RECEIPT.md :: ^- R1 records on the gate level \(replay\): `GDGATE SUMMARY mode=glrec listed=(\d+) pass=\d+ fail=\d+ skip=\d+ extra=\d+ mismatch_total=\d+ verdict=OK`$
+value ssi.gl.pass  = file docs/plans/w11/receipts/ssi/RECEIPT.md :: ^- R1 records on the gate level \(replay\): `GDGATE SUMMARY mode=glrec listed=\d+ pass=(\d+) fail=\d+ skip=\d+ extra=\d+ mismatch_total=\d+ verdict=OK`$
+value ssi.gl.mis   = file docs/plans/w11/receipts/ssi/RECEIPT.md :: ^- R1 records on the gate level \(replay\): `GDGATE SUMMARY mode=glrec listed=\d+ pass=\d+ fail=\d+ skip=\d+ extra=\d+ mismatch_total=(\d+) verdict=OK`$
+value ssi.plant    = file docs/plans/w11/receipts/ssi/RECEIPT.md :: ^- Planted pad flip per recorded gate-level row \(GLPLANT\): (\d+) of \d+ reported exactly
+value man.rtl      = file docs/plans/w11/receipts/manchester/RECEIPT.md :: ^- R1 records on the RTL \(.*\): `GDGATE SUMMARY mode=rtlrec listed=(\d+) pass=\d+ fail=\d+ skip=\d+ extra=\d+ mismatch_total=\d+ verdict=OK`$
+value man.rtl.pass = file docs/plans/w11/receipts/manchester/RECEIPT.md :: ^- R1 records on the RTL \(.*\): `GDGATE SUMMARY mode=rtlrec listed=\d+ pass=(\d+) fail=\d+ skip=\d+ extra=\d+ mismatch_total=\d+ verdict=OK`$
+value man.rtl.mis  = file docs/plans/w11/receipts/manchester/RECEIPT.md :: ^- R1 records on the RTL \(.*\): `GDGATE SUMMARY mode=rtlrec listed=\d+ pass=\d+ fail=\d+ skip=\d+ extra=\d+ mismatch_total=(\d+) verdict=OK`$
+value man.gl       = file docs/plans/w11/receipts/manchester/RECEIPT.md :: ^- R1 records on the gate level \(replay\): `GDGATE SUMMARY mode=glrec listed=(\d+) pass=\d+ fail=\d+ skip=\d+ extra=\d+ mismatch_total=\d+ verdict=OK`$
+value man.gl.pass  = file docs/plans/w11/receipts/manchester/RECEIPT.md :: ^- R1 records on the gate level \(replay\): `GDGATE SUMMARY mode=glrec listed=\d+ pass=(\d+) fail=\d+ skip=\d+ extra=\d+ mismatch_total=\d+ verdict=OK`$
+value man.gl.mis   = file docs/plans/w11/receipts/manchester/RECEIPT.md :: ^- R1 records on the gate level \(replay\): `GDGATE SUMMARY mode=glrec listed=\d+ pass=\d+ fail=\d+ skip=\d+ extra=\d+ mismatch_total=(\d+) verdict=OK`$
+value man.plant    = file docs/plans/w11/receipts/manchester/RECEIPT.md :: ^- Planted pad flip per recorded gate-level row \(GLPLANT\): (\d+) of \d+ reported exactly
+value smb.rtl      = file docs/plans/w11/receipts/smbus/RECEIPT.md :: ^- R1 records on the RTL \(.*\): `GDGATE SUMMARY mode=rtlrec listed=(\d+) pass=\d+ fail=\d+ skip=\d+ extra=\d+ mismatch_total=\d+ verdict=OK`$
+value smb.rtl.pass = file docs/plans/w11/receipts/smbus/RECEIPT.md :: ^- R1 records on the RTL \(.*\): `GDGATE SUMMARY mode=rtlrec listed=\d+ pass=(\d+) fail=\d+ skip=\d+ extra=\d+ mismatch_total=\d+ verdict=OK`$
+value smb.rtl.mis  = file docs/plans/w11/receipts/smbus/RECEIPT.md :: ^- R1 records on the RTL \(.*\): `GDGATE SUMMARY mode=rtlrec listed=\d+ pass=\d+ fail=\d+ skip=\d+ extra=\d+ mismatch_total=(\d+) verdict=OK`$
+value smb.gl       = file docs/plans/w11/receipts/smbus/RECEIPT.md :: ^- R1 records on the gate level \(replay\): `GDGATE SUMMARY mode=glrec listed=(\d+) pass=\d+ fail=\d+ skip=\d+ extra=\d+ mismatch_total=\d+ verdict=OK`$
+value smb.gl.pass  = file docs/plans/w11/receipts/smbus/RECEIPT.md :: ^- R1 records on the gate level \(replay\): `GDGATE SUMMARY mode=glrec listed=\d+ pass=(\d+) fail=\d+ skip=\d+ extra=\d+ mismatch_total=\d+ verdict=OK`$
+value smb.gl.mis   = file docs/plans/w11/receipts/smbus/RECEIPT.md :: ^- R1 records on the gate level \(replay\): `GDGATE SUMMARY mode=glrec listed=\d+ pass=\d+ fail=\d+ skip=\d+ extra=\d+ mismatch_total=(\d+) verdict=OK`$
+value smb.plant    = file docs/plans/w11/receipts/smbus/RECEIPT.md :: ^- Planted pad flip per recorded gate-level row \(GLPLANT\): (\d+) of \d+ reported exactly
+value pf.rtl.listed = calc ssi.rtl + man.rtl + smb.rtl
+value pf.rtl.pass   = calc ssi.rtl.pass + man.rtl.pass + smb.rtl.pass
+value pf.rtl.mis    = calc ssi.rtl.mis + man.rtl.mis + smb.rtl.mis
+value pf.gl.listed  = calc ssi.gl + man.gl + smb.gl
+value pf.gl.pass    = calc ssi.gl.pass + man.gl.pass + smb.gl.pass
+value pf.gl.mis     = calc ssi.gl.mis + man.gl.mis + smb.gl.mis
+value plant.all     = calc ssi.plant + man.plant + smb.plant
+value judged        = calc gl.pass + pf.gl.pass
+value r3.d0        = file docs/specs/tape.md :: ^- \*\*R3:\*\* the DUT-side synchronizers get a random extra delay of (\d+) or \d+ cycle;
+value r3.d1        = file docs/specs/tape.md :: ^- \*\*R3:\*\* the DUT-side synchronizers get a random extra delay of \d+ or (\d+) cycle;
+value r3.tests     = file docs/plans/w7-z/REPORT.md :: ^- R3：最终钉 `CLOSEDLOOP … tests=(\d+) pass=\d+`、`R3AUDIT … pass=\d+`、
+value r3.pass      = file docs/plans/w7-z/REPORT.md :: ^- R3：最终钉 `CLOSEDLOOP … tests=\d+ pass=\d+`、`R3AUDIT … pass=(\d+)`、
+value r3.v2.mis    = file docs/plans/w7-z/REPORT.md :: R3：开发模式 \d+/\d+、(\d+) 不符（W7-200）
+value ack.tests    = file docs/plans/w9/g3/G3-DRAFT.md :: ^  `R3AUDIT SUMMARY tests=(\d+) pass=\d+ fail=\d+` and the R3 replay judge \d+/\d+ PASS with `padmismatch=\d+`
+value ack.pass     = file docs/plans/w9/g3/G3-DRAFT.md :: ^  `R3AUDIT SUMMARY tests=\d+ pass=(\d+) fail=\d+` and the R3 replay judge \d+/\d+ PASS with `padmismatch=\d+`
+value ack.mis      = file docs/plans/w9/g3/G3-DRAFT.md :: ^  `R3AUDIT SUMMARY tests=\d+ pass=\d+ fail=\d+` and the R3 replay judge \d+/\d+ PASS with `padmismatch=(\d+)`
+value r3.mis       = calc r3.v2.mis + ack.mis
+phrase RTL, the frozen set of {set4.tests} runs (the {rtl.protocol} protocol runs of the four designed-for protocols, {set.calib} calibration rows, {set.other} recorder tests) | {set4.pass} of {set4.tests}; {set4.cp} checkpoints | {set4.mis}
+phrase Gate level, the same {gl.frozen} protocol runs | {gl.pass} of {gl.rows}; {gl.cp} checkpoints | {gl.mis}
+phrase The three post-freeze protocols, on the RTL | {pf.rtl.pass} of {pf.rtl.listed} ({ssi.rtl}, {man.rtl} and {smb.rtl}) | {pf.rtl.mis}
+phrase The three post-freeze protocols, at gate level | {pf.gl.pass} of {pf.gl.listed} | {pf.gl.mis}
+phrase randomly delayed by {r3.d0} or {r3.d1} cycle in the synchronizer | {r3.pass} of {r3.tests}, and {ack.pass} of {ack.tests} for USB rows added later | {r3.mis}
+phrase each of the {judged} judged protocol runs ({gl.pass} and {pf.gl.pass})
+phrase of the {plant.all} gate-level recordings was reported exactly
+phrase Details: [Verification, section {sec.replay}]
+
+# --- Limits (docs/specs/tape.md)
+value sec.workspace = file docs/specs/tape.md :: ^## (\d+) Reproduction-completeness workspace$
+value sec.freeze    = file docs/specs/tape.md :: ^### ([\d.]+) freeze-test$
+phrase §{sec.workspace} lists the configurations that never overflow
+phrase preset bar ([Verification, section {sec.replay}])
+phrase (`docs/specs/tape.md` §{sec.freeze})
+
+# --- Demonstrations: the recorded runs of the three demonstration pages
+value p2.equal     = d3 out/d3/demo/table.md :: ^\| P2 \| [^|]* \| [^|]* \| none \| equals TB: (\d+) of \d+ words, SHA-256 equal \| none \|$
+value p2.words     = d3 out/d3/demo/table.md :: ^\| P2 \| [^|]* \| [^|]* \| none \| equals TB: \d+ of (\d+) words, SHA-256 equal \| none \|$
+value n1.words     = b4 page-table.md :: ^\| N1 \| [^|]* \| equal, (\d+) of \d+ words \|
+value n4.words     = b4 page-table.md :: ^\| N4 \| [^|]* \| equal, (\d+) of \d+ words \|
+value n3.words     = b4 page-table.md :: ^\| N3 \| [^|]* \| equal, (\d+) of \d+ words \|
+value flag.a       = d1 output :: ^D1 SUMMARY tape=TA \d+ words, flagged: (\d+),\d+;
+value w14.ta       = d1 output :: ^D1 WORDS 14 \|\s+\d+\s+([0-9A-F]{4})\s
+value w14.push     = d1 output :: ^D1 WORDS 14 \|\s+(\d+)\s
+value w14.rise     = d1 output :: ^D1 the last change of the receive input before cycle \d+: lastchange \S+ before \d+: cycle (\d+) 0 -> 1$
+value w14.sample   = d1 output :: ^D1 WALK (\d+) \|[^|]*\|[^|]*\| 00AA \|.*\| engine tick: it samples rx for the parity verdict$
+value w14.inb      = d1 output :: ^D1 WALK (\d+) \|[^|]*\| 08 INB vp1\s+\| 00AA \|
+value total.s      = d1 output :: ^D1 SUMMARY .*; build \d+ s, queries \d+ s, total (\d+) s; verdict=
+value b7.fields    = b7 out/b7s2/page-table.md :: ^Read from the shadow's own report or from the core's state .*: (\d+) of the \d+ fields; \d+ comparisons in the six runs,
+value b7.cmp       = b7 out/b7s2/page-table.md :: ^Read from the shadow's own report or from the core's state .*: \d+ of the \d+ fields; (\d+) comparisons in the six runs,
+phrase ({p2.equal} of {p2.words} words, same
+phrase word for word ({n1.words}, {n4.words} and {n3.words} words)
+phrase described in [Verification, section {sec.replay}], made with
+phrase walks back from word {flag.a} ({w14.ta}, pushed in cycle {w14.push}) to the input edge of cycle {w14.rise} that fell between the engine's sample ({w14.sample}) and the firmware's ({w14.inb})
+phrase {total.s} seconds in the recorded run, build included
+phrase Of that report, {b7.fields} fields were written down before the shadow ran on the recording
+phrase wherever it can be seen ({b7.cmp} comparisons)
+
+# --- Prior art (docs/specs/tape.md section 1.3, the citations)
+value rr.year      = file docs/specs/tape.md :: ^  N\. Partush, "Engineering Record and Replay for Deployability", USENIX ATC (\d+),$
+value fdr.year     = file docs/specs/tape.md :: ^  "A 'Flight Data Recorder' for Enabling Full-system Multiprocessor Deterministic Replay", ISCA (\d+),$
+value bugnet.year  = file docs/specs/tape.md :: ^  Deterministic Replay Debugging", ISCA (\d+), pp\.
+phrase USENIX ATC {rr.year})
+phrase Hill, ISCA {fdr.year})
+phrase Calder, ISCA {bugnet.year})

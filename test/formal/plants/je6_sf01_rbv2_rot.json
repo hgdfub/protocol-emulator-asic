@@ -1,0 +1,11 @@
+{
+ "name": "je6_sf01_rbv2_rot",
+ "what": "SF01: rbv2 <= {rbv1[6:0], rbv1[7]}: rbv1[u] reaches the D input of rbv2[u+1] (an allowed sink, wrong bit). W7-JUDGE-E6 (role 丁) blind case, docs/plans/w7-judge-e6/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "                u_boundary$chip_rbv2 <= u_boundary$chip_rbv1;\n",
+   "replacement": "                u_boundary$chip_rbv2 <= {u_boundary$chip_rbv1[6:0], u_boundary$chip_rbv1[7]};  // PLANT JE6-SF01\n"
+  }
+ ]
+}

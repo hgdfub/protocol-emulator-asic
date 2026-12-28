@@ -1,0 +1,4 @@
+metrics: /work/w10-harden-20261218T121841Z/proj/runs/wokwi/final/metrics.json
+D = 51.55%  (51.5455%)
+    = stdcell 555907 / (core 1.20817e+06 - macros 129691 = 1.07848e+06) um^2
+cross-check: design__instance__utilization__stdcell = 51.5453%, difference +0.0002 pp, tolerance 0.5 pp -> OK

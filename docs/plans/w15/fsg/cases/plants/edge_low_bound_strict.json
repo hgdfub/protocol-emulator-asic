@@ -1,0 +1,11 @@
+{
+ "name": "edge_low_bound_strict",
+ "what": "W15 fsg case (2026-12-28): Shadow pin 1: the lower window bound of EDGE is tested with '>' instead of '>=' (hw/rtl/shadow.ml ge_w0; net _3281, A + E against lambda = 3). Visible only with E = 0. Run: CHECK pin 1 on its own uio pad, E = 0, any L; SETX drives the pin, more than L + 3 cycles later SETV changes it in cycle t. The change is seen at t + 3 with A = 3, A + E = 3 is refused as too early: EXTRA in s, nothing in d.",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign _3281 = _3279 < _3794;\n",
+   "replacement": "    assign _3281 = ~ (_3794 < _3279);\n"
+  }
+ ]
+}

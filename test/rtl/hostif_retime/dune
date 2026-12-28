@@ -1,0 +1,8 @@
+; W6-T1 (hw/README.md section 23.7): the retimed host_if against the combinational one. test_retime.exe GROUP
+; [good|op_registered|op_early] compares every output of Host_if (Good or the planted variant) with
+; Host_if.Variant.Comb_ref in every cycle; it prints its failed assertions and one line "RESULT <name>: checks=N
+; failures=M PASS|FAIL"; exit 0 iff M = 0, 1 otherwise, 2 on a usage error. gen_hostif.exe writes the Verilog of one
+; host_if variant and the miter of the formal check (run_equiv.sh; never committed).
+(executables
+ (names test_retime gen_hostif)
+ (libraries hardcaml protoemu_rtl))

@@ -1,0 +1,1 @@
+OErrClr d -> if d land 1 = 1 || true then s.op_rej <- false

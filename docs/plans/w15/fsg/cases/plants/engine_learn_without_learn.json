@@ -1,0 +1,11 @@
+{
+ "name": "engine_learn_without_learn",
+ "what": "W15 fsg case (2026-12-28): Engine learn holds in SHADOW without the LEARN bit (hw/rtl/shadow.ml eng_learn; net _12549). Run: LEARN = 0, TX_EN = 1, PKT_MODE = 0, DIFF = 0, VP_A = a CHECK pin, core 0 in SHADOW sends a bit through the bit engine: at the tick d writes the data bit to the output latch, s opens a learn slot instead and leaves the latch: core0_out (and the learn registers) differ.",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign _12549 = _613 & _12548;\n",
+   "replacement": "    assign _12549 = _613;\n"
+  }
+ ]
+}

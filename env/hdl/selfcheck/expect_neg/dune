@@ -1,0 +1,8 @@
+; Negative control: the expectation below is deliberately wrong, so `dune runtest expect_neg`
+; must fail and print a diff. Never promote this directory.
+(library
+ (name expect_neg)
+ (libraries base stdio hardcaml counter4)
+ (inline_tests)
+ (preprocess
+  (pps ppx_jane)))

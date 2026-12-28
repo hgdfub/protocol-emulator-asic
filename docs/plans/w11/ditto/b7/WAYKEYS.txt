@@ -1,0 +1,19 @@
+# W11-DITTO B7: the keys each way of running must show in its observation file (the file b7obs.py writes and
+# b7cmp.py compares with EXPECT.txt, same directory). One line per way: 'WAY = KEY KEY ...'.
+# Rule (main, ruling Q3 of checker fix 2): b7cmp.py is red when a key declared here for the run's way is missing
+# from the run's observation file; "not observed" is a legal outcome only for a key the way does not declare.
+# Written 2026-12-23, after the runs of record, from their observation files
+# (raw/w11b7s2-a3-20261222172435/out/b7s2/obs): each line holds every key the two files of that way hold, and no
+# other. This table says what a whole file of a way is; it predicts no value (the values are in EXPECT.txt).
+# Two forms stand for several keys:
+#   pc0.c<tape.scl_rise1_cycle+A..+B>   core0's PC in every tape cycle from A to B after the cycle the same file
+#                                       gives as tape.scl_rise1_cycle (b7obs.py PC_WINDOW)
+#   listing.0x<AA..BB>                  the listing line of every PC from 0xAA to 0xBB (two hex digits, upper case)
+# Not declared, because the recorded files of that way do not hold them:
+#   attn_first for rtl        the chip's run reads the latch after the run (attn, listen, busy at the end); it has
+#                             no first cycle of ATTN, so defect.latch_written_at_edge stays not observed there
+#   op_rej for cyclesim       the offline replay's report does not give the counter of rejected operations
+#   attn, listen, busy, probe.R for cyclesim and model   they belong to the chip's record
+cyclesim = way session latch.kind latch.cycle latch.core latch.pc latch.vpin latch.expected latch.observed latch.err latch.code divcnt attn_first tape.start_cycle tape.scl_rise1_cycle tape.ninth_clock_end pc0.c<tape.scl_rise1_cycle+30..+50> listing.0x<00..40>
+model = way session latch.kind latch.cycle latch.core latch.pc latch.vpin latch.expected latch.observed latch.err latch.code divcnt op_rej attn_first tape.start_cycle tape.scl_rise1_cycle tape.ninth_clock_end pc0.c<tape.scl_rise1_cycle+30..+50> listing.0x<00..40>
+rtl = way session latch.kind latch.cycle latch.core latch.pc latch.vpin latch.expected latch.observed latch.err latch.code divcnt attn listen busy op_rej tape.start_cycle tape.scl_rise1_cycle tape.ninth_clock_end pc0.c<tape.scl_rise1_cycle+30..+50> probe.R listing.0x<00..40>

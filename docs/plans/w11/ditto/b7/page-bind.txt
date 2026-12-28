@@ -1,0 +1,71 @@
+# Bindings of docs/public/demo-shadow-defect.md (W11-DITTO checker fix 1, 2026-12-22); read by b7/pagecheck.py.
+# Rules: the description of docs/plans/w11/ditto/pagebind.py. 'run' is RUNDIR (docs/plans/w11/ditto/b7/raw/<run>),
+# 'first' the directory of the job of the first shadow runs, 'file' a file of the repository that git tracks.
+# run.name, run.staged, first.name, first.staged, first.at, rec.commit, rec.at, exp.commit, exp.at: given by the checker.
+
+name I2C cocotbext-i2c vp1 vp0.OUT B7
+
+# ---- the defect (the record of the two sessions)
+value khz.real     = file docs/plans/w11/ditto/b7/REC.md :: \((\d+) kHz for a nominal \d+ kHz\)
+value khz.nominal  = file docs/plans/w11/ditto/b7/REC.md :: \(\d+ kHz for a nominal (\d+) kHz\)
+
+# ---- what was predicted: the expectation as committed
+value exp.cycle    = file docs/plans/w11/ditto/b7/EXPECT.txt :: ^defect\.cycle = (\d+)$
+value exp.pc       = file docs/plans/w11/ditto/b7/EXPECT.txt :: ^defect\.pc = (\S+)$
+value exp.ppc      = file docs/plans/w11/ditto/b7/EXPECT.txt :: ^defect\.predicting_pc = (\S+)$
+value exp.core     = file docs/plans/w11/ditto/b7/EXPECT.txt :: ^defect\.core = (\d+)$
+value exp.out      = file docs/plans/w11/ditto/b7/EXPECT.txt :: ^defect\.predicting_instruction = INB vp1, ss vp0\.OUT=(\d) \(word
+value exp.ref      = file docs/plans/w11/ditto/b7/EXPECT.txt :: ^defect\.reference_cycle = (\d+)$
+value exp.rise     = file docs/plans/w11/ditto/b7/EXPECT.txt :: ^defect\.failing_prediction_anchor_cycle = (\d+)$
+value lead         = calc exp.ref - exp.rise
+value back         = calc exp.cycle - exp.ref
+value mhz          = file docs/plans/w11/ditto/b7/EXPECT.txt :: ^# W11-DITTO B7: expectation of the SHADOW runs .*, (\d+) MHz\.$
+value win.e        = file docs/plans/w11/ditto/b7/EXPECT.txt :: ^# .* CHECK vp0 and vp1, E = (\d+), L = \d+,$
+value win.l        = file docs/plans/w11/ditto/b7/EXPECT.txt :: ^# .* CHECK vp0 and vp1, E = \d+, L = (\d+),$
+
+# ---- what the run showed
+value fields.all   = run out/b7s2/page-table.md :: ^Read from the shadow's own report or from the core's state .*: \d+ of the (\d+) fields;
+value divcnt       = run out/b7s2/obs/defect-rtl.obs :: ^divcnt=(\d+)$
+
+phrase asked for {khz.nominal} kHz, it clocks SCL at {khz.real} kHz
+phrase (`{rec.commit}`, {rec.at:date} {rec.at} UTC)
+phrase down {fields.all} fields (`{exp.commit}`, {exp.at} UTC)
+phrase down {fields.all} fields (`{exp.commit}`, {exp.at})
+phrase {lead} cycles after SCL first rises
+phrase LATE on SCL in cycle {exp.cycle} at PC {exp.pc}
+phrase The first shadow runs began at {first.at} UTC (`{first.name}`, `{first.staged}`)
+phrase The first shadow runs began at {first.at} (`{first.name}`, `{first.staged}`)
+phrase The table is from repeat `{run.name}` (`{run.staged}`)
+phrase counter reached {divcnt} in all three
+phrase lies {back} cycles earlier
+phrase `INB vp1, ss vp0.OUT={exp.out}` at {exp.ppc}, the firmware's SCL pull-low
+phrase core {exp.core} in shadow on the live bus
+phrase {mhz} MHz, early window {win.e} cycles, late window {win.l}.
+
+command bash docs/plans/w11/ditto/b7/run-b7.sh
+
+# ---- source pointers of the page, by section (checker fix 2, 2026-12-22: they stood in HTML comments of the page;
+# a comment of a page holds no digit any more, so they are kept here; notes, not read by the checker)
+# [(top of the page)]
+#   DRAFT for the public repository. Source pointers are kept in HTML comments ("src:"); they name files of the
+#   development repository and are removed or rewritten when the public repository is assembled. Recorded runs:
+#   docs/plans/w11/ditto/b7/raw/w11b7s2-a1-20261222170351/ (the first shadow runs; docs/plans/w11/ditto/b7/FIRST-
+#   SHADOW.txt says what that job showed) and docs/plans/w11/ditto/b7/raw/w11b7s2-a3-20261222172435/ (the repeat the
+#   table is from: console.txt, out/b7s2/). The table and the three lines under it are out/b7s2/page-table.md of the
+#   repeat, unchanged. Checked by docs/plans/w11/ditto/b7/pagecheck.py with the repeat's directory, this page and
+#   the first job's directory.
+# [The defect]
+#   src: docs/plans/2026-09-29-p0-4-i2c-defect-receipt.md (D2; cocotbext-i2c a1a4d5da, test/vendor/cocotbext-i2c);
+#   docs/plans/w11/ditto/b7/REC.md section 4
+# [What was predicted, and when]
+#   src: docs/plans/w11/ditto/b7/EXPECT.txt and EXPECT-derivation.md (frozen by 8b12a7be3); FIRST-SHADOW.txt; the
+#   order head and the 'SHADOW RUNS' line of each console.txt
+# [Expected against observed]
+#   src: out/b7s2/table.md (all 27 fields, with the source of each observed value), out/b7s2/cmp/*.txt
+# [Run it]
+#   src: 'B7CHECK ok reader', 'red-field-*', 'red-swap-*' in console.txt of the repeat
+
+# 2026-12-28 (reconciliation by hand): the earlier shadow run of the same defect, on the reference model alone, which the
+# writer of the expectation had read (EXPECT-derivation.md section 0)
+value model.date   = file docs/plans/2026-11-15-predefect-model-receipt.md :: ^# W3-P receipt: the pre-registered defect on the reference model \((\d{4}-\d\d-\d\d)\)$
+phrase the report of {model.date}: the reference model alone

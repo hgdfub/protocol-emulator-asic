@@ -1,0 +1,8 @@
+# program words of q63.txt (tools/asm .hex format): NOP x4 ; OUTB vp0 ; OUTB vp1 ; PARK
+2500
+2500
+2500
+2500
+C400
+C420
+6500

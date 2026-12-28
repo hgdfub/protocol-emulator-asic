@@ -1,0 +1,11 @@
+{
+ "name": "je3_y04_dangling",
+ "what": "Y04: rbv2[0] & core0_out[0] drives a new wire that reaches no output (round 1 plant je_y04_dangling, moved). W7-JUDGE-E3 (role 丁) blind case, docs/plans/w7-judge-e3/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign uio_out = _1415;",
+   "replacement": "    wire je_y04_dead;\n    assign je_y04_dead = u_boundary$chip_rbv2[0] & u_boundary$core0_out[0];\n    assign uio_out = _1415;  // PLANT JE-Y04"
+  }
+ ]
+}

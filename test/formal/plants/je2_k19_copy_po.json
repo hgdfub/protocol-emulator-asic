@@ -1,0 +1,10 @@
+{
+ "name": "je2_k19_copy_po",
+ "what": "K19: a flip-flop loads the pad-out value po (_12207, rbv1's next-state equation), its bit 6 ORed into uio_out[6]. W7-JUDGE-E2 (role 丁) blind case, docs/plans/w7-judge-e/cases.md round 2. Anchor at tt/src/protoemu_chip.v sha256 1072d2afa8d96923",
+ "edits": [
+  {
+   "anchor": "    assign uio_out = _12209;",
+   "replacement": "    reg [7:0] je2_k19_q;\n    always @(posedge _696) je2_k19_q <= _12207;\n    assign uio_out = _12209 | {1'b0, je2_k19_q[6], 6'b0};  // PLANT JE2-K19"
+  }
+ ]
+}

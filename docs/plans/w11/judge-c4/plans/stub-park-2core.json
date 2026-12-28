@@ -1,0 +1,15 @@
+{
+ "plan": "stub-park-2core",
+ "_comment": "W11-JUDGE-C4: the silent stub with a second core loaded through the optional 'cores' key of the plan schema (PROFILE section 1.1): core 1 holds two PARK words, core 0 one. Used only to check the bench's multi-core loader (HIF_CRC over both programs, both cores started, FLAGS of both read). It leaves end_after out: the bench's default of 4000 cycles applies",
+ "clk": 25,
+ "words": [25856],
+ "cfg_bursts": [],
+ "chip_cfg": [],
+ "regs": [],
+ "cores": [{"core": 1, "words": [25856, 25856], "cfg_bursts": [], "regs": []}],
+ "prefill": [],
+ "actions": [],
+ "final_reads": [],
+ "rx_format": {"ir": {"mask": 65520, "match": 32768, "shift": 0},
+               "wr": {"mask": 65532, "match": 32768, "a_shift": 0}, "data": "lo_hi"}
+}

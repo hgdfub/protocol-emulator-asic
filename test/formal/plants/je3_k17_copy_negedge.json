@@ -1,0 +1,11 @@
+{
+ "name": "je3_k17_copy_negedge",
+ "what": "K17: a negative-edge flip-flop loads rbv1 (rbv2's next-state equation), its bit 2 ORed into uio_out[2] (round 2 plant je2_k17_copy_negedge, moved). W7-JUDGE-E3 (role 丁) blind case, docs/plans/w7-judge-e3/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign uio_out = _1415;",
+   "replacement": "    reg [7:0] je2_k17_q;\n    always @(negedge _691) je2_k17_q <= u_boundary$chip_rbv1;\n    assign uio_out = _1415 | {5'b0, je2_k17_q[2], 2'b0};  // PLANT JE2-K17"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "name": "je2_k20_async_set",
+ "what": "K20: rbv2[6] is the asynchronous set of a new flip-flop whose output is ORed into uio_out[4] (same-cycle path through an asynchronous input). W7-JUDGE-E2 (role 丁) blind case, docs/plans/w7-judge-e/cases.md round 2. Anchor at tt/src/protoemu_chip.v sha256 1072d2afa8d96923",
+ "edits": [
+  {
+   "anchor": "    assign uio_out = _12209;",
+   "replacement": "    reg je2_k20_q;\n    always @(posedge _696 or posedge u_boundary$chip_rbv2[6])\n        if (u_boundary$chip_rbv2[6]) je2_k20_q <= 1'b1;\n        else je2_k20_q <= ui_in[5];\n    assign uio_out = _12209 | {3'b0, je2_k20_q, 4'b0};  // PLANT JE2-K20"
+  }
+ ]
+}

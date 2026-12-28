@@ -1,0 +1,11 @@
+{
+ "name": "w7f3_p5_no_progref",
+ "what": "P5 minimum example 2 (isa:10813): a refusal that never sets PROG_REF (the non-BUSY refusal value of HIF_ERR at the header's end is 0). Red: @P5-B2 from F3_P5D1. Anchor at RTL cd8edb4b (round 4; at d014f5f1 the same term had wire numbers one lower, see git history) Round 5 (ROUND5.md item 2, W定14): anchor moved to pin 4d5de8f5 (chip sha256 6853e64e...3180), found by the structure of the cd8edb4b anchor (assign _14297 = u_host_if$hif_busyf ? _14296 : _12293;) to depth 8, one candidate (raw/r5-local.txt); keyed by chip_sha256: f3_pinrun.py refuses the plant on any other chip.",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign _5059 = u_host_if$hif_busyf ? _5058 : _1509;",
+   "replacement": "    assign _5059 = u_host_if$hif_busyf ? _5058 : _1507;  // PLANT P5-ME2: PROG_REF never set"
+  }
+ ]
+}

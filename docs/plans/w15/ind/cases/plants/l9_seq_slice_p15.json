@@ -1,0 +1,10 @@
+{
+ "note": "W15 ind case (2026-12-28), property l9_r3pdr: The sequence field for P_this = 15 is cut from CNT[19:14] instead of CNT[20:15] (recorder.ml seq, the last arm repeats the one before; chip _6923). L9-FIELDS is violated only on tapes with P_this = 15: after a checkpoint that reported P_next = 15, or in a BOOT tape with the reset value of P_BOOT, a checkpoint with CNT = 2^15 has sequence field 2 where 1 is due.",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign _6923 = _90[20:15];\n",
+   "replacement": "    assign _6923 = _90[19:14];\n"
+  }
+ ]
+}

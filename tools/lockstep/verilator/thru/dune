@@ -1,0 +1,5 @@
+; tools/lockstep/verilator/thru: mthru.exe, model-only throughput and the idle stimulus (W4-J, docs/plans/w4-j/README.md 9).
+(executable
+ (name mthru)
+ (libraries lockstep modelrun_model unix)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error -a)))

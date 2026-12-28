@@ -1,0 +1,15 @@
+{
+ "name": "je3_a06_copy_set",
+ "what": "A06: u_host_if$hif_o7_out registers rbv1[0], and its asynchronous reset value is 1 (a set) instead of 0. W7-JUDGE-E3 (role 丁) blind case, docs/plans/w7-judge-e3/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "        if (u_reset_sync$rs_sync == 0)\n            u_host_if$hif_o7_out <= _1450;\n",
+   "replacement": "        if (u_reset_sync$rs_sync == 0)\n            u_host_if$hif_o7_out <= 1'b1;  // PLANT JE3-A06\n"
+  },
+  {
+   "anchor": "                u_host_if$hif_o7_out <= _7;\n",
+   "replacement": "                u_host_if$hif_o7_out <= u_boundary$chip_rbv1[0];  // PLANT JE3-A06\n"
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+if not stall && Decode.is_legal d then n.dout <- Some s.mem.(i).(addr);

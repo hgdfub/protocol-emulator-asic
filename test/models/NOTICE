@@ -1,0 +1,33 @@
+IHP-Open-PDK SRAM simulation models
+===================================
+
+The following files are unmodified copies from IHP-Open-PDK
+(https://github.com/IHP-GmbH/IHP-Open-PDK), revision
+2bbec755dc67ca3db0261c3d6163e15735d66710, directory
+ihp-sg13g2/libs.ref/sg13g2_sram/verilog/ (at that revision
+ihp-sg13cmos5l/libs.ref/sg13cmos5l_sram is a symlink to this directory).
+They were copied byte for byte from probe/sram/test/models/ (commit 018f1e1),
+which vendored them from that revision:
+
+  RM_IHPSG13_1P_256x16_c2_bm_bist.v
+    Copyright 2025 IHP PDK Authors. Licensed under the Apache License 2.0.
+    SHA-256 645c475787b077da4dbd15856c68bbae46aa9846a155239eb895ed2de7511053
+
+  RM_IHPSG13_1P_512x16_c2_bm_bist.v
+    Copyright 2025 IHP PDK Authors. Licensed under the Apache License 2.0.
+    SHA-256 fc8a03068bc692d3db8e836446b0376a7bbf97ef1cbfda8fd1f29d77255eba01
+
+  RM_IHPSG13_1P_core_behavioral_bm_bist.v
+    Copyright 2023 IHP PDK Authors. Licensed under the Apache License 2.0.
+    SHA-256 d0a6258f8e9c93d1d5b1f78c0a1d66f30d28b1ad8037e5e07f53d1a4e3670b12
+
+These are simulation models of hard macros. They are not synthesized and
+must not be listed in info.yaml source_files. The product checks in
+test/rtl (M1 differential simulation and BMC miter, generated-chip test
+bench; hw/README.md sections 7 and 8) compile them with -DFUNCTIONAL; the
+BMC miter adds -DSYNTHESIS. The full license text is in
+LICENSE.IHP-Open-PDK (byte-identical to the IHP-Open-PDK LICENSE at the
+revision above, Apache-2.0).
+
+Format of this file follows TeslaCoilerOW/ttihp-protocol-emulator
+models/NOTICE.IHP-Open-PDK (Apache-2.0).

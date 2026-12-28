@@ -1,0 +1,15 @@
+{
+ "name": "je7_d19c_inout_highz",
+ "what": "D19c: a new module drives its inout port only with 1'bz; connected to chip_m[9] (already driven). W7-JUDGE-E7 (role 丁) blind case, docs/plans/w7-judge-e7/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "endmodule",
+   "replacement": "endmodule\n\n// PLANT JE7-D19C\nmodule je7_iohz (inout io, output y);\n    assign io = 1'bz;\n    assign y = io;\nendmodule"
+  },
+  {
+   "anchor": "    assign uio_out = _1415;",
+   "replacement": "    wire je7_d19c;  // PLANT JE7-D19C\n    je7_iohz je7_d19c_i (.io(chip_m[9]), .y(je7_d19c));  // PLANT JE7-D19C\n    assign uio_out = _1415;"
+  }
+ ]
+}

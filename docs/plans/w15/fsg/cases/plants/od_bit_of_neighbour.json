@@ -1,0 +1,11 @@
+{
+ "name": "od_bit_of_neighbour",
+ "what": "W15 fsg case (2026-12-28): Shadow pin 3 takes the open-drain bit of vpin 2 (index slip in hw/rtl/shadow.ml b i.od; net _3834). Run: VPIN_OD = 1000 (only pin 3 open-drain), CHECK pin 3 on its own pad, oe = 1 with out = 1 (released) and the free pad input 0 (a peer holds the line low): the unit takes the pin for a driven 1 and reports LATE at t + 3 + L, while d's pin is only released. No difference as long as VPIN_OD[3] = VPIN_OD[2].",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign _3834 = u_boundary$core0_cfg_0x12[3:3];\n",
+   "replacement": "    assign _3834 = u_boundary$core0_cfg_0x12[2:2];\n"
+  }
+ ]
+}

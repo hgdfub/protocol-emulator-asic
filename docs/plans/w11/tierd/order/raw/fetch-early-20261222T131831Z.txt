@@ -1,0 +1,6 @@
+fetch start 2026-12-22T13:18:31.370Z
+FAIL: HTTP Error 425: Too Early
+api.drand.sh rc=1
+FAIL: HTTP Error 404: Not Found
+drand.cloudflare.com rc=1
+fetch end 2026-12-22T13:18:32.025Z

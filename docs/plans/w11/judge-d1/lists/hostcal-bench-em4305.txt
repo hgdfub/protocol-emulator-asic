@@ -1,0 +1,10 @@
+# W11-JUDGE-D1 monitor calibration on the bench, EM4305 (PROFILE.md 4; bench step hostcal): the rows of
+# hostcal-em4305.txt that are simulated (about 430,000 clock cycles each); step cal runs every row of that file on
+# the reference reader's synthetic wave.
+hc-E-read docs/plans/w11/judge-d1/plans/stub-park.json read:5
+hc-E-f149 docs/plans/w11/judge-d1/plans/stub-park.json read:9 --per 268
+hc-E-ffs54 docs/plans/w11/judge-d1/plans/stub-park.json read:5 --bad ffs54 --want red:tim
+hc-E-stop13 docs/plans/w11/judge-d1/plans/stub-park.json read:5 --bad stop13 --want red:tim
+hc-E-bitflip docs/plans/w11/judge-d1/plans/stub-park.json read:5 --bad bitflip --want red:seq
+hc-E-pause docs/plans/w11/judge-d1/plans/stub-park.json disable read:5:q --bad pause-1 --want red:tim
+hc-E-half27 docs/plans/w11/judge-d1/plans/stub-park.json read:5 --bad half27 --want red:car

@@ -1,0 +1,11 @@
+# W11-J bench calibration with the bench-side reference target (--ref-target: a spec model of the target pulls the
+# lines from the bench side, the chip runs the silent stub). The bus then carries whole messages: sigrok decodes them
+# as expected (seq, pec green) while the chip's own drive is silent, so the judge must be red on bits (--want
+# red:bits, rc green). The ab pair is the bench's A/B stimulus check (abdiff.py, receipt rule (2)).
+bc-ab-a   docs/plans/w11/judge-smbus/plans/stub-park.json wb:2A:10:96 --ab A --ref-target --want red:bits
+bc-ab-b   docs/plans/w11/judge-smbus/plans/stub-park.json wb:2A:10:96 --ab B --ref-target --want red:bits
+bc-R09    docs/plans/w11/judge-smbus/plans/stub-park.json ww:2A:A5:00:FF rw:2A:85=EF,BE rb:2A:06=FF wb:2A:07:00 --ref-target --want red:bits
+# r2: the new message kinds through the bench's peer and the reference target (refcheck: seq, pec, tim and rc must be
+# green on these rows, so the peer and sigrok handle Receive Byte, the no-PEC variants and the write after Sr)
+bc-R16    docs/plans/w11/judge-smbus/plans/stub-park.json srw:2A:21 wb:2A:21:5A --ref-target --want red:bits
+bc-R17    docs/plans/w11/judge-smbus/plans/stub-park.json wb:2A:07:00:nopec rcv:2A=5A rcv:2B=00 ww:2A:A5:00:FF rb:2A:06=FF:nopec rcv:2A=A5:nopec rw:2A:A4=78,56:nopec --ref-target --want red:bits

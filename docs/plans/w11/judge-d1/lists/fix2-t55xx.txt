@@ -1,0 +1,6 @@
+# W11-JUDGE-D1 list repair 2 (2026-12-23): the new rows of t55xx.txt alone, for a run of the new rows on the bench
+# (the offline tests hold this file equal to the tail of t55xx.txt).
+T29-min-rd t55min read:0:5 --tim 8,8,16,48
+T30-min-chain t55min aor:1:0F0F0F0F write:0:0:DEADBEEF:5:q read:0:3:q page:0:q page:1:q --tim 8,8,16,48
+T31-max-chain t55max aor:0:00000400 pread:1:00020000:3:q page:0:q reset:q page:1:q --tim 50,20,32,64
+T32-f100-chain t55f100 page:0 page:1:q page:0:q page:1:q page:0:q --per 400

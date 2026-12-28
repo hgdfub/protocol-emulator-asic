@@ -1,0 +1,420 @@
+protoemu WP7 - coverage-bin list of the reference model (verification layer V2)
+=================================================================================
+
+Delivery 1c of WP7, 2026-10-04 (delivery 1 of the same day, revised in 1b after the document author's
+answers and an independent completeness review, and in 1c after the author's answers to Q22-Q32).
+Status at this delivery: DRAFT for freezing at A1 (design v1 §6.3 V2; isa Appendix D.2 assigns the list to the
+reference-model author). Since then the list was frozen at A1; later changes: tools/coverage/README.md C.24.
+
+Inputs (the only inputs): isa.md sha256 be2d8c1aa69d6e9d7f07124957a36796087070b2480ede90d42e3a8d484443cb and
+tape.md sha256 4e1725514ff8b0b7c43b72a89b85cd3940d2bc61180b40d25f68f0ccdd6c97bb (tag model-input-3, commit
+4b21c5f). Section numbers below are those documents' sections ("isa 6.13.4", "tape 9.2"); "B row n" is a
+row of isa Appendix B.
+
+Files of this delivery:
+- model/bins.tsv            machine-readable list, one bin per line: id, area, description, how reached, kind
+- model/bins.txt            this file: kinds, case rule, stimulus families, counts, long-count bins,
+                            formal-only and excluded bins, closure-report method, the unreachable bin, the
+                            blind spot, traceability
+- model/questions.txt       Q01-Q32 (answered by the author: B rows 340-372, tape TA56) and Q33 (open)
+                            each with the reading the model implements
+- model/review-response.txt one line per review item of model/review-gaps.txt (G-01..G-75, Q-01..Q-22),
+                            and under "model-input-3" every change of delivery 1c
+
+No model code existed at this delivery and nothing was built or run for it; the model is now in model/src/.
+
+
+1  What a bin is
+-----------------
+
+A bin is a named behaviour of the chip that the documents define, stated as a predicate that a run either
+satisfies or not. Every bin has exactly one kind:
+
+  SIM      Reached in a bounded simulation run of the replay boundary. The run is a V2 lockstep run: the
+           reference model's step function and the RTL receive the same inputs (V, OP, rst_sync) in every
+           cycle, and the model's full state export (isa 2.1 state inventory) and the R1 pad set plus the
+           three PCs are compared every cycle. A SIM bin counts only in a lockstep run with zero
+           mismatches. DOUT is compared in every cycle except from chip reset up to and including each
+           core's first refetch (X at power-up); a trap cycle fetches by the isa 5.8 equations like any
+           issue cycle (B row 366). No other state is masked.
+  SIM-OUT  Behaviour outside the replay boundary (host_if, recorder, record SRAM, trace port, MISR, the
+           top-level wrapper and the reset synchronizer; isa 1.1, tape 2.1, TA56). Not modelled by this
+           model. Reached in bounded RTL (or gate-level) simulation; the judges are the host_if reference
+           model (tape 13.1), the T7 decoder (tape 5.9) and the replay tool (tape 13), not lockstep with this
+           model. Runs that inject raw OP-bus values (values host_if never issues) are judged against the
+           injected OP list instead of the host_if reference model.
+  VARIANT  As SIM, but the model is built with a non-default build constant of isa 1.10 (FIFO_DEPTH 6,
+           PKT_HW limited, FOLLOW_RTL 0, INIT_RTL 0, SHD_PRESENT 0b000 with LATCH_PRESENT 0, SHD_PRESENT
+           0b111) or runs in its offline-shadow mode (isa 8.17: unbounded E, L, err; any core). Compared
+           against the RTL only if an RTL build with the same constants exists; otherwise closed on the
+           model alone and reported as "model only".
+  DIAG     A model diagnostic (warning or report) that the documents require at run time (isa 5.10.6,
+           B row 358, chapters 3, 6, 7, 8, 10.6.1). No hardware state; closed on the model alone.
+  FORMAL   Closed only by citing a proof receipt of the named property (unreachable from reset by an
+           invariant, a structural cone check, a lemma over all states, or the recorder-side counter wrap).
+           If the property is not proved unbounded, the bin becomes an explicit exclusion reported to the
+           owner (isa 6.19, tape 6.1).
+  EXCL     Excluded, with the reason in the bin line. Reported to the owner in every closure report.
+  UNREACH  The one deliberately unreachable bin (META-001) that calibrates the closure report (section 6).
+
+Case rule (answer to review item Q-21). A bin whose description lists several cases (a "Cases:" list, a
+range such as "n = 1..16", or "each/every ... of a stated set") is CLOSED only when every listed case has
+been hit. The predicate code declares the bin's case list and records hits per case as <id>/<case>; the
+closure report shows cases hit / cases declared, and the review of the predicate code checks the declared
+list against the bin's description. Large case sets are marked "Sweep:" at the start of the how-reached
+column (58 bins); the rule applies to every bin, marked or not. Cases that cannot occur are excluded in the
+description itself (e.g. COND-001: JMP ALWAYS never "not taken").
+
+Host-error runs (isa 6.2.3, B row 372). A host write that changes PKT_MODE or DIFF of a core and takes
+effect while that core has TX_PH != 0, RX_PH != HUNT, an OUTCRC request pending or CRC_P = 1 is a host
+error: that core's bit engine is unspecified until its next reset, and the run stops being a comparison
+run for the whole chip until the next chip reset. The model reports the write as an error (questions.txt
+Q33 says what it does afterwards) and the bins of these errors are DIAG bins closed by model-only runs
+(BEG-062, BEG-063, BEG-081, BEG-082, PKTX-031, PKTX-046, PKTX-049, PKTX-050, PKRX-065, PKRX-080,
+DIAG-040). Every generator of compared runs (random programs, directed tests, random-OP runs, RS-1, T7
+fuzzing) issues no such write; a run that contains one anyway is compared only up to it and again after
+the next chip reset (RUN-049), and between the two no hit counts for any bin except those DIAG bins.
+
+
+2  How bins are reached (stimulus families)
+--------------------------------------------
+
+The "how reached" column names one of these families or a directed test:
+
+  Directed      A hand-written program plus OP and pin stimulus written for the bin; the predicate is
+                checked in the named cycle. Most bins.
+  Sweep         A directed table test or generated runs over the bin's whole case set (DEC-001: every one of
+                the 65,536 words executed once after a START).
+  Random prog   Random legal programs (legal words only, isa 5.7) on all three cores with random
+                configuration and random pin stimulus, in lockstep (CLS-031, WAIT-035, STALL-009, PIN-022,
+                RUN-029, RUN-033, DEC-002).
+  RS-1 style    The generator constraints of isa 8.16.2 (DRIVE trace fed to SHADOW, the (E, L) pairs and
+                on-chip rows of 8.16.2 item 5, observation path R0) and the perturbation classes of isa
+                8.16.3 (SHD-030, SHD-031, SHD-033). On the model in W3, on RTL from W8 (isa 8.16.1).
+  Random OP     Random OP-bus values, all fields random, including values host_if never issues (CFG-030;
+                isa A.8 Totality).
+  Ref firmware  The hex listings of isa 4.22 (UART TX, I2C master, USB token) and isa 10.6.6 (UART receive
+                and its two variants), run from the document (REF-*, UART-*, PKRX-045/046).
+  Test firmware Programs the WP7 author writes from the document text where the documents give no listing:
+                the USB transactions of isa 6.14.3 (PKTX-042..045, PKRX-074..077); they are test programs,
+                not the product firmware.
+  Peer stimulus Author-written external stimuli: UART peers at the deviations of isa 10.5/10.6.4 with the
+                start phase swept in 1/64-cycle steps, USB packets at +-1.5 % with pair skew, the
+                half-frequency I2C master of the pre-registered defect (isa 8.16.5).
+  RTL frames    cocotb host frames on the RTL top level with the isa A.2.4 delay model (SIM-OUT bins).
+
+Clock independence: the model counts cycles only. Where a configuration value depends on the clock, both
+the 50 MHz and the 40 MHz value are exercised (SE0_MIN 22 and 18, PKRX-002..006; the USB NCO codes,
+PKTX-026, PKTX-040/041; the stretch-timeout TR values, T-012, T-015..017; the UART margins, UART-001..032).
+
+
+3  Counts
+----------
+
+939 bins in 30 areas (delivery 1: 646; delivery 1b: 927, 281 added; delivery 1c: 14 added, 2 removed;
+see review-response.txt).
+
+  area   meaning                                                SIM SIM-OUT VARIANT DIAG FORMAL EXCL UNREACH total
+  META   closure-report calibration                               0       0       0    0      0    0       1     1
+  DEC    decoder, legality, illegal words, reserved rows         37       0       0    0      0    1       0    38
+  CLS    instruction classes: semantics and 1-cycle rule         31       0       0    0      0    0       0    31
+  WRAP   PC sequencing, wrap, skip targets                       12       0       0    0      0    0       0    12
+  WAIT   WAIT modes, timeouts, POLL, anchor, EDGE/CHG            38       0       0    0      0    0       0    38
+  T      timer T, prescaler, T_CFG writes, long timeouts         17       0       0    0      0    0       0    17
+  TICK   NCO, ticks, restart, anchor schedule, sticky tick       44       0       0    0      0    0       0    44
+  FIFO   TX/RX FIFOs, same-cycle rules, stall exit               15       0       1    0      0    0       0    16
+  STALL  blocking points, NOSTALL, EVTW, retire-cycle reads      18       0       0    0      0    0       0    18
+  SHIFT  ISR/OSR, trigger, autopush/pull, collisions             26       0       0    0      0    0       0    26
+  COND   condition sources, visibility, BE_PINS changes          12       0       0    0      0    0       0    12
+  FLAG   sticky flags, event beats clear                          7       0       0    0      0    0       0     7
+  EVT    event flags                                              4       0       0    0      0    0       0     4
+  RUN    reset, scrub, run control, traps, H-FREEZE              47       3       0    0      1    0       0    51
+  CFG    configuration map, rejections, OP totality, builds      33       0       7    0      0    2       0    42
+  PIN    pads, crossbar, readback, LISTEN, open drain, P8        37       1       0    0      2    0       0    40
+  BEG    bit engine, generic mode                                79       0       0    5      0    0       0    84
+  PKTX   USB packet mode, transmit, IN transactions              45       0       0    4      0    0       0    49
+  PKRX   USB packet mode, receive, monitor, OUT/SETUP            80       0       0    2      0    0       0    82
+  SHD    shadow unit per-pin algorithm, MODE, CHECK, E/L         47       0       2    0      0    0       0    49
+  LRN    LEARN (direct vpin and engine learn)                    23       0       0    0      0    0       0    23
+  INIT   INIT hold, anchor offset, INIT claim                    33       0       0    0      0    0       0    33
+  FOL    FOLLOW correction                                       11       0       0    0      0    0       0    11
+  LAT    divergence latch, counter, ATTN, TRIG_OUT, halt         23       0       0    0      0    0       0    23
+  UART   reference UART receiver at deviated peer rates          33       0       0    0      0    0       0    33
+  REF    runs of the document's reference listings               10       0       0    0      0    0       0    10
+  DIAG   model diagnostics required at run time                   0       0       0   40      0    0       0    40
+  HIF    host interface timing, frames, refusals, CRC (out)       0      45       0    0      0    0       0    45
+  REC    recorder STREAM/BOOT, records, checkpoints, overflow,    0      54       0    0      0    0       0    54
+         ARM, trace port (out)
+  LONG   long-count bins not listed elsewhere                     3       2       0    0      1    0       0     6
+  total                                                         765     105      10   51      4    3       1   939
+
+Coverage of the areas the brief names: instruction classes and cycle rules (DEC, CLS, WRAP, WAIT); stalls
+and wrap (STALL, FIFO, WRAP); ticks and NCO (TICK); T and timeouts (T, WAIT); FIFOs and flags (FIFO, FLAG,
+COND, EVT); bit engine generic and packet mode with USB receive and transmit paths (BEG, PKTX, PKRX); shadow
+unit with INIT, FOLLOW, LEARN (SHD, INIT, FOL, LRN); divergence latch (LAT); pins, crossbar, LISTEN (PIN);
+host interface frames and refusals (HIF, and CFG for boundary rejections); recorder STREAM/BOOT states,
+checkpoints, overflow, ARM rules (REC); reset and scrub (RUN); long counts (LONG and section 4); the UART
+receive margins of isa 10.6.1 (UART, DIAG-024).
+
+
+4  Long-count bins and how each is reached
+-------------------------------------------
+
+  bin       behaviour                                              length                  kind     how
+  T-008     T expiry, k_T = 15, TR = 1                             32,768 cycles           SIM      directed run
+  T-009     T expiry, k_T = 0, TR = 0xFFFF                         65,535 cycles           SIM      directed run
+  T-010     tick-unit T expiry, TR = 0xFFFF, P = 1                 65,535 ticks            SIM      directed run
+  T-012     stretch timeout TR 46,875 at k_T = 5 (50 MHz)          1.5 M cycles            SIM      model and Verilator
+  T-015     stretch timeout TR 37,500 at k_T = 5 (40 MHz)          1.2 M cycles            SIM      model and Verilator
+  T-016/017 LDI-form stretch timeouts TR 1464 / 1171 at k_T = 10   1.5 / 1.2 M cycles      SIM      model and Verilator
+  T-011     T expiry, k_T = 15, TR = 0xFFFF                        2,147,450,880 cycles    SIM      long lockstep run (B row 367)
+  TICK-029  NCO_PER = 0xFFFFFF, intervals 65,535 and 65,536        ~140 k cycles           SIM      ANCHOR with H = 0x000101 first
+  TICK-030  anchor with H = 0xFFFFFF, tick 0 at d + 65,536         ~66 k cycles            SIM      directed run
+  INIT-010  INIT with H < 3.0, tick 0 at d + 65,533..65,536        ~66 k cycles            SIM      directed run
+  LONG-003  DJNZ with X = 0, 65,536 iterations                     ~200 k cycles           SIM      directed run
+  LAT-009   divergence counter saturates at 255                    >= 256 events           SIM      directed run
+  SHD-035   per-pin age A saturates at 511 (B row 341)             >= 520 cycles           SIM      directed run
+  LONG-009  UART 9600 baud frame and break path                    67,708 cycles/frame     SIM      reference firmware
+  UART-*    16 back-to-back frames per case, phase sweep           up to ~3 k cycles x 64  SIM      reference firmware
+  REC-005   checkpoint sequence field wraps modulo 64 (P_cp = 8)   >= 16,384 cycles        SIM-OUT  RTL run
+  REC-071   STREAM tape at P_STREAM = 15                           > 70 k cycles           SIM-OUT  RTL run
+  LONG-006  first BOOT checkpoint 2^15 + 4 cycles after b          32,772 cycles           SIM-OUT  RTL run
+  REC-030   STREAM drain at W = 1, k_trace = 7                     ~1.08 M cycles          SIM-OUT  RTL run
+  LONG-005  BOOT tape filled on an idle bus at P_BOOT = 15         ~5.4 M cycles           SIM-OUT  Verilator RTL run
+  LONG-010  boundary 32-bit counter wrap in lockstep               ~2^32 cycles            SIM      long lockstep run (B row 367)
+  LAT-022   latch cycle field after the counter wrap               ~2^32 cycles            SIM      same run as LONG-010
+  LONG-008  recorder checkpoint schedule across the counter wrap   2^32 cycles             FORMAL   lemma L9 of T4, T7 generator (B row 367)
+
+Since delivery 1 (review item Q-20) the boundary-side long counts T-011, LONG-010 and LAT-022 are SIM: an
+idle chip reaches 2^31 and 2^32 cycles without any host write, and lockstep runs of that length are
+estimated at minutes to hours (throughput unmeasured until W4). The P1 proof is cited for T-011 as support.
+The recorder-side wrap (LONG-008) stays FORMAL. These kinds are a provisional rule (B row 367), approved by
+the owner with the bin list at A1 and decided again at W4 from the measured throughput; a long run that
+proves impractical returns to FORMAL and is reported. Decided again 2026-11-28: see the addition at the end of section 6 (R7).
+
+
+5  Formal-only and excluded bins
+---------------------------------
+
+FORMAL (4):
+  RUN-036   halted-OP lemma and "RAN = 0 on every core => RB_OUT = 0": proved in the H-FREEZE k-induction
+            (isa 3.15.5; tape 8.5 premises 2 and 3). RUN-037 and RUN-038 show both in simulation.
+  PIN-009   uo_out backstop for an open-drain source: unreachable from reset because both write orders are
+            rejected (CFG-017, CFG-018; invariant I1); the backstop itself is invariant I2 of P6.
+  PIN-034   readback stages outside the cone of the pad outputs: structural check in the P8 and F-PASSIVE
+            proofs (isa 3.11.3).
+  LONG-008  recorder checkpoint schedule across the counter wrap: lemma L9 of the T4 proof, plus T7
+            QuickCheck BOOT tapes with CNT(b) near 2^32.
+
+EXCL (3):
+  DEC-038   TW = 7 decoding: the 2 x 64x16 storage candidate is excluded (isa 1.10); the model is built for
+            PROG_DEPTH 256.
+  CFG-023   A.8 Totality row 4 (pc[7] = 1 at PCW = 7): no such OP value exists at PCW = 8.
+  CFG-040   area-ladder step 4 CRC presets (isa 6.18.2): no model build constant (isa 1.10, B row 370);
+            the exclusion reopens if step 4 fires.
+
+Conditional (stated in the bin line, decided by the owner, not by this list):
+  HIF-025, HIF-040..HIF-043  O7 self-test: excluded if A1 declines O7 (isa 9.14).
+  INIT-*, FOL-*, SHD-035, INIT-026 and every bin that needs an INIT word or FOLLOW_EN = 1: closed against
+            the RTL only if A2 (G1) puts INIT and FOLLOW into the RTL (isa 8.11.1). If not, the RTL is
+            compared with a model built with INIT_RTL = 0 / FOLLOW_RTL = 0 (CFG-035, CFG-032), and these
+            bins are closed on the model alone and reported as "model only (INIT/FOLLOW not in RTL)".
+  SHD-030, SHD-031  the (E, L) rows follow the values approved at A2 (isa 8.12.4, second freeze).
+  VARIANT   bins whose build constants have no RTL build are reported "model only".
+
+
+6  Closure-report method
+-------------------------
+
+Inputs of the report:
+  - bins.tsv as frozen at A1 (its sha256 is written into every report);
+  - one coverage file per run: run id, test name, seed, build constants, the run's verdict (lockstep
+    mismatch count for SIM/VARIANT, judge verdict for SIM-OUT), and per bin id and per case: hit count and
+    first-hit cycle; per bin id the declared case list (section 1, case rule);
+  - the proof-receipt list: per FORMAL bin, property, method (k-induction, BMC depth, structural script),
+    unbounded or depth reached, commit, date, receipt path.
+
+Where hits come from: SIM, VARIANT and DIAG predicates are evaluated inside the model on its own exported
+state and inputs (never on RTL internals), in every cycle of every run; SIM-OUT predicates are evaluated by
+the cocotb monitors on the RTL's host_if, recorder, trace-port and top-level signals named in isa Appendix
+A, isa 9.2 and tape.
+
+Rules:
+  R1  A hit counts only in a passing run: SIM and VARIANT runs with zero lockstep mismatches over every
+      compared segment (DOUT compared as section 1 says, nothing masked otherwise); SIM-OUT runs whose
+      judges are green (host_if reference model OP trace equal, or, for runs that inject raw OP-bus values,
+      the injected OP list equal to the decoded HOST_OP records; T7 decode clean; replay with zero
+      checkpoint mismatches); DIAG runs that completed. In a run with a host-error write (section 1) only
+      the error DIAG bins count between that write and the next chip reset. Hits from failing runs are
+      listed but not counted.
+  R2  Status of each bin:
+        CLOSED         every declared case has a counted hit (SIM, SIM-OUT, DIAG; VARIANT marked "RTL" or
+                       "model only");
+        OPEN           some declared case has no counted hit (the report lists the missing cases);
+        CLOSED-FORMAL  a receipt is cited that proves the named property unbounded;
+        FORMAL-OPEN    no such receipt;
+        EXCLUDED       reason copied from the bin line;
+        META-001 must be OPEN (see R4).
+  R3  The report has one line per bin: id, kind, status, cases hit / declared, counted hits, first counted
+      hit (run id, test, seed, cycle), receipt (FORMAL), reason (EXCL).
+  R4  Validity checks; any failure makes the report INVALID (not merely incomplete):
+        every id of bins.tsv appears exactly once; every id in a coverage file exists in bins.tsv; every case
+        label of a coverage file belongs to the declared list of its bin; the bins.tsv hash equals the
+        frozen hash; META-001 has no hit in any run, passing or failing.
+  R5  Verdict line: CLOSURE COMPLETE iff every SIM, SIM-OUT, VARIANT and DIAG bin is CLOSED, every FORMAL
+      bin is CLOSED-FORMAL, every EXCL bin is listed, and META-001 is OPEN. Otherwise CLOSURE INCOMPLETE,
+      followed by the list of open ids with their missing cases. The EXCL, conditional and "model only"
+      lists are always printed for the owner.
+  R6  Calibration of the report tool, red first, before its first official use:
+        (a) the real run set must report META-001 OPEN; a coverage file with one injected META-001 hit must
+            make the report INVALID;
+        (b) removing from the run set the only run that hits one bin, chosen with the design v1 §6.2 seed
+            (not by the author), must turn that bin OPEN and the verdict INCOMPLETE;
+        (c) marking that run as failing (one lockstep mismatch) must turn the same bin OPEN;
+        (d) a coverage file with an id not in bins.tsv, or a case label not in its bin's declared list,
+            must make the report INVALID;
+        (e) for one Sweep bin chosen with the same seed, removing the hits of one case (also chosen with the
+            seed) must turn that bin OPEN with that case listed as missing.
+  R7  After A1, bins are added only with new ids; an id is never reused; changing or removing a frozen bin,
+      or its declared case list, goes to the owner (design v1 §13 rule for baseline items).
+
+The deliberately unreachable bin: META-001 "ISR_CNT of any core holds 17". ISR_CNT is a 5-bit register, so
+the value is representable and the predicate is evaluated in every cycle of every run, but isa 2.4
+saturates the counter at 16, so no legal behaviour reaches it. The report must show it OPEN; if it ever
+shows CLOSED, either the model is wrong (a lockstep mismatch should then also appear, since the RTL holds
+the same counter) or the report tool is broken, and the report is invalid by R4.
+
+Added 2026-11-28 (owner rulings on batch W4-2 and on W5 report item 4; design v1 §13 change records S67-S69).
+The additions stand here, after the rules, so that no line above moves.
+  Inputs: bins.tsv was changed under R7 on 2026-11-28 (description fields of BEG-040, SHIFT-015 and WAIT-004;
+      the frozen hash: tools/coverage/README.md C.2). Two inputs are added: the reclassification registry
+      (R7 below) and the HIF differential receipt list (R2 below). bins.tsv was changed again under R7 on 2026-12-01 (owner ruling 2026-12-01; description fields of SHIFT-015 and BEG-040, now "Cases:" lists of five and two cases, and of FOL-003, PKTX-001, BEG-037 and PKRX-069; the new frozen hash: tools/coverage/README.md C.2). bins.tsv was changed again under R7 on 2026-12-11 (owner ruling Q11, design v1 §13 S83; description fields of REC-022 and REC-077 to the RDBOOT rule of S82; the new frozen hash: tools/coverage/README.md C.2).
+  R2  (addition, owner ruling 93 (4), docs/plans/2026-11-19-w4-progress.md) A declared case of a HIF bin (area
+      HIF, kind SIM-OUT) also counts as hit when a row of the HIF differential receipt list maps it, one by
+      one, to a stimulus of the W4-I cycle-by-cycle differential. The differential compares the host_if RTL
+      with the host_if reference model. The row must point to that stimulus's SAME result and to a cover line
+      of that stimulus alone, in a raw file of the run, on the RTL commit of the run set.
+      tools/coverage/README.md C.15 gives the format and what makes a row invalid. An invalid row makes the
+      report INVALID. Only cases that the differential actually covers are mapped, and the list never
+      defines cases. The list is built and blind-checked in W6. Until the tool reads it, no case is closed
+      this way.
+  R7  (addition, owner ruling 2026-11-28 on batch W4-2) A frozen bin's kind can also change without changing
+      bins.tsv, by a row of the reclassification registry model/bins-reclass.tsv.
+      tools/coverage/README.md C.14 gives the format and what makes a row invalid. An invalid row makes the
+      report INVALID. The registry admits no bin without an owner ruling.
+      It holds the long-count bins of section 4. The provisional rule there was decided again at W4. Ruling 62
+      in docs/plans/2026-11-19-w4-progress.md (2026-11-22) measured lockstep at 914-962 cycles/s: about 26.7
+      days for T-011 and 53.5 days for LONG-010 and LAT-022. So T-011, LONG-010 and LAT-022 go from SIM to
+      FORMAL, and their bins.tsv lines keep kind SIM. The receipts that are to close them: for T-011, the P1
+      timeout-path proof; for LONG-010 and LAT-022, proofs of the 32-bit counter wrap and of the latch cycle
+      field, on the W6 proof list. No long simulation is run as side evidence.
+
+
+Added 2026-12-02 (W6-C3, docs/plans/w6-c3/README.md; the independent review docs/plans/w5-contract-review/review.md
+before the freeze; plan W6 W定8). Tightenings only; tools/coverage/README.md C.16-C.23 give the formats and checks.
+  R1  (addition) A report is official only with a run-set manifest that binds every coverage file to the raw
+      output of its run and that run's RESULT line, to one model commit, one RTL commit and one RTL build, and to
+      the admitted V2 sides; a lockstep file of the model adapter is never passing; an rtl-sim run passes only with
+      its three judges (host_if reference model or injected OP list, T7 decoder, replay); a hit counts only from a
+      predicate whose current source an independent review agreed with. Only an official, calibrated report can
+      say CLOSURE COMPLETE.
+  R2  (addition) CLOSED-FORMAL needs, for every property that tools/coverage/props.tsv names for the bin, a receipt
+      line whose receipt file holds the fixed PASS line of that property, unbounded, on the run set's RTL commit. A
+      bounded proof leaves the bin FORMAL-OPEN; an exclusion is an R7 change by the owner.
+  R4  (addition) Also INVALID: a declare of a bin of a kind its source does not evaluate, a declare of a held bin,
+      a declare that differs from the case-list table (official), a manifest or pin that does not match, a
+      receipt whose file does not hold its PASS line, identical receipt lines, two runs equal but for their id.
+  R6  (addition) (f) META-001 fires: its evaluator, fed a view with ISR_CNT = 17 on core n (n = 0, 1, 2), reports
+      the hit in that row (a predicate-side receipt). R6 is repeated after every change of the report tool, on its
+      new sha256; the receipt names that sha256, and a report of another sha256 is not official.
+  R7  (addition) The declared case lists are the rows of tools/coverage/cases.tsv, each with its review record;
+      changing one goes to the owner. A bin held by an open owner question is a row of tools/coverage/held.tsv and
+      may not be declared until the owner's ruling removes it.
+
+Change note 2026-12-02 (W6-C3 round 2, docs/plans/w6-c3/README.md section 7; ruling W6-42 (2)-(4)). Tightenings
+only; tools/coverage/README.md C.16, C.24 and C.25 give the text.
+  R1  (addition) The admitted V2 sides are both Verilator (design v1:226) and Cyclesim: an official run set runs
+      every lockstep stimulus once on each, and a lockstep hit counts only if the stimulus passes on both. Each
+      coverage file names the sha256 of every predicate source it was written with; an official report requires
+      them to be the files of the tree it reads.
+  R4  (addition) Also INVALID: two runs that are the same run (equal but for id, test, seed, stimulus path and
+      comments) unless they ran on different sides; two manifest rows with one raw output, or one stimulus twice on
+      one side.
+  R7  (addition) Change after the freeze (this section included): a tightening is made by the tool's role with a
+      test red on the frozen tool; every other change is an owner ruling under design v1 §13 that names the reports
+      it voids; earlier reports and R6 receipts are not inherited. The points still open at the freeze are listed as
+      held, with where each goes (tools/coverage/README.md C.25).
+
+7  Blind spot
+--------------
+
+Lockstep comparison finds only differences between the model and the RTL. A semantic misunderstanding
+shared by both, for example the same misreading of isa.md, or an error in isa.md itself, produces identical
+behaviour in both and zero mismatches, so V2 cannot find it. The same holds for this bin list: the bins
+were written by the model's author from the same two documents, so a behaviour that the author misread or
+that the documents do not define has no bin, or a bin whose predicate encodes the misreading. Closing every
+bin therefore shows that the RTL agrees with this reading of the documents in the covered situations; it
+does not show that the reading, or the documents, are right. The independent review of delivery 1 found 75
+uncovered behaviours and 22 faulty bins (review-gaps.txt), which shows the size of this effect for a list
+written by one author; further reviews will find more.
+
+Further limits: (1) the model decodes from the bit maps of isa 5.2 independently of the shared OCaml
+encoding module, but isa 5.2 is regenerated from that module, so an error in the module's table reaches the
+model's input too (isa 5.9, common mode); (2) SIM-OUT bins are judged by the host_if reference model, the T7
+decoder and the replay tool, which are written from the same documents; (3) the test firmware of the USB
+transaction bins and the peer stimuli are written by the same author.
+
+Other gates cover these blind spots: the third-party protocol judges of G-C (sigrok, ValentyUSB,
+cocotbext), the formal properties written from the first-freeze statements (P1-P8, B1, H-FREEZE, F-PASSIVE,
+F-SELF-a/b, T1-T7, H1-H3), the exhaustive encoding checker with planted defects and the hand-assembled
+reference programs (isa 5.11), the independent second host implementation (isa A.13.3), the A1 review of
+both documents, independent reviews of this list, and the owner's rulings on questions.txt.
+
+
+8  Traceability
+----------------
+
+Bins suggested in isa 6.19 -> bins of this list:
+  dribble t = 0..7 -> PKRX-022..029; stuff bit after the last CRC bit -> PKTX-007; SE0 widths 12, 21, 22,
+  32 cycles -> PKRX-002..005; keep-alive between packets -> PKRX-009, PKRX-010; bus reset -> PKRX-037,
+  PKRX-038, PKRX-077; token for another address -> PKRX-045; RX_ACCEPT 0/1 -> PKRX-018, PKRX-019,
+  PKRX-072/073; RX FIFO full at the status push -> PKRX-034; underrun abort by NOSTALL and by late OUTB ->
+  PKTX-013, PKTX-012; underrun abort right after a handshake PID -> PKTX-014; PKT_TX_START 0-4 ticks late ->
+  PKTX-025; EOP in cycle s0 -> PKTX-028; receive tick in the close cycle with t = 0 and t = 7 -> PKRX-035;
+  OUTCRC with a pending bit -> BEG-010; second OUTCRC during a CRC phase -> BEG-015; transmit requests in the
+  wrong mode -> PKTX-018..021, DIAG-006, DIAG-025..027; BE_RESET and CRC_INIT mid-frame and at a no-bit slot
+  -> BEG-017..020; clock recovery at +-1.5 % -> BEG-044, PKRX-039, PKRX-066/067; T expiry k_T = 15 TR = 1 ->
+  T-008; NCO_PER = 0xFFFFFF -> TICK-029; T expiry k_T = 15 TR = 0xFFFF -> T-011; counter wrap -> LONG-010
+  (boundary), LONG-008 (recorder).
+
+isa A.8 Totality rows 1-10 -> CFG-020, CFG-021, CFG-022, CFG-023 (EXCL at PCW = 8), CFG-024, CFG-025,
+CFG-026, CFG-027, CFG-028 with FIFO-015, CFG-029 with FIFO-016.
+
+isa 3.15.1 item 7, discarded chip-level writes of a per-core reset cycle -> RUN-026 (divergence writes),
+EVT-004 (EVT).
+
+isa 2.18.3 / 3.15.5 halted-OP lemma and the BOOT premise RAN = 0 => RB_OUT = 0 -> RUN-036 (FORMAL), RUN-037,
+RUN-038.
+
+isa 10.6.1 (normative for the reference model): UART-001..032 (each clock x deviation x r x loop), UART-033
+(the R2 cliff), DIAG-024 (the reported best H, margin, r_max and engine-sample margin); the N1-UART images of
+isa 10.6.5 -> REF-001, REF-002.
+
+isa Appendix B rows 340-359 (WP7 Q01-Q21 accepted) -> the bins named in questions.txt under each question;
+the INIT running-cycle timeout of isa 4.19 / 8.11.3 -> INIT-030..033.
+
+isa Appendix B rows 360-372 (WP7 Q22-Q32 answered, model-input-3): host error of row 372 (PKT_MODE or DIFF
+changed during a packet or CRC phase) -> BEG-062, BEG-063, BEG-081, BEG-082, PKTX-031, PKTX-046, PKTX-049,
+PKTX-050, PKRX-065, PKRX-080, DIAG-040, RUN-049, CFG-041, CFG-042, CFG-030; row 361 (TX_PH codes, PCRC = 7)
+-> compared as exported state in every packet bin; row 362 -> BEG-048..053, BEG-083; row 363 ->
+PKRX-054, PKRX-055, PKRX-081, PKRX-082; row 364 -> BEG-066, BEG-084; row 365 -> SHD-045; rows 366 and
+371 (a) -> DEC-001, RUN-022, RUN-032, RUN-050, RUN-051; row 367 -> T-011, LAT-022, LONG-008, LONG-010;
+rows 368 and 371 (c) -> PKTX-021, PKTX-051, BEG-015; row 369 -> INIT-032; row 370 -> CFG-040, FIFO-014;
+the RX_EN rule of isa 6.2.3 -> PKRX-064, DIAG-020.
+
+isa 3.15 properties with a simulation counterpart in this list: P1 (CLS, WAIT, STALL, FIFO, TICK, RUN),
+P2 (WRAP-002..005, WRAP-010..012), P3 (PIN-001..005, PIN-015, PIN-026), P4 (FIFO-002/003), P6 (CFG-017/018,
+PIN-006, PIN-009), P7 (RUN-003, RUN-046..048, HIF-021), P8 (PIN-022/023), B1 (BEG-045), H-FREEZE (RUN-028,
+RUN-029, RUN-043..045, BEG-046), F-PASSIVE (PIN-020/021), F-SELF-a style self-fed check (SHD-030), RS-1
+(SHD-030/031), pre-registered defect (INIT-026). These bins do not replace the proofs; they show the
+behaviour in lockstep runs.

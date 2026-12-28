@@ -1,0 +1,5 @@
+note	review section 2 (1) 10: the row's hw is typed as the run set's commit; the raw ran on another RTL
+args	--hifdiff hif.tsv runs
+old-args	-
+closure	INVALID
+check	hifdiff

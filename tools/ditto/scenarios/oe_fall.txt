@@ -1,0 +1,9 @@
+# OE 1 -> 0 of tape.md 2.4: SETX vp0=1, two NOPs, SETD vp0=0 releases the pad; external uio_in_0 = 1 throughout,
+# so M[5] is 1 before the drive, 0 while masked, and 1 again 3 cycles after the OE falls.
+period 20
+load 256 0 oe_fall.hex       # CA11 SETX vp0=1, 2500 NOP, 2500 NOP, C910 SETD vp0=0, 6500 PARK
+op 261 wcfg 3 0x03 0x0001    # OSEL uio[0] = core0 vp0
+op 262 wcfg 3 0x05 0         # LISTEN_EN = 0
+op 263 start 0
+pad 0 uio_in_0 1
+run 400

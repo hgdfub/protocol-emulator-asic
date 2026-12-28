@@ -1,0 +1,46 @@
+===========================================================================
+ report_check_types -max_slew -max_cap -max_fanout -violators
+============================================================================
+======================= nom_slow_1p08V_125C Corner ===================================
+
+max slew
+
+Pin                                        Limit        Slew       Slack
+------------------------------------------------------------------------
+core.prog_sram_2/A_MEN                  0.595200  220.249588 -219.654388 (VIOLATED)
+core.prog_sram_1/A_MEN                  0.595200  165.187195 -164.591995 (VIOLATED)
+core.prog_sram_0/A_MEN                  0.595200  123.890404 -123.295212 (VIOLATED)
+_22311_/A                               2.507400   92.917809  -90.410416 (VIOLATED)
+_24209_/A                               2.507400   92.917809  -90.410416 (VIOLATED)
+_24210_/A                               2.507400   92.917809  -90.410416 (VIOLATED)
+
+max fanout
+
+Pin                                   Limit Fanout  Slack
+---------------------------------------------------------
+_46812_/Q                                 8   2966  -2958 (VIOLATED)
+_22311_/Y                                 8    160   -152 (VIOLATED)
+_44472_/Q                                 8    106    -98 (VIOLATED)
+_46510_/Q                                 8     91    -83 (VIOLATED)
+core.prog_sram_1/A_DOUT[12]              10     62    -52 (VIOLATED)
+core.prog_sram_2/A_DOUT[6]               10     60    -50 (VIOLATED)
+core.prog_sram_2/A_DOUT[12]              10     59    -49 (VIOLATED)
+
+max capacitance
+
+Pin                                        Limit         Cap       Slack
+------------------------------------------------------------------------
+_46812_/Q                               0.300000   14.998151  -14.698151 (VIOLATED)
+_22311_/Y                               0.300000    0.494548   -0.194548 (VIOLATED)
+core.prog_sram_2/A_DOUT[6]              0.064000    0.226688   -0.162688 (VIOLATED)
+_44472_/Q                               0.300000    0.437951   -0.137951 (VIOLATED)
+core.prog_sram_0/A_DOUT[6]              0.064000    0.199243   -0.135243 (VIOLATED)
+core.prog_sram_1/A_DOUT[12]             0.064000    0.198306   -0.134306 (VIOLATED)
+core.prog_sram_1/A_DOUT[6]              0.064000    0.192209   -0.128209 (VIOLATED)
+
+
+===========================================================================
+max slew violation count 6
+max fanout violation count 7
+max cap violation count 7
+============================================================================

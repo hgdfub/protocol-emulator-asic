@@ -1,0 +1,4 @@
+# W11-JUDGE-D3 SWIM, optional rows (PROFILE §2.10; not part of the claim, not gated).
+# a debug host whose 0 is the format's 2,500 ns at a bit period of 2,700 ns (200 ns high before the next fall)
+O01-tight dev ent w:00C3A5:5A,A5,0F r:00C3A5:3 per=2700 t1=250 t0=2500
+O02-long dev ent r:000000:16 w:000000:*16 r:000000:16 srst

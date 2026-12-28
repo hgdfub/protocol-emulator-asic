@@ -1,0 +1,1 @@
+write_a 0; if diff o then write_b 0;

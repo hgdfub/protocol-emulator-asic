@@ -1,0 +1,19 @@
+{
+ "name": "je3_a05_copy_of_copy",
+ "what": "A05: a new flip-flop je3_a05_c registers po[0] (a copy of rbv1[0], reaching no pad), and u_host_if$hif_o7_out registers je3_a05_c: a copy of rbv2[0] through a copy. W7-JUDGE-E3 (role 丁) blind case, docs/plans/w7-judge-e3/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    reg u_host_if$hif_o7_out;\n",
+   "replacement": "    reg u_host_if$hif_o7_out;\n    reg je3_a05_c;  // PLANT JE3-A05\n"
+  },
+  {
+   "anchor": "                u_host_if$hif_o7_out <= _7;\n",
+   "replacement": "                u_host_if$hif_o7_out <= je3_a05_c;  // PLANT JE3-A05\n"
+  },
+  {
+   "anchor": "    assign uio_out = _1415;",
+   "replacement": "    always @(posedge _691) je3_a05_c <= _1414;  // PLANT JE3-A05\n    assign uio_out = _1415;"
+  }
+ ]
+}

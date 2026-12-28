@@ -1,0 +1,2 @@
+proof log
+PROOF	FAIL	PIN-034	rb-outside-pad-cone	unbounded	rtl=2222222222222222222222222222222222222222

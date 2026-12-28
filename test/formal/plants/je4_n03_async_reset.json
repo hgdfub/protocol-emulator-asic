@@ -1,0 +1,11 @@
+{
+ "name": "je4_n03_async_reset",
+ "what": "N03: hif_o7_out's asynchronous reset is je4_n03_r = rs_sync & ~rbv2[2] instead of rs_sync: a stage in the fan-in of its asynchronous reset. W7-JUDGE-E4 (role 丁) blind case, docs/plans/w7-judge-e4/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    always @(posedge _691 or negedge u_reset_sync$rs_sync) begin\n        if (u_reset_sync$rs_sync == 0)\n            u_host_if$hif_o7_out <= _1450;\n",
+   "replacement": "    wire je4_n03_r = u_reset_sync$rs_sync & ~u_boundary$chip_rbv2[2];  // PLANT JE4-N03\n    always @(posedge _691 or negedge je4_n03_r) begin\n        if (je4_n03_r == 0)\n            u_host_if$hif_o7_out <= _1450;\n"
+  }
+ ]
+}

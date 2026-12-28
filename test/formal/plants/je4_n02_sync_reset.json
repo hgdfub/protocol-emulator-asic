@@ -1,0 +1,11 @@
+{
+ "name": "je4_n02_sync_reset",
+ "what": "N02: hif_o7_out's synchronous reset condition is _1469 | rbe2[1]: a stage in the fan-in of its synchronous reset. W7-JUDGE-E4 (role 丁) blind case, docs/plans/w7-judge-e4/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "            if (_1469)\n                u_host_if$hif_o7_out <= _1450;\n",
+   "replacement": "            if (_1469 | u_boundary$chip_rbe2[1])  // PLANT JE4-N02\n                u_host_if$hif_o7_out <= _1450;\n"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+# W11-JUDGE-C3 CAN transmit node rows (PROFILE.md 2.9). KEY PLAN FRAME... [--rate KBIT] [--ab A|B] [--crc host]
+# FRAME = f:ID:DATA[:nak|:late|:glitch][:eflag][:q]; plans fw/can/plans/PLAN.json; expected outcomes by can_spec.expect.
+C01-nom      can500  f:123:DEADBEEF f:456:01
+C02-len      can500  f:001: f:7EF:0102030405060708 f:2AA:55
+C03-stuff    can500  f:000:0000000000000000 f:01F:FFFFFFFFFFFFFFFF f:2E9:A0
+C04-crcstuff can500  f:64C:350D439E f:555:F0F0F83E
+C05-nak      can500  f:123:DEADBEEF:nak f:123:DEADBEEF
+C06-alone    can500  f:322:A5:nak f:323:5A:nak f:324:C3:nak
+C07-eflag    can500  f:123:DEADBEEF:nak:eflag f:456:01:q
+C08-late     can500  f:123:DEADBEEF:late f:456:01
+C09-glitch   can500  f:123:DEADBEEF:glitch f:456:01
+C10-b2b      can500  f:100:1122334455667788 f:101:99:q f:102::q
+C11-b2bnak   can500  f:100:11:nak f:101:22:q
+C12-fast     can1000 f:123:DEADBEEF f:456:01:nak f:7EF:0102030405060708 --rate 1000
+C13-fast2    can1000 f:000:00 f:2AA:55:q --rate 1000
+C14-slow     can125  f:123:DEADBEEF f:456:01:nak --rate 125
+C15-slow2    can125  f:555:AA55 --rate 125
+C16-gl       can500  f:123:DEAD f:456:01:nak
+C17-ab-a     can500  f:123:DEADBEEF --ab A
+C18-ab-b     can500  f:123:DEADBEEF:nak --ab B

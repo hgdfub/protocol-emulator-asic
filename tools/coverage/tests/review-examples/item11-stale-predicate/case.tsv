@@ -1,0 +1,7 @@
+note	review section 2 (1) 11: the predicate changed after its review; the files of its old version count
+args	--manifest manifest.tsv runs
+old-args	runs
+old	DEC-003	CLOSED
+closure	INVALID
+check	manifest
+check	pins

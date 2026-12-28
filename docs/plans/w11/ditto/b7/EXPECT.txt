@@ -1,0 +1,57 @@
+# W11-DITTO B7: expectation of the SHADOW runs on the two recorded sessions (defect, control), 40 MHz.
+# Written 2026-12-22 from docs/specs/isa.md, docs/specs/tape.md and the passive tapes of commit c35bc901a
+# (docs/plans/w11/ditto/b7/rec/), before any shadow run, by a writer who has not seen the replay tools, the RTL
+# source, or any result of a shadow run on these sessions. Derivation: EXPECT-derivation.md (same directory).
+# The lines hold for all three ways of running (offline replay on the Hardcaml source, the reference model on the
+# same recording, the shadow in the RTL simulation). Cycles are tape cycles (n = k - R; the latch's cycle field
+# counts the same way, isa 3.1.1, 8.9.2). Configuration: the planned one, unchanged (REC.md section 3):
+# fw/i2c/i2c_master.s with `INIT vp1, LOW` before the START's `SETV vp1=0`, CHECK vp0 and vp1, E = 20, L = 1,
+# NCO_PER 0x001400, NCO_H 0x002400. Every field below is one value; none is left as a set.
+
+defect.latch = LATE
+defect.core = 0
+defect.vpin = 0
+defect.vpin_line = SCL (vp0 of core0, uio[2], M bit 7)
+defect.expected = 0
+defect.observed = 1
+defect.err = +2
+defect.code = 0x00
+defect.pc = 0x14
+defect.pc_instruction = bit: WAIT TICK (word 0x4000; issued in 21381, stalled in the detection cycle)
+defect.predicting_pc = 0x1C
+defect.predicting_instruction = INB vp1, ss vp0.OUT=0 (word 0xC530; its side-set pulls SCL low; first INB of the transfer, bit 7 of the address byte)
+defect.reference_cycle = 21379
+defect.cycle = 21383
+defect.latch_written_at_edge = 21384
+defect.in_first_byte = yes
+defect.first_byte_ninth_clock_end = 23041
+defect.init_anchor_lag = 39
+defect.init_anchor_cycle = 21191
+defect.init_anchor_reference_cycle = 21188
+defect.failing_prediction_anchor_cycle = 21341
+
+control.latch = none
+control.latch_fields = all 0 (kind 00 = empty)
+control.divergence_count = 0
+control.init_anchor_lag = 39
+control.init_anchor_cycle = 21249
+control.init_anchor_reference_cycle = 21246
+
+# Reading of the cycle lines.
+#   defect.cycle                  the latch's cycle field = the detection cycle c (isa 8.9.2). The latch flip-flops
+#                                 take the entry at edge c + 1 = 21384 (isa 8.9.3): the latch reads empty in every
+#                                 cycle up to and including 21383 and holds this entry from cycle 21384 on.
+#   defect.reference_cycle        t = cycle - lambda - L: the retire cycle of the INB at 0x1C whose side-set made
+#                                 the prediction LEVEL(0) on SCL.
+#   *.init_anchor_cycle           d: the cycle in which INIT's hold ends on the peer's START (SDA 1 -> 0 in VIS)
+#                                 and the NCO is anchored with the offset H - 3.0.
+#   *.init_anchor_reference_cycle d - lambda, the DRIVE-equivalent write cycle at which INIT places the anchor.
+#   *.init_anchor_lag             k = (c + 1) - a of isa 8.11.3 (INIT issues in c = a + 38, a = the met cycle of
+#                                 the START path's `WAIT P0, TR, ANC`). a itself is (the retire cycle of the
+#                                 first `PULL X`) + 81 = (the tape cycle of the START OP) + 84 when the first
+#                                 command word is in the TX FIFO at the START OP; that cycle is the author's
+#                                 choice ("before tape cycle 20000"), so a has no single number here; k has.
+#   defect.failing_prediction_anchor_cycle
+#                                 the met cycle of the bit loop's `WAIT P0, TR, ANC` at 0x19 (SCL rise 1 in VIS),
+#                                 from which the failing prediction is timed: cycle = 21341 + 36 + 2 + 3 + 1.
+# Not predicted (not asked): the divergence counter at the end of the defect run (it is >= 1).

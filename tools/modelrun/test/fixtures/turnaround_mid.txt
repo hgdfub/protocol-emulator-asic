@@ -1,0 +1,9 @@
+# As turnaround.txt with the external change inside cycle 300 (6013 ns): same sampling edge 301,
+# so the pad still changes at edge 304 (6080 ns): 67 ns after the stimulus, within the 3-4 cycles of isa 1.6.
+period 20
+load 256 0 wait_setx.hex     # 4900 WAIT P0 (vp0 input = external input 0 = ui_in[0]), CA11 SETX vp0=1, 6500 PARK
+op 259 wcfg 3 0x03 0x0001    # OSEL uio[0] = core0 vp0
+op 260 wcfg 3 0x05 0         # LISTEN_EN = 0
+op 261 start 0               # WAIT issues in 263 and stalls while VIS[0] = 0
+pad 6013 ui_in_0 1
+run 320

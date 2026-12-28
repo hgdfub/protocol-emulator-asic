@@ -1,0 +1,15 @@
+# model/test/t_core.ml pin.readback_lambda3: core0 reads its own push-pull output through the readback delay
+# (INSEL0 = 5 = uio_in[0]); added: external toggles of uio_in_0, hidden from the cores and from M while the
+# pad is driven (tape.md 2.3).
+period 20
+load 256 0 readback.hex      # CA11, JMP P0 7 (x3), PARK (x3), LDI X 1
+op 264 wcfg 3 0x03 0x0001    # OSEL uio[0] = core0 vp0
+op 265 wcfg 3 0x05 0         # LISTEN_EN = 0
+op 266 wcfg 0 0x11 0x0005    # INSEL0 = 5
+op 267 start 0
+pad 5410 uio_in_0 1
+pad 5530 uio_in_0 0
+pad 5650 uio_in_0 1
+pad 5990 uio_in_0 0
+pad 6500 uio_in_0 1
+run 400

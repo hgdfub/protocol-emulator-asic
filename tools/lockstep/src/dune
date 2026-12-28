@@ -1,0 +1,7 @@
+; tools/lockstep/src: library lockstep, the V2 lockstep harness without Hardcaml (W4-C; contract
+; tools/lockstep/README.md section H, tools/lockstep/MAPPING.md). Links the reference model as tools/modelrun
+; and tools/ditto do (modelrun_model = model/src copied at build time); never placed under model/ or hw/.
+(library
+ (name lockstep)
+ (libraries modelrun_model modelrun ditto)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error -a)))

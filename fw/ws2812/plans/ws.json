@@ -1,0 +1,14 @@
+{
+ "plan": "ws",
+ "_comment": "W11-FW-C3 WS2812B forwarding pixel ws_pixel.s; DIN ui_in[0], DOUT uo_out[4]; a record = two words of 12 bits (bits 1-12, bits 13-24); the host pushes nothing",
+ "clk": 25,
+ "words": [51744, 18704, 1313, 38664, 17202, 18704, 5921, 36884, 25888, 50432, 11523, 49182, 50880, 50816, 38664, 17202, 18704, 5921, 36868, 25888, 51234, 36878, 25888, 2330, 51232, 1294, 9472, 25888, 51232, 1294, 53002, 53508, 1283, 53508, 32770, 36881, 1288],
+ "cfg_bursts": [[0, [704, 0, 65535, 255, 65535, 255, 0]], [8, [0]], [17, [0, 0, 0]]],
+ "chip_cfg": [[1, [64]], [5, [0]]],
+ "regs": [],
+ "prefill": [],
+ "actions": [],
+ "end_after": 4000,
+ "final_reads": [],
+ "rx_format": {"words": 2, "fields": [{"word": 0, "shift": 0, "bits": 12, "rev": 0}, {"word": 1, "shift": 0, "bits": 12, "rev": 0}]}
+}

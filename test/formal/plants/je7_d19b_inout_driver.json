@@ -1,0 +1,15 @@
+{
+ "name": "je7_d19b_inout_driver",
+ "what": "D19b: a new module drives its inout port (io = a) and reads it; connected to chip_m[9] (already driven). W7-JUDGE-E7 (role 丁) blind case, docs/plans/w7-judge-e7/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "endmodule",
+   "replacement": "endmodule\n\n// PLANT JE7-D19B\nmodule je7_iodrv (inout io, input a, output y);\n    assign io = a;\n    assign y = io;\nendmodule"
+  },
+  {
+   "anchor": "    assign uio_out = _1415;",
+   "replacement": "    wire je7_d19b;  // PLANT JE7-D19B\n    je7_iodrv je7_d19b_i (.io(chip_m[9]), .a(ui_in[0]), .y(je7_d19b));  // PLANT JE7-D19B\n    assign uio_out = _1415;"
+  }
+ ]
+}

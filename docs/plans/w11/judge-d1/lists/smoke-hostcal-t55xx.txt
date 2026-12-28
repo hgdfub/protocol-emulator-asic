@@ -1,0 +1,3 @@
+# W11-JUDGE-D1 smoke rows of the monitor calibration
+hc-T-pages docs/plans/w11/judge-d1/plans/stub-park.json page:0 page:1:q
+hc-T-wgap21 docs/plans/w11/judge-d1/plans/stub-park.json read:0:5 --bad wgap21 --want red:tim

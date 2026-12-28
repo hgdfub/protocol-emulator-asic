@@ -1,0 +1,4 @@
+{"protocol": "CALIBRATION FIXTURE tools/gd/tests/cal/player.s (dumb level player) streaming 2 levels per bit of a 1 Mbit/s line (a level every 500 ns), on the Standard-mode I2C master pair; red case: must fail A6",
+ "reaction": "claimed: the last address bit A0 on SDA decides the acknowledge pull on SDA",
+ "bit_time_ns": 1000, "clock_period_ns": 25,
+ "peer_inputs": ["uio_in_2", "uio_in_3"], "chip_outputs": ["uio_2", "uio_3"]}

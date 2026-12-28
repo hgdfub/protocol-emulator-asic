@@ -1,0 +1,15 @@
+; tools/ditto/ft (W11-DITTO-D1, author 2): freeze-test (tape.md 13.6) for STREAM tapes: a recorded tape becomes a
+; dune expect test that replays it on the RTL boundary and compares every checkpoint. Uses the library ditto_rtl as
+; it is. Builds only in protoemu-hdl.
+
+(library
+ (name ditto_ft)
+ (modules ft)
+ (libraries ditto ditto_rtl modelrun_model hardcaml protoemu_rtl)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error -a)))
+
+(executable
+ (name ft_cli)
+ (modules ft_cli)
+ (libraries ditto_ft)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error -a)))

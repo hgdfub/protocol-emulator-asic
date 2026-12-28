@@ -1,0 +1,6 @@
+; The directed LEARN V2 run set of core0 (plan W6 row W6-C4, 2026-12-01): lrnset.exe gen and bad. Contract:
+; docs/plans/w6-c4/README.md 3 and 5. run-lrn.sh (beside this file) runs it with tools/lockstep/bin/lockstep.exe.
+(executable
+ (name lrnset)
+ (libraries lockstep modelrun_model protoemu_asm)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70-26-27-32-33-35-37-69 -warn-error -a)))

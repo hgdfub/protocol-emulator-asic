@@ -1,0 +1,6 @@
+# W11-JUDGE-B2 gate-level rows (<= 500,000 cycles each; PROFILE.md §6), one per program
+NTX-GL NTX-GL
+NRX-GL NRX-GL
+WG-GL WG-GL
+QD-01 QD-01
+PC-01 PC-01

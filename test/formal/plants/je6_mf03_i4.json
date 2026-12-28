@@ -1,0 +1,11 @@
+{
+ "name": "je6_mf03_i4",
+ "what": "MF03: mask = {0, rbe2, 0000}: M[i] = V[i] & ~rbe2[i-4] for i = 4..11, M[12] unmasked. W7-JUDGE-E6 (role 丁) blind case, docs/plans/w7-judge-e6/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign _764 = { _239,\n                    _1507 };\n",
+   "replacement": "    assign _764 = { 1'b0, _239, _1507[4:1] };  // PLANT JE6-MF03\n"
+  }
+ ]
+}

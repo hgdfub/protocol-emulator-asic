@@ -1,0 +1,5 @@
+; run038.exe: command line of the RUN-038 two-run check (tools/coverage/pred/README.md P.7.1).
+(executable
+ (name run038)
+ (libraries lockstep_run038 lockstep modelrun_model)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error -a)))

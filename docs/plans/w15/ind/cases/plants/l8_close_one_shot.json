@@ -1,0 +1,10 @@
+{
+ "note": "W15 ind case (2026-12-28), property l8_r3pdr: The count of closing words still to write is cleared after the end cycle, as if they always entered at once (recorder.ml close_left_d; chip _10661). With fewer than 5 (7) free queue entries in the end cycle the rest is never written. L8-DONE is violated: pins changing in consecutive cycles bring q to 10, a RECCLOSE falls in the next cycle, 2 of 5 closing words enter; the chain drains, CHAIN_EMPTY is 1, a later ARM is accepted and its origin record enters with the closing sequence at 2 of 5.",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign _10661 = _6725 - _6730;\n",
+   "replacement": "    assign _10661 = _21622;\n"
+  }
+ ]
+}

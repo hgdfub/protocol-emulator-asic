@@ -1,0 +1,1 @@
+| Some h -> n.acc <- (if trigger then min ((p / 2) + (256 * clkrec_adv o)) (p - 256) else p - h)

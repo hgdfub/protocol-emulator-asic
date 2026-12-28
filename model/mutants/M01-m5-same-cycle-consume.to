@@ -1,0 +1,1 @@
+n.tickp <- (tick_d || o.tickp) && not !cons;

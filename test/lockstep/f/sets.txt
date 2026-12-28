@@ -1,0 +1,34 @@
+# engine V2 run set F: the manifest fset.exe gen wrote in run b2 (docs/plans/w4-f-v2/raw/b2-20261121215509.txt, HEAD 62012d0,
+# pin 5488f22, model 419519a), committed as the record of seeds (0: every stimulus is deterministic) and cycle counts.
+# 2026-11-22 (role 乙): f-rf1-rev and f-rf1-pair added, as fset.exe gen wrote them in run r1 of docs/plans/w4-runset
+# (raw/r1-20261122084327.txt, HEAD ba938ed, pin 7a004fa, model 419519a); the other 27 lines are byte-identical there.
+# engine V2 run set F (test/lockstep/f/fset.ml gen): set name cores kind seed rows md5 last-cycle checks source
+fset f-fw-uart-tx 1 fw 0 3325 90f03310103fe507b9e9c049333ab6f3 3321 OK:5 fw/uart/uart_tx.s
+fset f-fw-uart-rx 1 fw 0 3403 86640fa9aaf64af3a64596c622936bc9 3399 OK:2 fw/uart/uart_rx.s
+fset f-fw-spi 1 fw 0 1553 c800d570c5aaf5b7f6cb7f8a98f75720 1549 OK:4 fw/spi/spi_master.s
+fset f-fw-i2c-master 1 fw 0 6340 4d7c1786e33f7b4c0953e1baf96367e2 6336 OK:3 fw/i2c/i2c_master.s
+fset f-fw-i2c-slave 1 fw 0 9693 1770f8c88174b302e21cd1512172954b 9689 OK:3 fw/i2c/i2c_slave.s
+fset f-fw-usb-setup 1 fw 0 7503 a21467325a2128c5ac0436eddc10804a 7499 OK:4 fw/usb/usb_device.s
+fset f-fw-usb-in 1 fw 0 7738 97f68dd25519c8b7e2ab5d97f320e580 7734 OK:3 fw/usb/usb_device.s
+fset f-fw-tri 3 fw 0 3866 23cf8954a5f66b71743537f58f237e82 3862 OK:4 uart_tx+uart_rx+spi_master
+fset f-rf1-idle 1 dir 0 596 180821b06c50aa21b970db951f56f3a6 592 OK:4 R-F1
+fset f-rf1-rev 1 dir 0 598 9aa306be10d53f1535a3861dfc074977 594 OK:4 R-F1:rev
+fset f-rf1-pair 1 dir 0 597 b7130adf676ea09cd6810f215e40bb61 593 OK:5 R-F1:pair
+fset f-rf2-hosterr 1 herr 0 518 4b3e3d4bcb72222daf3737926039d59e 514 OK:3 R-F2
+fset f-rf3-reset00 1 dir 0 553 acc1bac82f9b25640e5adf91676b000e 549 OK:3 R-F3
+fset f-rf3-reset11 1 dir 0 553 72220d75e25afbd3fefa88159dec0d92 549 OK:3 R-F3
+fset f-rf3-reset01 1 dir 0 553 4f52ee0be4127f366520b7fe8b496bfc 549 OK:3 R-F3
+fset f-rf4-lastjk 1 dir 0 3871 5fa29f6829e1e0fb1d0ac61e6e8d436c 3867 OK:4 R-F4
+fset f-rf5-stuff 1 dir 0 1003 fb10fc51be7553d12de62c49636f07c8 999 OK:6 R-F5
+fset f-rf6-outcrc 1 dir 0 2597 cb9826cd24a3943d4709ab2fcb92c89a 2593 OK:4 R-F6
+fset f-rf8-halt 1 dir 0 7503 4fe0e96cb8d142bb106e6c5518a692eb 7499 OK:3 R-F8
+fset f-rf9-clr 1 dir 0 12271 0a2d1f5bfa2dd12e6a216df4812ff5bb 12267 OK:3 R-F9
+fset f-rf9-inb 1 dir 0 12271 9a8d6ab291a62eddfdce324d8590c87b 12267 OK:3 R-F9
+fset f-rf10-dribble 1 dir 0 19571 c427dbb9751961009ab7c31c0cf8f4fd 19567 OK:4 R-F10
+fset f-rf11-setd 1 dir 0 2790 616bc604840c941bddd4f04bbe014d81 2786 OK:3 R-F11
+fset f-rf12-txcls 1 dir 0 4790 69a678db8322b4f3c0eb14214417d892 4786 OK:3 R-F12
+fset f-rf13-dir 1 dir 0 6337 c5e8053fc4fd5d27c93e392ef8ab185a 6333 OK:5 R-F13
+fset f-rf13-thr 1 dir 0 6337 fc31e806565475152249b942d066205d 6333 OK:5 R-F13
+fset f-rf14-hosterr 1 herr 0 790 a2119f5483fa0c004495e571562c05ad 786 OK:3 R-F14
+fset f-c-rephase 1 dir 0 1666 c77b92bd5f49583643ba7220f2d00e48 1662 OK:4 chip:rephase
+fset f-c-abort 1 dir 0 7170 0f8ec5652f42a53c648f18b4d1f80f56 7166 OK:3 chip:abort

@@ -1,0 +1,3 @@
+{"note": "W7-F4 L10 minimum example (t4l10.md): host_if accepts ARM without the CHAIN_EMPTY term (host_if.ml arm_refused; chip _5721) [W7-F4 round 3, W定14: anchors re-anchored to pin 4d5de8f5 (chip sha256 6853e64e...7b3180) by structure: each numbered net mapped to the net of the new chip whose cone to named signals is identical (a duplicate resolved by its users); cd8edb4b anchors in git history]",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [{"anchor": "    assign _5722 = _5720 | _5721;\n", "replacement": "    assign _5722 = _5720;\n"}]}

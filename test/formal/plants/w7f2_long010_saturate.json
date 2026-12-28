@@ -1,0 +1,11 @@
+{
+ "name": "w7f2_long010_saturate",
+ "what": "LONG-010 red check: the cycle counter saturates at 2^32 - 1 instead of wrapping. Red: @LONG010-STEP (FREE one-step check). Anchor at RTL cd8edb4b (chip sha256 1072d2af...; W7-F2 round 3, ROUND3.md item 1: checked or re-anchored on the new pin). W7-F2 round 4 (ROUND4.md item 1): re-anchored on RTL 4d5de8f5 (chip sha256 6853e64e...) by structure, each net paired top-down from the same named register or pad with an equal expression form (_6855 -> _5112, _94 -> _89, _6854 -> _5111); f2_pin.py refuses this plant on any chip other than chip_sha256.",
+ "edits": [
+  {
+   "anchor": "    assign _5112 = _89 + _5111;",
+   "replacement": "    assign _5112 = (_89 == 32'hFFFFFFFF) ? _89 : _89 + _5111;  // PLANT LONG010: no wrap"
+  }
+ ],
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180"
+}

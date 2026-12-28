@@ -1,0 +1,6 @@
+; The stress scenario script is generated (deterministic, gen_stress.py); the other scenarios are checked in.
+(rule
+ (targets stress.txt)
+ (deps gen_stress.py)
+ (action
+  (with-stdout-to stress.txt (run python3 gen_stress.py --seed 8 --cycles 20000))))

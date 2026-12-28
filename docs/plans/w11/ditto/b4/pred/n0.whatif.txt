@@ -1,0 +1,24 @@
+whatif: input tape docs/plans/w7-a5/r3/set/W-04.r19.9O2.3M.p25/tape.words: design ID 0x443C9DAA, cycles [0, 34259), 121 pin records, 68 host operations, 9 checkpoints
+whatif: host operations from the script /work/w11b4-p1-20261222153622/src/out/b4/plan/n0.ops: 50 operations, 152 conditional pops (isa A.6.8)
+whatif: recorded run: 9 of 9 checkpoints of the input tape match
+whatif: pop 0 11215 0 2 02AA ok
+whatif: pop 1 12379 0 8 0554 ok
+whatif: pop 2 12507 0 7 0400 ok
+whatif: pop 3 12635 0 7 03FE ok
+whatif: pop 4 12763 0 6 02AA ok
+whatif: pop 5 12891 0 6 0554 ok
+whatif: pop 6 13019 0 6 0400 ok
+whatif: pop 7 13147 0 5 03FE ok
+whatif: pop 8 13543 0 7 041E ok
+whatif: pop 9 13671 0 6 02AA ok
+whatif: pop 10 13799 0 6 0554 ok
+whatif: pop 11 13927 0 6 0400 ok
+whatif: pop 12 14055 0 6 03FE ok
+whatif: pop 13 14183 0 5 02AA ok
+whatif: pop 14 14707 0 4 0555 ok
+whatif: pop 15 14835 0 3 0401 ok
+whatif: pop 16 14963 0 2 03FE ok
+whatif: pop 17 15091 0 1 041E ok
+WHATIF LATCH run=recorded kind=0 cycle=0 core=0 pc=0x00 vpin=0 expected=0 observed=0 err=0 code=0x00 divcnt=0 attn_first=none
+WHATIF LATCH run=whatif kind=0 cycle=0 core=0 pc=0x00 vpin=0 expected=0 observed=0 err=0 code=0x00 divcnt=0 attn_first=none
+WHATIF RESULT OK tape=docs/plans/w7-a5/r3/set/W-04.r19.9O2.3M.p25/tape.words id=0x443C9DAA cycles=34259 baseline_checkpoints=9/9 ops=68 changed_ops=0 pops=18 pops_rejected=0 pop_mode=recorded horizon=none first_q_diff=none

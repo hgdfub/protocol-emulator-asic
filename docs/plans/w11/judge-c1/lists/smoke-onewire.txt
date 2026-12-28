@@ -1,0 +1,2 @@
+# W11 tier-C c1 bench smoke row (role 辛): one short 1-Wire row with the silent stub firmware (docs/plans/w11/judge-c1/stub/stub-park.json), wanted red in bits
+K-W01-rom docs/plans/w11/judge-c1/stub/stub-park.json rst w:33 r:64 --want red:bits

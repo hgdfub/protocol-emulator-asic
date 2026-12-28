@@ -1,0 +1,23 @@
+# W11-J bench calibration: every row of smbus.txt with the silent stub firmware (one PARK word, no configuration;
+# plans/stub-park.json). The judge must be red on every row: --want red:seq (the address byte is NACKed: the
+# sigrok sequence differs) with the harness column rc green.
+st-R01-wb     docs/plans/w11/judge-smbus/plans/stub-park.json wb:2A:21:5A --want red:seq
+st-R02-ww     docs/plans/w11/judge-smbus/plans/stub-park.json ww:2A:A2:34:12 --want red:seq
+st-R03-rb     docs/plans/w11/judge-smbus/plans/stub-park.json rb:2A:23=C3 --want red:seq
+st-R04-rw     docs/plans/w11/judge-smbus/plans/stub-park.json rw:2A:A4=78,56 --want red:seq
+st-R05-wbbad  docs/plans/w11/judge-smbus/plans/stub-park.json wb:2A:21:5A:pec^80 wb:2A:21:5A --want red:seq
+st-R06-wwbad  docs/plans/w11/judge-smbus/plans/stub-park.json ww:2A:A2:34:12:pec^10 --want red:seq
+st-R07-addr   docs/plans/w11/judge-smbus/plans/stub-park.json wb:2B:21:5A wb:2A:21:5A --want red:seq
+st-R08-addr5b docs/plans/w11/judge-smbus/plans/stub-park.json wb:2A:21:5A ww:5B:A2:34:12 --addr 5B --want red:seq
+st-R09-mix    docs/plans/w11/judge-smbus/plans/stub-park.json ww:2A:A5:00:FF rw:2A:85=EF,BE rb:2A:06=FF wb:2A:07:00 --want red:seq
+st-ab-a       docs/plans/w11/judge-smbus/plans/stub-park.json wb:2A:10:96 --ab A --want red:seq
+st-ab-b       docs/plans/w11/judge-smbus/plans/stub-park.json wb:2A:10:96 --ab B --want red:seq
+# r2 rows (PROFILE r2 §9): the first address byte is NACKed by the silent stub, so the sequence differs on every row
+st-R10-rcv    docs/plans/w11/judge-smbus/plans/stub-park.json rcv:2A=C3 --want red:seq
+st-R11-rcvnp  docs/plans/w11/judge-smbus/plans/stub-park.json rcv:2A=3C:nopec --want red:seq
+st-R12-wbnp   docs/plans/w11/judge-smbus/plans/stub-park.json wb:2A:21:5A:nopec --want red:seq
+st-R13-wwnp   docs/plans/w11/judge-smbus/plans/stub-park.json ww:2A:A2:34:12:nopec --want red:seq
+st-R14-rbnp   docs/plans/w11/judge-smbus/plans/stub-park.json rb:2A:23=C3:nopec --want red:seq
+st-R15-rwnp   docs/plans/w11/judge-smbus/plans/stub-park.json rw:2A:A4=78,56:nopec --want red:seq
+st-R16-srw    docs/plans/w11/judge-smbus/plans/stub-park.json srw:2A:21 wb:2A:21:5A --want red:seq
+st-R17-mixnp  docs/plans/w11/judge-smbus/plans/stub-park.json wb:2A:07:00:nopec rcv:2A=5A rcv:2B=00 ww:2A:A5:00:FF rb:2A:06=FF:nopec rcv:2A=A5:nopec --want red:seq

@@ -1,0 +1,12 @@
+; The protoemu assembler (isa.md §5.10). Every instruction word is built by hw/isa
+; (Protoemu_isa.Encoding.encode), the single definition of the encoding (design v1 §4 item 13).
+
+(library
+ (name protoemu_asm)
+ (modules asm)
+ (libraries protoemu_isa))
+
+(executable
+ (name pasm)
+ (modules pasm)
+ (libraries protoemu_asm))

@@ -1,0 +1,15 @@
+bm-run: queue prio=6 ahead=0
+bm-run: admitted mode=parallel lane=0 memory=1g
+== negative control 1: other round's signature under round field 35019835 (must FAIL)
+FAIL neg/beacon-othersig-35019835.json: The beacon retrieved was not valid!
+neg1_rc=1
+== negative control 2: r* signature under round field 35019836 (must FAIL)
+FAIL neg/beacon-wronground-35019836.json: The beacon retrieved was not valid!
+neg2_rc=1
+== beacons: round 35019835, beacon-api.drand.sh-35019835.json beacon-drand.cloudflare.com-35019835.json
+OK beacon-api.drand.sh-35019835.json round 35019835
+OK beacon-drand.cloudflare.com-35019835.json round 35019835
+verify_rc=0
+BLS RUN: PASS
+bm-run: mem_peak_mib=77 (container cgroup memory.peak, sampled every second; --memory 1g)
+bm-run: container rc=0 lock_wait_s=0 wall_s=2 image=sha256:9759da4c45cb03d9e316285e61f52fcfdf53a8a2509e6a7f6be8e4e51c6c343f name=gddraw-bls

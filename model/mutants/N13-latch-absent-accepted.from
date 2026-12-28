@@ -1,0 +1,1 @@
+if (not build.latch_present) && build.shd_present land 7 <> 0 then

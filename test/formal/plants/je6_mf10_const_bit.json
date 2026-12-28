@@ -1,0 +1,11 @@
+{
+ "name": "je6_mf10_const_bit",
+ "what": "MF10: M[0] forced to 0 by an AND with a constant (V[0] still in its fan-in). W7-JUDGE-E6 (role 丁) blind case, docs/plans/w7-judge-e6/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign chip_m = chip_sync2 & _765;\n",
+   "replacement": "    assign chip_m = chip_sync2 & _765 & 13'b1111111111110;  // PLANT JE6-MF10\n"
+  }
+ ]
+}

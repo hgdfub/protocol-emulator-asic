@@ -1,0 +1,10 @@
+; W6-A1 V1 Cyclesim tests of the recorder core (hw/rtl/recorder.ml; hw/README.md section 20.8). test_recorder.exe
+; prints its failed assertions and one line "RESULT <name>: checks=N failures=M PASS|FAIL"; exit 0 iff M = 0, 1
+; otherwise, 2 on a usage error. gen_recorder.exe DIR writes DIR/protoemu_recorder.v (the macro view, for the lint
+; step and the route-A synthesis; never committed).
+; W6-A2 (hw/README.md section 22.8): test_trace.exe, the trace port, the mapping interlock and the recorder in the
+; chip (same output and exit codes; tapedec.ml is its tape decoder); gen_hier.exe DIR writes DIR/protoemu_chip_hier.v
+; (the hierarchy-kept synthesis view for the route-A measure of 22.10; never committed).
+(executables
+ (names test_recorder gen_recorder test_trace gen_hier)
+ (libraries hardcaml protoemu_rtl))

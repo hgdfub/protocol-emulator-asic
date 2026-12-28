@@ -1,0 +1,55 @@
+{
+ "name": "p6_me4_no_backstop",
+ "what": "minimum example ME4 of P6 (test/formal/props/p6.md; isa:8646-8648 structural backstop; hw/README.md, pads group, planted variant uo_od_passes): in the uo_out source multiplexer each vpin leaf is (out & oe & gate & ~OD[k]); the 12 ~OD[k] terms (OD bit k = _755[k], _755 = {core2, core1, core0} VPIN_OD) are replaced by 1, so an open-drain vpin selected on uo_out passes its value. Anchors use generated wire numbers of tt/src/protoemu_chip.v at RTL cd8edb4b (W7-F2 round 3; at 73915844 and d014f5f1 every number was one lower; checked exactly once per run). Sanity demonstration, not calibration (v1:213, 235). W7-F2 round 4 (ROUND4.md item 1): re-anchored on RTL 4d5de8f5 (chip sha256 6853e64e...) by structure, each net paired top-down from the same named register or pad with an equal expression form (_14750 -> _6071, _14751 -> _6072, _14761 -> _6082, _14762 -> _6083, _14771 -> _6092, _14772 -> _6093, _14785 -> _6106, _14786 -> _6107, _14795 -> _6116, _14796 -> _6117, _14806 -> _6127, _14807 -> _6128, _14816 -> _6137, _14817 -> _6138, _14833 -> _6154, _14834 -> _6155, _14843 -> _6164, _14844 -> _6165, _14854 -> _6175, _14855 -> _6176, _14864 -> _6185, _14865 -> _6186, _14878 -> _6199, _14879 -> _6200); f2_pin.py refuses this plant on any chip other than chip_sha256.",
+ "edits": [
+  {
+   "anchor": "    assign _6072 = ~ _6071;",
+   "replacement": "    assign _6072 = 1'b1;  // PLANT ME4: backstop of vpin code 1 removed (was ~OD[0])"
+  },
+  {
+   "anchor": "    assign _6083 = ~ _6082;",
+   "replacement": "    assign _6083 = 1'b1;  // PLANT ME4: backstop of vpin code 2 removed (was ~OD[1])"
+  },
+  {
+   "anchor": "    assign _6093 = ~ _6092;",
+   "replacement": "    assign _6093 = 1'b1;  // PLANT ME4: backstop of vpin code 3 removed (was ~OD[2])"
+  },
+  {
+   "anchor": "    assign _6107 = ~ _6106;",
+   "replacement": "    assign _6107 = 1'b1;  // PLANT ME4: backstop of vpin code 4 removed (was ~OD[3])"
+  },
+  {
+   "anchor": "    assign _6117 = ~ _6116;",
+   "replacement": "    assign _6117 = 1'b1;  // PLANT ME4: backstop of vpin code 5 removed (was ~OD[4])"
+  },
+  {
+   "anchor": "    assign _6128 = ~ _6127;",
+   "replacement": "    assign _6128 = 1'b1;  // PLANT ME4: backstop of vpin code 6 removed (was ~OD[5])"
+  },
+  {
+   "anchor": "    assign _6138 = ~ _6137;",
+   "replacement": "    assign _6138 = 1'b1;  // PLANT ME4: backstop of vpin code 7 removed (was ~OD[6])"
+  },
+  {
+   "anchor": "    assign _6155 = ~ _6154;",
+   "replacement": "    assign _6155 = 1'b1;  // PLANT ME4: backstop of vpin code 8 removed (was ~OD[7])"
+  },
+  {
+   "anchor": "    assign _6165 = ~ _6164;",
+   "replacement": "    assign _6165 = 1'b1;  // PLANT ME4: backstop of vpin code 9 removed (was ~OD[8])"
+  },
+  {
+   "anchor": "    assign _6176 = ~ _6175;",
+   "replacement": "    assign _6176 = 1'b1;  // PLANT ME4: backstop of vpin code 10 removed (was ~OD[9])"
+  },
+  {
+   "anchor": "    assign _6186 = ~ _6185;",
+   "replacement": "    assign _6186 = 1'b1;  // PLANT ME4: backstop of vpin code 11 removed (was ~OD[10])"
+  },
+  {
+   "anchor": "    assign _6200 = ~ _6199;",
+   "replacement": "    assign _6200 = 1'b1;  // PLANT ME4: backstop of vpin code 12 removed (was ~OD[11])"
+  }
+ ],
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180"
+}

@@ -1,0 +1,24 @@
+# W11-JUDGE-D1 EM4305 reader, optional rows for the form `src: raw` (PROFILE.md 2.4: the chip makes the parity,
+# result lines say par=chip). Not part of the gate of the contract. Derived mechanically by the main session on
+# 2026-12-22 from lists/em4305.txt as at ddd0f5dd0: the same commands and options in the same order, key E.. -> R..,
+# plan NAME -> NAMEraw (fw/em4305/plans/NAMEraw.json); R19 is the commands of E19-gl as an RTL row.
+# No judge code, bench file or other list is changed by adding this file.
+R01-read em125raw read:5
+R02-write em125raw write:3:DEADBEEF
+R03-login em125raw login:12345678
+R04-protect em125raw protect:00007FFF
+R05-disable em125raw disable
+R06-zeros em125raw write:0:00000000
+R07-ones em125raw write:15:FFFFFFFF
+R08-wr-rd em125raw write:4:0002008F read:4:q
+R09-login-wr em125raw login:A5A5A5A5 write:2:CAFEF00D:q
+R10-rd-rd em125raw read:1 read:14
+R11-rd-q em125raw read:1 read:2:q
+R12-prot-q em125raw protect:00000001 read:15:q
+R13-s23 em125s23raw write:7:0F1E2D3C --tim 55,18,23
+R14-s23-q em125s23raw login:89ABCDEF read:8:q --tim 55,18,23
+R15-f100 em100raw write:10:13579BDF --per 400
+R16-f149 em149raw write:11:2468ACE0 --per 268
+R17-f149-q em149raw login:0F0F0F0F read:6:q --per 268
+R18-run10 em125raw login:FFFFFFFF --sig no
+R19-rd6 em125raw read:6

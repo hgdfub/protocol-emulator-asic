@@ -1,0 +1,4 @@
+# W11-JUDGE-C4 SWD target optional rows (PROFILE.md §3.9): the faster clocks. Outside the gate of the mandatory
+# list; same plan (fw/swd/plans/dp.json).
+S15-opt-2m5  dp  lr rd:DPIDR rd:CTRLSTAT wr:CTRLSTAT=50000000 rd:CTRLSTAT wr:SELECT=00000000 rd:CTRLSTAT:par lr rd:DPIDR --swclk 400
+S16-opt-3m3  dp  lr rd:DPIDR rd:CTRLSTAT wr:CTRLSTAT=50000000 rd:CTRLSTAT wr:SELECT=00000000 rd:CTRLSTAT:par lr rd:DPIDR --swclk 300

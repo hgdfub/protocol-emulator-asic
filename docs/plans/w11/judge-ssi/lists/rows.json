@@ -1,0 +1,14 @@
+{
+ "format": "gd-ssi-rows/1",
+ "_comment": "SSI rows (PROFILE.md section 4): the master's schedule and the host-supplied positions. Times in ns after the bench start mark S (the host's START action). Frame: 25 falling and 25 rising edges, T = 2000 ns, F_k = F1 + (k-1) T, R_k = F_k + T/2; frame j+1's F1 = R25 of frame j + pause_ns. Positions: 24-bit binary, MSB first, one per frame in order.",
+ "rows": {
+  "SSI-01":   {"what": "single read",                          "positions": ["5A3C96"],                   "first_ns": 20000, "pause_ns": null,  "end_ns": 129000},
+  "SSI-02":   {"what": "back-to-back at the minimum pause",    "positions": ["123456", "EDCBA9", "555555"], "first_ns": 20000, "pause_ns": 26000, "end_ns": 279000},
+  "SSI-03":   {"what": "MSB 0",                                "positions": ["7FFFFF"],                   "first_ns": 20000, "pause_ns": null,  "end_ns": 129000},
+  "SSI-04":   {"what": "MSB 1",                                "positions": ["800000"],                   "first_ns": 20000, "pause_ns": null,  "end_ns": 129000},
+  "SSI-05":   {"what": "all zero",                             "positions": ["000000"],                   "first_ns": 20000, "pause_ns": null,  "end_ns": 129000},
+  "SSI-06":   {"what": "all one",                              "positions": ["FFFFFF"],                   "first_ns": 20000, "pause_ns": null,  "end_ns": 129000},
+  "SSI-AB-A": {"what": "A of the A/B pair",                    "positions": ["5A3C96"],                   "first_ns": 20000, "pause_ns": null,  "end_ns": 129000},
+  "SSI-AB-B": {"what": "B: first clock sequence one period later", "positions": ["5A3C96"],               "first_ns": 22000, "pause_ns": null,  "end_ns": 129000}
+ }
+}

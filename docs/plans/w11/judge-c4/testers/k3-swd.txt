@@ -1,0 +1,48 @@
+# W11-JUDGE-C4 repair 3 (2026-12-23): the 44 rows of the third blind tester's set d
+# (docs/plans/w11/blind-c4r3/cases/d.cases.jsonl, word for word; key and plan put in front). All 44 are legal
+# rows; on the judge of fix 2 nine of them were red in column sig on a right chip (finding K3). Not a
+# mandatory list and not part of the gate: bench step opt:testers/k3-swd.txt; calibration case k3.
+D-R1-s012 dp lr:56:3 rd:DPIDR:i=0 wr:SELECT=9F41B1B0:i=0 wr:CTRLSTAT=50000000:dpar rd:CTRLSTAT:i=0 rd:CTRLSTAT:stop:i=9
+D-v-i8 dp lr:56:3 rd:DPIDR:i=0 wr:SELECT=9F41B1B0:i=0 wr:CTRLSTAT=50000000:dpar rd:CTRLSTAT:i=0 rd:CTRLSTAT:stop
+D-v-i10 dp lr:56:3 rd:DPIDR:i=0 wr:SELECT=9F41B1B0:i=0 wr:CTRLSTAT=50000000:dpar rd:CTRLSTAT:i=0 rd:CTRLSTAT:stop:i=10
+D-v-i0 dp lr:56:3 rd:DPIDR:i=0 wr:SELECT=9F41B1B0:i=0 wr:CTRLSTAT=50000000:dpar rd:CTRLSTAT:i=0 rd:CTRLSTAT:stop:i=0
+D-v-dpidr dp lr:56:3 rd:DPIDR:i=0 wr:SELECT=9F41B1B0:i=0 wr:CTRLSTAT=50000000:dpar rd:CTRLSTAT:i=0 rd:DPIDR:stop:i=9
+D-v-more dp lr:56:3 rd:DPIDR:i=0 wr:SELECT=9F41B1B0:i=0 wr:CTRLSTAT=50000000:dpar rd:CTRLSTAT:i=0 rd:CTRLSTAT:stop:i=9 lr rd:DPIDR
+D-v-min dp lr rd:DPIDR rd:CTRLSTAT:stop:i=9
+D-v-fast dp lr:56:3 rd:DPIDR:i=0 wr:SELECT=9F41B1B0:i=0 wr:CTRLSTAT=50000000:dpar rd:CTRLSTAT:i=0 rd:CTRLSTAT:stop:i=9 --swclk 500
+D-R1234-s001 dp lr:51:2 rd:DPIDR:i=0 wr:ABORT=0000001C:i=0 wr:SELECT=C472B050:i=0 rd:DPIDR:i=0 rd:DPIDR:i=0 wr:ABORT=0000001C:dpar wr:CTRLSTAT=50000000:i=0 wr:SELECT=146F2680:dpar rd:CTRLSTAT:stop:park lr rd:DPIDR --swclk 500
+D-R1234-s006 dp lr rd:DPIDR rd:CTRLSTAT wr:CTRLSTAT=40000000 rd:CTRLSTAT rd:CTRLSTAT:stop:park lr:60:12 rd:DPIDR rd:CTRLSTAT:i=0 rd:CTRLSTAT rd:DPIDR wr:CTRLSTAT=00000000:i=17
+D-R1234-s010 dp lr rd:DPIDR rd:DPIDR:i=0 wr:SELECT=AE648520 wr:ABORT=00000018:stop:i=0 lr:60:12
+D-R1234-s015 dp lr rd:DPIDR:i=8 rd:CTRLSTAT:park lr:50:3 rd:DPIDR rd:DPIDR:i=10 wr:SELECT=75CFC5E0
+D-R2a-s001 dp lr rd:DPIDR:i=0 rd:CTRLSTAT:i=8 lr rd:DPIDR wr:ABORT=00000008:i=0 rd:CTRLSTAT:stop:park lr:50:2 rd:DPIDR rd:DPIDR rd:DPIDR wr:CTRLSTAT=50000000 --swclk 500
+D-R2a-s009 dp lr rd:DPIDR:i=8 rd:CTRLSTAT wr:CTRLSTAT=00000000 wr:SELECT=179C28A0:stop:i=10 lr:52:4 rd:DPIDR
+D-R2a-s011 dp lr:56:2 rd:DPIDR:i=0 rd:CTRLSTAT:stop:park lr rd:DPIDR:i=15 rd:CTRLSTAT wr:ABORT=0000001C
+D-R2a-s013 dp lr:50:3 rd:DPIDR rd:CTRLSTAT:park:i=0 lr:60:4 rd:DPIDR rd:CTRLSTAT wr:SELECT=B7864580 wr:ABORT=0000000C rd:DPIDR rd:CTRLSTAT:i=0 rd:DPIDR lr
+D-R2a-s016 dp lr:50:3 rd:DPIDR:i=8 rd:DPIDR wr:SELECT=7FE27410:i=0 wr:CTRLSTAT=50000000:dpar:i=20 wr:CTRLSTAT=40000000:park:i=20 --swclk 500
+D-R2a-s020 dp lr rd:DPIDR wr:SELECT=19B9CE30:dpar rd:CTRLSTAT:i=0 wr:SELECT=334C1BB0:dpar wr:SELECT=93ED70B0:dpar wr:SELECT=7BA90E40:i=14 rd:DPIDR wr:CTRLSTAT=10000000:dpar wr:CTRLSTAT=00000000:i=0 rd:DPIDR:i=0 wr:ABORT=00000014 rd:CTRLSTAT:i=0 rd:CTRLSTAT:par:stop:i=10 --swclk 500
+D-R3c4-s008 dp lr rd:DPIDR wr:CTRLSTAT=10000000:par:stop:i=0 lr:56:12 rd:DPIDR:i=0 wr:ABORT=00000018:i=11 wr:SELECT=5AB4A5C0 --swclk 500
+D-R3c4-s011 dp lr:50:8 rd:DPIDR lr rd:DPIDR:i=16 wr:SELECT=10A5D820:dpar:stop:i=13 lr
+D-R3c4-s013 dp lr:64:8 rd:DPIDR:i=0 rd:CTRLSTAT:i=11 wr:SELECT=FB3A9FE0:i=0 wr:SELECT=D67CE090:stop:park lr:64:4 rd:DPIDR:i=11 rd:CTRLSTAT:i=0 wr:SELECT=3A0A76C0:i=8 rd:DPIDR wr:SELECT=9F339F00:dpar wr:SELECT=0B7FB750:i=0 wr:SELECT=92FA3980 wr:CTRLSTAT=10000000:i=0 wr:CTRLSTAT=40000000:dpar
+D-R3c4-s017 dp lr rd:DPIDR:i=0 wr:CTRLSTAT=50000000:dpar:i=12 wr:SELECT=BF60FFB0:par:park:i=8 lr:100:12 rd:DPIDR wr:CTRLSTAT=00000000 lr rd:DPIDR wr:ABORT=0000000C:dpar:i=0 rd:CTRLSTAT:i=0
+D-R3c4-s020 dp lr:50:3 rd:DPIDR wr:ABORT=00000008:i=0 wr:SELECT=DDBB83F0:par:stop:i=0 lr:64:12 rd:DPIDR:i=0 wr:SELECT=E8F3C400 rd:DPIDR:i=0 --swclk 500
+D-R5eed-s009 dp lr rd:DPIDR:i=8 wr:SELECT=BB907600 wr:CTRLSTAT=00000000:i=0 rd:CTRLSTAT:i=14 rd:CTRLSTAT:par lr:64:8 rd:DPIDR:i=9 wr:ABORT=00000008:dpar:i=0 wr:SELECT=0D128A90 wr:SELECT=36D081A0 wr:CTRLSTAT=40000000 wr:CTRLSTAT=00000000 rd:DPIDR wr:ABORT=0000001C:stop:park:i=0
+D-R5eed-s020 dp lr:56:3 rd:DPIDR:i=8 lr:100:2 rd:DPIDR rd:DPIDR:i=12 wr:ABORT=00000014 wr:CTRLSTAT=40000000:par:stop:park lr
+D-R7-s003 dp lr rd:DPIDR:i=0 wr:CTRLSTAT=50000000:dpar wr:CTRLSTAT=40000000:dpar:par:stop lr rd:DPIDR rd:DPIDR wr:CTRLSTAT=10000000:i=18 rd:DPIDR wr:ABORT=00000000:i=9 wr:CTRLSTAT=50000000 rd:CTRLSTAT:i=0 rd:CTRLSTAT:par:stop:i=0
+D-R7-s010 dp lr rd:DPIDR wr:ABORT=00000018 wr:ABORT=0000001C:i=0 wr:CTRLSTAT=00000000:dpar wr:CTRLSTAT=50000000 rd:CTRLSTAT:par:stop:park:i=12 lr:60:2 rd:DPIDR rd:DPIDR:i=0 rd:CTRLSTAT:i=8 wr:SELECT=506C33A0:i=8 wr:CTRLSTAT=40000000:i=9
+D-R7-s012 dp lr rd:DPIDR:i=0 wr:ABORT=0000001C:i=0 wr:ABORT=00000008:park:i=0 lr:100:3 rd:DPIDR
+D-R7-s015 dp lr rd:DPIDR:i=0 wr:ABORT=0000000C:i=0 wr:SELECT=3E2C6300:i=0 lr rd:DPIDR wr:SELECT=9B13EFD0:dpar:par:park:i=0 lr:51:2
+D-R7-s018 dp lr rd:DPIDR wr:CTRLSTAT=00000000:i=0 rd:DPIDR wr:SELECT=0BF86F90:i=0 rd:CTRLSTAT rd:CTRLSTAT:i=13 rd:CTRLSTAT:i=0 wr:CTRLSTAT=00000000:park lr:51:12 rd:DPIDR:i=0 wr:ABORT=00000014:dpar:i=12 wr:SELECT=5C2ACFD0:i=0 wr:SELECT=C7C8C890:i=0 wr:SELECT=A7DB67C0:i=0
+D-R99-s003 dp lr rd:DPIDR wr:SELECT=AE7EF8A0:i=10 rd:CTRLSTAT wr:SELECT=57F19470:i=18 rd:CTRLSTAT rd:DPIDR rd:CTRLSTAT rd:CTRLSTAT:i=0 rd:CTRLSTAT:par:stop lr rd:DPIDR
+D-R99-s006 dp lr:51:8 rd:DPIDR:i=0 rd:DPIDR:i=0 wr:CTRLSTAT=50000000:dpar:stop
+D-R99-s013 dp lr rd:DPIDR:i=8 wr:CTRLSTAT=10000000:stop:park:i=0 lr:64:3 rd:DPIDR rd:DPIDR:stop:park:i=0 lr:150:3 rd:DPIDR --swclk 500
+D-R99-s016 dp lr rd:DPIDR:i=0 wr:SELECT=79ABF920:dpar:i=0 wr:CTRLSTAT=00000000:i=0 wr:SELECT=943D9080:i=0 wr:ABORT=00000000:i=12 rd:DPIDR:park lr:150:2 rd:DPIDR wr:ABORT=0000001C lr --swclk 500
+D-R99-s020 dp lr:56:2 rd:DPIDR:i=0 wr:ABORT=00000018:stop:park --swclk 500
+D-Rabcdef-s007 dp lr:56:2 rd:DPIDR:i=0 wr:SELECT=32E42170:dpar:i=0 rd:DPIDR:par:park lr rd:DPIDR wr:CTRLSTAT=10000000 rd:DPIDR rd:CTRLSTAT wr:SELECT=A5183490:i=15 rd:DPIDR
+D-Rabcdef-s013 dp lr rd:DPIDR:i=8 rd:DPIDR:i=0 rd:DPIDR:par:park lr rd:DPIDR:i=0 wr:ABORT=00000008 wr:ABORT=00000008 rd:CTRLSTAT lr:60:2 rd:DPIDR:i=12 --swclk 500
+D-Rbeef-s004 dp lr rd:DPIDR:i=8 wr:CTRLSTAT=00000000 rd:CTRLSTAT:i=0 wr:CTRLSTAT=40000000:par:stop:park lr rd:DPIDR:i=0 rd:CTRLSTAT rd:DPIDR:i=0 wr:SELECT=8431A4C0:i=0 lr rd:DPIDR:i=11 --swclk 500
+D-Rbeef-s009 dp lr rd:DPIDR lr rd:DPIDR:i=0 lr rd:DPIDR:i=8 wr:ABORT=00000008 rd:CTRLSTAT:i=0 rd:CTRLSTAT:i=16 wr:ABORT=00000008:dpar wr:ABORT=0000000C:dpar rd:DPIDR:stop:park
+D-Rbeef-s014 dp lr:51:2 rd:DPIDR wr:CTRLSTAT=40000000:park lr rd:DPIDR wr:CTRLSTAT=50000000:i=0 wr:ABORT=0000000C --swclk 500
+D-Rbeef-s017 dp lr rd:DPIDR:i=0 rd:CTRLSTAT:i=9 wr:ABORT=0000001C wr:ABORT=00000018:stop:i=0 lr rd:DPIDR:i=0 lr rd:DPIDR rd:CTRLSTAT:i=0 wr:CTRLSTAT=40000000:stop:park lr
+D-Rbeef-s020 dp lr rd:DPIDR:i=0 wr:CTRLSTAT=40000000:i=0 lr:52:2 rd:DPIDR rd:DPIDR:i=10 rd:CTRLSTAT rd:CTRLSTAT rd:DPIDR wr:ABORT=00000004:park:i=0 lr rd:DPIDR rd:CTRLSTAT:i=0
+D-Rc0de-s005 dp lr rd:DPIDR:i=8 wr:CTRLSTAT=00000000:stop:park lr rd:DPIDR wr:CTRLSTAT=00000000:park:i=0 lr rd:DPIDR rd:DPIDR:i=0 wr:CTRLSTAT=00000000:stop:i=0 lr:100:12 --swclk 500
+D-Rc0de-s010 dp lr rd:DPIDR:i=8 wr:CTRLSTAT=50000000:park lr rd:DPIDR wr:SELECT=92D645F0 rd:DPIDR wr:ABORT=00000000 wr:CTRLSTAT=50000000:dpar:par:stop lr --swclk 500

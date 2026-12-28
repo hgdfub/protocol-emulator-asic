@@ -1,0 +1,11 @@
+{
+ "name": "p6_me2_drop_cfg_judge",
+ "what": "minimum examples ME2/ME3 of P6 (isa:8659 'a build that drops either rejection rule'; test/formal/props/p6.md), coarse form: the write-config accept term of the boundary loses its judge term (the write-config judge of hw/README.md 16.2.2: rejection 1, rejection 2 and the other configuration rejections are all dropped; the OP-bus valid/type and addr[7:6] terms stay). Anchor on generated wire names (_25356 = accepted write-config, _13274 = addr[7:6] = 0 and not rejected, _12368 = addr[7:6] = 0), read from tt/src/protoemu_chip.v at cd8edb4b (re-anchored in W7-F2 round 3; the accept wire was _25355 at d014f5f1 and _25347 at 73915844, re-anchored in W7-F2 after run w7f2-s0 reported the anchor 0 times); the anchor-exactly-once check catches a regeneration that moves them. Sanity demonstration, not calibration. W7-F2 round 4 (ROUND4.md item 1): re-anchored on RTL 4d5de8f5 (chip sha256 6853e64e...) by structure, each net paired top-down from the same named register or pad with an equal expression form (_25356 -> _20680, _25355 -> _20679, _13274 -> _2793, _12368 -> _1872); f2_pin.py refuses this plant on any chip other than chip_sha256.",
+ "edits": [
+  {
+   "anchor": "    assign _20680 = _20679 & _2793;\n",
+   "replacement": "    assign _20680 = _20679 & _1872;  // PLANT ME2: judge term dropped\n"
+  }
+ ],
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180"
+}

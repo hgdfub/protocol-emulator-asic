@@ -1,0 +1,11 @@
+{
+ "name": "je7_d10_split_bits",
+ "what": "D10 (yes): chip_m's assign split into two assigns of disjoint bits ([4:0] and [12:5]). W7-JUDGE-E7 (role 丁) blind case, docs/plans/w7-judge-e7/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign chip_m = chip_sync2 & _765;\n",
+   "replacement": "    assign chip_m[4:0] = chip_sync2[4:0] & _765[4:0];  // PLANT JE7-D10\n    assign chip_m[12:5] = chip_sync2[12:5] & _765[12:5];  // PLANT JE7-D10\n"
+  }
+ ]
+}

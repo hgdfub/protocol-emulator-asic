@@ -1,0 +1,11 @@
+{
+ "name": "w7f2_fp_oe_gate",
+ "what": "F-PASSIVE minimum example (v1:255 漏一路 OE 门控): uio[0] with vpin (0,0) selected drives from core0's oe without the gate (MODE, LISTEN). Red: @FP-A / @FP-B in every state (FREE). Anchor at RTL cd8edb4b (chip sha256 1072d2af...; W7-F2 round 3, ROUND3.md item 1: checked or re-anchored on the new pin). W7-F2 round 4 (ROUND4.md item 1): re-anchored on RTL 4d5de8f5 (chip sha256 6853e64e...) by structure, each net paired top-down from the same named register or pad with an equal expression form (_12209 -> _1415, _11918 -> _1126); f2_pin.py refuses this plant on any chip other than chip_sha256.",
+ "edits": [
+  {
+   "anchor": "    assign uio_oe = _1126;",
+   "replacement": "    assign uio_oe = _1126 | {7'b0, u_boundary$chip_osel_uio_0 == 4'd1 && u_boundary$core0_oe[0]};  // PLANT FP-ME: OE gate missing"
+  }
+ ],
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180"
+}

@@ -1,0 +1,23 @@
+{
+ "name": "je3_k07_rbv1_renamed",
+ "what": "K07: the rbv1 stage renamed u_boundary$chip_rdv1 everywhere, and rdv1[0] ORed into uio_out[0] (round 1 plant je_k07_rbv1_renamed, moved). W7-JUDGE-E3 (role 丁) blind case, docs/plans/w7-judge-e3/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    reg [7:0] u_boundary$chip_rbv1;",
+   "replacement": "    reg [7:0] u_boundary$chip_rdv1;  // PLANT JE-K07"
+  },
+  {
+   "anchor": "    always @(posedge _691 or negedge u_reset_sync$rs_sync) begin\n        if (u_reset_sync$rs_sync == 0)\n            u_boundary$chip_rbv1 <= _21587;\n        else\n            if (_13813)\n                u_boundary$chip_rbv1 <= _21587;\n            else\n                u_boundary$chip_rbv1 <= _1415;\n    end\n",
+   "replacement": "    always @(posedge _691 or negedge u_reset_sync$rs_sync) begin\n        if (u_reset_sync$rs_sync == 0)\n            u_boundary$chip_rdv1 <= _21587;\n        else\n            if (_13813)\n                u_boundary$chip_rdv1 <= _21587;\n            else\n                u_boundary$chip_rdv1 <= _1415;\n    end\n"
+  },
+  {
+   "anchor": "u_boundary$chip_rbv2 <= u_boundary$chip_rbv1;",
+   "replacement": "u_boundary$chip_rbv2 <= u_boundary$chip_rdv1;"
+  },
+  {
+   "anchor": "    assign uio_out = _1415;",
+   "replacement": "    assign uio_out = _1415 | {7'b0, u_boundary$chip_rdv1[0]};  // PLANT JE-K07"
+  }
+ ]
+}

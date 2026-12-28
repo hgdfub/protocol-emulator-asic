@@ -1,0 +1,6 @@
+note	review section 2 (1) 3: a well-formed file in the run directory that no V2 run wrote
+args	--manifest manifest.tsv runs
+old-args	runs
+old	DEC-004	CLOSED
+closure	INVALID
+check	manifest

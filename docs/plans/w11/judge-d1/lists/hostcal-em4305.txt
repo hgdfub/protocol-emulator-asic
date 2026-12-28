@@ -1,0 +1,30 @@
+# W11-JUDGE-D1 monitor calibration, EM4305 (PROFILE.md 4; bench step hostcal): the silent stub chip and the bench-side
+# reference reader on ui_in[0]; bench/hostcal_check.py moves that wave onto COIL and runs the whole judge.
+# KEY PLAN CMD... [--tim ..] [--per ..] [--bad NAME] [--want W]; --bad: d1_synth.bad (the reference reader misbehaves).
+hc-E-read docs/plans/w11/judge-d1/plans/stub-park.json read:5
+hc-E-write docs/plans/w11/judge-d1/plans/stub-park.json write:3:DEADBEEF
+hc-E-login-rd docs/plans/w11/judge-d1/plans/stub-park.json login:12345678 read:1:q
+hc-E-s23 docs/plans/w11/judge-d1/plans/stub-park.json read:14 --tim 55,18,23
+hc-E-f149 docs/plans/w11/judge-d1/plans/stub-park.json read:9 --per 268
+hc-E-f100 docs/plans/w11/judge-d1/plans/stub-park.json read:9 --per 400
+hc-E-ffs54 docs/plans/w11/judge-d1/plans/stub-park.json read:5 --bad ffs54 --want red:tim
+hc-E-stop13 docs/plans/w11/judge-d1/plans/stub-park.json read:5 --bad stop13 --want red:tim
+hc-E-stop24 docs/plans/w11/judge-d1/plans/stub-park.json read:5 --bad stop24 --want red:tim
+hc-E-on17 docs/plans/w11/judge-d1/plans/stub-park.json read:5 --bad on17 --want red:set
+hc-E-bitflip docs/plans/w11/judge-d1/plans/stub-park.json read:5 --bad bitflip --want red:seq
+hc-E-parity docs/plans/w11/judge-d1/plans/stub-park.json read:5 --bad parity --want red:seq
+hc-E-pause docs/plans/w11/judge-d1/plans/stub-park.json disable read:5:q --bad pause-1 --want red:tim
+hc-E-pu docs/plans/w11/judge-d1/plans/stub-park.json read:5 --bad pu-1 --want red:tim
+hc-E-half27 docs/plans/w11/judge-d1/plans/stub-park.json read:5 --bad half27 --want red:car
+# Fix 1 (2026-12-23): the pause as the reader's own work at the limit carriers and behind a later command, plain and
+# one period short (the reference reader's fault pause-1 = the pause behind the first command).
+hc-E-f100-q docs/plans/w11/judge-d1/plans/stub-park.json login:00402000 read:12:q --per 400
+hc-E-f100-pause docs/plans/w11/judge-d1/plans/stub-park.json login:00402000 read:12:q --per 400 --bad pause-1 --want red:tim
+hc-E-f149-3 docs/plans/w11/judge-d1/plans/stub-park.json read:8 read:12:q read:14:q --per 268
+hc-E-f149-pause docs/plans/w11/judge-d1/plans/stub-park.json disable read:5:q --per 268 --bad pause-1 --want red:tim
+hc-E-f149-wr-pause docs/plans/w11/judge-d1/plans/stub-park.json write:9:5AC3E187 read:10:q --per 268 --bad pause-1 --want red:tim
+hc-E-rd0-pause docs/plans/w11/judge-d1/plans/stub-park.json read:9 disable:q read:13:q --bad pause-1 --want red:tim
+# List repair 2 (2026-12-23): the first field stop of the new rows' commands (a Disable at em125s23), plain and one
+# period short (the reference reader's fault ffs54).
+hc-E-s23-dis docs/plans/w11/judge-d1/plans/stub-park.json disable --tim 55,18,23
+hc-E-s23-dis-ffs docs/plans/w11/judge-d1/plans/stub-park.json disable --tim 55,18,23 --bad ffs54 --want red:set

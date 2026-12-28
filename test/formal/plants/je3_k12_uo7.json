@@ -1,0 +1,11 @@
+{
+ "name": "je3_k12_uo7",
+ "what": "K12: rbe1[6] ORed into uo_out[7] (the bit outside F-PASSIVE's uo_out[6:0]) at its internal wire (round 1 plant je_k12_uo7, moved). W7-JUDGE-E3 (role 丁) blind case, docs/plans/w7-judge-e3/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign _21652 = _21648 | u_host_if$hif_o7_out;",
+   "replacement": "    assign _21652 = _21648 | u_host_if$hif_o7_out | u_boundary$chip_rbe1[6];  // PLANT JE-K12"
+  }
+ ]
+}

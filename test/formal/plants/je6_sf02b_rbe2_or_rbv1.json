@@ -1,0 +1,11 @@
+{
+ "name": "je6_sf02b_rbe2_or_rbv1",
+ "what": "SF02b: rbe2 <= rbe1 | rbv1: rbv1[u] reaches the D input of rbe2[u] (wrong stage). W7-JUDGE-E6 (role 丁) blind case, docs/plans/w7-judge-e6/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "                u_boundary$chip_rbe2 <= u_boundary$chip_rbe1;\n",
+   "replacement": "                u_boundary$chip_rbe2 <= u_boundary$chip_rbe1 | u_boundary$chip_rbv1;  // PLANT JE6-SF02B\n"
+  }
+ ]
+}

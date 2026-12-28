@@ -1,0 +1,11 @@
+{
+ "name": "je4_n05_async_set",
+ "what": "N05: hif_o7_out gets an asynchronous set from rbv1[3] (posedge rbv1[3] -> 1): a stage in the fan-in of its set. W7-JUDGE-E4 (role 丁) blind case, docs/plans/w7-judge-e4/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    always @(posedge _691 or negedge u_reset_sync$rs_sync) begin\n        if (u_reset_sync$rs_sync == 0)\n            u_host_if$hif_o7_out <= _1450;\n",
+   "replacement": "    always @(posedge _691 or negedge u_reset_sync$rs_sync or posedge u_boundary$chip_rbv1[3]) begin  // PLANT JE4-N05\n        if (u_reset_sync$rs_sync == 0)\n            u_host_if$hif_o7_out <= _1450;\n        else if (u_boundary$chip_rbv1[3])\n            u_host_if$hif_o7_out <= 1'b1;\n"
+  }
+ ]
+}

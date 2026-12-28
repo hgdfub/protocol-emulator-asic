@@ -1,0 +1,21 @@
+# W11-JUDGE-D2 silent stub, serial bus (PROFILE §4): every row of iec.txt with the stub plan (one PARK word). The
+# chip never pulls a line and never pushes a record: --want red:rx (the device model is unaffected, rc green).
+# --budget: the run is cut 30,000 cycles after START instead of at the row's budget B.
+st-C01-listen docs/plans/w11/judge-d2/plans/stub-park.json a:28 a:62/r d:48 d:45 d:4C/e a:3F/i --want red:rx --budget 30000
+st-C02-talk docs/plans/w11/judge-d2/plans/stub-park.json a:48 a:62/t a:5F/i say=4F,4B,0D --want red:rx --budget 30000
+st-C03-both docs/plans/w11/judge-d2/plans/stub-park.json a:28 a:6F/r d:24/e a:3F/i a:48 a:6F/t a:5F/i say=00,FF --want red:rx --budget 30000
+st-C04-bytes docs/plans/w11/judge-d2/plans/stub-park.json a:28/r d:00 d:FF d:55 d:AA d:01 d:80/e a:3F/i --want red:rx --budget 30000
+st-C05-talk6 docs/plans/w11/judge-d2/plans/stub-park.json a:48 a:60/t a:5F/i say=00,FF,55,AA,80,01 --want red:rx --budget 30000
+st-C06-eoi1 docs/plans/w11/judge-d2/plans/stub-park.json a:5E a:6F/t a:5F/i a:3E/r d:7F/e a:3F/i dev=30 say=A7 --want red:rx --budget 30000
+st-C07-fastdev docs/plans/w11/judge-d2/plans/stub-park.json a:28 a:6F/r d:24/e a:3F/i a:48 a:6F/t a:5F/i say=00,FF tat=0 th=0 tf=0 tye=200 tei=80 tdc=0 tda=80 tne=0 try=0 ts=20 tv=60 tbb=100 tfr=60 --want red:rx --budget 30000
+st-C08-slow-l docs/plans/w11/judge-d2/plans/stub-park.json a:28 a:62/r d:48 d:45 d:4C/e a:3F/i tat=990 th=3000 tf=990 tye=600 tei=400 --want red:rx --budget 30000
+st-C09-slow-t docs/plans/w11/judge-d2/plans/stub-park.json a:48 a:62/t a:5F/i say=4F,4B,0D tat=990 th=1500 tf=990 tdc=800 tda=800 tne=190 try=60 ts=200 tv=200 tbb=1500 tfr=600 --want red:rx --budget 30000
+st-C10-nodev-l docs/plans/w11/judge-d2/plans/stub-park.json a:28 a:62/r d:41/e a:3F/i dev=none --want red:rx --budget 30000
+st-C11-nodev-t docs/plans/w11/judge-d2/plans/stub-park.json a:48 a:62/t a:5F/i dev=none --want red:rx --budget 30000
+st-C12-other docs/plans/w11/judge-d2/plans/stub-park.json a:29 a:62/r a:3F/i a:28 a:61/r d:5A/e a:3F/i --want red:rx --budget 30000
+st-C13-fast docs/plans/w11/judge-d2/plans/stub-park.json a:28 a:6F/r d:24/e a:3F/i a:48 a:6F/t a:5F/i say=00,FF rate=fast --want red:rx --budget 30000
+st-C14-gl docs/plans/w11/judge-d2/plans/stub-park.json a:48 a:62/t a:5F/i say=C5 tat=20 --want red:rx --budget 30000
+st-C15-talk2 docs/plans/w11/judge-d2/plans/stub-park.json a:48 a:62/t a:5F/i a:48 a:63/t a:5F/i say=41,42 ts=20 tbb=100 tdc=0 tne=0 try=0 --want red:rx --budget 30000
+st-C16-tf999 docs/plans/w11/judge-d2/plans/stub-park.json a:28 a:62/r a:3F/i tf=999 --want red:rx --budget 30000
+st-C17-talk7 docs/plans/w11/judge-d2/plans/stub-park.json a:48 a:62/t a:5F/i say=01,02,04,08,10,20,C0 --want red:rx --budget 30000
+st-C18-talk2slow docs/plans/w11/judge-d2/plans/stub-park.json a:48 a:62/t a:5F/i a:48 a:63/t a:5F/i say=41,42 try=60 tne=190 --want red:rx --budget 30000

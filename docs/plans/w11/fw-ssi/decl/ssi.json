@@ -1,0 +1,4 @@
+{"protocol": "SSI encoder slave (absolute-encoder side), fw/ssi/ssi_encoder.s; master clock 500 kHz, 24-bit binary position, MSB first (docs/plans/w11/judge-ssi/PROFILE.md r2); A/B rows SSI-AB-A / SSI-AB-B (B: the first clock sequence one period T later)",
+ "reaction": "the master's first falling clock edge (start of a read) -> the MSB on DATA at the next rising edge (SICK 8027422 SSI Interface Description, figure 2 times 1-2: the first high-low clock edge loads the position, the first low-high edge sends the most significant bit)",
+ "bit_time_ns": 2000, "clock_period_ns": 25,
+ "peer_inputs": ["ui_in_0"], "chip_outputs": ["uo_out_4"]}

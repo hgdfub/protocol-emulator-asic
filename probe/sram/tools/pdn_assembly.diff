@@ -1,0 +1,238 @@
+# tools/assemble_pdn.py diff report
+# LibreLane pdn_cfg.tcl sha256 a2f09f8b04c3f9fb7a39792c23d87081967aca7c10a210bbf47214f3c7c7bdfe
+# TeslaCoilerOW sram_pdn_cfg.tcl sha256 ed18b3fefc0357055d3e373ce81970792df80cbb42f76874a74e970347d316d2
+# output sha256 42e6d094da14ab35520a088c4f2fcb78c9ebf8da6029fac843c7f85b027f3c7e
+# LibreLane L19-185 vs output verbatim block: IDENTICAL (167 lines)
+# TeslaCoilerOW L279-550 vs output adapted block (renames pe_sram_->pp_sram_, SRAMPDN->PPSRAM; edits E1-E8; addition pp_sram_check_expected):
+--- teslacoilerow-65cb65c6-sram_pdn_cfg.tcl L279-550
++++ src/protoemu_sram_pdn.tcl (adapted block)
+@@ -1,18 +1,18 @@
+ # The longest stretch of a macro that a stripe may cross without a same-net pin
+ # under it. This is allowed only between two same-net pins; the
+ # VDD!/VDDARRAY! split is 6.64 um. Microns.
+-set ::pe_sram_max_pin_gap 7.0
++set ::pp_sram_max_pin_gap 7.0
+ 
+ # The precheck (tt-support-tools precheck/pin_check.py) requires each Metal4
+ # power port to come within this distance of the bottom and the top block
+ # edge. Microns.
+-set ::pe_sram_port_edge_max 10.0
+-
+-proc pe_sram_check_macro_stripes {} {
++set ::pp_sram_port_edge_max 10.0
++
++proc pp_sram_check_macro_stripes {} {
+     set block [ord::get_db_block]
+     set layer_name $::env(PDN_VERTICAL_LAYER)
+     set dbu [$block getDbUnitsPerMicron]
+-    set max_gap [expr {round($::pe_sram_max_pin_gap * $dbu)}]
++    set max_gap [expr {round($::pp_sram_max_pin_gap * $dbu)}]
+     set um [expr {1.0 / $dbu}]
+ 
+     # --- 1. every power/ground pin rectangle of every hard macro on the stripe
+@@ -25,7 +25,7 @@
+         set iname [$inst getName]
+         set orient [$inst getOrient]
+         if { $orient ne "R0" && $orient ne "MX" } {
+-            error "SRAMPDN: $iname has orientation $orient; only R0 (N) and MX (FS) keep the Metal4 power columns vertical"
++            error "PPSRAM: $iname has orientation $orient; only R0 (N) and MX (FS) keep the Metal4 power columns vertical"
+         }
+         set bb [$inst getBBox]
+         set bx0 [$bb xMin]
+@@ -33,7 +33,7 @@
+         set bx1 [$bb xMax]
+         set by1 [$bb yMax]
+         lappend macros [list $iname $bx0 $by0 $bx1 $by1]
+-        puts [format "SRAMPDN macro %s orient %s bbox %.3f %.3f %.3f %.3f status %s" $iname $orient \
++        puts [format "PPSRAM macro %s orient %s bbox %.3f %.3f %.3f %.3f status %s" $iname $orient \
+             [expr {$bx0 * $um}] [expr {$by0 * $um}] [expr {$bx1 * $um}] [expr {$by1 * $um}] \
+             [$inst getPlacementStatus]]
+         foreach iterm [$inst getITerms] {
+@@ -43,7 +43,7 @@
+             set key "$iname/[$mterm getName]"
+             set net [$iterm getNet]
+             if { $net eq "NULL" } {
+-                error "SRAMPDN: $key is not connected to any net (check PDN_MACRO_CONNECTIONS)"
++                error "PPSRAM: $key is not connected to any net (check PDN_MACRO_CONNECTIONS)"
+             }
+             dict set counts $key 0
+             set ux1 ""
+@@ -74,17 +74,18 @@
+             # Cross-check the hand-written transform against OpenDB's own.
+             set ib [$iterm getBBox]
+             if { $ux1 ne "" && ($ux1 != [$ib xMin] || $uy1 != [$ib yMin] || $ux2 != [$ib xMax] || $uy2 != [$ib yMax]) } {
+-                error "SRAMPDN: transformed pins of $key ($ux1 $uy1 $ux2 $uy2) disagree with the ITerm bbox ([$ib xMin] [$ib yMin] [$ib xMax] [$ib yMax])"
++                error "PPSRAM: transformed pins of $key ($ux1 $uy1 $ux2 $uy2) disagree with the ITerm bbox ([$ib xMin] [$ib yMin] [$ib xMax] [$ib yMax])"
+             }
+         }
+     }
+     if { [llength $macros] == 0 } {
+-        puts "SRAMPDN no hard macros; nothing to check"
+-        return
++        puts "PPSRAM no hard macros; nothing to check"
++        return [list 0 0 [dict create]] ;# protoemu
+     }
+ 
+     # --- 2. every stripe-layer shape of every net, checked against every macro
+     set bad [list]
++    set ncross 0 ;# protoemu: stripe/macro crossings
+     foreach net [$block getNets] {
+         if { ![$net isSpecial] } { continue }
+         foreach swire [$net getSWires] {
+@@ -127,7 +128,7 @@
+                                     [expr {($py1 - $cur) * $um}] [expr {$cur * $um}] [expr {$py1 * $um}]]
+                                 break
+                             }
+-                            puts [format "SRAMPDN   %s crosses a %.3f um gap between same-net pins at y %.3f..%.3f" \
++                            puts [format "PPSRAM   %s crosses a %.3f um gap between same-net pins at y %.3f..%.3f" \
+                                 $desc [expr {($py1 - $cur) * $um}] [expr {$cur * $um}] [expr {$py1 * $um}]]
+                         }
+                         set cur [expr {max($cur, $py2)}]
+@@ -141,32 +142,34 @@
+                         continue
+                     }
+                     foreach key [lsort -unique $keys] { dict incr counts $key }
+-                    puts "SRAMPDN stripe $desc runs inside [join [lsort -unique $keys] { + }]"
++                    puts "PPSRAM stripe $desc runs inside [join [lsort -unique $keys] { + }]"
++                    incr ncross ;# protoemu
+                 }
+             }
+         }
+     }
+     if { [llength $bad] > 0 } {
+-        foreach b $bad { puts "SRAMPDN BAD $b" }
+-        error "SRAMPDN: [llength $bad] stripe shape(s) over a macro are not inside same-net power pins (would short or float); fix FP_PDN_V* or the macro location"
++        foreach b $bad { puts "PPSRAM BAD $b" }
++        error "PPSRAM: [llength $bad] stripe shape(s) over a macro are not inside same-net power pins (would short or float); fix FP_PDN_V* or the macro location"
+     }
+ 
+     # --- 3. every supply pin of every macro needs at least one stripe
+     set missing [list]
+     dict for {key n} $counts {
+-        puts "SRAMPDN $key: $n stripe(s)"
++        puts "PPSRAM $key: $n stripe(s)"
+         if { $n == 0 } { lappend missing $key }
+     }
+     if { [llength $missing] > 0 } {
+-        error "SRAMPDN: no stripe runs through: [join $missing {, }]"
+-    }
++        error "PPSRAM: no stripe runs through: [join $missing {, }]"
++    }
++    return [list [llength $macros] $ncross $counts] ;# protoemu
+ }
+ 
+ # Mirror of the precheck's Metal4 power-port rule, applied to the tall
+ # stripes of every supply net: width >= PDN_VWIDTH, and both ends within
+-# pe_sram_port_edge_max of the die edges. A macro-induced cut or a clipped
++# pp_sram_port_edge_max of the die edges. A macro-induced cut or a clipped
+ # last stripe would otherwise surface only in the precheck job.
+-proc pe_sram_check_power_ports {} {
++proc pp_sram_check_power_ports {} {
+     set block [ord::get_db_block]
+     set layer_name $::env(PDN_VERTICAL_LAYER)
+     set dbu [$block getDbUnitsPerMicron]
+@@ -176,11 +179,12 @@
+     set dy1 [$die yMax]
+     set tall [expr {round(100.0 * $dbu)}]
+     set min_w [expr {round($::env(PDN_VWIDTH) * $dbu)}]
+-    set edge [expr {round($::pe_sram_port_edge_max * $dbu)}]
++    set edge [expr {round($::pp_sram_port_edge_max * $dbu)}]
+     set bad [list]
++    set ntall [dict create] ;# protoemu: tall stripes per supply net
+     foreach net_name [concat $::env(VDD_NETS) $::env(GND_NETS)] {
+         set net [$block findNet $net_name]
+-        if { $net eq "NULL" } { error "SRAMPDN: supply net $net_name not found" }
++        if { $net eq "NULL" } { error "PPSRAM: supply net $net_name not found" }
+         set spans [dict create]
+         foreach swire [$net getSWires] {
+             foreach sbox [$swire getWires] {
+@@ -204,15 +208,45 @@
+             lassign $v y0 y1
+             set d [format "%s x %.3f..%.3f y %.3f..%.3f" $net_name [expr {$x0 * $um}] [expr {$x1 * $um}] [expr {$y0 * $um}] [expr {$y1 * $um}]]
+             if { $x1 - $x0 < $min_w } { lappend bad "$d narrower than PDN_VWIDTH" }
+-            if { $y0 - $dy0 > $edge } { lappend bad "$d ends more than $::pe_sram_port_edge_max um above the bottom edge" }
+-            if { $dy1 - $y1 > $edge } { lappend bad "$d ends more than $::pe_sram_port_edge_max um below the top edge" }
+-        }
+-        puts "SRAMPDN $net_name: [dict size $spans] tall $layer_name stripe(s)"
++            if { $y0 - $dy0 > $edge } { lappend bad "$d ends more than $::pp_sram_port_edge_max um above the bottom edge" }
++            if { $dy1 - $y1 > $edge } { lappend bad "$d ends more than $::pp_sram_port_edge_max um below the top edge" }
++        }
++        puts "PPSRAM $net_name: [dict size $spans] tall $layer_name stripe(s)"
++        dict set ntall $net_name [dict size $spans] ;# protoemu
+     }
+     if { [llength $bad] > 0 } {
+-        foreach b $bad { puts "SRAMPDN BAD $b" }
+-        error "SRAMPDN: [llength $bad] power stripe(s) would fail the TT precheck power-port rule"
+-    }
++        foreach b $bad { puts "PPSRAM BAD $b" }
++        error "PPSRAM: [llength $bad] power stripe(s) would fail the TT precheck power-port rule"
++    }
++    return $ntall ;# protoemu
++}
++
++# -----------------------------------------------------------------------------
++# protoemu addition (2026-09-28, plan section 5): exact counts for the P0-2 probe
++# floorplan (3x 256x16 + 1x 512x16 at x = 11.04 + 67.44k, k = 0/4/8/12). Any
++# deviation makes OpenROAD.GeneratePDN fail, in minutes instead of at precheck.
++# -----------------------------------------------------------------------------
++set ::pp_expect_macros     4
++set ::pp_expect_crossings  32   ;# 4 macros x (4 POWER + 4 GROUND) stripes
++set ::pp_expect_per_pin    4    ;# every VDD!, VDDARRAY!, VSS! pin carries 4 stripes (12 pins)
++set ::pp_expect_tall_pairs 19   ;# 28.28 + 67.44n, n = 0..18, on 6x4
++
++proc pp_sram_check_expected {nmacros ncross counts ntall_vpwr ntall_vgnd} {
++    set bad [list]
++    if {$nmacros != $::pp_expect_macros} { lappend bad "macros $nmacros != $::pp_expect_macros" }
++    if {$ncross != $::pp_expect_crossings} { lappend bad "stripe/macro crossings $ncross != $::pp_expect_crossings" }
++    dict for {key n} $counts {
++        if {$n != $::pp_expect_per_pin} { lappend bad "$key carries $n stripes, expected $::pp_expect_per_pin" }
++    }
++    if {[dict size $counts] != 3 * $::pp_expect_macros} {
++        lappend bad "[dict size $counts] supply pins, expected [expr {3 * $::pp_expect_macros}]"
++    }
++    if {$ntall_vpwr != $::pp_expect_tall_pairs || $ntall_vgnd != $::pp_expect_tall_pairs} {
++        lappend bad "tall stripes VPWR $ntall_vpwr VGND $ntall_vgnd, expected $::pp_expect_tall_pairs each"
++    }
++    foreach b $bad { puts "PPSRAM BAD $b" }
++    if {[llength $bad] > 0} { error "PPSRAM: floorplan does not match the probe's expected PDN counts" }
++    puts "PPSRAM EXPECTED OK macros $nmacros crossings $ncross pins [dict size $counts] tall VPWR $ntall_vpwr VGND $ntall_vgnd"
+ }
+ 
+ # Wrap LibreLane's single `pdngen` call (scripts/openroad/pdn.tcl sources this
+@@ -226,17 +260,17 @@
+ # build_grids turns only fixed instances into obstructions. So the wrapper runs
+ # the same four steps itself, and releases the hard macros only around
+ # build_grids. Any other flag goes to the original proc unchanged.
+-if { [info commands ::pe_sram_pdngen_unwrapped] eq "" } {
+-    rename ::pdngen ::pe_sram_pdngen_unwrapped
++if { [info commands ::pp_sram_pdngen_unwrapped] eq "" } {
++    rename ::pdngen ::pp_sram_pdngen_unwrapped
+     proc ::pdngen { args } {
+         foreach a $args {
+             if { $a ne "-skip_trim" } {
+-                return [::pe_sram_pdngen_unwrapped {*}$args]
++                return [::pp_sram_pdngen_unwrapped {*}$args]
+             }
+         }
+         foreach cmd {pdn::check_setup pdn::build_grids pdn::write_to_db pdn::reset_shapes} {
+             if { [info commands ::$cmd] eq "" } {
+-                error "SRAMPDN: $cmd does not exist; this wrapper follows pdngen in the OpenROAD pinned by LibreLane 3.1.0.dev3"
++                error "PPSRAM: $cmd does not exist; this wrapper follows pdngen in the OpenROAD pinned by LibreLane 3.1.0.dev3"
+             }
+         }
+         set trim [expr {[lsearch -exact $args -skip_trim] < 0}]
+@@ -262,10 +296,11 @@
+         ::pdn::write_to_db 1 ""
+         ::pdn::reset_shapes
+ 
+-        pe_sram_check_macro_stripes
+-        pe_sram_check_power_ports
++        set pp_r [pp_sram_check_macro_stripes] ;# protoemu: counts
++        set pp_t [pp_sram_check_power_ports]
++        pp_sram_check_expected {*}$pp_r [dict get $pp_t $::env(VDD_NET)] [dict get $pp_t $::env(GND_NET)]
+         foreach net_name [concat $::env(VDD_NETS) $::env(GND_NETS)] {
+-            puts "SRAMPDN check_power_grid -net $net_name"
++            puts "PPSRAM check_power_grid -net $net_name"
+             check_power_grid -net $net_name
+         }
+     }

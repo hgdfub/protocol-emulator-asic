@@ -1,0 +1,39 @@
+# W11-JUDGE-D1 T55xx reader rows (PROFILE.md 3.6). KEY PLAN CMD... [--tim SGAP,WGAP,D0,D1] [--per CYCLES]
+# PLAN = fw/t55xx/plans/PLAN.json. Every row expects verdict PASS.
+T01-write t55 write:0:0:DEADBEEF:3
+T02-lock t55 write:0:1:00148040:0
+T03-page1 t55 write:1:0:6DD00000:3
+T04-pwrite t55 pwrite:0:12345678:0:CAFEF00D:5
+T05-pwlock t55 pwrite:1:FFFFFFFF:1:00000000:7
+T06-read t55 read:0:5
+T07-pread t55 pread:1:89ABCDEF:2
+T08-aor t55 aor:0:0F0F0F0F
+T09-pages t55 page:0 page:1:q
+T10-reset t55 reset read:0:1:q
+T11-wr-rd t55 write:0:0:A5A5A5A5:1 read:0:1:q
+T12-wr-wr t55 write:0:0:00000000:7 write:0:0:FFFFFFFF:7
+T13-min t55min write:0:1:0F1E2D3C:6 --tim 8,8,16,48
+T14-min-q t55min pread:0:13579BDF:4 page:1:q --tim 8,8,16,48
+T15-max t55max write:1:0:F0E1D2C3:1 --tim 50,20,32,64
+T16-max-q t55max read:1:7 reset:q --tim 50,20,32,64
+T17-f100 t55f100 write:0:0:2468ACE0:2 --per 400
+T18-f149 t55f149 pwrite:0:0BADF00D:0:FEEDFACE:4 --per 268
+T19-gl t55 read:1:2
+# Fix 1 (2026-12-23; COVERAGE.md says which points of the specification model each row is the first row of). The 19
+# rows above keep their names, lines and places; these follow, so they can be run alone.
+T20-aor-prd-rd t55 page:1 aor:1:F0F0F0F0:q pread:0:00010000:1:q read:1:6:q page:0:q
+T21-pwr-q t55 page:0 pwrite:1:00000002:1:00000400:3:q reset:q
+T22-min-pwr t55min reset pwrite:0:40000000:0:00000008:6:q page:0:q page:1 --tim 8,8,16,48
+T23-max-pwr t55max pwrite:1:00000100:0:00200000:2 page:0:q page:1 --tim 50,20,32,64
+T24-f100-pwr t55f100 pwrite:0:00008000:1:00000001:5 page:0:q page:1:q --per 400
+T25-f100-aor t55f100 aor:1:00100000 pread:1:00000040:7:q page:0:q page:1 --per 400
+T26-f100-rst t55f100 reset read:0:3:q write:1:1:00002000:4:q page:0:q --per 400
+T27-f149-chain t55f149 aor:0:00000200 pread:0:64043804:1:q read:1:4:q write:0:0:08000000:2:q page:1:q --per 268
+T28-f149-pwr t55f149 reset pwrite:1:00040000:0:01C01530:1:q page:0:q page:1:q read:0:7 --per 268
+# List repair 2 (2026-12-23, the second blind round's L1; the last rows these lists get): T29 as the tester ran it
+# on a real variant (start gap by command kind); T30 to T32 the missing kinds and places in a run at t55min, t55max
+# and t55f100.
+T29-min-rd t55min read:0:5 --tim 8,8,16,48
+T30-min-chain t55min aor:1:0F0F0F0F write:0:0:DEADBEEF:5:q read:0:3:q page:0:q page:1:q --tim 8,8,16,48
+T31-max-chain t55max aor:0:00000400 pread:1:00020000:3:q page:0:q reset:q page:1:q --tim 50,20,32,64
+T32-f100-chain t55f100 page:0 page:1:q page:0:q page:1:q page:0:q --per 400

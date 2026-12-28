@@ -1,0 +1,2 @@
+if claim then ev34 := extra (- (min (e + 1) 256)) :: !ev34;
+                k := k_edge

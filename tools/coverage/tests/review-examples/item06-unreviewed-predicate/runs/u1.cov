@@ -1,0 +1,23 @@
+protoemu-coverage 1
+run	u1
+test	test-u1
+seed	-
+source	lockstep
+build	FIFO_DEPTH	8
+build	PKT_HW	7
+build	LATCH_PRESENT	1
+build	SHD_PRESENT	1
+build	INIT_RTL	1
+build	FOLLOW_RTL	0
+build	REC_DEPTH_LOG2	9
+model	1111111111111111111111111111111111111111
+design	hw@2222222222222222222222222222222222222222
+cycles	1000
+compared	1000
+mismatches	0
+verdict	PASS
+stimulus	s/u1.stim@md5:0123456789abcdef0123456789abcdef
+declare	META-001	none
+declare	DEC-003	none
+hit	DEC-003	-	cmp	1	1
+end	2	1

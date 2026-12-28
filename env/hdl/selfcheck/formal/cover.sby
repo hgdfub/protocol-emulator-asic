@@ -1,0 +1,15 @@
+[options]
+mode cover
+depth 20
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal counter4.v
+read -formal reach_top.sv
+prep -top reach_cover_top
+
+[files]
+counter4.v
+reach_top.sv

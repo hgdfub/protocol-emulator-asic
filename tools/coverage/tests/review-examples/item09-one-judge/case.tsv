@@ -1,0 +1,7 @@
+note	review section 2 (1) 9: an rtl-sim run with only the T7 decoder, no host_if reference, no replay
+args	runs
+old-args	runs
+old	HIF-001	CLOSED
+closure	INCOMPLETE
+status	HIF-001	OPEN
+uncounted	j1	failing:judge=hostif-ref|injected-op:missing,judge=replay:missing

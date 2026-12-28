@@ -1,0 +1,10 @@
+{
+ "note": "W15 ind case (2026-12-28), property l9_r3pdr: The two P fields of the CHECKPOINT header are in the wrong order (P_next, P_this; recorder.ml cp word 0; chip _6927). Equal fields hide it, so tapes with an unchanged P look right. L9-FIELDS is violated: the host writes REC_CFG0 with P_STREAM = 9 (code 1) in the STREAM tape; the next scheduled checkpoint (still on the 2^12 grid, code 4) has code 1 in the P_this field and 4 in P_next.",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign _6927 = { _6902,\n                     u_recorder$rec_p_sched,\n                     _6905,\n",
+   "replacement": "    assign _6927 = { _6902,\n                     _6905,\n                     u_recorder$rec_p_sched,\n"
+  }
+ ]
+}

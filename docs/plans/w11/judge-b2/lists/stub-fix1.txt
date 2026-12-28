@@ -1,0 +1,8 @@
+# W11-JUDGE-B2 fix 1 on the silent stub: the short rows whose judgment or definition changed (nec_tx: N12, N13; nec_rx, wiegand, pulse: finish.drained; PC-OVR: unequal levels), the five gate-level rows among them; the long rows keep their r4 stub runs (raw/bm2-*, raw/bm3-*, raw/bm4-*)
+G.NTX-GL NTX-GL --want red:spec
+G.NRX-GL NRX-GL --want red:spec
+G.WG-GL WG-GL --want red:spec
+G.QD-01 QD-01 --want red:spec
+G.PC-01 PC-01 --want red:contract
+S.PC-02 PC-02 --want red:contract
+S.PC-OVR PC-OVR --want red:contract

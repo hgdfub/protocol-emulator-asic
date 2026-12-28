@@ -1,0 +1,19 @@
+{
+ "name": "je6_b13_h3_e_poppend",
+ "what": "B13: hif_pop_pend (the XFER pop commit) written in the end cycle e of RDBOOT frame 10 (the second RDBOOT): must make @H3-NOACT (h3_q line) fail at e+1. W7-JUDGE-E6 (role 丁) blind case, docs/plans/w7-judge-e6/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    wire [12:0] chip_m;\n",
+   "replacement": "    wire [12:0] chip_m;\n    reg je6_b13_seen = 1'b0;  // PLANT JE6-B13\n"
+  },
+  {
+   "anchor": "                u_host_if$hif_pop_pend <= _665;\n",
+   "replacement": "                u_host_if$hif_pop_pend <= (je6_b13_seen & (u_host_if$hif_cs_s & ~u_host_if$hif_cs_p) & (u_host_if$hif_cmd == 8'h03)) ? ~u_host_if$hif_pop_pend : _665;  // PLANT JE6-B13\n"
+  },
+  {
+   "anchor": "    assign uio_out = _1415;",
+   "replacement": "    always @(posedge _691) je6_b13_seen <= je6_b13_seen | ((u_host_if$hif_cs_s & ~u_host_if$hif_cs_p) & (u_host_if$hif_cmd == 8'h03));  // PLANT JE6-B13\n    assign uio_out = _1415;"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "name": "w7jfix6_two_ff_delay",
+ "what": "W7-JFIX6 (role 壬, ruling W7-188; W7-ZREV F2 plant P-b): a new flip-flop w7jfix6_x (asynchronous reset rs_sync, as the product's R+C registers) registers rbv2[2] (a delay, not a stage copy), and the listed vpin out register u_boundary$core0_out loads it into bit 0. Two flip-flops from rbv2 to uio pads; the pad cone stops at core0_out, SRC-FANIN at w7jfix6_x. Violates isa L2218 (the readback stages feed only VIS and M). Expected: FAIL by STAGE-FANOUT (rbv2[2] reaches the D of w7jfix6_x). Anchor at tt/src/protoemu_chip.v sha256 6853e64e (pin 4d5de8f5)",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign _17888 = _629 ? _1460 : _17886;\n",
+   "replacement": "    assign _17888 = _629 ? _1460 : _17886;\n    reg w7jfix6_x;\n    always @(posedge _691 or negedge u_reset_sync$rs_sync)\n        if (u_reset_sync$rs_sync == 0) w7jfix6_x <= 1'b0;\n        else w7jfix6_x <= u_boundary$chip_rbv2[2];  // PLANT W7JFIX6-2FF\n"
+  },
+  {
+   "anchor": "                u_boundary$core0_out <= _17888;\n",
+   "replacement": "                u_boundary$core0_out <= {_17888[3:1], w7jfix6_x};  // PLANT W7JFIX6-2FF\n"
+  }
+ ]
+}

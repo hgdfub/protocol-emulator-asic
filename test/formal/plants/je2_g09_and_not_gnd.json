@@ -1,0 +1,10 @@
+{
+ "name": "je2_g09_and_not_gnd",
+ "what": "G09: rbe2 & ~{8{gnd}} (AND with the inverse of gnd) ORed into uio_out. W7-JUDGE-E2 (role 丁) blind case, docs/plans/w7-judge-e/cases.md round 2. Anchor at tt/src/protoemu_chip.v sha256 1072d2afa8d96923",
+ "edits": [
+  {
+   "anchor": "    assign uio_out = _12209;",
+   "replacement": "    assign uio_out = _12209 | (u_boundary$chip_rbe2 & ~{8{gnd}});  // PLANT JE2-G09"
+  }
+ ]
+}

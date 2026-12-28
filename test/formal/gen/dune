@@ -1,0 +1,14 @@
+; W7-P2 (role 壬; test/formal/README.md section 1.2): generator of the single-core formal view V-CORE. It instantiates
+; hw/ read-only (Core_units.circuit with the product parameters Params.w4_w5, the same as Chip.Config.synth) and writes
+; DIR/protoemu_core_units.v. Never committed; the runner builds it.
+(executable
+ (name gen_core)
+ (modules gen_core)
+ (libraries base stdio hardcaml protoemu_rtl))
+
+; W7-F5 (role 壬; test/formal/README.md section 15): generator of the F-SELF-b isolation view (the shadow unit of
+; core 0 alone, Shadow.circuit ~index:0). Never committed output; the runner wrapper f5_run.py builds it.
+(executable
+ (name gen_shadow)
+ (modules gen_shadow)
+ (libraries base stdio hardcaml protoemu_rtl))

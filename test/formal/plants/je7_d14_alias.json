@@ -1,0 +1,11 @@
+{
+ "name": "je7_d14_alias",
+ "what": "D14: _93 (an alias, assign _93 = chip_m) gets a second driver on bit 3 (assign _93[3] = V[3]). W7-JUDGE-E7 (role 丁) blind case, docs/plans/w7-judge-e7/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign uio_out = _1415;",
+   "replacement": "    assign _93[3] = chip_sync2[3];  // PLANT JE7-D14\n    assign uio_out = _1415;"
+  }
+ ]
+}

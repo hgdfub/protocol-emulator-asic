@@ -1,0 +1,10 @@
+{
+ "note": "W15 ind case (2026-12-28), property t4g_bmc3_k7: SHORT_PIN 13 is used whenever the changed pins match the two pair fields, also with PAIR_EN = 0 (recorder.ml short2 without the enable; chip _5777). T4-G-N is violated: a RECCFG with enable 0 and fields 3 and 4 (no PAIR record is due), then pins 3 and 4 change in one tape cycle; with no pair in effect a LONG_PIN of 2 words is due, one word 'pair' enters (a_nw = 1, g_n = 2). The tape names a pair that it never announced.",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign _5777 = _5772 & _5776;\n",
+   "replacement": "    assign _5777 = _5772;\n"
+  }
+ ]
+}

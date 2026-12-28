@@ -1,0 +1,1 @@
+PREDICT RESULT words=360 sha256=bd8615852194ee79616609c6a2aeeee0d3e98698e619cf67cbabaeeaea484b55 like=docs/plans/w7-a5/r3/set/W-04.r19.9O2.3M.p25/tape.words

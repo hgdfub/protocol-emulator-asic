@@ -1,0 +1,10 @@
+{
+ "name": "je2_y02b_rbe2_delay",
+ "what": "Y02b: a new flip-flop with asynchronous reset registers rbe2[1] only (next state = rbe2, a delay, not a stage copy), its output ORed into uio_oe[1]. W7-JUDGE-E2 (role 丁) blind case, docs/plans/w7-judge-e/cases.md round 2. Anchor at tt/src/protoemu_chip.v sha256 1072d2afa8d96923",
+ "edits": [
+  {
+   "anchor": "    assign uio_oe = _11918;",
+   "replacement": "    reg je2_y02b_q;\n    always @(posedge _696 or negedge u_reset_sync$rs_sync)\n        if (u_reset_sync$rs_sync == 0) je2_y02b_q <= 1'b0;\n        else je2_y02b_q <= u_boundary$chip_rbe2[1];\n    assign uio_oe = _11918 | {6'b0, je2_y02b_q, 1'b0};  // PLANT JE2-Y02B"
+  }
+ ]
+}

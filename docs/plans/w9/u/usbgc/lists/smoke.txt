@@ -1,0 +1,10 @@
+# W9-U first smoke on the RTL (bench bring-up): a few matrix rows and one calibration row of each kind
+U-01_p20_r+0.0 U-01_p20_r+0.0
+U-02_p25_r-1.5 U-02_p25_r-1.5
+U-03_p20_r+1.5 U-03_p20_r+1.5
+U-09_p25_r+0.0 U-09_p25_r+0.0
+U-09_p25_r+0.0_ack U-09_p25_r+0.0_ack --ack-of U-09_p25_r+0.0
+U-10_p20_r-1.5 U-10_p20_r-1.5
+U-06a_p25_r+1.5 U-06a_p25_r+1.5
+rate+1.6.U-01_p20_r+0.0 U-01_p20_r+0.0 --nco-dev 0.016 --want red:tx
+M5.U-10_p25_r+0.0 U-10_p25_r+0.0 --mut-fw M5 --want red:ka

@@ -1,0 +1,11 @@
+{
+ "name": "w7f2_p7_rst_oe",
+ "what": "red check of @P7-RST (no clock edge needed): uio_oe[0] is 1 while rst_n is low. Red: @P7-RST at step 0 from FREE. Anchor at RTL cd8edb4b (chip sha256 1072d2af...; W7-F2 round 3, ROUND3.md item 1: checked or re-anchored on the new pin). W7-F2 round 4 (ROUND4.md item 1): re-anchored on RTL 4d5de8f5 (chip sha256 6853e64e...) by structure, each net paired top-down from the same named register or pad with an equal expression form (_12209 -> _1415, _11918 -> _1126); f2_pin.py refuses this plant on any chip other than chip_sha256.",
+ "edits": [
+  {
+   "anchor": "    assign uio_oe = _1126;",
+   "replacement": "    assign uio_oe = _1126 | {7'b0, ~rst_n};  // PLANT P7-RST: OE while rst_n low"
+  }
+ ],
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180"
+}

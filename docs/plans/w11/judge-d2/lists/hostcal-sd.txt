@@ -1,0 +1,24 @@
+# W11-JUDGE-D2 peer calibration, SD host (PROFILE §4; bench step hostcal): every row of sd.txt with the silent
+# stub chip and the bench-side reference host (sd_ref) driving CLK and CMD from outside; the judge runs on the
+# reference host's drive record in the chip's place and must pass.
+hc-D01-nom docs/plans/w11/judge-d2/plans/stub-park.json pat=AA
+hc-D02-ready0 docs/plans/w11/judge-d2/plans/stub-park.json pat=55 busy=0 ccs=0
+hc-D03-busy3 docs/plans/w11/judge-d2/plans/stub-park.json pat=3C busy=3
+hc-D04-early docs/plans/w11/judge-d2/plans/stub-park.json pat=00 ncr=2 odly=0
+hc-D05-late docs/plans/w11/judge-d2/plans/stub-park.json pat=FF ncr=64 odly=50
+hc-D06-mix docs/plans/w11/judge-d2/plans/stub-park.json pat=96 busy=2 ncr=2,64,7,33 rca=FFFE cid=FFFFFFFF00000000A5A5A5A55A5A01 odly=25
+hc-D07-v1 docs/plans/w11/judge-d2/plans/stub-park.json pat=A5 ver=1
+hc-D08-pat docs/plans/w11/judge-d2/plans/stub-park.json pat=AA bad=pat:01
+hc-D09-vca docs/plans/w11/judge-d2/plans/stub-park.json pat=5A bad=vca:2
+hc-D10-crc8 docs/plans/w11/judge-d2/plans/stub-park.json pat=C3 bad=crc:8
+hc-D11-crc55 docs/plans/w11/judge-d2/plans/stub-park.json pat=0F busy=2 bad=crc:55:2
+hc-D12-bit3 docs/plans/w11/judge-d2/plans/stub-park.json pat=F0 bad=bit:3:30
+hc-D13-none55 docs/plans/w11/judge-d2/plans/stub-park.json pat=11 bad=none:55
+hc-D14-none41 docs/plans/w11/judge-d2/plans/stub-park.json pat=77 busy=2 bad=none:41:2
+hc-D15-none2 docs/plans/w11/judge-d2/plans/stub-park.json pat=E1 bad=none:2
+hc-D16-none3 docs/plans/w11/judge-d2/plans/stub-park.json pat=1E bad=none:3
+hc-D17-rate100 docs/plans/w11/judge-d2/plans/stub-park.json pat=AA rate=100
+hc-D18-gl docs/plans/w11/judge-d2/plans/stub-park.json pat=69 busy=0 ncr=3
+hc-D19-crcecho docs/plans/w11/judge-d2/plans/stub-park.json pat=13 bad=bit:8:9
+hc-D20-flip-ready docs/plans/w11/judge-d2/plans/stub-park.json pat=B4 bad=bit:41:39
+hc-D21-flip-busy docs/plans/w11/judge-d2/plans/stub-park.json pat=4B busy=0 bad=bit:41:39

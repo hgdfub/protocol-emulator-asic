@@ -1,0 +1,6 @@
+; W11-DITTO-D1 probe (one-off, PLAN.md section 5 "unverified until the first build"): which internal signals of the
+; boundary's Cyclesim (hardcaml v0.17.1, Config.trace_all) can be read, and as what. Builds only in protoemu-hdl.
+(executable
+ (name names)
+ (libraries hardcaml protoemu_rtl)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error -a)))

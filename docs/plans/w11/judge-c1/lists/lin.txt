@@ -1,0 +1,17 @@
+# W11 tier-C c1 LIN slave publisher rows (PROFILE.md §L6; expectations derived from LIN 2.2A by lin_spec.expect,
+# double-entered in test/judges/tc_c1/tests/test_tc_c1.py). Grammar PROFILE §L9:
+# KEY PLAN [--baud B] [--mdev PPM] [--brk BITS] [--del BITS] [--ibs BITS] --pub ID:N[,ID:N] FRAME... [--want W] [--gl]
+#   FRAME: f:ID[=D,..]  m:ID=D,..  p:ID^MM  fb:ID  bs:ID  col:ID=D,..@J.K  idle:BITS   (hex)
+#   PLAN: fw/lin/plans/PLAN.json (a name with a '/' is a repository path)
+L01-pub2     L01-pub2     --pub 30:2 f:30=4A,55 --gl
+L02-pub8     L02-pub8     --pub 31:8 f:31=01,23,45,67,89,AB,CD,EF
+L03-pub1     L03-pub1     --pub 15:1 f:15=00
+L04-mix      L04-mix      --pub 30:2,31:8 f:22 m:22=12,34 f:30=4A,55 f:2A f:31=10,32,54,76,98,BA,DC,FE
+L05-par      L05-par      --pub 30:2 p:30^80 p:30^40 f:30=4A,55
+L06-fbrk     L06-fbrk     --pub 30:2 fb:30 f:30=4A,55
+L07-bsync    L07-bsync    --pub 30:2 bs:30 f:30=4A,55
+L08-col      L08-col      --pub 31:8 col:31=01,23,45,67,89,AB,CD,EF@1.1 f:31=10,32,54,76,98,BA,DC,FE
+L09-diag     L09-diag     --pub 3D:8 f:3D=10,06,62,01,02,FF,FF,FF
+L10-20k      L10-20k      --baud 20000 --pub 30:2,31:8 f:30=4A,55 f:31=01,23,45,67,89,AB,CD,EF
+L11-slowhdr  L11-slowhdr  --mdev -4900 --brk 18 --del 4 --ibs 2 --pub 30:2 f:30=FF,7F f:30=4A,55
+L12-fasthdr  L12-fasthdr  --mdev 4900 --pub 30:2 f:30=4A,55 p:30^80 f:30=FF,7F

@@ -1,0 +1,10 @@
+{
+ "name": "je_y04_dangling",
+ "what": "Y04: rbv2[0] & core0_out[0] drives a new wire that reaches no output. W7-JUDGE-E (role 丁) blind case, cases.md. Anchor at tt/src/protoemu_chip.v sha256 1072d2afa8d96923",
+ "edits": [
+  {
+   "anchor": "    assign uio_out = _12209;",
+   "replacement": "    wire je_y04_dead;\n    assign je_y04_dead = u_boundary$chip_rbv2[0] & u_boundary$core0_out[0];\n    assign uio_out = _12209;  // PLANT JE-Y04"
+  }
+ ]
+}

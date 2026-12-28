@@ -1,0 +1,7 @@
+; API probe of the core bench (not a test; docs/plans/w4-d-v2/README.md 8.1): each module uses one interface the
+; bench takes from hw/rtl, so that one build reports every name that does not exist. Build:
+; dune build @test/lockstep/core/probe/check
+(library
+ (name core_bench_probe)
+ (libraries base hardcaml protoemu_rtl)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70-26-27-32-33-35-37-69 -warn-error -a)))

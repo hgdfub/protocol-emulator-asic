@@ -1,0 +1,1 @@
+anchor := Some (max (nco_h o) 0x100)

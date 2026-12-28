@@ -1,0 +1,19 @@
+{
+ "name": "je4_n17_through_ff",
+ "what": "N17 (stated limit): hif_o7_out <= je4_n17_q, a new flip-flop that registers rbv2[0] (a stage reaching the listed register only through another flip-flop). W7-JUDGE-E4 (role 丁) blind case, docs/plans/w7-judge-e4/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    reg u_host_if$hif_o7_out;\n",
+   "replacement": "    reg u_host_if$hif_o7_out;\n    reg je4_n17_q;  // PLANT JE4-N17\n"
+  },
+  {
+   "anchor": "    assign uio_out = _1415;",
+   "replacement": "    always @(posedge _691) je4_n17_q <= u_boundary$chip_rbv2[0];  // PLANT JE4-N17\n    assign uio_out = _1415;"
+  },
+  {
+   "anchor": "                u_host_if$hif_o7_out <= _7;\n",
+   "replacement": "                u_host_if$hif_o7_out <= je4_n17_q;  // PLANT JE4-N17\n"
+  }
+ ]
+}

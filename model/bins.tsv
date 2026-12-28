@@ -1,0 +1,940 @@
+id	area	description	how reached	kind
+META-001	META	Deliberately unreachable: ISR_CNT of any core holds the value 17 in some cycle (isa 2.4: ISR_CNT saturates at 16; the register is 5 bits wide, so the value is representable but never written)	Never reached by construction; every regression run evaluates the predicate. The closure report must list this bin as OPEN; a report that lists it CLOSED is invalid (closure-tool calibration)	UNREACH
+DEC-001	DEC	Exhaustive word sweep: each of the 65,536 words is executed once as the first instruction after START (refetch, then issue) on core0; legal words act as their class, illegal words trap (ILL=1, PC unchanged, halt, latch code 0x40) while REN and ADDR of the trap cycle follow the isa 5.8 equations, so DOUT loads the word at ADDR (B row 366). Cases: the 65,536 words	Sweep: WPROG one word at a fixed address (and a PARK guard after it), START, 8 cycles, compare full state including DOUT (masked only from chip reset up to the first refetch, B row 366); 65,536 short runs	SIM
+DEC-002	DEC	Every one of the 34 rows of isa 5.2 (22 used, 12 reserved) executed at least once in the middle of a running program (not as the first word after a refetch). Cases: the 34 rows	Sweep: random legal programs with one word of each row inserted at a random position	SIM
+DEC-003	DEC	JMP with c = 0..4 (each index, both i) traps (isa 4.2, 5.7)	DEC-001 sweep; directed words 0x0000, 0x0100, 0x2400, 0x2000	SIM
+DEC-004	DEC	INBC with c = 0..4 traps	DEC-001; directed 0x4080, 0x6480	SIM
+DEC-005	DEC	ASSERT with c = 0..4 traps	DEC-001; directed 0x40C0, 0x64FF	SIM
+DEC-006	DEC	WAIT m = 11 (WAIT.rsvTR2 region 01iccccc011xxxxx) traps	DEC-001; directed 0x4060, 0x7F7F	SIM
+DEC-007	DEC	WAIT with c not in {3,4} and o != 0000 traps (operand MBZ)	DEC-001; directed 0x4001, 0x4508	SIM
+DEC-008	DEC	WAIT EDGE (c = 3) with o[0] = 1 traps	DEC-001; directed 0x4301	SIM
+DEC-009	DEC	WAIT CHG (c = 4) with o = 0000 traps	DEC-001; directed 0x4400	SIM
+DEC-010	DEC	Side-set e = 0 with s != 0000 traps, in each of INBC, OUTB, INB, PULLPUSH	DEC-001; directed 0x4581, 0xC401, 0xC501, 0xC601	SIM
+DEC-011	DEC	INBC.rsv region (01iccccc101xxxxx) traps	DEC-001; directed 0x45A0	SIM
+DEC-012	DEC	DJNZ.Y (0xC1tt) traps	DEC-001; directed 0xC100, 0xC1FF	SIM
+DEC-013	DEC	CALL (0xC2tt) traps	DEC-001; directed 0xC200	SIM
+DEC-014	DEC	RET (0xC300) traps	DEC-001; directed 0xC300	SIM
+DEC-015	DEC	OUTB.rsvWT (0xC480-0xC4FF) traps	DEC-001	SIM
+DEC-016	DEC	INB.rsvWT (0xC580-0xC5FF) traps	DEC-001	SIM
+DEC-017	DEC	EVTW, EVTS, EVTC with mask 0 trap (0xC700, 0xCC00, 0xCD00)	DEC-001	SIM
+DEC-018	DEC	SET (V, D, X) with mask 0 traps	DEC-001; directed 0xC800, 0xC905	SIM
+DEC-019	DEC	SET with a value bit outside the mask traps	DEC-001; directed 0xC812	SIM
+DEC-020	DEC	SET.rsvK3 (0xCBxx) traps	DEC-001	SIM
+DEC-021	DEC	EXT with bits [7:5] != 000 traps (0xCE20-0xCEFF)	DEC-001	SIM
+DEC-022	DEC	MOV with d = 5, 6, 7 traps	DEC-001; directed 0xCF28, 0xCF38	SIM
+DEC-023	DEC	MOV.rsvSRC (s = 6, 7 with d <= 4) traps	DEC-001; directed 0xCF06, 0xCF27	SIM
+DEC-024	DEC	MOV with bits [7:6] != 00 traps	DEC-001; directed 0xCF40	SIM
+DEC-025	DEC	CFGW to every non-firmware-writable address (0x07, 0x0F..0x3F, both g; 100 words) traps	DEC-001; directed 0xD007, 0xD010, 0xD053, 0xD058	SIM
+DEC-026	DEC	CFGR region (0xD080-0xD0FF) traps	DEC-001	SIM
+DEC-027	DEC	CTL with s = 0 (both banks) traps	DEC-001; directed 0xD100, 0xD180	SIM
+DEC-028	DEC	CTL with bits [6:5] != 00 traps	DEC-001; directed 0xD121	SIM
+DEC-029	DEC	CTL.rsv (bank 1 with s4 = 1) traps	DEC-001; directed 0xD190	SIM
+DEC-030	DEC	OUTCRC with bits [7:4] != 0000 traps	DEC-001; directed 0xD210	SIM
+DEC-031	DEC	INITF.rsv (0xD310-0xD3FF) traps	DEC-001	SIM
+DEC-032	DEC	Free misc op slots 0x14-0x3F (0xD400-0xFFFF) trap, 0xFFFF included	DEC-001	SIM
+DEC-033	DEC	0x0000 traps (scrubbed memory); a core STARTed right after scrub traps at PC 0	Directed: reset, wait BUSY clear, START without WPROG	SIM
+DEC-034	DEC	NOP 0x2500 (JMP !ALWAYS) is a 1-cycle no-op; JMP !ALWAYS with any target is a no-op	Directed	SIM
+DEC-035	DEC	Jump targets with bit 7 set (>= 0x80) are taken correctly by JMP and DJNZ (TW = 8)	Directed program placed in the upper half of the store	SIM
+DEC-036	DEC	Alias words ANCHOR 0x4510, DELAY 0x6520, PARK 0x6500, FAIL 0x65C0+k, NOT 0xBBFF/0xBFFF, INC/DEC 0xA001/0xA401/0xA801/0xAC01 execute as their encodings	Directed	SIM
+DEC-037	DEC	Every hex example of isa chapter 4 and the listings of 4.22 and 10.6.6 decode to the stated class and fields	Directed table test against the model decoder, then executed	SIM
+DEC-038	DEC	TW = 7 decoding (target bit 7 MBZ, PROG_DEPTH 128)	Excluded: the 2 x 64x16 storage candidate was excluded on 2026-10-03 (isa 1.10); the model is built for PROG_DEPTH 256 only	EXCL
+CLS-001	CLS	JMP taken: 1 cycle, ADDR = target, wrap not applied to the target	Directed and random programs	SIM
+CLS-002	CLS	JMP not taken: 1 cycle, NA = n1	Directed	SIM
+CLS-003	CLS	JMP to its own address (tight self loop) and JMP into a wrap loop from outside	Directed	SIM
+CLS-004	CLS	DJNZ with X = 1: not taken, X becomes 0	Directed	SIM
+CLS-005	CLS	DJNZ with X = 0: taken, X becomes 0xFFFF	Directed	SIM
+CLS-006	CLS	DJNZ with X >= 2: taken, X decremented; write to X in the preceding cycle used without bubble	Directed: LDI X; DJNZ back to back	SIM
+CLS-007	CLS	LDI to each destination X, Y, TR, OSR with imm 0 and 2047	Directed	SIM
+CLS-008	CLS	LDI OSR sets OSR_CNT to OSR_THR for THR field 0 (=16), 1, 9, 15	Directed	SIM
+CLS-009	CLS	ALU ADD, SUB, AND, XOR on X and on Y (8 combinations)	Directed and random	SIM
+CLS-010	CLS	ALU immediates -512, +511, -1 (sign extension) and results wrapping modulo 2^16 (ADD carry out, SUB borrow)	Directed	SIM
+CLS-011	CLS	MOV, all 30 legal (d, s) pairs, values preserved	Directed table test	SIM
+CLS-012	CLS	MOV to ISR clears ISR_CNT and BITC; MOV ISR,ISR empties the counter only	Directed	SIM
+CLS-013	CLS	MOV to OSR sets OSR_CNT = THR; MOV OSR,OSR refills the counter	Directed	SIM
+CLS-014	CLS	MOV from TR reads the reload value, not T: after a timeout WAIT expired, and after a timeout WAIT abandoned by STOP (T holds a partial value)	Directed	SIM
+CLS-015	CLS	MOV X|Y, PIDREG zero-extends	Directed after a packet receive	SIM
+CLS-016	CLS	EXT X|Y for every count 1..16; ISR, ISR_CNT, BITC unchanged	Directed table test	SIM
+CLS-017	CLS	SETV, SETD, SETX each with single and multi-vpin masks covering all 4 vpins; unmasked vpins unchanged	Directed	SIM
+CLS-018	CLS	SETX writes out and oe = 1 at the same edge	Directed	SIM
+CLS-019	CLS	SET writing the value a latch already holds (no change, no shadow event)	Directed	SIM
+CLS-020	CLS	EVTS and EVTC with single and multi-bit masks covering all 8 flags	Directed	SIM
+CLS-021	CLS	CFGW to each of the 14 firmware-writable addresses with g = X and g = Y (28 words)	Directed table test	SIM
+CLS-022	CLS	CFGW with bits set in reserved positions of a register (no storage, ignored)	Directed: CFGW SHIFT_CTL with bits [15:14] set; CFGW BE_FMT bit 10 set	SIM
+CLS-023	CLS	CTL bank 0: each strobe alone and all five combined	Directed	SIM
+CLS-024	CLS	CTL bank 1: each of the four strobes alone and combinations (CRC_INIT|BE_RESET, all four)	Directed	SIM
+CLS-025	CLS	OUTCRC with every width 1..16 (generic mode) at CRC_W field 14 (W = 15), so that n < W, n = W and n > W occur. Cases: n = 1..16	Sweep: directed, one frame per width	SIM
+CLS-026	CLS	ASSERT passing (no effect) and failing with codes 0x00 and 0x3F	Directed	SIM
+CLS-027	CLS	ASSERT ALWAYS never fails; FAIL #k always fails	Directed	SIM
+CLS-028	CLS	INIT (all 16 words) as a 1-cycle no-op in DRIVE on core0 and in any mode on core1 and core2; TOUT unchanged	Directed	SIM
+CLS-029	CLS	PULL to each destination OSR, X, Y, TR; PULL OSR sets OSR_CNT = THR	Directed	SIM
+CLS-030	CLS	PUSH of each source ISR, X, Y, PIDREG; PUSH ISR pushes zext(ISR[THR-1:0]) and clears ISR, ISR_CNT, BITC	Directed with ISR_THR 5 and 16	SIM
+CLS-031	CLS	Every non-stalling legal class retires in exactly 1 cycle and the next issues at NA in the next cycle (T-1, P1 items 1-2). Cases: JMP taken, JMP not taken, DJNZ taken, DJNZ not taken, WAIT met at issue, POLL, INBC, ASSERT, LDI, ALU, OUTB, INB, PULL, PUSH, EVTW met, SETV, SETD, SETX, EVTS, EVTC, EXT, MOV, CFGW, CTL, OUTCRC, INIT	Sweep: random legal programs under lockstep; per-class retire counters	SIM
+WRAP-001	WRAP	Reset wrap values (WS = 0, WE = 255): PC wraps from 255 to 0 with no bubble	Directed program filling the store end	SIM
+WRAP-002	WRAP	Instruction at WE retires and the instruction at WS issues in the next cycle (P2), for a 1-cycle class and for a stalled class retiring at WE	Directed loop	SIM
+WRAP-003	WRAP	Timeout WAIT or POLL at WE-1 met: skip target n2 = WS	Directed	SIM
+WRAP-004	WRAP	Timeout WAIT or POLL at WE met: skip target n2 = next(WS) = WS+1	Directed	SIM
+WRAP-005	WRAP	WAIT at WE with WS = WE: n1 = n2 = WS	Directed	SIM
+WRAP-006	WRAP	WS > WE (legal): only the equality test acts; flow outside [WS, WE] is linear	Directed	SIM
+WRAP-007	WRAP	Jump out of the wrap loop and back; jump target equal to WE	Directed	SIM
+WRAP-008	WRAP	WRAP write by host OP while the core runs takes effect from the next cycle (the instruction at old WE in the OP cycle uses the old value)	Directed: WCFG WRAP timed against the PC	SIM
+WRAP-009	WRAP	Timeout slot n1 executes across the wrap (WAIT at WE, slot at WS)	Directed	SIM
+WRAP-010	WRAP	WE < 255: sequential flow from 255 to 0 (next(p) = p+1 mod 256 outside the loop)	Directed	SIM
+WRAP-011	WRAP	WE < 255: timeout WAIT and POLL at 254 met, skip target n2 = 0	Directed	SIM
+WRAP-012	WRAP	WE < 255: timeout WAIT and POLL at 255, slot n1 = 0 and skip target n2 = 1	Directed	SIM
+WAIT-001	WAIT	m = 00 met in the issue cycle: 1 cycle, NA = n1, TOUT unchanged	Directed	SIM
+WAIT-002	WAIT	m = 00 met after k > 0 stall cycles: k+1 cycles	Directed	SIM
+WAIT-003	WAIT	PARK (WAIT !ALWAYS) never retires; a STOP OP ends it with PC at the PARK	Directed	SIM
+WAIT-004	WAIT	m = 01, TR >= 1, met in the issue cycle: NA = n2, TOUT <- 0, T and PS unchanged (a WAIT that retires in its issue cycle writes neither, isa 7.8.2)	Directed	SIM
+WAIT-005	WAIT	m = 01 met before expiry: NA = n2, TOUT <- 0	Directed	SIM
+WAIT-006	WAIT	m = 01 timeout in clock units, k_T = 0, TR in {1, 2, 3}: retires exactly in e+D-1, NA = n1, TOUT <- 1	Directed (isa 3.5.3 worked example)	SIM
+WAIT-007	WAIT	m = 01 clock units with k_T in {1, 4, 7}: D = TR * 2^k_T exact, prescaler restarted at issue	Directed	SIM
+WAIT-008	WAIT	Met in the expiry cycle: met path wins (n2, TOUT 0)	Directed with the condition pin timed to the expiry cycle	SIM
+WAIT-009	WAIT	m = 01 with TR = 0 behaves as POLL, met and not met; T and prescaler untouched	Directed	SIM
+WAIT-010	WAIT	POLL (m = 10) met: 1 cycle, n2, TOUT 0; T, TR, prescaler untouched	Directed	SIM
+WAIT-011	WAIT	POLL not met: 1 cycle, slot at n1 runs, TOUT 1	Directed	SIM
+WAIT-012	WAIT	Timeout slot is a JMP (adds exactly 1 cycle); slot is another WAIT	Directed	SIM
+WAIT-013	WAIT	m = 01 in tick units (T_SRC = 1), TR = 1, tick delivered in the issue cycle: timeout path retires in e+1	Directed	SIM
+WAIT-014	WAIT	Tick units, TR = 3, with engine-owned ticks (stuff, CRC) between delivered ticks: they are not counted	Directed with the generic engine emitting stuff and CRC slots	SIM
+WAIT-015	WAIT	Tick units: a tick suppressed by an NCO restart (host NCO_PER write) during the WAIT is not counted (an anchor cannot occur while the core is stalled in the WAIT)	Directed host WCFG NCO_PER_L during a tick-unit WAIT	SIM
+WAIT-016	WAIT	Tick units: met before the TR-th tick (met path), and met in cycle x+1 (met wins)	Directed	SIM
+WAIT-017	WAIT	Tick-unit timeout does not consume TICKP; the expiring tick is consumed by a following OUTB or WAIT TICK	Directed	SIM
+WAIT-018	WAIT	WAIT TICK (idx 0, i = 0) consumes TICKP on its met path; WAIT !TICK waits for TICKP = 0 and consumes nothing	Directed	SIM
+WAIT-019	WAIT	WAIT EDGE RISE and FALL on each vpin; change visible in the issue cycle counts	Directed	SIM
+WAIT-020	WAIT	WAIT EDGE issued after the change became visible: the edge is missed (no edge latch)	Directed	SIM
+WAIT-021	WAIT	WAIT CHG with single, multiple and all-four masks; change on an unmasked vpin ignored	Directed	SIM
+WAIT-022	WAIT	EDGE/CHG after a VPIN_IN change: no false edge and no hidden edge (per-pin history before the select)	Directed: INSEL switched between two inputs at different levels	SIM
+WAIT-023	WAIT	Inverted EDGE and inverted CHG (legal, assembler warns): met while no qualifying change	Directed	SIM
+WAIT-024	WAIT	Anchor on a level condition (P0-P3): d = issue cycle if already true, else detection cycle	Directed	SIM
+WAIT-025	WAIT	Anchor on EDGE and on CHG: d = detection cycle	Directed	SIM
+WAIT-026	WAIT	Anchor on J, K, SE0 with the two pins reaching the state in different cycles: d = later pin's cycle	Directed with 0..10 cycles pin skew	SIM
+WAIT-027	WAIT	Anchor on a flag condition (PKTEOP, EVn, CRCOK): d = first cycle the flag is visible	Directed	SIM
+WAIT-028	WAIT	ANCHOR (WAIT ALWAYS, ANC): anchors in its issue cycle	Directed	SIM
+WAIT-029	WAIT	Anchor on the met path of m = 01 and m = 10; no anchor on the timeout path and no anchor by an unmet POLL	Directed	SIM
+WAIT-030	WAIT	WAIT m = 00 leaves TOUT unchanged after an earlier timeout set it to 1	Directed	SIM
+WAIT-031	WAIT	WAIT TXNE,POLL and WAIT RXNF,POLL at empty, partial and full FIFOs	Directed	SIM
+WAIT-032	WAIT	Stalled timeout WAIT abandoned by STOP; on resume it reloads T from TR and restarts the full timeout	Directed	SIM
+WAIT-033	WAIT	LDI/MOV/PULL TR retiring in e-1 is used by a WAIT issuing in e; a TR write during the WAIT does not affect it	Directed with LDI TR and host WREG TR	SIM
+WAIT-034	WAIT	DELAY (WAIT !ALWAYS, TR) lasts max(1, TR*2^k_T) cycles and its slot always runs	Directed	SIM
+WAIT-035	WAIT	WAIT on each condition index 0..31 with i = 0 and 1, met and unmet at least once. Cases: idx 0..31 x i x {met, unmet}, minus WAIT ALWAYS unmet and WAIT !ALWAYS met (126 cases)	Sweep: random and directed programs	SIM
+WAIT-036	WAIT	STOP, a pin change only during the halt, then START: the first-issued WAIT EDGE/CHG does not see it (VIS_PREV tracked VIS while halted)	Directed	SIM
+WAIT-037	WAIT	Pin change first visible in the first issue cycle after START: EDGE/CHG met there	Directed	SIM
+WAIT-038	WAIT	m = 01 with TR = 0 in tick units (T_SRC 1) behaves as POLL	Directed	SIM
+T-001	T	Host write of T_CFG.k_T during a stalled clock-unit timeout WAIT: in w the WAIT's bookkeeping uses the old unit, PS(w+1) = 0, remaining units counted in the new unit (isa 7.8.3, B row 344). Only a host WCFG can write T_CFG while the core is stalled	Directed host WCFG T_CFG	SIM
+T-002	T	Host write T_SRC 0 -> 1 during a stalled timeout WAIT: remaining units counted as delivered ticks from w+1	Directed host WCFG T_CFG	SIM
+T-003	T	Host write T_SRC 1 -> 0 during a stalled tick-unit WAIT: remaining units counted in clock units from w+1	Directed host WCFG T_CFG	SIM
+T-004	T	Host write T_SRC 1 -> 0 in the cycle w whose delivered tick brings T to 0 (T(w+1) = 0): expiry in w+1	Directed host WCFG T_CFG	SIM
+T-005	T	Host T_CFG write in the issue cycle e of a timeout WAIT (w = e is no special case, B row 344)	Directed	SIM
+T-006	T	T and prescaler hold while no timeout WAIT or INIT hold owns them (other instructions, halts)	Random programs; state export	SIM
+T-007	T	T and prescaler frozen while the core is HALTED during a timeout WAIT, values kept, then reloaded on re-issue	Directed STOP/START	SIM
+T-008	T	k_T = 15 with TR = 1: timeout after 32,768 cycles	Directed run of ~33 k cycles	SIM
+T-009	T	k_T = 0 with TR = 0xFFFF (host-written): timeout after 65,535 cycles	Directed run	SIM
+T-010	T	Tick units with TR = 0xFFFF at NCO_PER = 0x000100: timeout after 65,535 delivered ticks	Directed run	SIM
+T-011	T	T expiry at k_T = 15, TR = 0xFFFF: timeout path retires after 65,535 * 2^15 cycles (2,147,450,880)	Long lockstep run of about 2.15e9 cycles (throughput to be measured in W4; B row 367); the P1 timeout-path proof (isa 3.15.1 item 1) is cited as supporting evidence	SIM
+T-012	T	I2C stretch-timeout configuration TR = 46,875 at k_T = 5 (30 ms at 50 MHz, 1.5 M cycles) expires exactly	Directed run, model and Verilator RTL	SIM
+T-013	T	Per-core reset clears T, prescaler, TR, TOUT	Directed	SIM
+T-014	T	T_SRC = 1 with k_T != 0: k_T ignored	Directed	SIM
+T-015	T	TR = 37,500 at k_T = 5 (40 MHz stretch-timeout value) expires exactly at TR * 2^k_T	Directed run of 1.2 M cycles	SIM
+T-016	T	TR = 1464 at k_T = 10 (LDI form, 50 MHz) expires exactly	Directed run of 1.5 M cycles	SIM
+T-017	T	TR = 1171 at k_T = 10 (LDI form, 40 MHz) expires exactly	Directed run of 1.2 M cycles	SIM
+TICK-001	TICK	NCO_PER = 0 (reset value) and NCO_PER = 0x0000FF act as 1.0: a tick in every running cycle	Directed	SIM
+TICK-002	TICK	Integer period P = 4 (0x000400): ticks exactly 4 cycles apart	Directed	SIM
+TICK-003	TICK	Fractional period (0x0010AB, 0x002155): adjacent intervals floor(P) and ceil(P) both observed; count after restart = floor(256 n / p)	Directed long run, tick counter compared	SIM
+TICK-004	TICK	Restart by host write of NCO_PER_L and of NCO_PER_H: tick of cycle t discarded, ACC = 0, TICKP = 0, ticks at t + ceil((k+1)P)	Directed	SIM
+TICK-005	TICK	Restart by CFGW of NCO_PER_L and NCO_PER_H, including two CFGWs in consecutive cycles	Directed	SIM
+TICK-006	TICK	Restart by a write of the value already held	Directed	SIM
+TICK-007	TICK	Restart written while the core is HALTED (OP cycle clears ACC and TICKP)	Directed	SIM
+TICK-008	TICK	Halt preserves ACC and TICKP; a halt of m cycles shifts every later tick by m	Directed STOP/START	SIM
+TICK-009	TICK	Single step advances the NCO only by the refetch and instruction cycles	Directed STEP sequence	SIM
+TICK-010	TICK	Anchor with H = 0 and H < 1.0: H_e = 1.0, tick 0 at d+1	Directed	SIM
+TICK-011	TICK	Anchor with H > P (negative ACC form), e.g. H = 3*NCO_PER - 4*256	Directed	SIM
+TICK-012	TICK	Anchor with fractional H and fractional P: ticks at d + ceil(H_e + kP)	Directed, several H	SIM
+TICK-013	TICK	Anchor clears TICKP and suppresses the tick of cycle d (tick present in d)	Directed	SIM
+TICK-014	TICK	Host write of H in the anchor cycle d is not used by that anchor	Directed	SIM
+TICK-015	TICK	m5 row: TICKP 0, no tick, any consume -> 0	Directed	SIM
+TICK-016	TICK	m5 row: TICKP 0, tick, consumer in same cycle -> 1 (tick survives)	Directed	SIM
+TICK-017	TICK	m5 row: TICKP 1, no tick, no consume -> 1	Directed	SIM
+TICK-018	TICK	m5 row: TICKP 1, no tick, consume -> 0	Directed	SIM
+TICK-019	TICK	m5 row: TICKP 1, tick, no consume -> 1 (two ticks merged)	Directed	SIM
+TICK-020	TICK	m5 row: TICKP 1, tick, consume -> 1 (old consumed, new kept)	Directed	SIM
+TICK-021	TICK	Consumers and TICKP. Cases: OUTB with TICKP 1 consumes; INB with TICKP 1 consumes; INBC with TICKP 1 consumes; OUTB, INB, INBC with TICKP 0 consume nothing (3); stalled OUTB, INB, INBC consume nothing (3)	Sweep: directed, 9 cases	SIM
+TICK-022	TICK	"WAIT TICK; OUTB" loop per-cycle table (isa 3.8.3) for a direct vpin and for the engine vpin	Directed loop P >= 4	SIM
+TICK-023	TICK	"OUTB; WAIT TICK" case A (TICKP 0, no tick in c): WAIT retires in x+1 (isa 3.8.4)	Directed	SIM
+TICK-024	TICK	Loop with b <= floor(P) keeps up; loop with b > floor(P) releases late and merges ticks	Directed	SIM
+TICK-025	TICK	Restart and anchor in the same cycle: restart wins (ACC = 0)	Directed: host NCO_PER write in the cycle an ANCHOR retires	SIM
+TICK-026	TICK	Anchor and clock-recovery re-phase in the same cycle: anchor wins	Directed: generic receive with CLKREC_EN, WAIT EDGE,ANC on the receive pin	SIM
+TICK-027	TICK	Restart and clock-recovery re-phase in the same cycle: restart wins	Directed	SIM
+TICK-028	TICK	Per-core reset clears ACC and TICKP and keeps NCO_PER and H	Directed	SIM
+TICK-029	TICK	NCO_PER = 0xFFFFFF: adjacent ticks 65,535 and 65,536 cycles apart (both seen)	Directed: ANCHOR with H = 0x000101 sets the phase (ticks at d+2, d+65,537, d+131,073), run about 140 k cycles (after a plain restart every interval is 65,536 until the 256th tick)	SIM
+TICK-030	TICK	Anchor with H = 0xFFFFFF: tick 0 at d + 65,536	Directed run	SIM
+TICK-031	TICK	CTL bank-1 request pending across an anchor-suppressed tick: applied at the next real tick event	Directed	SIM
+TICK-032	TICK	Non-consuming classes retiring with TICKP = 1 leave TICKP(c+1) = 1. Cases: PULL, PUSH, ASSERT, OUTCRC, SETV, SETD, SETX, EXT, MOV, CTL, CFGW (non-NCO address), JMP, DJNZ, EVTS, EVTC, EVTW, LDI, ALU, WAIT on a non-TICK condition, INIT as a no-op	Sweep: directed, 20 cases	SIM
+TICK-033	TICK	WAIT TICK,TR met: consumes TICKP	Directed	SIM
+TICK-034	TICK	WAIT TICK,POLL met: consumes TICKP	Directed	SIM
+TICK-035	TICK	WAIT TICK,TR clock-unit timeout with a tick delivered in the expiry cycle: nothing consumed, TICKP 1 afterwards	Directed	SIM
+TICK-036	TICK	Writes to NCO_H_L, NCO_H_H and NCO_CTL do not restart the NCO. Cases: H_L, H_H, NCO_CTL	Sweep: directed, 3 cases	SIM
+TICK-037	TICK	NCO_PER write in the cycle of a due engine tick with TXHOLD valid and a bank-1 request pending: tick suppressed, nothing emitted, request not applied, no receive sample; next tick at t + ceil(P)	Directed	SIM
+TICK-038	TICK	NCO restart and a FOLLOW correction in the same cycle: restart wins	Directed	SIM
+TICK-039	TICK	NCO_PER = 0x000100 exactly: a tick in every running cycle	Directed	SIM
+TICK-040	TICK	NCO_PER in 0x000101..0x0001FF (1 < P < 2): intervals of 1 and 2 cycles. Cases: 0x000101, 0x000180, 0x0001FF	Sweep: directed, 3 cases	SIM
+TICK-041	TICK	Anchor with H = 0x000100 and with H = 0x0000FF give the same ticks	Directed	SIM
+TICK-042	TICK	"OUTB; WAIT TICK" case B (TICKP 0, tick in c): WAIT retires in c+1	Directed	SIM
+TICK-043	TICK	"OUTB; WAIT TICK" case C (TICKP 1, no tick in c): OUTB consumes, WAIT retires in x+1	Directed	SIM
+TICK-044	TICK	"OUTB; WAIT TICK" case D (TICKP 1, tick in c): old tick consumed, new kept, WAIT retires in c+1	Directed	SIM
+FIFO-001	FIFO	Host push into an empty TX FIFO; word poppable from the next cycle (no fall-through)	Directed OP sequence	SIM
+FIFO-002	FIFO	TX FIFO filled to FIFO_DEPTH (full) and drained to empty; order preserved (P4)	Directed and random OP streams	SIM
+FIFO-003	FIFO	RX FIFO filled to full by PUSH and drained by host pops; order preserved	Directed	SIM
+FIFO-004	FIFO	Same cycle push and pop on a full FIFO: push refused (stall, or NOSTALL drop + OVERRUN), pop served	Directed: firmware PUSH with host pop in the same cycle, RX full	SIM
+FIFO-005	FIFO	Same cycle push and pop on an empty FIFO: pop refused (stall, or NOSTALL UNDERRUN), push served	Directed: firmware PULL with host push, TX empty	SIM
+FIFO-006	FIFO	Same cycle push and pop on a partly filled FIFO: both served	Directed	SIM
+FIFO-007	FIFO	PULL stalled on empty TX FIFO; host push in h; PULL retires in h+1 (isa 3.3.7 example)	Directed	SIM
+FIFO-008	FIFO	PUSH stalled on full RX FIFO; host pop in h; PUSH retires in h+1 with its side-set at edge h+2	Directed	SIM
+FIFO-009	FIFO	OUTB autopull stalled (OSR_CNT = 0, TX empty); host push in h; OUTB retires in h+1	Directed	SIM
+FIFO-010	FIFO	INB/INBC autopush stalled on full RX FIFO; host pop in h; retires in h+1	Directed	SIM
+FIFO-011	FIFO	Show-ahead head read by PULL and by autopull in the cycle of the pop	Directed	SIM
+FIFO-012	FIFO	Per-core reset empties both FIFOs of that core only	Directed	SIM
+FIFO-013	FIFO	Engine (packet) push into a full RX FIFO with NOSTALL = 0: dropped, OVERRUN, the core does not stall (engine pushes never stall)	Directed packet receive with RX FIFO full and NOSTALL 0 (PKRX-034 uses NOSTALL 1)	SIM
+FIFO-014	FIFO	FIFO_DEPTH = 6 build: full/empty, RXNF and counts at depth 6	Model built with FIFO_DEPTH 6; compared only against an RTL build whose only difference is FIFO_DEPTH 6 (the full area-ladder step 4 also has CRC presets, CFG-040); otherwise model only	VARIANT
+FIFO-015	FIFO	Host push into a TX FIFO full at the start of the cycle while PULL (or autopull) pops in the same cycle: push rejected (OP_REJ), pop served, count drops by 1	Directed raw OP plus firmware PULL	SIM
+FIFO-016	FIFO	Host pop from an RX FIFO empty at the start of the cycle while PUSH (or autopush) pushes in the same cycle: pop rejected, push served	Directed raw OP plus firmware PUSH	SIM
+STALL-001	STALL	EVTW stalls while (EVT & m) = 0; EVTS by another core in h releases it in h+1	Directed two-core program	SIM
+STALL-002	STALL	EVTW released by a host WEVT OP in h (retires h+1)	Directed	SIM
+STALL-003	STALL	EVTW met in its issue cycle: 1 cycle; EVTW clears no flag	Directed	SIM
+STALL-004	STALL	A stalled instruction has no effect: no side-set, no pin, no tick consumption, no flag change while stalled (each blocking class)	Directed per class; state export each cycle	SIM
+STALL-005	STALL	NOSTALL = 1: OUTB, INB, INBC, PULL, PUSH never stall (each class once at its blocking condition)	Directed	SIM
+STALL-006	STALL	NOSTALL changed by CFGW between two FIFO operations of one program	Directed	SIM
+STALL-007	STALL	NOSTALL PULL on empty TX FIFO: UNDERRUN, destination unchanged, PULL OSR leaves OSR_CNT; side-set applied	Directed for each destination	SIM
+STALL-008	STALL	NOSTALL PUSH on full RX FIFO: word dropped (never overwrites), OVERRUN; PUSH ISR clears ISR as if pushed	Directed for each source	SIM
+STALL-009	STALL	State not owned by a stalled instruction keeps moving (NCO, TICKP, engine at ticks, host FIFO ops, other cores)	Random programs with long stalls, lockstep	SIM
+STALL-010	STALL	NOSTALL OUTB autopull underrun with a side-set and TICKP = 1: side-set applied, TICKP consumed	Directed	SIM
+STALL-011	STALL	NOSTALL INB autopush overrun with a side-set and TICKP = 1: side-set applied, TICKP consumed	Directed	SIM
+STALL-012	STALL	NOSTALL INBC autopush overrun with a side-set and TICKP = 1: side-set applied, TICKP consumed	Directed	SIM
+STALL-013	STALL	EVTW with NOSTALL = 1 still stalls	Directed	SIM
+STALL-014	STALL	WAIT m = 00 with NOSTALL = 1 still stalls	Directed	SIM
+STALL-015	STALL	WAIT m = 01 before expiry with NOSTALL = 1 still stalls	Directed	SIM
+STALL-016	STALL	Stalled PUSH X pushes the value X has in the retire cycle (host WREG X during the stall)	Directed	SIM
+STALL-017	STALL	Stalled INB (autopush blocked) inserts VIS of its retire cycle (pin changed during the stall)	Directed	SIM
+STALL-018	STALL	Stalled OUTB with autopull uses OSR_THR and OSR_DIR as held in its retire cycle (host WCFG SHIFT_CTL during the stall)	Directed	SIM
+SHIFT-001	SHIFT	ISR insert LSB-first (ISR_DIR 0) at positions 0..15 for THR 16	Directed INB loop	SIM
+SHIFT-002	SHIFT	ISR insert MSB-first (ISR_DIR 1): field of THR bits right-aligned	Directed	SIM
+SHIFT-003	SHIFT	ISR_THR field 0 (=16), 1, 8, 9, 15 each with trigger at ISR_CNT_before = THR-1 (BITC 1)	Directed	SIM
+SHIFT-004	SHIFT	Insert with ISR_CNT >= THR (AUTOPUSH 0 after a trigger): no trigger, BITC 0, word fills up to 16	Directed	SIM
+SHIFT-005	SHIFT	Insert at ISR_CNT = 16: LSB-first discarded; MSB-first shifts the oldest bit out of bit 15	Directed, both directions	SIM
+SHIFT-006	SHIFT	CFGW lowers ISR_THR below ISR_CNT mid-word: later inserts do not trigger	Directed	SIM
+SHIFT-007	SHIFT	ISR_DIR changed between inserts of one word (UART RX layout, isa 7.9 / 10.6.6)	Run the reference receive firmware of isa 10.6.6	SIM
+SHIFT-008	SHIFT	Autopush with room: RX FIFO <- zext(ISR[THR-1:0]), ISR and ISR_CNT cleared, BITC stays 1	Directed	SIM
+SHIFT-009	SHIFT	Autopush into full RX FIFO, NOSTALL 0: stall before the insert (no insert, no side-set, no tick consumption)	Directed	SIM
+SHIFT-010	SHIFT	Autopush into full RX FIFO, NOSTALL 1: word dropped, OVERRUN, ISR cleared, BITC 1	Directed	SIM
+SHIFT-011	SHIFT	BITC cleared by a non-triggering insert, MOV ISR, PUSH ISR, CTL CLR_ISR	Directed, each clearer	SIM
+SHIFT-012	SHIFT	CTL CLR_ISR and CLR_OSR take effect from the next cycle	Directed	SIM
+SHIFT-013	SHIFT	Collision: clearing action (MOV ISR or CLR_ISR) with a same-cycle hardware insert (packet engine): clear first, bit becomes first bit (both directions; MOV ISR into src)	Directed packet receive timed against MOV ISR / CLR_ISR	SIM
+SHIFT-014	SHIFT	Collision during packet receive: a firmware action in the same cycle as an engine insert, clear or push is not performed, OVERRUN. Cases: INB, INBC, PUSH X, PUSH ISR, autopush of an INB, MOV ISR (with engine insert: clear first, SHIFT-013), CLR_ISR (idem)	Sweep: directed, firmware action timed against the engine tick	SIM
+SHIFT-015	SHIFT	Collision: packet close with MOV ISR or CLR_ISR in the same cycle: close acts alone, OVERRUN (isa 2.4, 6.13.5). Cases: token, data, handshake, special, PID incomplete (one per close class; PID incomplete is a close in phase PID)	Directed	SIM
+SHIFT-016	SHIFT	Collision: LEARN insert with an INB or INBC that inserts: instruction bit inserted, learned bit dropped, OVERRUN	Directed SHADOW LEARN run	SIM
+SHIFT-017	SHIFT	Collision: LEARN insert with a firmware PUSH (any source): PUSH performed, learned bit dropped, OVERRUN	Directed	SIM
+SHIFT-018	SHIFT	Collision: LEARN insert with a packet-engine action: engine action applied, learned bit dropped, OVERRUN	Directed: core0 SHADOW LEARN on a direct vpin while its engine receives packets	SIM
+SHIFT-019	SHIFT	Hardware insert (engine or LEARN) in a cycle in which an INB/INBC/PUSH stalls: inserted alone	Directed	SIM
+SHIFT-020	SHIFT	OUTB MSB-first outputs OSR[THR-1] and shifts left; LSB-first outputs OSR[0] and shifts right; OSR_CNT decrements saturating at 0	Directed, THR 16 and 9	SIM
+SHIFT-021	SHIFT	OUTB with AUTOPULL 0 at OSR_CNT 0: still shifts; LSB-first THR < 16 outputs bit THR of the loaded word; MSB-first outputs 0	Directed	SIM
+SHIFT-022	SHIFT	Autopull at OSR_CNT 0 with TX data: load head, OSR_CNT <- THR, shift first bit, same instruction	Directed	SIM
+SHIFT-023	SHIFT	NOSTALL autopull underrun on a direct vpin: UNDERRUN, OSR unchanged, out <- TX_IDLE (0 and 1)	Directed, TX_IDLE 0 and 1	SIM
+SHIFT-024	SHIFT	OSR_THR changed mid-word by CFGW: output end follows the new THR	Directed	SIM
+SHIFT-025	SHIFT	OUTB autopull and a packet-mode hardware insert in the same cycle proceed independently (S16)	Directed: core receiving in packet mode while firmware OUTBs to a direct vpin with autopull	SIM
+SHIFT-026	SHIFT	Two characters per word: THR 16, LSB-first and MSB-first byte order	Directed	SIM
+COND-001	COND	JMP on each condition index 5..31 with i = 0 and 1, taken and not taken. Cases: idx 5..31 x i x {taken, not taken}, minus the impossible JMP ALWAYS not taken and JMP !ALWAYS taken (106 cases)	Sweep: directed table test	SIM
+COND-002	COND	INBC inserts cond XOR i for each index 5..31 and both i, with the source true and false. Cases: idx 5..31 x i x {source 0, source 1}, minus ALWAYS with source 0 (106 cases)	Sweep: directed table test	SIM
+COND-003	COND	ASSERT on each index 5..31 and both i, passing and failing. Cases: idx 5..31 x i x {pass, fail}, minus ASSERT ALWAYS failing and ASSERT !ALWAYS passing (106 cases)	Sweep: directed table test	SIM
+COND-004	COND	Registered sources (TICK, BITC, CRCOK, STUFFERR, PKTEOP, BAREEOP, UNDERRUN, OVERRUN, TOUT, EV0-7): event in t visible to an instruction in t+1, not in t	Directed per source	SIM
+COND-005	COND	Register-derived sources XZ, YZ, XNEY, TXNE, RXNF reflect values after edge t (write in t-1 seen in t)	Directed	SIM
+COND-006	COND	VIS sources P0-P3, EDGE, CHG, J, K, SE0: pad captured at edge t-1 (2-cycle synchronizer)	Directed pad stimulus	SIM
+COND-007	COND	P0-P3 read the raw level also on the engine's receive vpin	Directed	SIM
+COND-008	COND	J, K, SE0 decoded from VP_A/VP_B whatever DIFF and PKT_MODE; SE1 gives none of them	Directed	SIM
+COND-009	COND	XNEY with X = Y and X != Y; XZ/YZ at 0 and 0xFFFF	Directed	SIM
+COND-010	COND	BE_PINS write mid-run, including a VP_A/VP_B swap: J, K, SE0 conditions and anchors use the new pair from c+1	Directed	SIM
+COND-011	COND	BE_PINS write mid-run: the packet line monitor uses the new pair from c+1	Directed	SIM
+COND-012	COND	BE_PINS write changing VP_A, VP_B or DIFF while no packet or CRC phase is in progress, RX_PH = HUNT, no OUTCRC request pending and CRC_P = 0: the engine uses the new value from its next tick (B1)	Directed	SIM
+FLAG-001	FLAG	UNDERRUN set by NOSTALL PULL/autopull and cleared by CTL CLR_UNDERRUN (next cycle)	Directed	SIM
+FLAG-002	FLAG	OVERRUN set and cleared by CTL CLR_OVERRUN	Directed	SIM
+FLAG-003	FLAG	UNDERRUN/OVERRUN event in the same cycle as a CTL clear: event wins	Directed	SIM
+FLAG-004	FLAG	UNDERRUN/OVERRUN/ILL cleared by host WREG FLAG_CLR (each bit); event in the same cycle wins	Directed, including trap in the FLAG_CLR cycle	SIM
+FLAG-005	FLAG	CTL CLR_PKT clears CRC_OK, STUFF_ERR, PKT_EOP, BARE_EOP from the next cycle; a same-cycle set wins	Directed packet receive	SIM
+FLAG-006	FLAG	TOUT written by m = 01/10 (1 timeout, 0 met) and by INIT o = 1 at hold end	Directed	SIM
+FLAG-007	FLAG	All flags 0 after chip reset and per-core flags 0 after per-core reset	Directed	SIM
+EVT-001	EVT	EVT update with set and clear masks from several cores and the host in one cycle: EVT(t+1) = (EVT & ~C) | S, set beats clear	Directed three-core program plus host WEVT	SIM
+EVT-002	EVT	Host WEVT with set only, clear only, and both	Directed	SIM
+EVT-003	EVT	EVT change visible to all cores from t+1	Directed	SIM
+EVT-004	EVT	EVTS/EVTC of a core discarded when that core gets a per-core RESET OP in the same cycle	Directed: EVTS retiring in the reset cycle	SIM
+RUN-001	RUN	Reset release R: cycle counter 0, all cores HALTED with PC 0, boundary pads 0, FIFOs empty, flags 0, LISTEN_EN 1, WRAP_END 255	Directed reset sequence (rst_sync driven by the step input)	SIM
+RUN-002	RUN	Scrub writes address a in cycle R+a for a = 0..255 in all three macros; macros zero from R+256	Directed: preload nonzero program words before reset (model SRAM init), then reset	SIM
+RUN-003	RUN	Pads uo_out[6:0], uio_out, uio_oe all 0 through the scrub whatever V and LISTEN (P7, boundary part)	Directed with random V during the scrub	SIM
+RUN-004	RUN	OP of each type in R .. R+255 has no effect on boundary state, OP_REJ included (OP gate)	Directed: one OP of every type and an illegal OP value inside the scrub	SIM
+RUN-005	RUN	First accepted OP in R+256, effect from R+257; START there gives refetch in R+257	Directed	SIM
+RUN-006	RUN	Chip reset (rst_sync asserted) mid-run: every boundary register returns to reset in the asserted cycles, scrub reruns	Directed reset during running cores, a pending WAIT, a packet	SIM
+RUN-007	RUN	START on HALTED: refetch (FETCH) in h+1, issue in h+2; RAN 0 -> 1 at h+1	Directed	SIM
+RUN-008	RUN	START or STEP on a core in FETCH, in RUN, and in RUN with STEP = 1: rejected, OP_REJ only	Directed, each state	SIM
+RUN-009	RUN	STOP on HALTED: no effect	Directed	SIM
+RUN-010	RUN	STOP in a cycle in which a 1-cycle instruction retires: it commits; PC = its successor (incl. taken jump and n2 skip)	Directed	SIM
+RUN-011	RUN	STOP in a stall cycle: instruction abandoned, no effect, PC stays at it	Directed	SIM
+RUN-012	RUN	STOP in the refetch cycle: HALTED from h+1, PC unchanged, RAN stays 1	Directed	SIM
+RUN-013	RUN	STEP of a 1-cycle instruction: STEP 1 in h+1, h+2; halted from h+3; PC = NA	Directed	SIM
+RUN-014	RUN	STEP of a stalling instruction that later retires (the step lasts until it completes)	Directed STEP on a PULL with host push later	SIM
+RUN-015	RUN	STEP of a stalling instruction ended by STOP: abandoned, STEP 0	Directed	SIM
+RUN-016	RUN	STEP of a timeout WAIT: the WAIT and its slot take two steps	Directed	SIM
+RUN-017	RUN	STEP of a WAIT TICK that completes inside the step when its tick arrives (NCO runs during the step)	Directed	SIM
+RUN-018	RUN	STEP of an illegal word: trap, ILL, STEP 0, PC unchanged	Directed	SIM
+RUN-019	RUN	Trap: no architectural effect, halt from c+1, PC = illegal address, ILL 1, counter +1, latch 0x40 if empty	Directed (DEC-001 also)	SIM
+RUN-020	RUN	Trap and STOP OP in the same cycle: trap takes full effect	Directed	SIM
+RUN-021	RUN	Resume after a trap re-fetches the same illegal word and traps again	Directed	SIM
+RUN-022	RUN	Trap word whose bit pattern also matches a stall term: trap, no stall; REN = 0 from the stall term, so DOUT keeps the illegal word (B row 366). Cases: EVTW with mask 0 (term (EVT & 0) = 0 true); OUTB with e = 0, s != 0, AUTOPULL 1, OSR_CNT 0, TX FIFO empty (outb_blk true); PULL with e = 0, s != 0 on an empty TX FIFO	Sweep: directed, 3 cases	SIM
+RUN-023	RUN	Per-core RESET in each run state (HALTED, FETCH, RUN, STEP = 1): non-configuration state reset; program, DOUT, configuration, MODE, RAN kept	Directed	SIM
+RUN-024	RUN	Per-core RESET in the retire cycle of an instruction: its effects discarded (register write, CFGW keeps old value, FIFO push/pop)	Directed per effect type	SIM
+RUN-025	RUN	Per-core RESET in a stall cycle and in a trap cycle: trap effects discarded (no ILL, no counter, no latch, no TRIG_OUT)	Directed	SIM
+RUN-026	RUN	Per-core RESET discards the divergence writes of that core in cycle h (EVT is EVT-004). Cases: failing ASSERT in h (latch, counter, TRIG_OUT); trap in h; core0 shadow LATE/EXTRA report in h	Sweep: directed, 3 cases (P1 item 7 leaves these to V2)	SIM
+RUN-027	RUN	Per-core RESET of one core leaves the other cores' same-cycle activity unaffected	Directed three-core program	SIM
+RUN-028	RUN	Halted core keeps its pins (latches and pads unchanged) and freezes PC, X, Y, ISR, OSR, T, TICKP, engine, TXHOLD, requests	Directed halt with every structure busy; state export	SIM
+RUN-029	RUN	H-FREEZE: every core HALTED, scrub done, no OP: boundary state unchanged except the exempt set (counter, VIS_PREV, SD and RB stages, TP0/TP1 while nonzero)	Random halted periods in lockstep; plus formal H-FREEZE (isa 3.15.5)	SIM
+RUN-030	RUN	Write-program OP to a HALTED core: word written with REN 0, DOUT unchanged; resume refetches the new word at PC	Directed: overwrite the word at the halted PC	SIM
+RUN-031	RUN	Host WREG PC while HALTED: next START refetches the new PC (upper data bits beyond PCW per isa B row 355)	Directed	SIM
+RUN-032	RUN	A core whose DOUT is not initialised (power-up) behaves identically after its first refetch; DOUT is compared from the cycle after that refetch (B row 366)	Directed, three runs with DOUT preset in model and RTL to 0xFFFF (illegal), 0xC701 (EVTW, stalls), 0x0500 (jump); 2-state simulators cannot hold X	SIM
+RUN-033	RUN	All three cores running independently with interleaved OPs (one OP per cycle)	Random multi-core programs	SIM
+RUN-034	RUN	RAN set only by an accepted START/STEP, not by a rejected one; kept across per-core reset; cleared by chip reset	Directed	SIM
+RUN-035	RUN	RAN = 1 after a first instruction that stalls and is stopped, and after one that traps	Directed	SIM
+RUN-036	RUN	Halted-OP lemma: while every core is HALTED and the scrub is done, state(t+1) outside the H-FREEZE exempt set depends only on state(t) outside that set and OP(t), not on M; with it the lemma RAN = 0 on every core => RB_OUT = 0 on every self-driven pad	Formal: proved in the H-FREEZE k-induction (isa 3.15.5; tape 8.5 premises 2 and 3)	FORMAL
+RUN-037	RUN	With RAN = 0 on every core, random OP streams (OSEL_UIO to vpins, ATTN, TRIG_OUT, LISTEN_CTL and VPIN_OD writes) under random V leave RB_OUT = 0 on every pad	Random OP runs from reset with no START	SIM
+RUN-038	RUN	Paired runs: the same halted OP sequence under two different V streams gives equal state outside the H-FREEZE exempt set in every cycle	Two lockstep runs, states compared by script	SIM
+RUN-039	RUN	STEP of a failing ASSERT with HALT_ON_DIV whose entry is latched: PC = n1, STEP 0 from the halt edge	Directed	SIM
+RUN-040	RUN	STEP of a stalled instruction on core0 ended by a latched LATE/EXTRA with HALT_ON_DIV: instruction abandoned, STEP 0	Directed	SIM
+RUN-041	RUN	rst_sync asserted again during the scrub: scrub restarts at address 0 from the new R, OP gate restarts, cycle counter 0 at the new R. Cases: reset at R+1, R+128, R+255	Sweep: directed, 3 cases	SIM
+RUN-042	RUN	Trap, then WPROG of a legal word at the trap PC, then START: the refetch cycle (illegal word still in DOUT) does not trap and the new word issues	Directed	SIM
+RUN-043	RUN	H-FREEZE in the first 2 cycles after the last core halts: SETV on a push-pull uio pad in the last running cycle (rbv still moving), all else frozen	Directed	SIM
+RUN-044	RUN	H-FREEZE after a trap with an empty latch as the last running cycle: TP0/TP1 non-zero for 2 cycles, all else frozen	Directed	SIM
+RUN-045	RUN	No NCO count in the first halted cycle (ACC unchanged at the edge after the halt)	Directed STOP with an NCO mid-period	SIM
+RUN-046	RUN	rst_n low with the clock stopped after a run that drove uio: uio_oe = 0 asynchronously (P7 asynchronous clause)	RTL or gate-level event-driven simulation at the top level; also the P7 BMC receipt	SIM-OUT
+RUN-047	RUN	rst_sync releases at the 2nd edge that samples rst_n = 1 (R = s+3)	RTL top-level simulation	SIM-OUT
+RUN-048	RUN	V = 0 in R and R+1 (synchronizers reset); first live V in R+2	RTL top-level simulation	SIM-OUT
+RUN-049	RUN	A chip reset after a host-error write restarts the comparison: the segment before the write and the segment after the chip reset are compared, both with zero mismatches	Directed: compared run, host-error write, chip reset, compared run	SIM
+RUN-050	RUN	Trap cycle fetch follows the isa 5.8 equations (B row 366): DOUT after the trap holds mem[ADDR] and is compared. Cases: ADDR = n1; ADDR = target (illegal JMP with condition index 0..4 true, selT 1); ADDR = n2 (selS 1 for an illegal word with D[15:14] = 01, D[7] = 0, D[6:5] != 00 and condition true)	Sweep: directed, 3 cases	SIM
+RUN-051	RUN	Per-core RESET OP in cycle h gates neither REN nor ADDR: DOUT(h+1) as the cycle type of h gives it (B row 371 (a)). Cases: retire cycle (word at NA); stall cycle (held); trap cycle (word at ADDR); refetch cycle (word at PC); halted cycle (held)	Sweep: directed, 5 cases	SIM
+CFG-001	CFG	Host write-config to each per-core address with an effect field set (0x00-0x06, 0x08-0x0E, 0x10-0x15, 0x18-0x19), core0..core2	Directed table test	SIM
+CFG-002	CFG	Host write-config to each unused per-core address (0x07, 0x0F, 0x16, 0x17, 0x1A-0x3F): rejected, OP_REJ only	Directed	SIM
+CFG-003	CFG	Host write-config to each chip address 0x00-0x05 and to an unused chip address (0x06-0x3F): rejected	Directed	SIM
+CFG-004	CFG	Configuration write effect from the next cycle (non-B1 field consumed in t+1, not t)	Directed per non-B1 field family	SIM
+CFG-005	CFG	B1 field written in t: first used at the first tick event in a cycle >= t+1, also when that tick is engine-owned; not at a suppressed tick	Directed	SIM
+CFG-006	CFG	B1 field written twice before a tick: the last value reaches the engine	Directed	SIM
+CFG-007	CFG	Host write-config and CFGW to the same address in the same cycle: host value stored	Directed	SIM
+CFG-008	CFG	Host WREG X, Y, TR and a firmware write to the same register in the same cycle: host value stored	Directed per register	SIM
+CFG-009	CFG	WREG index 0..4 on each core and index 0 on the chip unit; unknown indices (core 5..255, chip 1..255) rejected	Directed	SIM
+CFG-010	CFG	WREG PC on a core that is not HALTED: rejected	Directed	SIM
+CFG-011	CFG	WREG ERR_CLR clears OP_REJ from the next cycle (a same-cycle rejection cannot exist: one OP per cycle)	Directed	SIM
+CFG-012	CFG	SHADOW_A or SHADOW_EL written on core1 or core2: rejected; fields read as 0 there	Directed	SIM
+CFG-013	CFG	MODE switch OP on a non-HALTED core: rejected	Directed	SIM
+CFG-014	CFG	VPIN_IN with any field 13..15: rejected, whole register unchanged	Directed, each field position	SIM
+CFG-015	CFG	OSEL_UO_A/B/C with any field 20..31: rejected	Directed	SIM
+CFG-016	CFG	OSEL_UIO_A/B with any field 15: rejected	Directed	SIM
+CFG-017	CFG	OSEL_UO write selecting an open-drain vpin: rejected (P6 clause 2)	Directed	SIM
+CFG-018	CFG	VPIN_OD setting OD = 1 on a vpin some uo_out pin selects: rejected (P6 clause 2, other order)	Directed	SIM
+CFG-019	CFG	Rejected write never partial (other fields of the register keep their old value)	Directed: mixed legal/illegal fields	SIM
+CFG-020	CFG	Totality row 1: OP type 7 rejected	Directed raw OP-bus value (model OP input)	SIM
+CFG-021	CFG	Totality row 2: core-control with unassigned (unit, sub) (sub 0, 7..15; chip sub != 1), with addr[7:4] != 0, or with data != 0	Directed raw OP values	SIM
+CFG-022	CFG	Totality row 3: type 0, 3 or 4 with core field 3	Directed raw OP values	SIM
+CFG-023	CFG	Totality row 4: type 0 with pc[7] = 1 at PCW = 7	Excluded: PCW = 8 in the approved storage, so no such value exists (pc[7] is a legal address bit)	EXCL
+CFG-024	CFG	Totality row 5: type 1 with addr[7:6] != 00	Directed raw OP values	SIM
+CFG-025	CFG	Totality row 6: type 3 or 4 with addr[7:0] != 0; type 4 with data != 0	Directed raw OP values	SIM
+CFG-026	CFG	Totality row 7: type 5 with addr != 0 or with data = 0	Directed raw OP values	SIM
+CFG-027	CFG	Totality row 8: write-program OP to a core that is not HALTED in cycle h (incl. its trap cycle and its refetch cycle): rejected, program macro not written	Directed	SIM
+CFG-028	CFG	Totality row 9: host push into a TX FIFO full at the start of cycle h, with no firmware pop in h: rejected, OP_REJ only, FIFO unchanged (with a same-cycle pop: FIFO-015)	Directed raw OP	SIM
+CFG-029	CFG	Totality row 10: host pop from an RX FIFO empty at the start of cycle h, with no firmware push in h: rejected, FIFO unchanged (with a same-cycle push: FIFO-016)	Directed raw OP	SIM
+CFG-030	CFG	Random OP-bus values (all fields random) in lockstep never desynchronise model and RTL	Random-OP runs; the generator consults the model state and issues no host-error write of isa 6.2.3 (a PKT_MODE or DIFF change during a packet or CRC phase, B row 372)	SIM
+CFG-031	CFG	PKT_MODE = 1 written on a core without packet hardware (area-ladder step 2 build): rejected	Model built with PKT_HW limited to one core (isa B row 354)	VARIANT
+CFG-032	CFG	FOLLOW_EN write with FOLLOW_RTL = 0: no effect, reads 0 (not rejected)	Model built with FOLLOW_RTL 0	VARIANT
+CFG-033	CFG	SHD_PRESENT = 0b000 build (with LATCH_PRESENT 0): SHADOW_A/EL rejected on every core; SHADOW mute everywhere; ASSERT a 1-cycle no-op; trap only halts and sets ILL; ATTN and TRIG_OUT 0; INIT no-op	Model built with the area-ladder step 5 constants	VARIANT
+CFG-034	CFG	SHD_PRESENT = 0b111 build: CHECK, E, L, LEARN writable on core1 and core2	Model built with the expansion constants (semantics per isa B row 342)	VARIANT
+CFG-035	CFG	INIT_RTL = 0 build: INIT is a 1-cycle no-op in both modes, no TOUT write, no hold	Model built with INIT_RTL 0	VARIANT
+CFG-036	CFG	Host WCFG with bits set in reserved positions: accepted (no OP_REJ), bits ignored. Cases: SHIFT_CTL[15:14], T_CFG[15:5], NCO_PER_H[15:8], NCO_H_H[15:8], NCO_CTL[3:2,15:8], BE_CTL[15:5], BE_FMT[15:10], PKT_CTL[15:1], VPIN_OD[15:4], BE_PINS[15:6], PKT_CFG[15:6], CORE_OPT[15:1], SHADOW_A[15:5] (core0), OSEL_UO_A[15], OSEL_UO_B[15], OSEL_UO_C[15:5], LISTEN_CTL[15:1]	Sweep: directed, 17 cases	SIM
+CFG-037	CFG	PARAM read-back equals the build constants in the default build (model export and RTL READ 0x3A, 0x3B)	Directed	SIM
+CFG-038	CFG	PARAM read-back equals the build constants in each variant build. Cases: FIFO_DEPTH 6; PKT_HW limited; FOLLOW_RTL 0; INIT_RTL 0; SHD_PRESENT 0b000; SHD_PRESENT 0b111	Sweep: model built per variant	VARIANT
+CFG-039	CFG	PKT_HW limited build: on a core without packet hardware PKT_MODE stays 0 after a rejected write, and LAST_JK and generic pair clock recovery still work	Model built with PKT_HW limited (B row 354)	VARIANT
+CFG-040	CFG	Area-ladder step 4 CRC presets (isa 6.18.2)	Excluded: isa 1.10 gives the model no build constant for the presets; not covered until the owner adds one (B row 370)	EXCL
+CFG-041	CFG	BE_PINS write changing only VP_A or VP_B during a packet: not a host error, comparison continues. Cases: during a packet transmit; during a receive packet (RX_PH != HUNT)	Sweep: directed, 2 cases	SIM
+CFG-042	CFG	Legal PKT_MODE change with a PKT_TX_START request pending (TX_PH = 0, RX_PH = HUNT): the request is judged at the next tick with the new value (PKT_MODE 0: discarded)	Directed	SIM
+PIN-001	PIN	Direct vpin write (SETV, SETD, SETX, side-set, direct OUTB) retiring in c changes the pad at edge c+1	Directed per writer	SIM
+PIN-002	PIN	Readback alignment OE 0 -> 1 on a push-pull uio pad (isa 3.11.2 table, rows c..c+4): VIS = ext before, own value from c+3, M masked from c+3	Directed SETX with external level opposite to y	SIM
+PIN-003	PIN	Readback alignment OE 1 -> 0 (table rows c..c+3): VIS = y through c+2, ext(c+1) from c+3	Directed	SIM
+PIN-004	PIN	Value flip x -> y with OE held 1: VIS(c+2) = x, VIS(c+3) = y, M stays 0	Directed	SIM
+PIN-005	PIN	Output-select change on a uio pad by OP in h: po/pe change from h+1, readback tables apply with c = h	Directed WCFG OSEL_UIO	SIM
+PIN-006	PIN	Open-drain vpin: pad OE = oe & ~out, pad value 0; pull-low seen through V from c+3; release follows the bus	Directed with external pull-up model	SIM
+PIN-007	PIN	Open-drain vpin with oe = out = 1 (release state, legal): uio_oe 0	Directed	SIM
+PIN-008	PIN	uo_out vpin source OD = 0: uo_out = out & oe & gate(n); 0 when the vpin is not OE-active	Directed	SIM
+PIN-009	PIN	uo_out structural backstop (selected vpin with OD = 1 outputs 0)	Unreachable from reset by invariant I1 (rejections CFG-017/018); covered by P6 invariant I2 (k-induction)	FORMAL
+PIN-010	PIN	uo_out select 15..19 (FRAME, TRACE[0..3]): boundary output 0	Directed WCFG OSEL_UO with each code	SIM
+PIN-011	PIN	ATTN (13) and TRIG_OUT (14) on uo_out: not gated by LISTEN or MODE	Directed with LISTEN active	SIM
+PIN-012	PIN	ATTN and TRIG_OUT on uio: uio_oe = ~LISTEN, push-pull, masked and read back like a push-pull vpin	Directed	SIM
+PIN-013	PIN	One source selected by several pads (uo and uio); each uio has its own readback	Directed	SIM
+PIN-014	PIN	INSEL each code 0..12; several vpins (same and different cores) selecting one input	Directed table test	SIM
+PIN-015	PIN	INSEL write in h: vpin reads the new input as VIS[new](h+1)	Directed	SIM
+PIN-016	PIN	LISTEN asserted through ui_in[4] (V[4] rising, LISTEN_EN 1): every uio_oe 0 from the cycle VIS[4] shows 1; masks fall 2 cycles later; non-instrument uo_out 0	Directed V[4] stimulus while cores drive	SIM
+PIN-017	PIN	LISTEN released through ui_in[4]: drive resumes in the same cycle V[4] shows 0	Directed	SIM
+PIN-018	PIN	LISTEN_EN write 1 -> 0 and 0 -> 1 with ui_in[4] high: gating changes from the next cycle	Directed WCFG chip 0x05	SIM
+PIN-019	PIN	LISTEN_EN 0: ui_in[4] used as a protocol input (INSEL 4) without gating	Directed	SIM
+PIN-020	PIN	F-PASSIVE (b): every vpin of a SHADOW core (core0, core1, core2) undriven on uio and 0 on uo_out, CHECK or not	Directed MODE switches per core	SIM
+PIN-021	PIN	F-PASSIVE (a) together with (b) in one cycle (LISTEN active, one core SHADOW, ATTN/TRIG on uo_out)	Directed	SIM
+PIN-022	PIN	P8: uio_oe = 1 iff LISTEN inactive and (OE-active vpin of a DRIVE core, or ATTN/TRIG_OUT), checked every cycle	Lockstep on random programs and configurations; plus formal P8	SIM
+PIN-023	PIN	HALTED DRIVE core keeps driving its pads; MODE switch to SHADOW gates them from h+1	Directed	SIM
+PIN-024	PIN	SHADOW core's uio pads are recorded (mask 0) and its reads see the real bus	Directed	SIM
+PIN-025	PIN	VIS of a uio pad driven push-pull by another core (core1 DRIVE, read by core0)	Directed	SIM
+PIN-026	PIN	Pad change on ui_in[0..4] reaches VIS 2 cycles later; first live V at R+2	Directed from reset	SIM
+PIN-027	PIN	Fastest reaction WAIT pin; SETV: pad changes 3 edges after the sampling edge	Directed	SIM
+PIN-028	PIN	INB on a direct vpin samples VIS(c) (pad at edge c-1); side-set of the same INB drives at edge c+1	Directed	SIM
+PIN-029	PIN	Same-edge priority: direct write beats an engine write on the same latch; engine state advances as if written	Directed: SETV retiring in the emitting-tick cycle	SIM
+PIN-030	PIN	Side-set on the same latch as the instruction's own direct OUTB data bit: side-set wins	Directed	SIM
+PIN-031	PIN	Side-set kinds OUT and OE, levels 0 and 1, on each vpin, on OUTB, INB, INBC, PULLPUSH	Directed table test	SIM
+PIN-032	PIN	Chip pad set R1 (uo_out[6:0], uio_out, uio_oe) and 3 PCs output by the step function every cycle equal the RTL ports	All lockstep runs	SIM
+PIN-033	PIN	Pin configuration reset values (selects const 0, INSEL 0, OD 0, LISTEN_EN 1, MODE DRIVE, latches 0)	Directed reset	SIM
+PIN-034	PIN	Readback stages rbv/rbe outside the cone of uio_oe/uio_out/uo_out	Formal: structural cone check in the P8 and F-PASSIVE proofs (isa 3.11.3)	FORMAL
+PIN-035	PIN	Bit-engine pin: OUTB in c emitted at the first delivered tick x >= c+1, pin changes at edge x+1	Directed generic engine loops	SIM
+PIN-036	PIN	OUTB to VP_A retiring the cycle after a CFGW clearing TX_EN: direct write, pin changes at c+2	Directed (isa 3.9.1 example)	SIM
+PIN-037	PIN	OUTB retiring in the same cycle as a delivered tick is emitted at the next delivered tick	Directed	SIM
+PIN-038	PIN	SHADOW on core1/core2 (mute): no predictions, no LEARN; ASSERT writes FW entries	Directed	SIM
+PIN-039	PIN	Direct OE write and engine OE write at the same edge: direct wins, engine state advances. Cases: SETD, SETX, side-set OE, each against the first SYNC slot (OE <- 1) and against the release slot (OE <- 0)	Sweep: directed, 6 cases	SIM
+PIN-040	PIN	ena toggled at random: no effect on lockstep or pads (ena not merged into reset, reaches no core port)	RTL top-level run	SIM-OUT
+BEG-001	BEG	Generic TX data slot single-ended, NRZI_EN 0: out[VP_A] = bit	Directed WAIT TICK; OUTB loop	SIM
+BEG-002	BEG	Generic TX with NRZI_EN 1: 0 toggles, 1 holds; NRZI_ST tracks the line	Directed	SIM
+BEG-003	BEG	Generic TX pair (DIFF 1): level 0 = J (VP_A 0, VP_B 1), 1 = K, both pins at edge x+1; OE untouched by the engine	Directed	SIM
+BEG-004	BEG	Stuffing on transmit for every run length, run value and inserted value. Cases: N = 1..8 (STUFF_RUN 0..7) x run value {0,1} x inserted value {0,1} (32 cases)	Sweep: directed table test	SIM
+BEG-005	BEG	STUFF_CNT reaches 8 (4-bit counter, N = 8)	Directed	SIM
+BEG-006	BEG	Stuff slot is engine-owned (tick not delivered, TICKP not set, T not counted); TXHOLD held through it	Directed	SIM
+BEG-007	BEG	Stuff slot due while TXHOLD is empty (row 1 before hold slot)	Directed	SIM
+BEG-008	BEG	CRC accumulates data bits with CRC_EN 1 on transmit (crc_step). Cases: W = 1, 5, 8, 15, 16 against known vectors	Sweep: directed, 5 cases	SIM
+BEG-009	BEG	OUTCRC with no pending bit: CRC phase starts at the next transmit slot; first slot XORs CRC_XOROUT and masks	Directed	SIM
+BEG-010	BEG	OUTCRC with a pending bit (mark F set): data bit first, then the CRC	Directed	SIM
+BEG-011	BEG	CRC emission with CRC_MSB_OUT 1: bit W-1 first, shift left	Directed	SIM
+BEG-012	BEG	OUTCRC width n < W emits the first n bits in emission order	Directed	SIM
+BEG-013	BEG	CRC bits pass stuffing and NRZI, not the CRC; stuff slot inside the CRC phase	Directed with a CRC value containing a long run	SIM
+BEG-014	BEG	CRC phase completion: first delivered tick after the CRC slots; WAIT TICK; OUTB loop continues seamlessly (next bit held through the CRC)	Directed	SIM
+BEG-015	BEG	Second OUTCRC while a generic CRC phase is in progress: stays pending, latched at the first tick event with TX_PH = 0	Directed	SIM
+BEG-016	BEG	Second OUTCRC before the first is latched: replaces the pending n	Directed	SIM
+BEG-017	BEG	BE_RESET mid-frame on transmit: STUFF_CNT 0, NRZI_ST from the latches (pair SE0/SE1 as J), CRC_P 0, CRC phase in progress ends, TXHOLD kept	Directed	SIM
+BEG-018	BEG	BE_RESET on receive: NRZI_ST = this tick's sample (pair SE0/SE1 as J), so the data sample of this tick decodes as no transition	Directed	SIM
+BEG-019	BEG	CRC_INIT mid-frame: CRC_R <- CRC_INIT & mask at the tick; CRC_OK recomputed	Directed	SIM
+BEG-020	BEG	BE_RESET and CRC_INIT applied at a no-bit slot (pair SE0 sample) and at an engine-owned TX slot	Directed	SIM
+BEG-021	BEG	Order within one tick: BE_RESET, then CRC_INIT, then PKT_TX_START, then latch END/OUTCRC, then slot decision	Directed: all requests pending at one tick	SIM
+BEG-022	BEG	Bank-1 strobes issued twice before a tick accumulate (OR)	Directed	SIM
+BEG-023	BEG	Hold slot: TXHOLD empty at a delivered tick in generic mode, no B1 change, line holds	Directed	SIM
+BEG-024	BEG	Idle slot: TXHOLD kind IDLE (NOSTALL underrun OUTB) emits TX_IDLE raw (single-ended 0 and 1; pair J), NRZI_ST <- level, STUFF_CNT and CRC_R unchanged	Directed	SIM
+BEG-025	BEG	TXHOLD overwrite: second OUTB before emission replaces value and kind, keeps mark F	Directed, both kinds	SIM
+BEG-026	BEG	OUTB in the cycle of an emitting tick: old content emitted, new bit loaded (not an overwrite)	Directed	SIM
+BEG-027	BEG	Generic TX_EN cleared with TXHOLD valid: kept through receive slots, emitted at the next transmit slot after TX_EN = 1	Directed	SIM
+BEG-028	BEG	Generic TX_EN = 0 and RX_EN = 0 with ticks: no slot type acts, TXHOLD kept (reading isa B row 350)	Directed	SIM
+BEG-029	BEG	Anchor while TXHOLD holds an unemitted bit: the current bit lasts d + ceil(H_e) - x cycles	Directed	SIM
+BEG-030	BEG	Generic receive single-ended: sample VIS[VP_B](x), NRZI decode, RXBIT; INB on VP_B with RX_EN returns RXBIT held until the next data slot	Directed	SIM
+BEG-031	BEG	Generic receive pair: J/K data, SE0 and SE1 samples are no-bit slots (engine-owned)	Directed	SIM
+BEG-032	BEG	Receive destuffing: stuff bit removed (engine-owned tick); stuff value mismatch sets STUFF_ERR (visible next cycle)	Directed	SIM
+BEG-033	BEG	Generic CRC_OK recomputed at every data bit with CRC_EN 1 and at every CRC_INIT application, and only there (B row 346). Cases: data bit with residual equal; data bit with residual unequal; CRC_INIT with equal; CRC_INIT with unequal; CRC emission slot and XOROUT step leave CRC_OK unchanged	Sweep: directed (parity width-1 even/odd receive and a generic CRC-8 frame), 5 cases	SIM
+BEG-034	BEG	TX_EN = RX_EN = 1 in generic mode: transmits, receive side ignored	Directed	SIM
+BEG-035	BEG	Engine reads TX_EN/RX_EN/VP_A/VP_B at ticks (B1); routing of OUTB/INB uses values held in the retire cycle (next-cycle effect)	Directed: CFGW BE_CTL between two ticks	SIM
+BEG-036	BEG	DIFF = 1 with VP_A = VP_B: VP_B value wins on the single latch; every receive sample is SE0 or SE1 (no-bit)	Directed	SIM
+BEG-037	BEG	Clock recovery single-ended (CLKREC_EN 1, receive active): re-phase on a change of VIS[INSEL[VP_B]] with INSEL as held in d (isa 6.11); ACC <- min(floor(p/2) + 256*ADV, p - 256)	Directed	SIM
+BEG-038	BEG	Clock recovery on a pair: transition to J/K differing from LAST_JK, SE0/SE1 cycles in between ignored, d = both pins reached	Directed with skew	SIM
+BEG-039	BEG	CLKREC_ADV 0 and 15; clamp p - 256 active (small P)	Directed	SIM
+BEG-040	BEG	Re-phase suppresses the tick of the re-phase cycle and does not change TICKP (isa 6.11). Cases: the suppressed tick does not set TICKP; a pending tick is not cleared	Directed	SIM
+BEG-041	BEG	CLKREC_EN 0: no re-phase in generic receive; no re-phase while transmitting in generic mode	Directed	SIM
+BEG-042	BEG	LAST_JK updates in every running cycle in both modes, during the packet mask too	Directed	SIM
+BEG-043	BEG	UART parity: OUTCRC 1 with W = 1, POLY 1 (even and odd via XOROUT); receive verdict via INBC !CRCOK	Run reference receive firmware (isa 10.6.6) with parity; directed transmit	SIM
+BEG-044	BEG	Receive at +-1.5 % peer rate with clock recovery (generic pair and single-ended)	Directed stimulus generator at +-1.5 %	SIM
+BEG-045	BEG	B1: every B1-set register changes only at a tick event or reset (no change in non-tick cycles)	Lockstep with a per-cycle check on the exported B1 set; plus formal B1	SIM
+BEG-046	BEG	Halted core with activity on the bus: line monitor (SE0_CNT, EOPQ, RX_PH), LAST_JK, packet flags and clock recovery frozen; an SE0 spanning a STOP/START keeps counting from the held SE0_CNT (exceptions 3 and 4 of isa 6.4.3; the B1 set, TXHOLD and requests are RUN-028)	Directed STOP mid-SE0 and mid-packet with the bus toggling, then START	SIM
+BEG-047	BEG	Per-core reset clears the B1 set and exceptions 1-4, 6 (NRZI_ST J, TX_PH 0, RX_PH HUNT) and keeps configuration	Directed	SIM
+BEG-048	BEG	STUFF_EN 1 -> 0 by CFGW mid-frame on transmit: no stuff slot from the first tick >= c+1	Directed (STUFF_CNT handling per B row 362)	SIM
+BEG-049	BEG	STUFF_EN 0 -> 1 by CFGW mid-frame on transmit: stuffing resumes from the held STUFF_CNT	Directed (B row 362)	SIM
+BEG-050	BEG	STUFF_EN 1 -> 0 mid-frame on receive (receiver stops destuffing at the first tick >= c+1)	Directed (B row 362)	SIM
+BEG-051	BEG	STUFF_EN 0 -> 1 on receive: hunt with stuffing off, then a stuffed body	Directed (B row 362)	SIM
+BEG-052	BEG	Re-enable after a run of >= 16 run-value bits sent with stuffing off, without BE_RESET	Directed (B row 362)	SIM
+BEG-053	BEG	Same as BEG-052 with CTL BE_RESET before re-enabling (counter realigned to 0)	Directed	SIM
+BEG-054	BEG	CRC register shared across a direction switch, TX -> RX: address bits sent with CRC_EN 1, then TX_EN 1 -> 0 with RX_EN 1, data plus PEC received; CRC_OK 1 against the residual	Directed SMBus-PEC style frame	SIM
+BEG-055	BEG	CRC register shared across a direction switch, RX -> TX	Directed	SIM
+BEG-056	BEG	STUFF_CNT run spanning a TX -> RX switch	Directed	SIM
+BEG-057	BEG	STUFF_CNT run spanning an RX -> TX switch	Directed	SIM
+BEG-058	BEG	CLKREC_EN written in d-1 vs in d (enable read as held in d): re-phase in d only for the d-1 write	Directed, 2 runs	SIM
+BEG-059	BEG	CLKREC_ADV written in d-1 vs in d: the value held in d is used	Directed, 2 runs	SIM
+BEG-060	BEG	No re-phase while the core is HALTED with transitions on the receive pin; recovery resumes after START	Directed	SIM
+BEG-061	BEG	OUTCRC retiring in an emitting-tick cycle: TXHOLD not valid at c+1, no mark F	Directed	SIM
+BEG-062	BEG	Host error: PKT_MODE 0 -> 1 while an OUTCRC request is pending (TX_PH = 0): error reported, engine unspecified, comparison of the whole chip stops until the next chip reset (isa 6.2.3, B row 372)	Model-only diagnostic run (not compared with the RTL)	DIAG
+BEG-063	BEG	Host error: PKT_MODE 1 -> 0 while an OUTCRC request is pending (B rows 368, 372): error reported, comparison stops	Model-only diagnostic run	DIAG
+BEG-064	BEG	Generic IDLE-kind TXHOLD with mark F (NOSTALL underrun OUTB overwriting an F-marked bit): idle slot, then the CRC	Directed	SIM
+BEG-065	BEG	OUTCRC issued with TX_EN 0 (latched at a receive tick); the CRC phase starts at the next transmit slot after TX_EN 1	Directed	SIM
+BEG-066	BEG	TX_EN cleared during a generic CRC phase: phase suspended (TX_PH stays CRC, SLOT_CNT kept), resumes at the next transmit slot emitting from CRC_R as the receive slots left it; receive slots update CRC_R and STUFF_CNT (B row 364)	Directed	SIM
+BEG-067	BEG	Anchor while a generic CRC phase is pending (bit length changed as in isa 6.5.1)	Directed	SIM
+BEG-068	BEG	NCO_PER restart while the engine transmits: suppressed tick emits nothing; ticks resume from the restart	Directed	SIM
+BEG-069	BEG	CRC_EN toggled within a frame: CRC over part of the frame only	Directed	SIM
+BEG-070	BEG	OUTCRC with CRC_EN 0: CRC_R emitted as held (after the XOROUT step)	Directed	SIM
+BEG-071	BEG	CRC_POLY and CRC_RESID with bits set above W: masked in crc_step and in the CRC_OK compare	Directed	SIM
+BEG-072	BEG	CRC_W changed between frames, with CTL CRC_INIT at the new width	Directed	SIM
+BEG-073	BEG	Destuffing on receive for every run length, run value and inserted value. Cases: N = 1..8 x run value {0,1} x inserted value {0,1} (32 cases, inserted = run value included)	Sweep: directed table test	SIM
+BEG-074	BEG	Generic pair receive with NRZI_EN 0 (J = 0, K = 1)	Directed	SIM
+BEG-075	BEG	Generic registers keep their values through packet-mode use and a later generic frame uses them	Directed after PKTX-039	SIM
+BEG-076	BEG	Pair mode: OUTB to VP_B is a direct write that the engine's next slot overwrites	Directed	SIM
+BEG-077	BEG	INB on VP_B with RX_EN 1 in packet mode inserts RXBIT of the last packet data slot	Directed	SIM
+BEG-078	BEG	INB on VP_B with RX_EN 1 while generic transmit is active: stale RXBIT	Directed	SIM
+BEG-079	BEG	CRC emission with CRC_MSB_OUT 0: bit 0 first, shift right	Directed	SIM
+BEG-080	BEG	OUTCRC width n > W: bits after the W-th are 0	Directed	SIM
+BEG-081	BEG	Host error: PKT_MODE 0 -> 1 with CRC_P = 1 (OUTCRC latched, CRC phase not yet started behind an F-marked bit)	Model-only diagnostic run	DIAG
+BEG-082	BEG	Host error: DIFF changed during generic CRC work. Cases: TX_PH = CRC; OUTCRC request pending; CRC_P = 1	Sweep: model-only diagnostic runs, 3 cases	DIAG
+BEG-083	BEG	Legal PKT_MODE change (no packet or CRC phase, RX_PH = HUNT, nothing pending) that leaves STUFF_CNT > N: no stuff slot until a data bit different from the run value or an explicit setting (BE_RESET, PKT_TX_START, SYNC detection) clears it; the counter saturates at 15 (B row 362)	Directed: packet receive leaves STUFF_CNT 5, PKT_MODE 0 with STUFF_RUN 2 (N = 3), run-value bits sent	SIM
+BEG-084	BEG	Warning: TX_EN cleared during a generic CRC phase (B row 364)	Model run of BEG-066	DIAG
+PKTX-001	PKTX	PKT_TX_START applied at s0: TX_PH SYNC, 8 SYNC slots K J K J K J K K from J, OE <- 1 at the first slot (on VP_A, and with DIFF = 1 also on VP_B; isa 6.2.3, 6.12.2), flags cleared, NRZI_ST J, STUFF_CNT 0	Directed (isa 6.12.3 handshake example)	SIM
+PKTX-002	PKTX	First OUTB right after the CTL: TXHOLD held through the 8 SYNC slots; first data slot s8	Directed	SIM
+PKTX-003	PKTX	Handshake reply example cycle-exact: PID s8-s15, EOP s16-s18, release s19, completion WAIT TICK released by s20	Directed (isa 6.12.3)	SIM
+PKTX-004	PKTX	PID class selects the transmit CRC; CRC init after the 8th PID bit. Cases: token (CRC5), data (CRC16), handshake (none), special (none)	Sweep: directed, 4 cases	SIM
+PKTX-005	PKTX	Transmitted CRC5/CRC16 equal the official USB vectors of isa 6.9.3. Cases: SOF 0x710, SOF 0x001, SETUP, OUT, IN, DATA0 00 01 02 03, DATA1 23 45 67 89, empty DATA0 (8 cases)	Sweep: directed packets, one per vector	SIM
+PKTX-006	PKTX	EOP: SE0, SE0, J driven directly; release slot OE <- 0, latches keep J	Directed	SIM
+PKTX-007	PKTX	Stuff bit due after the last CRC bit precedes the first SE0	Directed payload making six 1s at the CRC end	SIM
+PKTX-008	PKTX	Stuff bit due after the last data bit of a no-CRC class precedes the first SE0	Directed handshake/special PID with trailing 1s	SIM
+PKTX-009	PKTX	Stuffing inside SYNC/PID run (count starts with SYNC's last 1)	Directed PID beginning with 1s	SIM
+PKTX-010	PKTX	PKT_TX_END with mark F on the pending last bit; CRC/EOP follow it	Directed	SIM
+PKTX-011	PKTX	PKT_TX_END before the PID is complete: packet ends with no CRC	Directed	SIM
+PKTX-012	PKTX	Underrun abort by a late OUTB (TXHOLD empty, no END_P at a DATA-phase tick): 7 ABORT slots, EOP, release, UNDERRUN at the triggering tick	Directed	SIM
+PKTX-013	PKTX	Underrun abort by a NOSTALL OUTB underrun (TXHOLD kind IDLE) in the DATA phase	Directed	SIM
+PKTX-014	PKTX	Underrun abort right after a handshake PID (PKT_TX_END late); own receiver on a second core closes it as a valid handshake	Directed two-core run	SIM
+PKTX-015	PKTX	Blocking-mode abort: OUTB stalls on an empty TX FIFO mid-packet, TXHOLD runs empty, abort follows	Directed NOSTALL 0	SIM
+PKTX-016	PKTX	PKT_TX_START while a packet is being transmitted: no effect	Directed	SIM
+PKTX-017	PKTX	PKT_TX_END outside the DATA phase (after an abort; during SYNC): no effect	Directed (reading isa B row 348)	SIM
+PKTX-018	PKTX	PKT_TX_START with PKT_MODE 0 (as held at the applying tick): discarded, no B1 change	Directed	SIM
+PKTX-019	PKTX	PKT_TX_START with PKT_MODE 1 and TX_EN 0: discarded, no SYNC, no mask, no flag clear	Directed	SIM
+PKTX-020	PKTX	PKT_TX_END with PKT_MODE 0: discarded, no mark F set at retire	Directed	SIM
+PKTX-021	PKTX	OUTCRC with PKT_MODE 1: discarded at the latching tick, no mark F at retire	Directed	SIM
+PKTX-022	PKTX	IDLE-phase tick with a valid TXHOLD (stray OUTB) discards it, whatever TX_EN	Directed	SIM
+PKTX-023	PKTX	TX_EN cleared mid-packet: the packet runs to its release slot	Directed	SIM
+PKTX-024	PKTX	Packet mode with DIFF 0: only VP_A written (line level in SYNC/data/CRC/abort; 0 in all three EOP slots), only VP_A's oe	Directed	SIM
+PKTX-025	PKTX	PKT_TX_START late after the turnaround anchor; the reply still starts at a tick. Cases: 0, 1, 2, 3, 4 ticks late	Sweep: directed WAIT PKTEOP,TR,ANC firmware with padding, 5 cases	SIM
+PKTX-026	PKTX	Turnaround: WAIT PKTEOP,TR,ANC met in e+1, H = 3*NCO_PER - 4*256, SYNC at the first tick (0x005FFF at P 33.33; 0x004C01 at P 26.67)	Directed both NCO codes	SIM
+PKTX-027	PKTX	Receive mask covers s0 .. release-slot tick: monitor held, no close, no BARE_EOP, no re-phase; receive packet in progress abandoned	Directed: start a transmit while a packet is being received	SIM
+PKTX-028	PKTX	EOP that would fall in cycle s0: no close, no BARE_EOP	Directed timing of host EOP against the applying tick	SIM
+PKTX-029	PKTX	Mask released at edge x+1 of the release tick; monitor active from x+1 (host packet 2 bit times later received)	Directed	SIM
+PKTX-030	PKTX	BE_RESET or CRC_INIT applied inside a packet (corrupts it; transmit phases unaffected)	Directed	SIM
+PKTX-031	PKTX	Host error: PKT_MODE 1 -> 0 while a packet transmit is in progress: error reported, comparison stops (isa 6.2.3, B row 372). Cases: TX_PH = SYNC, DATA, EOP, ABORT, RELEASE	Sweep: model-only diagnostic runs, 5 cases	DIAG
+PKTX-032	PKTX	Packet DATA phase, stuff slot due with TXHOLD empty: stuff first, the abort comes at the next tick	Directed	SIM
+PKTX-033	PKTX	NOSTALL underrun OUTB overwriting an F-marked bit after PKT_TX_END (kind IDLE, F 1): row 3 aborts	Directed	SIM
+PKTX-034	PKTX	Underrun abort before the PID is complete	Directed	SIM
+PKTX-035	PKTX	Own receiver (second core) on an aborted data packet whose abort starts at a byte boundary: closes invalid by CRC or length	Directed two-core run	SIM
+PKTX-036	PKTX	Own receiver on an aborted data packet with the abort mid-byte: stuff error in a complete byte	Directed two-core run	SIM
+PKTX-037	PKTX	A tick-unit timeout WAIT spanning a packet transmit: SYNC, ABORT, EOP and release ticks are not counted and do not set TICKP	Directed	SIM
+PKTX-038	PKTX	PKT_TX_END retiring in an emitting-tick cycle: no mark F	Directed	SIM
+PKTX-039	PKTX	Packet TX and RX with a non-default generic configuration (NRZI_EN 0, STUFF_EN 1 with STUFF_RUN 2, CRC_EN 1, CRC_POLY 0x07, CRC_W 7): USB vectors still exact	Directed (receive side PKRX-070)	SIM
+PKTX-040	PKTX	Equivalent turnaround WAIT J,ANC after the EOP's SE0 (d = e, H one cycle larger) at NCO_PER 0x002155: same first SYNC tick as PKTX-026	Directed	SIM
+PKTX-041	PKTX	Same as PKTX-040 at NCO_PER 0x001AAB	Directed	SIM
+PKTX-042	PKTX	IN transaction with data: EV5 set, PULL header, PKT_TX_START, OUTB loop with autopull and NOSTALL 1, PKT_TX_END, CRC16 appended, host ACK received, EV1 set	Test firmware written from isa 6.14.3 (no product firmware in the package), lockstep	SIM
+PKTX-043	PKTX	IN transaction whose handshake wait times out (no ACK): timeout path taken, EV2 set	Same firmware	SIM
+PKTX-044	PKTX	IN with EV5 clear: NAK sent	Same firmware	SIM
+PKTX-045	PKTX	IN with EV7 set: STALL sent (tested before EV5)	Same firmware	SIM
+PKTX-046	PKTX	Host error: DIFF changed while a packet transmit is in progress (B rows 360, 372). Cases: DIFF 1 -> 0, DIFF 0 -> 1	Sweep: model-only diagnostic runs, 2 cases	DIAG
+PKTX-049	PKTX	Host error: PKT_MODE 1 -> 0 while TX_PH = PCRC (the packet CRC phase)	Model-only diagnostic run	DIAG
+PKTX-050	PKTX	Host error: PKT_MODE 0 -> 1 while a generic CRC phase is in progress (TX_PH = CRC; B row 371 (b))	Model-only diagnostic run	DIAG
+PKTX-051	PKTX	OUTCRC request issued while a packet phase is in progress: not latched, stays pending, handled at the first tick event after the RELEASE slot with PKT_MODE 1 and discarded (B row 371 (c)). Cases: issued in DATA, issued in PCRC	Sweep: directed, 2 cases	SIM
+PKRX-001	PKRX	Line monitor on (PKT_MODE 1, RX_EN 1, not masked) and off (SE0_CNT, EOPQ held 0)	Directed	SIM
+PKRX-002	PKRX	SE0 width 12 cycles with SE0_MIN 22: rejected (no EOP)	Directed (isa 6.19 bin)	SIM
+PKRX-003	PKRX	SE0 width 21 cycles with SE0_MIN 22: rejected	Directed	SIM
+PKRX-004	PKRX	SE0 width 22 cycles with SE0_MIN 22: qualified	Directed	SIM
+PKRX-005	PKRX	SE0 width 32 cycles with SE0_MIN 22: qualified	Directed	SIM
+PKRX-006	PKRX	SE0 widths at SE0_MIN 18 (40 MHz configuration). Cases: 10 (rejected), 17 (rejected), 18 (qualified), 25 (qualified)	Sweep: directed, 4 cases	SIM
+PKRX-007	PKRX	SE0_MIN 0 acts as 1; SE0_MIN 63	Directed	SIM
+PKRX-008	PKRX	Valid EOP (J in cycle e) and invalid EOP (K or SE1 in e) after a qualified SE0	Directed	SIM
+PKRX-009	PKRX	Valid EOP in HUNT: BARE_EOP 1 (keep-alive), PKT_EOP not set; invalid EOP in HUNT: nothing	Directed	SIM
+PKRX-010	PKRX	Keep-alive between packets never releases WAIT PKTEOP	Directed firmware run	SIM
+PKRX-011	PKRX	SYNC detection rule (at least three 0s, then a 1). Cases: full SYNC; 1, 2, 3, 4 leading bits lost (detected); only two 0s then a 1 (not detected)	Sweep: directed, 6 cases	SIM
+PKRX-012	PKRX	At SYNC detection: RX_PH PID, RX_BITS 0, SYNC_Z 0, PIDREG 0, STUFF_CNT 1, STF bits 0, four flags 0 (next cycle)	Directed	SIM
+PKRX-013	PKRX	PID phase: PIDREG shift order and class decode. Cases: OUT 0xE1, IN 0x69, SOF 0xA5, SETUP 0x2D, DATA0 0xC3, DATA1 0x4B, ACK 0xD2, NAK 0x5A, STALL 0x1E, PRE 0x3C	Sweep: directed, 10 PIDs	SIM
+PKRX-014	PKRX	PID check failure (complement mismatch) folds into CRC_OK 0	Directed	SIM
+PKRX-015	PKRX	Close in phase PID (EOP after < 8 PID bits): CRC_OK 0, PKT_EOP 1, no status word, PIDREG partial	Directed	SIM
+PKRX-016	PKRX	Token payload: 11 bits LSB-first into ISR (ADDR ISR[6:0], ENDP ISR[10:7]); valid token CRC_OK 1	Directed with the USB token vectors	SIM
+PKRX-017	PKRX	Token with CRC5 error, with nbytes != 2: CRC_OK 0	Directed	SIM
+PKRX-018	PKRX	Data packet with RX_ACCEPT 1: payload through the 16-bit hold-back into ISR, autopush words, CRC never in the FIFO	Directed payload lengths 0..8	SIM
+PKRX-019	PKRX	Data packet with RX_ACCEPT 0: nothing inserted, still checked and flagged	Directed	SIM
+PKRX-020	PKRX	RX_ACCEPT written after the data PID completed: ACC_L for that packet unchanged	Directed	SIM
+PKRX-021	PKRX	Data packet with 9 payload bytes (nbytes 11 > 10): invalid	Directed	SIM
+PKRX-022	PKRX	Dribble t = 0 at close (no trailing bits)	Directed	SIM
+PKRX-023	PKRX	Dribble t = 1	Directed	SIM
+PKRX-024	PKRX	Dribble t = 2	Directed	SIM
+PKRX-025	PKRX	Dribble t = 3	Directed	SIM
+PKRX-026	PKRX	Dribble t = 4	Directed	SIM
+PKRX-027	PKRX	Dribble t = 5	Directed	SIM
+PKRX-028	PKRX	Dribble t = 6	Directed	SIM
+PKRX-029	PKRX	Dribble t = 7	Directed	SIM
+PKRX-030	PKRX	Dribble removal: ISR_CNT reduced by t and bits at or above the new count cleared; verdict from CRC_BB at the last byte boundary	Directed with t in 1..7, n odd and even	SIM
+PKRX-031	PKRX	Stuff error in a complete byte: STF_STK, STUFF_ERR at close, CRC_OK 0, insertion stops	Directed	SIM
+PKRX-032	PKRX	Stuff error only in the dropped dribble tail: ignored	Directed	SIM
+PKRX-033	PKRX	Status word fields. Cases: valid, n odd (last byte in [7:0]); valid, n even ([7:0] 0); invalid packet ([7:0] 0, bit 14 0); stuff error (bit 15); PID bits DATA0 00, DATA1 10, DATA2 01, MDATA 11; n = 0 and n = 8	Sweep: directed, 9 cases	SIM
+PKRX-034	PKRX	RX FIFO full at a payload autopush (dropped, OVERRUN) and at the status push (dropped, OVERRUN); ISR cleared after the status push	Directed	SIM
+PKRX-035	PKRX	Receive tick in the EOP cycle e is a no-bit slot (requests still apply), with t = 0 and t = 7	Directed tick phase against the EOP	SIM
+PKRX-036	PKRX	Lost EOP: packet stays open, the next EOP on the bus closes it invalid	Directed	SIM
+PKRX-037	PKRX	Bus reset (SE0 for > 2.5 us) on an idle bus: BARE_EOP at its end; firmware detection with WAIT !SE0,TR at k_T 2	Directed with the isa 6.13.9 idle loop	SIM
+PKRX-038	PKRX	Bus reset while a packet is open: closes invalid at the reset's end	Directed	SIM
+PKRX-039	PKRX	Packet-mode clock recovery forced on (whatever CLKREC_EN), re-phase on the first SYNC K; receive at +-1.5 %	Directed generator at +-1.5 %	SIM
+PKRX-040	PKRX	Packet mode with RX_EN 0: no receive, monitor off, every tick outside a packet is a packet-idle slot	Directed	SIM
+PKRX-041	PKRX	Packet mode with DIFF 0: receive slots decode VIS[VP_B] single-ended; monitor still decodes the pair	Directed	SIM
+PKRX-042	PKRX	Two cores in packet mode on the same pads (split receive/transmit): same verdict and PIDREG	Directed two-core run (isa 6.18.3)	SIM
+PKRX-043	PKRX	CTL CLR_PKT in the same cycle as a close: close wins	Directed	SIM
+PKRX-044	PKRX	Orphan marker case: firmware PUSH of 0x0000 in the same cycle as an engine insert/push: not performed, OVERRUN	Directed	SIM
+PKRX-045	PKRX	Token for another address rejected by the token example firmware (isa 4.22 USB listing)	Run the isa 4.22 USB token listing with directed tokens	SIM
+PKRX-046	PKRX	USB token example decision timing: IN decision 10 cycles, SETUP 9 cycles after PKTEOP visible	Run the isa 4.22 listing	SIM
+PKRX-047	PKRX	Packet flags hold from the close until the next SYNC detection, PKT_TX_START or CLR_PKT	Directed	SIM
+PKRX-048	PKRX	Data packet with 0 bytes after the PID (t = 0): CRC_OK 0, status n = 0	Directed	SIM
+PKRX-049	PKRX	Data packet with 1 byte after the PID: CRC_OK 0	Directed	SIM
+PKRX-050	PKRX	Data packet with nbytes 0 and dribble t > 0 while HB holds fewer than 16 bits: ISR_CNT - t saturates at 0 (B row 352)	Directed	SIM
+PKRX-051	PKRX	Handshake with 1 extra byte (nbytes 1): CRC_OK 0	Directed	SIM
+PKRX-052	PKRX	Destuffing across the SYNC/PID boundary (stuff bit inside the PID)	Directed	SIM
+PKRX-053	PKRX	Destuffing across the PID/payload boundary	Directed	SIM
+PKRX-054	PKRX	Stuff error inside the PID of a handshake: STF_PEND moves into STF_STK at PID completion; CRC_OK 0, STUFF_ERR 1 at the close (B row 363)	Directed	SIM
+PKRX-055	PKRX	Stuff error inside the PID of a data packet: STF_STK set at PID completion; CRC_OK 0, insertion stops (B row 363)	Directed	SIM
+PKRX-056	PKRX	Firmware bits in ISR before an ACK packet are left untouched	Directed	SIM
+PKRX-057	PKRX	Firmware bits in ISR before a data packet with ACC_L 0 are left untouched	Directed	SIM
+PKRX-058	PKRX	Firmware bits in ISR cleared at the 8th PID bit of a token and of a data packet with ACC_L 1. Cases: token, data	Sweep: directed, 2 cases	SIM
+PKRX-059	PKRX	Data packet with non-USB ISR settings (ISR_DIR 1, ISR_THR 8, AUTOPUSH 0): deterministic inserts, dribble removal per B row 352	Directed	SIM
+PKRX-060	PKRX	SE0 shorter than SE0_MIN coinciding with a receive tick mid-payload: no-bit slot, bit lost, no close	Directed	SIM
+PKRX-061	PKRX	SE1 at a receive tick mid-payload: no-bit slot	Directed	SIM
+PKRX-062	PKRX	Data packet with a valid CRC ended by an invalid EOP (K in e): PKT_EOP 1, CRC_OK 0	Directed	SIM
+PKRX-063	PKRX	Receive tick in the EOP cycle e of a keep-alive (phase HUNT): no-bit slot, BARE_EOP	Directed	SIM
+PKRX-064	PKRX	RX_EN 1 -> 0 -> 1 mid-payload: monitor off, RX_PH held, the next EOP after re-enable closes the packet (isa 6.2.3, "TX_EN or RX_EN written during a packet")	Directed	SIM
+PKRX-065	PKRX	Host error: PKT_MODE 1 -> 0 while RX_PH != HUNT: error reported, comparison stops (B row 372). Cases: RX_PH = PID, PAYLOAD	Sweep: model-only diagnostic runs, 2 cases	DIAG
+PKRX-066	PKRX	Packet receive with pair skew at 50 MHz and +-1.5 %: transient SE0/SE1 at transitions filtered, re-phase in the later pin's cycle, EOP J in D-'s cycle. Cases: skew 0, 2, 5, 10 cycles x pin order {D+ first, D- first} x CLKREC_ADV {7, 6}	Sweep: generated packets, 16 cases	SIM
+PKRX-067	PKRX	Same at 40 MHz. Cases: skew 0, 2, 4, 8 x pin order x CLKREC_ADV {6, 5}	Sweep: generated packets, 16 cases	SIM
+PKRX-068	PKRX	Packet mode with RX_EN 0 and bus edges: no re-phase	Directed	SIM
+PKRX-069	PKRX	Packet mode with DIFF 0: re-phase on the single-ended trigger, a change of VIS[INSEL[VP_B]] with INSEL as held in d (isa 6.11, B row 356)	Directed	SIM
+PKRX-070	PKRX	Packet receive with the non-default generic configuration of PKTX-039: still exactly USB	Directed	SIM
+PKRX-071	PKRX	SE0_MIN written during an SE0 run: the new value applies from the next cycle	Directed	SIM
+PKRX-072	PKRX	RX_ACCEPT written in the cycle before the tick that completes the 8th data-PID bit: new value latched in ACC_L	Directed	SIM
+PKRX-073	PKRX	RX_ACCEPT written in the cycle of that tick: old value latched	Directed	SIM
+PKRX-074	PKRX	OUT transaction: token accepted, RX_ACCEPT set, marker pushed, data packet and status word stored, ACK sent	Test firmware written from isa 6.14.3, lockstep	SIM
+PKRX-075	PKRX	SETUP transaction: TX FIFO flushed, EV5 and EV7 cleared before the marker, ACK sent	Same firmware	SIM
+PKRX-076	PKRX	OUT with EV4 clear: NAK	Same firmware	SIM
+PKRX-077	PKRX	End of a bus reset: firmware flushes the TX FIFO and clears EV5, sets EV3	Same firmware	SIM
+PKRX-078	PKRX	Data packet with 13 payload bytes (nbytes 15, byte count at saturation)	Directed	SIM
+PKRX-079	PKRX	Data packet with >= 14 payload bytes (16 or more complete bytes): byte completion still updates CRC_BB and STF_STK after saturation	Directed	SIM
+PKRX-080	PKRX	Host error: DIFF changed while RX_PH != HUNT	Model-only diagnostic run	DIAG
+PKRX-081	PKRX	Stuff error inside the PID of a token: invalid (B row 363)	Directed	SIM
+PKRX-082	PKRX	Stuff error during the PID, then the packet closes in phase PID: nothing moves into STF_STK, verdict 0, STUFF_ERR 0 (isa 6.13.5)	Directed	SIM
+SHD-001	SHD	MODE switch to SHADOW with CHECK[v] = 1: state START at h+1; first processed cycle installs LEVEL(MD(u+1)) if driven, else NONE; changes in u ignored	Directed	SIM
+SHD-002	SHD	CHECK[v] write 0 -> 1 in SHADOW sets START; 1 -> 0 sets NONE; a SHADOW_A write leaving CHECK[v] unchanged keeps the state	Directed	SIM
+SHD-003	SHD	Per-core reset of core0 in SHADOW: cycle h not processed (no REL from cleared latches); START from h+1	Directed	SIM
+SHD-004	SHD	Worked example "on time": SETV at t, line at t+3: accepted err 0 (E = L = 5)	Directed (isa 8.6.6)	SIM
+SHD-005	SHD	Worked example "late within L": change at t+8 accepted err +5	Directed	SIM
+SHD-006	SHD	Worked example "late by one": LATE in t+8, err min(L+1,255)	Directed	SIM
+SHD-007	SHD	Worked example "early before the prediction": claim age 2 accepted err -5	Directed	SIM
+SHD-008	SHD	Worked example "too early": claim expires at age WC, EXTRA err -(E+1), then LATE	Directed	SIM
+SHD-009	SHD	Worked example "glitch on a steady driven pin": second change EXTRA err -(E+1)	Directed	SIM
+SHD-010	SHD	Worked example "open-drain ACK after LSB = 0": LEVEL(0), line already low, brief high, low by t+8: no report	Directed (RS-1 directed case 1)	SIM
+SHD-011	SHD	Open-drain "slave ACK after writing a byte with bit0 = 1": LEVEL(0) from a high line, no report	Directed (RS-1 directed case 2)	SIM
+SHD-012	SHD	EDGE: change to y inside [t+3-E, t+3+L] accepted; change before window (after t) EXTRA; change away from y while pending EXTRA	Directed per sub-case	SIM
+SHD-013	SHD	LEVEL: s != y at t+λ+L gives LATE; after resolution the driven steady pin checks further changes as claims	Directed	SIM
+SHD-014	SHD	REL installed (E = 0 and E = 1): change before t+3-E EXTRA; later changes released	Directed E 0 and 1	SIM
+SHD-015	SHD	REL not installed (E >= 2): released at once; a claim pending at the REL event matched (ok) or EXTRA	Directed E 2 and 5	SIM
+SHD-016	SHD	Claim matched by a later EDGE to the claimed level (age <= E - 3): ACCEPT err -a-3	Directed E 5	SIM
+SHD-017	SHD	Claim pending when an EDGE to the other level arrives: EXTRA err -(E+1), EDGE installed	Directed	SIM
+SHD-018	SHD	Claim absorbed by a LEVEL event	Directed	SIM
+SHD-019	SHD	E <= 2 (E - λ <= -1): an unexplained change is EXTRA in its own cycle (WC = 0)	Directed E 0, 1, 2	SIM
+SHD-020	SHD	E = 3: claim matchable only by an event in the same cycle	Directed	SIM
+SHD-021	SHD	Overlap: new event while EDGE pending -> FW 0x41 err A-3, old dropped, new installed	Directed	SIM
+SHD-022	SHD	Overlap while LEVEL pending, while REL pending, while LRN pending (each FW 0x41)	Directed per kind	SIM
+SHD-023	SHD	Event in the resolving cycle of a prediction is not an overlap	Directed events exactly λ+L apart	SIM
+SHD-024	SHD	Overlapping windows (E >= 3): attribution example of isa 8.5.6 (E = L = 5, changes in 3 and 7): no report	Directed	SIM
+SHD-025	SHD	E/L write while a prediction is pending moves a bound past its age: resolved in the first processed cycle with the write in effect	Directed host WCFG SHADOW_EL	SIM
+SHD-026	SHD	VPIN_OD write of a CHECK pin while SHADOW: no event, per-pin state kept, md follows the new OD	Directed	SIM
+SHD-027	SHD	core0 HALTED in SHADOW: no processing, A frozen, no reports; resumes with the same state	Directed STOP/START during pending predictions	SIM
+SHD-028	SHD	Push-pull OE 1 -> 0 (SETD) and engine OE release produce REL; SETX from Z produces LEVEL	Directed	SIM
+SHD-029	SHD	Bit-engine pin events with t = tick: data, stuff, SYNC, CRC, EOP and OE-release slots predicted and accepted in a self-fed run	Directed DRIVE trace replayed into SHADOW (generic and packet engines)	SIM
+SHD-030	SHD	Self-fed run (DRIVE trace fed to SHADOW): zero LATE/EXTRA/0x41, equal state except MODE, per-pin state and core0 readback stages (F-SELF-a style). Cases: (E, L) = (0,0), (1,4), (5,2), (6,6), (5,5), (23,23), (18,18), (211,211), (168,168) (isa 8.16.2 item 5 pairs and every on-chip row of 8.12.4; rows follow the A2-approved values)	Sweep: random programs under the RS-1 generator constraints, one run set per pair	SIM
+SHD-031	SHD	Out-of-window perturbations of a self-fed trace detected (shift by 1, flip, glitch >= 2, delete edge); in-window ones silent. Cases: the 9 (E, L) pairs of SHD-030	Sweep: RS-1 perturbation classes on the model (RTL from W8)	SIM
+SHD-032	SHD	core1 DRIVE checked by core0 SHADOW through the on-chip readback (isa 8.4.3)	Directed	SIM
+SHD-033	SHD	SHADOW adds no stall: per-cycle PC sequence equals DRIVE for the same VIS and OP stream	Same as SHD-030	SIM
+SHD-034	SHD	err extremes: LATE with L = 255 reports 255; EXTRA -(E+1) with E = 255 reports -256; EXTRA A - 3 at A = 258	Directed E/L 255	SIM
+SHD-035	SHD	Per-pin age A saturating at 511 (only an ICLAIM can stay pending that long; B row 341: an ICLAIM ages and never expires)	Directed: INIT claim on a released CHECK vpin left unconsumed for 520 processed cycles	SIM
+SHD-036	SHD	Two CHECK pins reporting in one cycle, and a LATE/EXTRA plus an FW 0x41 on one pin in one cycle (isa 8.6.3 notes: at most one LATE/EXTRA from steps 1-2, one from steps 3-4 and one 0x41 per pin and cycle; the double LATE/EXTRA case is SHD-045)	Directed	SIM
+SHD-037	SHD	MODE switch to DRIVE: all per-pin states NONE	Directed	SIM
+SHD-038	SHD	START cycle u (step 0) with a SETV retiring in u: the event is absorbed into LEVEL(mn)	Directed: CHECK 0 -> 1 written while core0 runs in SHADOW	SIM
+SHD-039	SHD	START cycle u with a learn OUTB retiring in u: no learn slot starts (no sample, no insert)	Directed	SIM
+SHD-040	SHD	START cycle u = refetch cycle after START with an engine-emitting tick in it: absorbed into LEVEL(mn) or NONE	Directed	SIM
+SHD-041	SHD	E <= 2: line change in the same cycle as an EDGE event to that level: claim not ok, EXTRA err -3, no prediction installed. Cases: E = 0, 1, 2	Sweep: directed, 3 cases	SIM
+SHD-042	SHD	E <= 1: line change in the same cycle as a REL event: EXTRA err -3, REL not installed (claim present). Cases: E = 0, 1	Sweep: directed, 2 cases	SIM
+SHD-043	SHD	E <= 2: line change in the same cycle as a learn slot start: EXTRA err -3, LRN installed with Y = 0	Directed	SIM
+SHD-044	SHD	Claim aged beyond E - 3 after an E decrease: the next event reports EXTRA err -a-3	Directed host WCFG SHADOW_EL	SIM
+SHD-045	SHD	Two LATE/EXTRA from one pin in one cycle (steps 1-2 and steps 3-4) after an L decrease: counter +2, latch takes the steps 1-2 event	Directed (latch order per B row 365)	SIM
+SHD-046	SHD	Switch-MODE SHADOW -> SHADOW on HALTED core0: every CHECK pin to START (pending EDGE and ICLAIM dropped without report), INIT_HOLD and LEARN interface cleared	Directed	SIM
+SHD-047	SHD	Switch-MODE DRIVE -> DRIVE: no effect	Directed	SIM
+SHD-048	SHD	Offline shadow: SHADOW semantics with E or L > 255 as unbounded integers (no caps, err unbounded) on a recorded tape	Model in offline-shadow mode (isa 1.10 widths note, 8.17)	VARIANT
+SHD-049	SHD	Offline shadow of core1 (any core) on a recorded tape	Model in offline-shadow mode	VARIANT
+LRN-001	LRN	Learn OUTB on a direct CHECK vpin: no OSR/OSR_CNT/TX FIFO access, never stalls, no UNDERRUN, consumes TICKP, applies its side-set, writes no latch	Directed with empty TX FIFO and AUTOPULL 1	SIM
+LRN-002	LRN	Learn slot accepts one change in the window, either level; learned level = s(t+λ+L); out latch <- level at edge t+λ+L+1	Directed	SIM
+LRN-003	LRN	Learned level inserted into ISR at edge t+λ+L+1 (LEARN insert), BITC and autopush by the trigger rule	Directed	SIM
+LRN-004	LRN	Learn slot EXTRA: change before t+λ-E; second change in the window (slot continues)	Directed	SIM
+LRN-005	LRN	Pending claim counted as the slot's one change (ACCEPT err -a-3 when matchable)	Directed E 5	SIM
+LRN-006	LRN	Change in a cycle <= t on a released pin ignored, incl. a change in cycle t itself	Directed open-drain SDA	SIM
+LRN-007	LRN	Learn slot and a latch event on the same vpin in one cycle (e.g. side-set on the learn vpin): latch event wins, FW 0x41 err -3 (ldrop)	Directed	SIM
+LRN-008	LRN	Overlap and ldrop in the same cycle: a single FW 0x41 event with the overlap's err	Directed	SIM
+LRN-009	LRN	Instruction write to the same out latch at edge t+λ+L+1 beats the learned-level write	Directed	SIM
+LRN-010	LRN	LEARN insert into a full RX FIFO by autopush: dropped, OVERRUN	Directed	SIM
+LRN-011	LRN	MOV ISR or CTL CLR_ISR in cycle t+λ+L: applied first, learned bit becomes the first bit	Directed	SIM
+LRN-012	LRN	Engine learn (generic, single-ended, TX_EN 1, CHECK[VP_A]): OUTB to VP_A starts learn slots at data slots; stuff and CRC slots also learn slots; no engine write and no encode at the slot tick; the learned-level latch write of isa 8.10.2 occurs at t+λ+L+1 (B row 357)	Directed	SIM
+LRN-013	LRN	Engine learn receive side: learned level consumed at the first tick event >= t+λ+L+1 as the line sample (NRZI decode, destuff, CRC, RXBIT, LEARN insert) whatever RX_EN	Directed	SIM
+LRN-014	LRN	Engine learn: peer stuff bit makes the next slot a stuff slot (receive counter decides); wrong stuff value sets STUFF_ERR	Directed	SIM
+LRN-015	LRN	Engine learn: ASSERT CRCOK checks the peer's CRC (residual)	Directed	SIM
+LRN-016	LRN	Engine learn: new learned level overwrites an unconsumed one	Directed with L large relative to P	SIM
+LRN-017	LRN	Engine learn no longer holds at the sample tick (e.g. LEARN cleared): learned level discarded	Directed host WCFG SHADOW_A	SIM
+LRN-018	LRN	LEARN with PKT_MODE 1 or DIFF 1: OUTB to VP_A is an ordinary OUTB, predicted from the latches; packet receive mask unchanged	Directed	SIM
+LRN-019	LRN	LEARN = 1 with an OUTB to a non-CHECK vpin, and LEARN = 1 in DRIVE: ordinary OUTB	Directed	SIM
+LRN-020	LRN	LEARN interface registers cleared by the MODE switch and by per-core reset of core0	Directed	SIM
+LRN-021	LRN	Second learn OUTB to VP_A before emission overwrites the data-less pending bit	Directed	SIM
+LRN-022	LRN	Engine-learn tick with no valid learned level: the receive side does nothing	Directed	SIM
+LRN-023	LRN	No clock-recovery re-phase during engine learn (B row 356)	Directed with CLKREC_EN 1	SIM
+INIT-001	INIT	INIT in SHADOW on core0: retires in c, I1 held from c+1 (REN 0, no effect), I1 issues in d+1	Directed	SIM
+INIT-002	INIT	Hold ends on the peer edge HIGH and LOW (p), each vpin; edge already visible in c is missed	Directed	SIM
+INIT-003	INIT	o = 0: no timeout, TOUT untouched	Directed	SIM
+INIT-004	INIT	o = 1, TR >= 1, clock units: T loaded in c, timeout counted from c+1 (D cycles), TOUT <- 1 at d+1, no anchor	Directed	SIM
+INIT-005	INIT	o = 1, tick units: TR-th delivered tick counted from c+1	Directed (reading isa B row 343)	SIM
+INIT-006	INIT	o = 1, TR = 0: 1-cycle timeout, hold ends in c+1, T untouched	Directed	SIM
+INIT-007	INIT	Peer edge and timeout in the same cycle d: edge wins (anchor, TOUT 0)	Directed	SIM
+INIT-008	INIT	Peer-edge anchor offset h' = H - 3.0 for H >= 4.0: ticks at d - 3 + ceil(H + kP)	Directed	SIM
+INIT-009	INIT	3.0 <= H < 4.0: h' clamped to 1.0, tick 0 at d+1	Directed	SIM
+INIT-010	INIT	H < 3.0: subtraction wraps, tick 0 65,533..65,536 cycles after d	Directed run ~66 k cycles	SIM
+INIT-011	INIT	Illegal I1 traps in d+1, not during the hold	Directed	SIM
+INIT-012	INIT	I1 is a timeout WAIT: its T bookkeeping starts at d+1	Directed	SIM
+INIT-013	INIT	STOP during the hold: INIT_HOLD and T frozen; after START the refetched I1 re-enters the hold	Directed (reading isa B row 345)	SIM
+INIT-014	INIT	STEP of INIT, then STEP of I1 (hold inside the second step)	Directed	SIM
+INIT-015	INIT	MODE switch and per-core reset of core0 clear INIT_HOLD	Directed	SIM
+INIT-016	INIT	INIT claim on a released CHECK vpin (ICLAIM); the next event, a LEVEL, absorbs it	Directed	SIM
+INIT-017	INIT	INIT claim on a released CHECK vpin counted as the change of a following learn slot (LRN Y = 1, no ACCEPT)	Directed	SIM
+INIT-018	INIT	INIT edge on a driven pin with a CLAIM already pending: EXTRA (second unexplained change), INIT edge not kept	Directed	SIM
+INIT-019	INIT	INIT on a vpin without CHECK: anchor only, no claim	Directed	SIM
+INIT-020	INIT	HALT_ON_DIV LATE/EXTRA detected during an INIT hold: halts like a STOP, hold continues after resume	Directed	SIM
+INIT-021	INIT	INIT peer-edge anchor with TICKP = 1 and a tick due in d: TICKP cleared, tick of d suppressed	Directed	SIM
+INIT-022	INIT	INIT peer-edge anchor and an NCO restart in the same cycle: restart wins	Directed host NCO_PER write in d	SIM
+INIT-023	INIT	INIT peer-edge anchor and a FOLLOW correction (ACCEPT on another pin) in the same cycle: anchor wins	Directed	SIM
+INIT-024	INIT	INIT peer-edge anchor and a clock-recovery re-phase in the same cycle: anchor wins	Directed	SIM
+INIT-025	INIT	INIT peer edge consumed by a pending EDGE window on the same CHECK vpin: no ICLAIM, anchor and TOUT <- 0 still apply	Directed	SIM
+INIT-026	INIT	Pre-registered G1 defect: core0 SHADOW with INIT shadowing an I2C master that runs SCL at half the nominal frequency: LATE on SCL within the first byte; latch cycle - 3 - L locates the SCL SETV. Cases: 100 -> 50 kHz, 400 -> 200 kHz	Sweep: author-written half-frequency master stimulus; model only unless INIT is in RTL	SIM
+INIT-027	INIT	INIT claim on a driven CHECK vpin consumed by an EDGE to p: accepted silently (no ACCEPT, no FOLLOW correction)	Directed	SIM
+INIT-028	INIT	INIT claim on a driven CHECK vpin, next event an EDGE to not-p: EXTRA err -min(E+1, 256), EDGE installed	Directed	SIM
+INIT-029	INIT	INIT claim on a driven CHECK vpin absorbed by a REL	Directed	SIM
+INIT-030	INIT	o = 1 clock-unit timeout with a STOP/START inside the hold: expires TR * 2^k_T running cycles after c	Directed	SIM
+INIT-031	INIT	Host T_CFG write during an INIT hold: follows isa 7.8.3	Directed	SIM
+INIT-032	INIT	o = 1, TR = 0 with core0 HALTED in c+1 (STOP in c): the 1-cycle timeout expires in the first running cycle after START (B row 369)	Directed	SIM
+INIT-033	INIT	Hold ends in the refetch cycle after a resume (peer edge first visible there): I1 issues in the next cycle (B row 345)	Directed	SIM
+FOL-001	FOL	FOLLOW_EN 1, core0 SHADOW: ACCEPT err > 0 delays the following ticks by err	Directed	SIM
+FOL-002	FOL	ACCEPT err < 0 (early peer) advances the ticks; limited by the upper clamp max(ACC*, p-1): the next tick at most in the next cycle	Directed with a large negative err	SIM
+FOL-003	FOL	ACCEPT err = 0 leaves ACC* unchanged (negative ACC after H > P kept) and still blocks a clock-recovery re-phase of its cycle (isa 8.11.4, 8.15.5)	Directed	SIM
+FOL-004	FOL	ACCEPT err > 0 (late peer) with 256*err > ACC* (e.g. P = 4): limited by the lower clamp min(ACC*, 0)	Directed	SIM
+FOL-005	FOL	Two pins accept in one cycle: lowest vpin's err used	Directed	SIM
+FOL-006	FOL	No correction for ICLAIM acceptance and LEVEL onsets	Directed	SIM
+FOL-007	FOL	FOLLOW in the same cycle as an anchor (anchor wins) and as a clock-recovery re-phase (FOLLOW wins)	Directed	SIM
+FOL-008	FOL	FOLLOW_EN on core1/core2 or in DRIVE: no effect	Directed	SIM
+FOL-009	FOL	FOLLOW correction in a cycle with a tick: the tick of that cycle is unaffected	Directed	SIM
+FOL-010	FOL	FOLLOW correction from an accepted change in a learn slot	Directed	SIM
+FOL-011	FOL	FOLLOW_EN set by CFGW (firmware) on core0	Directed	SIM
+LAT-001	LAT	Latch takes a LATE entry: all fields (cycle n(c), core 0, PC in detection cycle, vpin, kind 01, expected, observed, err, code 0)	Directed	SIM
+LAT-002	LAT	Latch takes an EXTRA entry (kind 10)	Directed	SIM
+LAT-003	LAT	Latch takes an FW ASSERT entry from each core (code {00,k}, PC of the ASSERT, vpin 0, err 0)	Directed per core	SIM
+LAT-004	LAT	Latch takes an FW 0x40 trap entry from each core	Directed per core	SIM
+LAT-005	LAT	Latch takes an FW 0x41 entry (expected = new predicted level, 0 for REL/LRN)	Directed	SIM
+LAT-006	LAT	Same-cycle priority: lower core first	Directed: ASSERT fails on core1 and core2 in one cycle	SIM
+LAT-007	LAT	Same-cycle priority within core0: vpin 0 before 1..3; LATE/EXTRA before 0x41 on one vpin; pin events before core0's instruction event	Directed	SIM
+LAT-008	LAT	Non-empty latch unchanged by later events; counter still counts them	Directed	SIM
+LAT-009	LAT	Counter adds several events of one cycle; saturates at 255	Directed: >= 256 failing ASSERTs	SIM
+LAT-010	LAT	Clear OP in h with no event: latch and counter empty from h+1; ATTN falls	Directed	SIM
+LAT-011	LAT	Clear OP in h with events in h: latch takes the highest-priority event of h, counter = number of events of h	Directed	SIM
+LAT-012	LAT	Clear in h, event in h+1: ATTN low for h+1 only	Directed	SIM
+LAT-013	LAT	TRIG_OUT high exactly in c+1 and c+2 after a latch write in c	Directed	SIM
+LAT-014	LAT	Two latch writes 3 cycles apart (clear in between): TRIG_OUT 1-cycle low gap	Directed	SIM
+LAT-015	LAT	Latch written in consecutive cycles (event, then clear+event): TRIG_OUT high 3 cycles	Directed (isa B row 353)	SIM
+LAT-016	LAT	HALT_ON_DIV on the ASSERT's core with its entry latched: ASSERT retires, HALTED from c+1, PC = n1	Directed	SIM
+LAT-017	LAT	HALT_ON_DIV core0 with LATE/EXTRA/0x41 latched: like STOP in d (retiring instruction completes, stalled abandoned)	Directed both sub-cases	SIM
+LAT-018	LAT	Failing ASSERT counted but not latched (latch full): no halt	Directed	SIM
+LAT-019	LAT	HALT_ON_DIV set on another core only: no halt of the causing core	Directed	SIM
+LAT-020	LAT	Trap together with a core0 divergence halt in the same cycle: both counted, latch takes the pin event	Directed	SIM
+LAT-021	LAT	Clear OP does not touch per-pin shadow state, ILL, OP_REJ or TP0/TP1	Directed	SIM
+LAT-022	LAT	Latch cycle field n(c) = c - R mod 2^32 for a divergence detected after the 32-bit counter wrapped	Long lockstep run of about 2^32 + 10^3 cycles (cores PARKed, then a FAIL) shared with LONG-010 (B row 367)	SIM
+LAT-023	LAT	Latch fields of an FW 0x41 for a dropped learn slot with no overlap: expected = level of the latch event taken, observed s(c), err -3, vpin v	Directed	SIM
+UART-001	UART	Reference receive firmware at 50 MHz, peer deviation +2.25 %, r = 2 (listing as given), direct loop (INB vp1, isa 10.6.6): 16 back-to-back 12-bit frames all received correctly (every sample inside its bit) at the model's best H	Directed peer stimulus with the bit times of isa 10.6.4 (integer-ns at +-2.25 %, N/(1 +- 0.02) at +-2.00 %), start phase swept in steps of 1/64 cycle; a failure is a stop-and-ask finding (isa 10.6.4)	SIM
+UART-002	UART	Reference receive firmware at 50 MHz, peer deviation +2.25 %, r = 2 (listing as given), parity-enabled loop (word 0x08 = INB vp2, engine samples at S_k - 2): 16 back-to-back 12-bit frames all received correctly (every sample inside its bit) at the model's best H	Directed peer stimulus with the bit times of isa 10.6.4 (integer-ns at +-2.25 %, N/(1 +- 0.02) at +-2.00 %), start phase swept in steps of 1/64 cycle; a failure is a stop-and-ask finding (isa 10.6.4)	SIM
+UART-003	UART	Reference receive firmware at 50 MHz, peer deviation +2.25 %, r = 1 variant (PUSH before the stop WAIT TICK), direct loop (INB vp1, isa 10.6.6): 16 back-to-back 12-bit frames all received correctly (every sample inside its bit) at the model's best H	Directed peer stimulus with the bit times of isa 10.6.4 (integer-ns at +-2.25 %, N/(1 +- 0.02) at +-2.00 %), start phase swept in steps of 1/64 cycle; a failure is a stop-and-ask finding (isa 10.6.4)	SIM
+UART-004	UART	Reference receive firmware at 50 MHz, peer deviation +2.25 %, r = 1 variant (PUSH before the stop WAIT TICK), parity-enabled loop (word 0x08 = INB vp2, engine samples at S_k - 2): 16 back-to-back 12-bit frames all received correctly (every sample inside its bit) at the model's best H	Directed peer stimulus with the bit times of isa 10.6.4 (integer-ns at +-2.25 %, N/(1 +- 0.02) at +-2.00 %), start phase swept in steps of 1/64 cycle; a failure is a stop-and-ask finding (isa 10.6.4)	SIM
+UART-005	UART	Reference receive firmware at 50 MHz, peer deviation -2.25 %, r = 2 (listing as given), direct loop (INB vp1, isa 10.6.6): 16 back-to-back 12-bit frames all received correctly (every sample inside its bit) at the model's best H	Directed peer stimulus with the bit times of isa 10.6.4 (integer-ns at +-2.25 %, N/(1 +- 0.02) at +-2.00 %), start phase swept in steps of 1/64 cycle; a failure is a stop-and-ask finding (isa 10.6.4)	SIM
+UART-006	UART	Reference receive firmware at 50 MHz, peer deviation -2.25 %, r = 2 (listing as given), parity-enabled loop (word 0x08 = INB vp2, engine samples at S_k - 2): 16 back-to-back 12-bit frames all received correctly (every sample inside its bit) at the model's best H	Directed peer stimulus with the bit times of isa 10.6.4 (integer-ns at +-2.25 %, N/(1 +- 0.02) at +-2.00 %), start phase swept in steps of 1/64 cycle; a failure is a stop-and-ask finding (isa 10.6.4)	SIM
+UART-007	UART	Reference receive firmware at 50 MHz, peer deviation -2.25 %, r = 1 variant (PUSH before the stop WAIT TICK), direct loop (INB vp1, isa 10.6.6): 16 back-to-back 12-bit frames all received correctly (every sample inside its bit) at the model's best H	Directed peer stimulus with the bit times of isa 10.6.4 (integer-ns at +-2.25 %, N/(1 +- 0.02) at +-2.00 %), start phase swept in steps of 1/64 cycle; a failure is a stop-and-ask finding (isa 10.6.4)	SIM
+UART-008	UART	Reference receive firmware at 50 MHz, peer deviation -2.25 %, r = 1 variant (PUSH before the stop WAIT TICK), parity-enabled loop (word 0x08 = INB vp2, engine samples at S_k - 2): 16 back-to-back 12-bit frames all received correctly (every sample inside its bit) at the model's best H	Directed peer stimulus with the bit times of isa 10.6.4 (integer-ns at +-2.25 %, N/(1 +- 0.02) at +-2.00 %), start phase swept in steps of 1/64 cycle; a failure is a stop-and-ask finding (isa 10.6.4)	SIM
+UART-009	UART	Reference receive firmware at 50 MHz, peer deviation +2.00 %, r = 2 (listing as given), direct loop (INB vp1, isa 10.6.6): 16 back-to-back 12-bit frames all received correctly (every sample inside its bit) at the model's best H	Directed peer stimulus with the bit times of isa 10.6.4 (integer-ns at +-2.25 %, N/(1 +- 0.02) at +-2.00 %), start phase swept in steps of 1/64 cycle; a failure is a stop-and-ask finding (isa 10.6.4)	SIM
+UART-010	UART	Reference receive firmware at 50 MHz, peer deviation +2.00 %, r = 2 (listing as given), parity-enabled loop (word 0x08 = INB vp2, engine samples at S_k - 2): 16 back-to-back 12-bit frames all received correctly (every sample inside its bit) at the model's best H	Directed peer stimulus with the bit times of isa 10.6.4 (integer-ns at +-2.25 %, N/(1 +- 0.02) at +-2.00 %), start phase swept in steps of 1/64 cycle; a failure is a stop-and-ask finding (isa 10.6.4)	SIM
+UART-011	UART	Reference receive firmware at 50 MHz, peer deviation +2.00 %, r = 1 variant (PUSH before the stop WAIT TICK), direct loop (INB vp1, isa 10.6.6): 16 back-to-back 12-bit frames all received correctly (every sample inside its bit) at the model's best H	Directed peer stimulus with the bit times of isa 10.6.4 (integer-ns at +-2.25 %, N/(1 +- 0.02) at +-2.00 %), start phase swept in steps of 1/64 cycle; a failure is a stop-and-ask finding (isa 10.6.4)	SIM
+UART-012	UART	Reference receive firmware at 50 MHz, peer deviation +2.00 %, r = 1 variant (PUSH before the stop WAIT TICK), parity-enabled loop (word 0x08 = INB vp2, engine samples at S_k - 2): 16 back-to-back 12-bit frames all received correctly (every sample inside its bit) at the model's best H	Directed peer stimulus with the bit times of isa 10.6.4 (integer-ns at +-2.25 %, N/(1 +- 0.02) at +-2.00 %), start phase swept in steps of 1/64 cycle; a failure is a stop-and-ask finding (isa 10.6.4)	SIM
+UART-013	UART	Reference receive firmware at 50 MHz, peer deviation -2.00 %, r = 2 (listing as given), direct loop (INB vp1, isa 10.6.6): 16 back-to-back 12-bit frames all received correctly (every sample inside its bit) at the model's best H	Directed peer stimulus with the bit times of isa 10.6.4 (integer-ns at +-2.25 %, N/(1 +- 0.02) at +-2.00 %), start phase swept in steps of 1/64 cycle; a failure is a stop-and-ask finding (isa 10.6.4)	SIM
+UART-014	UART	Reference receive firmware at 50 MHz, peer deviation -2.00 %, r = 2 (listing as given), parity-enabled loop (word 0x08 = INB vp2, engine samples at S_k - 2): 16 back-to-back 12-bit frames all received correctly (every sample inside its bit) at the model's best H	Directed peer stimulus with the bit times of isa 10.6.4 (integer-ns at +-2.25 %, N/(1 +- 0.02) at +-2.00 %), start phase swept in steps of 1/64 cycle; a failure is a stop-and-ask finding (isa 10.6.4)	SIM
+UART-015	UART	Reference receive firmware at 50 MHz, peer deviation -2.00 %, r = 1 variant (PUSH before the stop WAIT TICK), direct loop (INB vp1, isa 10.6.6): 16 back-to-back 12-bit frames all received correctly (every sample inside its bit) at the model's best H	Directed peer stimulus with the bit times of isa 10.6.4 (integer-ns at +-2.25 %, N/(1 +- 0.02) at +-2.00 %), start phase swept in steps of 1/64 cycle; a failure is a stop-and-ask finding (isa 10.6.4)	SIM
+UART-016	UART	Reference receive firmware at 50 MHz, peer deviation -2.00 %, r = 1 variant (PUSH before the stop WAIT TICK), parity-enabled loop (word 0x08 = INB vp2, engine samples at S_k - 2): 16 back-to-back 12-bit frames all received correctly (every sample inside its bit) at the model's best H	Directed peer stimulus with the bit times of isa 10.6.4 (integer-ns at +-2.25 %, N/(1 +- 0.02) at +-2.00 %), start phase swept in steps of 1/64 cycle; a failure is a stop-and-ask finding (isa 10.6.4)	SIM
+UART-017	UART	Reference receive firmware at 40 MHz, peer deviation +2.25 %, r = 2 (listing as given), direct loop (INB vp1, isa 10.6.6): 16 back-to-back 12-bit frames all received correctly (every sample inside its bit) at the model's best H	Directed peer stimulus with the bit times of isa 10.6.4 (integer-ns at +-2.25 %, N/(1 +- 0.02) at +-2.00 %), start phase swept in steps of 1/64 cycle; a failure is a stop-and-ask finding (isa 10.6.4)	SIM
+UART-018	UART	Reference receive firmware at 40 MHz, peer deviation +2.25 %, r = 2 (listing as given), parity-enabled loop (word 0x08 = INB vp2, engine samples at S_k - 2): 16 back-to-back 12-bit frames all received correctly (every sample inside its bit) at the model's best H	Directed peer stimulus with the bit times of isa 10.6.4 (integer-ns at +-2.25 %, N/(1 +- 0.02) at +-2.00 %), start phase swept in steps of 1/64 cycle; a failure is a stop-and-ask finding (isa 10.6.4)	SIM
+UART-019	UART	Reference receive firmware at 40 MHz, peer deviation +2.25 %, r = 1 variant (PUSH before the stop WAIT TICK), direct loop (INB vp1, isa 10.6.6): 16 back-to-back 12-bit frames all received correctly (every sample inside its bit) at the model's best H	Directed peer stimulus with the bit times of isa 10.6.4 (integer-ns at +-2.25 %, N/(1 +- 0.02) at +-2.00 %), start phase swept in steps of 1/64 cycle; a failure is a stop-and-ask finding (isa 10.6.4)	SIM
+UART-020	UART	Reference receive firmware at 40 MHz, peer deviation +2.25 %, r = 1 variant (PUSH before the stop WAIT TICK), parity-enabled loop (word 0x08 = INB vp2, engine samples at S_k - 2): 16 back-to-back 12-bit frames all received correctly (every sample inside its bit) at the model's best H	Directed peer stimulus with the bit times of isa 10.6.4 (integer-ns at +-2.25 %, N/(1 +- 0.02) at +-2.00 %), start phase swept in steps of 1/64 cycle; a failure is a stop-and-ask finding (isa 10.6.4)	SIM
+UART-021	UART	Reference receive firmware at 40 MHz, peer deviation -2.25 %, r = 2 (listing as given), direct loop (INB vp1, isa 10.6.6): 16 back-to-back 12-bit frames all received correctly (every sample inside its bit) at the model's best H	Directed peer stimulus with the bit times of isa 10.6.4 (integer-ns at +-2.25 %, N/(1 +- 0.02) at +-2.00 %), start phase swept in steps of 1/64 cycle; a failure is a stop-and-ask finding (isa 10.6.4)	SIM
+UART-022	UART	Reference receive firmware at 40 MHz, peer deviation -2.25 %, r = 2 (listing as given), parity-enabled loop (word 0x08 = INB vp2, engine samples at S_k - 2): 16 back-to-back 12-bit frames all received correctly (every sample inside its bit) at the model's best H	Directed peer stimulus with the bit times of isa 10.6.4 (integer-ns at +-2.25 %, N/(1 +- 0.02) at +-2.00 %), start phase swept in steps of 1/64 cycle; a failure is a stop-and-ask finding (isa 10.6.4)	SIM
+UART-023	UART	Reference receive firmware at 40 MHz, peer deviation -2.25 %, r = 1 variant (PUSH before the stop WAIT TICK), direct loop (INB vp1, isa 10.6.6): 16 back-to-back 12-bit frames all received correctly (every sample inside its bit) at the model's best H	Directed peer stimulus with the bit times of isa 10.6.4 (integer-ns at +-2.25 %, N/(1 +- 0.02) at +-2.00 %), start phase swept in steps of 1/64 cycle; a failure is a stop-and-ask finding (isa 10.6.4)	SIM
+UART-024	UART	Reference receive firmware at 40 MHz, peer deviation -2.25 %, r = 1 variant (PUSH before the stop WAIT TICK), parity-enabled loop (word 0x08 = INB vp2, engine samples at S_k - 2): 16 back-to-back 12-bit frames all received correctly (every sample inside its bit) at the model's best H	Directed peer stimulus with the bit times of isa 10.6.4 (integer-ns at +-2.25 %, N/(1 +- 0.02) at +-2.00 %), start phase swept in steps of 1/64 cycle; a failure is a stop-and-ask finding (isa 10.6.4)	SIM
+UART-025	UART	Reference receive firmware at 40 MHz, peer deviation +2.00 %, r = 2 (listing as given), direct loop (INB vp1, isa 10.6.6): 16 back-to-back 12-bit frames all received correctly (every sample inside its bit) at the model's best H	Directed peer stimulus with the bit times of isa 10.6.4 (integer-ns at +-2.25 %, N/(1 +- 0.02) at +-2.00 %), start phase swept in steps of 1/64 cycle; a failure is a stop-and-ask finding (isa 10.6.4)	SIM
+UART-026	UART	Reference receive firmware at 40 MHz, peer deviation +2.00 %, r = 2 (listing as given), parity-enabled loop (word 0x08 = INB vp2, engine samples at S_k - 2): 16 back-to-back 12-bit frames all received correctly (every sample inside its bit) at the model's best H	Directed peer stimulus with the bit times of isa 10.6.4 (integer-ns at +-2.25 %, N/(1 +- 0.02) at +-2.00 %), start phase swept in steps of 1/64 cycle; a failure is a stop-and-ask finding (isa 10.6.4)	SIM
+UART-027	UART	Reference receive firmware at 40 MHz, peer deviation +2.00 %, r = 1 variant (PUSH before the stop WAIT TICK), direct loop (INB vp1, isa 10.6.6): 16 back-to-back 12-bit frames all received correctly (every sample inside its bit) at the model's best H	Directed peer stimulus with the bit times of isa 10.6.4 (integer-ns at +-2.25 %, N/(1 +- 0.02) at +-2.00 %), start phase swept in steps of 1/64 cycle; a failure is a stop-and-ask finding (isa 10.6.4)	SIM
+UART-028	UART	Reference receive firmware at 40 MHz, peer deviation +2.00 %, r = 1 variant (PUSH before the stop WAIT TICK), parity-enabled loop (word 0x08 = INB vp2, engine samples at S_k - 2): 16 back-to-back 12-bit frames all received correctly (every sample inside its bit) at the model's best H	Directed peer stimulus with the bit times of isa 10.6.4 (integer-ns at +-2.25 %, N/(1 +- 0.02) at +-2.00 %), start phase swept in steps of 1/64 cycle; a failure is a stop-and-ask finding (isa 10.6.4)	SIM
+UART-029	UART	Reference receive firmware at 40 MHz, peer deviation -2.00 %, r = 2 (listing as given), direct loop (INB vp1, isa 10.6.6): 16 back-to-back 12-bit frames all received correctly (every sample inside its bit) at the model's best H	Directed peer stimulus with the bit times of isa 10.6.4 (integer-ns at +-2.25 %, N/(1 +- 0.02) at +-2.00 %), start phase swept in steps of 1/64 cycle; a failure is a stop-and-ask finding (isa 10.6.4)	SIM
+UART-030	UART	Reference receive firmware at 40 MHz, peer deviation -2.00 %, r = 2 (listing as given), parity-enabled loop (word 0x08 = INB vp2, engine samples at S_k - 2): 16 back-to-back 12-bit frames all received correctly (every sample inside its bit) at the model's best H	Directed peer stimulus with the bit times of isa 10.6.4 (integer-ns at +-2.25 %, N/(1 +- 0.02) at +-2.00 %), start phase swept in steps of 1/64 cycle; a failure is a stop-and-ask finding (isa 10.6.4)	SIM
+UART-031	UART	Reference receive firmware at 40 MHz, peer deviation -2.00 %, r = 1 variant (PUSH before the stop WAIT TICK), direct loop (INB vp1, isa 10.6.6): 16 back-to-back 12-bit frames all received correctly (every sample inside its bit) at the model's best H	Directed peer stimulus with the bit times of isa 10.6.4 (integer-ns at +-2.25 %, N/(1 +- 0.02) at +-2.00 %), start phase swept in steps of 1/64 cycle; a failure is a stop-and-ask finding (isa 10.6.4)	SIM
+UART-032	UART	Reference receive firmware at 40 MHz, peer deviation -2.00 %, r = 1 variant (PUSH before the stop WAIT TICK), parity-enabled loop (word 0x08 = INB vp2, engine samples at S_k - 2): 16 back-to-back 12-bit frames all received correctly (every sample inside its bit) at the model's best H	Directed peer stimulus with the bit times of isa 10.6.4 (integer-ns at +-2.25 %, N/(1 +- 0.02) at +-2.00 %), start phase swept in steps of 1/64 cycle; a failure is a stop-and-ask finding (isa 10.6.4)	SIM
+UART-033	UART	Re-arm cliff: receive firmware variant with r = r_max + 1 against the faster peer: each frame anchored later than the one before until sampling fails	Directed: isa 10.6.6 firmware with NOPs before the re-arm, 50 MHz at +2.25 % (r_max 4, r = 5)	SIM
+REF-001	REF	isa 4.22 UART TX listing at NCO_PER 0x000800, H = 7.0 (N1-UART transmit image), back-to-back characters: every data bit 8 cycles, boundaries at ceil((k+1)P) after the start edge, stop bit 10 cycles between back-to-back characters	Run the listing from its hex, lockstep	SIM
+REF-002	REF	isa 10.6.6 RX image at 8N1, P = 8 (N1-UART receive image): tick gaps 5, 3, 7; INBC !CRCOK retires before the next tick; CTL CRC_INIT applied at tick 1; R1 and R2 of isa 10.6.5 hold. Cases: H = 1.0, H = 4.0	Sweep: run the listing, 2 cases	SIM
+REF-003	REF	isa 4.22 I2C master listing: SCL high time in [ceil(H)+4, ceil(H)+5) cycles from the threshold crossing, low time floor(P) or ceil(P)	Run the listing with an author-written slave stimulus	SIM
+REF-004	REF	isa 10.6.6 false start: line high again at the start-bit centre, JMP P1,start re-arms	Run the listing	SIM
+REF-005	REF	isa 10.6.6 frame error without break (stop bit 0, some data bit 1): FE 1, BRK 0	Run the listing	SIM
+REF-006	REF	isa 10.6.6 parity error (PE 1). Cases: odd parity, even parity	Sweep: run the listing, 2 cases	SIM
+REF-007	REF	isa 10.6.6 RX word layout for every format. Cases: n = 5..9 x parity {none, odd, even} (15 cases)	Sweep: run the listing reconfigured per format	SIM
+REF-008	REF	isa 10.6.6 with two stop bits from the peer (only the first checked)	Run the listing	SIM
+REF-009	REF	isa 10.6.6 with the RX FIFO full at the PUSH ISR: word dropped, OVERRUN, no stall	Run the listing without host pops	SIM
+REF-010	REF	isa 10.6.6 format change: STOP, rewrite configuration, Y and TR, PC = 0, START	Run the listing	SIM
+DIAG-001	DIAG	Warning: second OUTB to the engine TX vpin before emission (overwrite), every occurrence	Model run of BEG-025	DIAG
+DIAG-002	DIAG	Warning: side-set on the same vpin and kind as the instruction's own direct OUTB bit	Model run of PIN-030	DIAG
+DIAG-003	DIAG	Warning: tick overrun reported when the merged tick is consumed or releases WAIT TICK before the next anchor/restart	Model run of TICK-024	DIAG
+DIAG-004	DIAG	No warning for a merged tick discarded by an anchor or restart (SPI word-boundary pattern)	Model run: ticks merge during a PULL stall, then ANCHOR	DIAG
+DIAG-005	DIAG	Warning: the same direct pin written with different values in adjacent retire cycles (toggle limit)	Model run: SETV v=1; SETV v=0	DIAG
+DIAG-006	DIAG	Warning: PKT_TX_START applied with PKT_MODE 0 (discarded)	Model run of PKTX-018	DIAG
+DIAG-007	DIAG	Warning: OUTCRC width different from CRC_W + 1	Model run of BEG-012	DIAG
+DIAG-008	DIAG	Warning: second OUTCRC before the first is latched	Model run of BEG-016	DIAG
+DIAG-009	DIAG	Report: PKT_TX_END outside the DATA phase, SYNC phase included (discarded, B row 348)	Model run of PKTX-017	DIAG
+DIAG-010	DIAG	Warning: stray OUTB discarded at an IDLE-phase tick	Model run of PKTX-022	DIAG
+DIAG-011	DIAG	Warning: BE_RESET applied inside a packet	Model run of PKTX-030	DIAG
+DIAG-012	DIAG	Report: generic mode with TX_EN = RX_EN = 1	Model run of BEG-034	DIAG
+DIAG-013	DIAG	Report: OUTB to VP_B in pair mode (direct write)	Model run	DIAG
+DIAG-014	DIAG	Report: firmware ISR/RX-FIFO action not performed because of an engine action (packet receive collision)	Model run of SHIFT-014	DIAG
+DIAG-015	DIAG	Report: OUTB to VP_A with CHECK and LEARN 1 excepted from LEARN (PKT_MODE 1 or DIFF 1)	Model run of LRN-018	DIAG
+DIAG-016	DIAG	Report: learned level overwritten before consumption	Model run of LRN-016	DIAG
+DIAG-017	DIAG	Firmware error: INIT used with H < 4.0 (ticks still computed from h')	Model runs of INIT-009/010	DIAG
+DIAG-018	DIAG	Report: INIT anchor lag k for each executed INIT	Model run of the WAIT ALWAYS,ANC; INIT; I1 idiom (k = 2)	DIAG
+DIAG-019	DIAG	Warning at run time: every INBC	Model run of COND-002	DIAG
+DIAG-020	DIAG	Warning: RX_EN written while RX_PH != HUNT (isa 6.2.3; not an error)	Model run of PKRX-064	DIAG
+DIAG-021	DIAG	Warning: dribble removal with ISR_DIR 1 or ISR_THR != 16 (B row 352)	Model run of PKRX-059	DIAG
+DIAG-022	DIAG	Report: OUTCRC issued after CRC_P was latched, before the CRC phase (B row 347)	Model run	DIAG
+DIAG-023	DIAG	Report: clock-recovery sample position relative to the bit centre for both CLKREC_ADV sets (isa 6.11, 6.20 item 6). Cases: single-ended, pair 50 MHz, pair 40 MHz	Sweep: model runs of PKRX-066/067 and BEG-044	DIAG
+DIAG-024	DIAG	UART receive margin report (isa 10.6.1): best H, minimum margin, r_max and engine-sample margin. Cases: 50 and 40 MHz x +-2.25 % and +-2.00 % x r {1, 2} x loop {direct, parity-enabled} (16 rows)	Sweep: model runs of UART-001..032	DIAG
+DIAG-025	DIAG	Warning: PKT_TX_END applied with PKT_MODE 0 outside a packet (discarded)	Model run of PKTX-020	DIAG
+DIAG-026	DIAG	Warning: PKT_TX_START applied with TX_EN 0 (discarded)	Model run of PKTX-019	DIAG
+DIAG-027	DIAG	Warning: OUTCRC with PKT_MODE 1 at its latching tick (discarded)	Model run of PKTX-021	DIAG
+DIAG-028	DIAG	Report: PKT_TX_START while a packet is being transmitted	Model run of PKTX-016	DIAG
+DIAG-029	DIAG	Warning: CRC_INIT applied inside a packet	Model run of PKTX-030	DIAG
+DIAG-030	DIAG	Report: packet mode with RX_EN 0	Model run of PKRX-040	DIAG
+DIAG-031	DIAG	Report: packet mode with TX_EN 0	Model run of PKTX-019	DIAG
+DIAG-032	DIAG	Report: packet mode with DIFF 0	Model run of PKRX-041	DIAG
+DIAG-033	DIAG	Report: DIFF 1 with VP_A = VP_B	Model run of BEG-036	DIAG
+DIAG-034	DIAG	Warning: WAIT on inverted TICK	Model run: WAIT !TICK (0x6000)	DIAG
+DIAG-035	DIAG	Warning: WAIT on inverted EDGE	Model run of WAIT-023	DIAG
+DIAG-036	DIAG	Warning: WAIT on inverted CHG	Model run of WAIT-023	DIAG
+DIAG-037	DIAG	Warning: WAIT ALWAYS without timeout or anchor (0x4500)	Model run executing 0x4500	DIAG
+DIAG-038	DIAG	Warning: ASSERT ALWAYS	Model run of CLS-027	DIAG
+DIAG-039	DIAG	Informational: JMP (NOP included) in a timeout slot	Model run of WAIT-012	DIAG
+DIAG-040	DIAG	Host-error handling: the model reports the error write and marks the run model-only for the whole chip until the next chip reset; a per-core reset of the offending core does not end it. Cases: error then per-core reset (still model-only); error then chip reset (comparison resumes)	Sweep: model-only diagnostic runs, 2 cases (questions.txt Q33)	DIAG
+HIF-001	HIF	Status byte captured at the CS_n fall, each bit (ONE, BUSY, ATTN, ERR, RECSTOP, RXNE2..0) seen 1 and 0; ERR from HIF_ERR, OP_REJ, ILL of each core	RTL cocotb frames; host_if reference model	SIM-OUT
+HIF-002	HIF	NOP 1-byte (S only) and 2-byte (ACK 0xFE)	RTL frames	SIM-OUT
+HIF-003	HIF	READ every read-map address (cores, chip, host_if, recorder), unused addresses 0x0000, address wrap 0xFF -> 0x00, holding register (no torn word), works while BUSY	RTL frames	SIM-OUT
+HIF-004	HIF	WPROG accepted multi-word burst, address wrap (PC + j) mod 256, one OP and CRC update per word, partial word discarded	RTL frames	SIM-OUT
+HIF-005	HIF	WPROG refused: core not HALTED (PROG_REF) and BUSY frame (BUSY_REF); ACK 0x00, MISO 0x00, no OP	RTL frames	SIM-OUT
+HIF-006	HIF	WCFG burst with address wrap (a + j) mod 64 on core and chip units; a > 0x3F illegal	RTL frames	SIM-OUT
+HIF-007	HIF	CTRL every legal (u, SUB) and illegal combinations (MISO 0xFF at byte 2, no OP)	RTL frames	SIM-OUT
+HIF-008	HIF	WEVT set/clear masks; SET = CLR = 0 illegal	RTL frames	SIM-OUT
+HIF-009	HIF	WREG each index on each unit (host_if passes every IDX through)	RTL frames	SIM-OUT
+HIF-010	HIF	XFER each legal (tt, rr) incl. 3 = none on either side and tt = rr; illegal forms (bits [1:0] != 0, tt = rr = 3)	RTL frames	SIM-OUT
+HIF-011	HIF	XFER count snapshot and effective counts (isa A.14 frame 9); excess MOSI discarded, extra MISO 0x0000	RTL frames	SIM-OUT
+HIF-012	HIF	XFER frame ended early: pop of a launched word committed and issued after CS_n rises	RTL frames	SIM-OUT
+HIF-013	HIF	XFER push in the word-completion cycle and pop exactly 4 cycles later; host actions >= 4 cycles apart, <= 2 in 64 cycles	RTL monitor	SIM-OUT
+HIF-014	HIF	XFER in a BUSY frame: CNT 0x00, nothing transferred, BUSY_REF	RTL frames	SIM-OUT
+HIF-015	HIF	HIFCLR: each bit of M[4:0], M[7] CRC reset; M = 0 and M[6:5] != 0 illegal	RTL frames	SIM-OUT
+HIF-016	HIF	HIF_CRC test vectors of isa A.10.2 (none, one word, two words, 10-word UART loop)	RTL frames	SIM-OUT
+HIF-017	HIF	Command-byte sweep: each of the 256 command bytes classified legal or illegal as in isa A.5 (XFER forms with [1:0] != 0 or tt = rr = 3 illegal; CTRL legal at byte 0); for an illegal byte MISO 0xFF from byte 1, no OP, no host_if-local action, no HIF_ERR or CRC change (H2). Cases: bytes 0x00..0xFF	Sweep: RTL frames, 256 cases	SIM-OUT
+HIF-018	HIF	Refused command with an illegal argument: MISO switches to 0xFF, no refusal bit set	RTL frames	SIM-OUT
+HIF-019	HIF	H1: CS_n rises mid-byte and mid-word; frame state idle, partial data discarded	RTL frames	SIM-OUT
+HIF-020	HIF	BUSY sampled at CS_n fall: frame begun in the scrub stays refused after the scrub ends	RTL frames	SIM-OUT
+HIF-021	HIF	No phantom frame at reset release with CS_n high; MISO 0 while CS_n high (P7 MISO clause)	RTL reset test	SIM-OUT
+HIF-022	HIF	Frame in progress at a chip reset is lost	RTL frames	SIM-OUT
+HIF-023	HIF	OP issue cycles: WPROG/WCFG/push at the word's last-bit detection, CTRL/WEVT/WREG at the header's last bit, pop 4 cycles after launch	RTL monitor vs host_if reference model	SIM-OUT
+HIF-024	HIF	Read frames (NOP, READ, RDBOOT accepted or refused) write nothing outside the frame state (H3)	RTL monitor; formal H3	SIM-OUT
+HIF-025	HIF	O7 self-test identity walk (only if approved at A1)	RTL cocotb test; excluded if O7 is declined	SIM-OUT
+HIF-026	HIF	MISO bit launched 2-3 cycles after the rising SCK edge (detection), plus the output delay	RTL cocotb host with the isa A.2.4 delay model	SIM-OUT
+HIF-027	HIF	MISO launch 4 cycles after an SCK edge captured one cycle late by the synchronizer (resolution-window case, modelled as an extra synchronizer cycle as in R3)	RTL with a 1-cycle extra synchronizer delay on SCK	SIM-OUT
+HIF-028	HIF	First MISO bit valid within 4T after the CS_n fall; MISO 0 within 4T after CS_n rises	RTL cocotb host	SIM-OUT
+HIF-029	HIF	Frames at the isa A.2.2 minimum timings (D_spi 8, t_CSS 8T, t_CSH 4T, t_CSW 8T, SCK levels 2T, MOSI setup 1T, hold 2T) under the A.2.4 delay model pass	RTL cocotb host	SIM-OUT
+HIF-030	HIF	Bad-setup host (t_io = (D_spi - 2)T + 10 ns) fails (calibration, red)	RTL cocotb host	SIM-OUT
+HIF-031	HIF	Early-sampler host fails (calibration, red)	RTL cocotb host	SIM-OUT
+HIF-032	HIF	WCFG in a BUSY frame: ACK 0x00, BUSY_REF, no OP	RTL frames during the scrub	SIM-OUT
+HIF-033	HIF	CTRL in a BUSY frame: refused, BUSY_REF, no OP	RTL frames during the scrub	SIM-OUT
+HIF-034	HIF	WEVT in a BUSY frame: refused, BUSY_REF, no OP	RTL frames during the scrub	SIM-OUT
+HIF-035	HIF	WREG in a BUSY frame: refused, BUSY_REF, no OP	RTL frames during the scrub	SIM-OUT
+HIF-036	HIF	HIFCLR accepted in a BUSY frame	RTL frames during the scrub	SIM-OUT
+HIF-037	HIF	RECCFG accepted in a BUSY frame	RTL frames during the scrub	SIM-OUT
+HIF-038	HIF	MARK accepted in a BUSY frame (STREAM recording from reset release)	RTL frames during the scrub	SIM-OUT
+HIF-039	HIF	RECCLOSE accepted in a BUSY frame (state 0)	RTL frames during the scrub	SIM-OUT
+HIF-040	HIF	O7 (if approved): IDX resets to 0 at every entry into ST	RTL; excluded if A1 declines O7	SIM-OUT
+HIF-041	HIF	O7 (if approved): IDX wraps modulo 32 after more than 31 MOSI rises	RTL; excluded if A1 declines O7	SIM-OUT
+HIF-042	HIF	O7 (if approved): a MOSI rise outside ST is ignored	RTL; excluded if A1 declines O7	SIM-OUT
+HIF-043	HIF	O7 (if approved): latency from a MOSI rise at the pad to the new MISO bit is 4 cycles	RTL; excluded if A1 declines O7	SIM-OUT
+HIF-044	HIF	MISO 0 while CS_n is high and ST is false; if O7 is declined, SCK high with CS_n high also leaves MISO at 0	RTL	SIM-OUT
+HIF-045	HIF	Read-back of a non-empty divergence latch (READ 0x32-0x36): fields per kind, DIV_B sign-extends err, DIV_C shows the counter. Cases: LATE with err +255, EXTRA with err -256, FW ASSERT, FW 0x40, FW 0x41, counter 255	Sweep: RTL frames, 6 cases	SIM-OUT
+REC-001	REC	STREAM tape at reset release: RESET (TAPE_FORMAT 1, design ID) + LONG_PIN(M(R) = 0)	RTL recorder + T7 decoder + replay tool	SIM-OUT
+REC-002	REC	SHORT_PIN for each pin code 0..12; code 13 for a same-cycle pair flip with a pair configured	RTL recorder	SIM-OUT
+REC-003	REC	LONG_PIN for >= 2 bits changing in one cycle; for a single change after a gap >= 2048 cycles; two SHORT_PIN for pair flips in different cycles	RTL recorder	SIM-OUT
+REC-004	REC	HOST_OP for each OP type 0..6 issued by host_if; interval 0 after a pin record of the same cycle. Cases: types 0..6, plus interval 0	Sweep: RTL recorder, 8 cases	SIM-OUT
+REC-005	REC	Scheduled CHECKPOINT at CNT = 0 mod 2^P_cp, P_this/P_next fields, sequence field wrapping modulo 64	RTL recorder, P_cp 8 run of >= 64 checkpoints	SIM-OUT
+REC-006	REC	P_STREAM change mid-tape: takes effect after the next checkpoint (P_next)	RTL recorder	SIM-OUT
+REC-007	REC	Cycle with pin record, HOST_OP and CHECKPOINT together (8-word bundle; T4 cover)	RTL directed timing	SIM-OUT
+REC-008	REC	RECCLOSE in STREAM: forced CHECKPOINT + TAPE_END reason 00, state 2, RECSTOP	RTL frames	SIM-OUT
+REC-009	REC	RECCLOSE in a cycle whose bundle the acceptance rule would refuse: reason 00	RTL directed (T4 cover)	SIM-OUT
+REC-010	REC	Overflow: OVERFLOW + forced CHECKPOINT + TAPE_END reason 01 interval 0; state 2; OVF; replay stops at c_o	RTL: trace port off while traffic fills the chain	SIM-OUT
+REC-011	REC	Overflow refused by the FF-queue term (n > 12 - q + h) and by the chain term, separately. Cases: FF-queue term (needs adjacent host actions); chain term	Sweep: RTL with raw OP injection; judge for injected runs: the injected OP list equals the decoded HOST_OP records and T7 decodes cleanly (bins.txt 6 R1)	SIM-OUT
+REC-012	REC	FF-queue peak occupancy 11 under (CL) with host spacing >= 4	RTL directed worst case of tape 9.2	SIM-OUT
+REC-013	REC	Mapping interlock: TRACE_EN 1 with TRACE/FRAME not all mapped: no words sent, chain fills	RTL	SIM-OUT
+REC-014	REC	Trace framing for W = 1, 2, 4 and k_trace 0..7: 16/W beats, FRAME in beat 0 only, idle 0	RTL	SIM-OUT
+REC-015	REC	TRACE_EN, W, k_trace changed by RECCFG mid-word: take effect at the next word boundary	RTL	SIM-OUT
+REC-016	REC	PAIR record when the pair setting changes while recording; no record when only PAIR_A changes with PAIR_EN 0	RTL frames	SIM-OUT
+REC-017	REC	MARK record; MARK refused when not recording; MARK refused because an OVERFLOW happened during its header (ACK 0xF8 but MARK_REF)	RTL frames	SIM-OUT
+REC-018	REC	ARM refused: BUSY, RAN = 1 on some core, state 0, state 1, CHAIN_EMPTY 0 (each)	RTL frames	SIM-OUT
+REC-019	REC	ARM accepted from state 2 with CHAIN_EMPTY 1: BOOT start bundle ARM + LONG_PIN M(b-2), M(b-1), M(b) (9 words), SRAM address 0, MISR restarted	RTL frames	SIM-OUT
+REC-020	REC	BOOT checkpoint-free window: CNT(b+k) = 0 mod 2^P_BOOT for some k in 1..4 skipped; next at its regular time	RTL with ARM timed against CNT	SIM-OUT
+REC-021	REC	BOOT tape closed by RECCLOSE (state 3) and by SRAM full (overflow reason 01, state 3); REC_WCNT	RTL	SIM-OUT
+REC-022	REC	RDBOOT accepted in state 3 with REC_STAT.CHAIN_EMPTY = 1; words beyond REC_WCNT read 0x0000; refused with no error bit in other states and in state 3 with CHAIN_EMPTY = 0 (S82)	RTL frames	SIM-OUT
+REC-023	REC	re-ARM from state 3 overwrites the BOOT tape from address 0	RTL frames	SIM-OUT
+REC-024	REC	RECCLOSE refused (BOOT_REF) in states 2 and 3	RTL frames	SIM-OUT
+REC-025	REC	CHAIN_EMPTY per mode (STREAM: queue, FIFO, NWV, serializer all empty; BOOT: closed and all words in SRAM)	RTL monitor	SIM-OUT
+REC-026	REC	Truncated tape: chip reset mid-tape; tape has no TAPE_END; replay reports truncated	RTL	SIM-OUT
+REC-027	REC	MISR folds Q = uo_out[6:0] (TRACE/FRAME pads forced 0), uio_out, uio_oe, 3 PCs; checkpoint carries m(c+1)	Replay tool vs RTL recorder	SIM-OUT
+REC-028	REC	RECCFG illegal values (reserved bits, TRACE_W 3, PAIR index > 12, PAIR_A = PAIR_B): nothing written	RTL frames	SIM-OUT
+REC-029	REC	BOOT replay of a recorded BOOT tape reproduces state(b) and all checkpoints (tape 13.4)	Replay tool on RTL BOOT tapes	SIM-OUT
+REC-030	REC	STREAM drain at W = 1, k_trace = 7 of a full chain (~1.08 M cycles) then ARM accepted	RTL long run	SIM-OUT
+REC-055	REC	HOST_OP for OP type 7 (reserved), reached only by raw OP injection: judge is the injected OP list against the decoded HOST_OP records	RTL with raw OP injection	SIM-OUT
+REC-056	REC	Overflow with the trace port draining (the r = 1 term of the acceptance rule), d > C	RTL with traffic above the port capacity	SIM-OUT
+REC-057	REC	Bundle accepted at exactly o - r + n = CAP - 7 thanks to a same-cycle trace read	RTL directed timing	SIM-OUT
+REC-058	REC	Workspace corroboration (tape 12.2): per scenario row, word rate and peak FF-queue and chain occupancy within the analytic values; S cells run without OVERFLOW, B cells overflow just after their bound. Cases: the scenario rows of tape 12.3.1 at the settings (4,1) and (4,2)	Sweep: model-level record/replay plus the RTL recorder, one run per case	SIM-OUT
+REC-059	REC	SHORT_PIN at interval exactly 2047; LONG_PIN for a single change at 2048	RTL recorder	SIM-OUT
+REC-060	REC	Pair flip of both pair pins in one cycle with I > 2047: LONG_PIN	RTL recorder	SIM-OUT
+REC-061	REC	Both pair bits plus a third bit changing in one cycle: LONG_PIN	RTL recorder	SIM-OUT
+REC-062	REC	Flip of a single pair pin: SHORT_PIN with its own code	RTL recorder	SIM-OUT
+REC-063	REC	The pin record of the RECCFG cycle uses the old pair	RTL recorder	SIM-OUT
+REC-064	REC	MARK and PAIR with interval 0 directly after a pin record; PAIR inside a 7-word bundle (pin + PAIR + CHECKPOINT). Cases: MARK, PAIR, 7-word bundle	Sweep: RTL recorder, 3 cases	SIM-OUT
+REC-065	REC	Pair change while no tape records: no PAIR record; the next ARM record carries the new setting	RTL	SIM-OUT
+REC-066	REC	No checkpoint in R (CNT(R) = 0)	RTL recorder	SIM-OUT
+REC-067	REC	CNT(b) = 0 mod 2^P_BOOT in the ARM cycle b itself: no checkpoint	RTL with ARM timed against CNT	SIM-OUT
+REC-068	REC	Scheduled checkpoint cycle equal to the RECCLOSE end cycle e: not written, the forced checkpoint follows	RTL directed timing	SIM-OUT
+REC-069	REC	Scheduled checkpoint cycle equal to the overflow cycle c_o: not written	RTL directed timing	SIM-OUT
+REC-070	REC	P_BOOT changed during a BOOT tape: P_next chain	RTL	SIM-OUT
+REC-071	REC	STREAM tape at P_STREAM = 15 (32,768-cycle checkpoint gap)	RTL run of > 70 k cycles	SIM-OUT
+REC-072	REC	OPs in state 2 or 3 produce no HOST_OP and leave CHAIN_EMPTY = 1; a WCFG in state 2 followed by an accepted ARM	RTL frames	SIM-OUT
+REC-073	REC	FF-queue occupancy after a BOOT origin with pin traffic in b+1.. and the first host action at b+12 or later: peak <= 11	RTL worst case (tape 16 item 14)	SIM-OUT
+REC-074	REC	Chip reset in state 1 truncates the BOOT tape	RTL	SIM-OUT
+REC-075	REC	OVF and REC_WCNT read before and after a re-ARM that follows an overflowed BOOT tape	RTL frames	SIM-OUT
+REC-076	REC	RDBOOT with a start address near 0xFFFF: no wrap into the written range (0x0000 words)	RTL frames	SIM-OUT
+REC-077	REC	RDBOOT sent right after state 3 is entered while closing words are still written (CHAIN_EMPTY = 0): refused, no action; sent again once CHAIN_EMPTY = 1: complete tape returned (S82)	RTL directed timing	SIM-OUT
+REC-078	REC	A word read by RDBOOT into DOUT is never sent by the serializer, also after a re-ARM	RTL	SIM-OUT
+LONG-003	LONG	DJNZ loop with X = 0 runs 65,536 iterations	Directed run of ~200 k cycles	SIM
+LONG-005	LONG	BOOT tape on an idle bus filled at P_BOOT = 15 (165 checkpoints, ~5.4 M cycles at S_rec 512); also P_BOOT = 8 (fast)	RTL Verilator long run; replay tool	SIM-OUT
+LONG-006	LONG	First checkpoint after a BOOT origin up to 2^15 + 4 cycles later (largest timed-record interval 32,772)	RTL with ARM at CNT just below a multiple of 2^15	SIM-OUT
+LONG-008	LONG	32-bit cycle counter wrap 2^32 - 1 -> 0 in the recorder: checkpoint schedule, sequence field and P chain intact	Formal: lemma L9 of the T4 proof (k-induction) and T7 QuickCheck BOOT tapes with CNT(b) near 2^32 (a 2^32-cycle RTL recorder run plus Cyclesim replay is an alternative the owner may require, B row 367); the boundary counter itself is LONG-010	FORMAL
+LONG-009	LONG	UART 9600 baud frame (67,708 cycles at 50 MHz) received by the reference receive firmware (frame and break path)	Run the isa 10.6.6 firmware at 9600 baud with a break stimulus	SIM
+LONG-010	LONG	Boundary 32-bit cycle counter wraps 2^32 - 1 -> 0 in lockstep (exported counter equal, divergence latch cycle field after the wrap, LAT-022)	Long lockstep run of about 2^32 + 10^3 cycles with every core PARKed, then a FAIL (B row 367)	SIM

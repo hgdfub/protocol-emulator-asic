@@ -1,0 +1,28 @@
+# W11-J SMBus+PEC rows (PROFILE.md §9; expected outcomes derived from the spec by smbus_spec.expect, double-entered
+# in test/judges/gd_smbus/tests/test_gd_smbus.py).
+# KEY PLAN TXN... [--addr HH] [--ab A|B] [--want pass|red:COL] [--ref-target]
+#   TXN: wb:ADDR:CMD:DATA  ww:ADDR:CMD:LO:HI  rb:ADDR:CMD=DATA  rw:ADDR:CMD=LO,HI  (hex; a write may add :pec^XX)
+#        idle:NS (free bus)      --addr: the chip address the plan sets (default 2A)
+#   r2: a wb, ww, rb or rw may add :nopec (no PEC); rcv:ADDR=DATA[:nopec] Receive Byte; srw:ADDR:CMD the write
+#       address after a repeated START (PROFILE §3.2: S addr+W cmd Sr addr+W P)
+#   PLAN: fw/smbus/plans/PLAN.json (a name with a '/' is a repository path)
+R01-wb     R01-wb     wb:2A:21:5A
+R02-ww     R02-ww     ww:2A:A2:34:12
+R03-rb     R03-rb     rb:2A:23=C3
+R04-rw     R04-rw     rw:2A:A4=78,56
+R05-wbbad  R05-wbbad  wb:2A:21:5A:pec^80 wb:2A:21:5A
+R06-wwbad  R06-wwbad  ww:2A:A2:34:12:pec^10
+R07-addr   R07-addr   wb:2B:21:5A wb:2A:21:5A
+R08-addr5b R08-addr5b wb:2A:21:5A ww:5B:A2:34:12 --addr 5B
+R09-mix    R09-mix    ww:2A:A5:00:FF rw:2A:85=EF,BE rb:2A:06=FF wb:2A:07:00
+ab-a       ab         wb:2A:10:96 --ab A
+ab-b       ab         wb:2A:10:96 --ab B
+# r2 (PROFILE r2, 2026-12-21): own address ACKed in every case; the variants without PEC
+R10-rcv    R10-rcv    rcv:2A=C3
+R11-rcvnp  R11-rcvnp  rcv:2A=3C:nopec
+R12-wbnp   R12-wbnp   wb:2A:21:5A:nopec
+R13-wwnp   R13-wwnp   ww:2A:A2:34:12:nopec
+R14-rbnp   R14-rbnp   rb:2A:23=C3:nopec
+R15-rwnp   R15-rwnp   rw:2A:A4=78,56:nopec
+R16-srw    R16-srw    srw:2A:21 wb:2A:21:5A
+R17-mixnp  R17-mixnp  wb:2A:07:00:nopec rcv:2A=5A rcv:2B=00 ww:2A:A5:00:FF rb:2A:06=FF:nopec rcv:2A=A5:nopec

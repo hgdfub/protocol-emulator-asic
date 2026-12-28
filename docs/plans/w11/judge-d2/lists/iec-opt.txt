@@ -1,0 +1,4 @@
+# W11-JUDGE-D2 serial bus optional rows (PROFILE.md §3.9): run and reported, not gated.
+P01-noack bus a:28 a:62/r d:11 d:22/e a:3F/i noack=4
+P02-mute bus a:48 a:62/t a:5F/i mute
+P03-open bus a:28 a:F2/r d:41 d:42/e a:3F/i a:28 a:E2/r a:3F/i

@@ -1,0 +1,40 @@
+# W11-JUDGE-D1 EM4305 reader rows (PROFILE.md 2.6). KEY PLAN CMD... [--tim FFS,ON0,STOP] [--per CYCLES] [--sig no]
+# PLAN = fw/em4305/plans/PLAN.json. Every row expects verdict PASS.
+E01-read em125 read:5
+E02-write em125 write:3:DEADBEEF
+E03-login em125 login:12345678
+E04-protect em125 protect:00007FFF
+E05-disable em125 disable
+E06-zeros em125 write:0:00000000
+E07-ones em125 write:15:FFFFFFFF
+E08-wr-rd em125 write:4:0002008F read:4:q
+E09-login-wr em125 login:A5A5A5A5 write:2:CAFEF00D:q
+E10-rd-rd em125 read:1 read:14
+E11-rd-q em125 read:1 read:2:q
+E12-prot-q em125 protect:00000001 read:15:q
+E13-s23 em125s23 write:7:0F1E2D3C --tim 55,18,23
+E14-s23-q em125s23 login:89ABCDEF read:8:q --tim 55,18,23
+E15-f100 em100 write:10:13579BDF --per 400
+E16-f149 em149 write:11:2468ACE0 --per 268
+E17-f149-q em149 login:0F0F0F0F read:6:q --per 268
+E18-run10 em125 login:FFFFFFFF --sig no
+E19-gl em125 read:6
+# Fix 1 (2026-12-23; COVERAGE.md says which points of the specification model each row is the first row of). The 19
+# rows above keep their names, lines and places; these follow, so they can be run alone.
+E20-rd0-dis em125 read:9 disable:q read:13:q
+E21-s23-prot em125s23 protect:E6BF892E read:10:q --tim 55,18,23
+E22-f100-login em100 login:00402000 read:12:q --per 400
+E23-f100-dis em100 disable read:7:q --per 400
+E24-f100-wr em100 write:5:10000000 read:0:q --per 400
+E25-f100-rd0 em100 read:6 read:11:q --per 400
+E26-f100-rd1 em100 read:2 read:15:q --per 400
+E27-f100-prot em100 protect:99400221 read:3:q --per 400
+E28-f100-sp em100 login:3C5A0F69 read:4 --per 400
+E29-f149-dis-prot em149 disable protect:0000A5C3:q read:5:q --per 268
+E30-f149-runs em149 login:FF7FEFFE login:FFFEFFF8:q login:FFF7FFFD --per 268 --sig no
+E31-f149-wr em149 write:9:5AC3E187 read:10:q --per 268
+E32-f149-rd em149 read:8 read:12:q read:14:q --per 268
+# List repair 2 (2026-12-23, the second blind round's L1; the last rows these lists get): E33 as the tester ran it
+# on a real variant (first field stop by command kind); E34 a third command and a spaced command at em125s23.
+E33-s23-dis em125s23 disable --tim 55,18,23
+E34-s23-sp-q em125s23 read:1 disable read:6:q --tim 55,18,23

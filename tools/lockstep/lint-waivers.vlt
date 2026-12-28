@@ -1,0 +1,9 @@
+// Product lint waivers for tools/lockstep/lint.sh (contract: tools/lockstep/README.md, section "lint.sh").
+// One waiver per line: lint_off -rule RULE -file "*/FILE" [-lines N[-M] | -match "TEXT"] // reason: REASON
+// 2026-11-19 (W4-A fix, receipt docs/plans/w4-a-fix/README.md): the product lint's port-only macro views
+// (hw/README.md section 9.1) replace the probe views' inline lint_off pairs, which lint.sh now rejects.
+`verilator_config
+lint_off -rule UNUSEDSIGNAL -file "*/test/rtl/lint/views/RM_IHPSG13_1P_256x16_c2_bm_bist.v" // reason: port-only view of the IHP SRAM hard macro, no body by design (LibreLane would synthesise one), so no input is read
+lint_off -rule UNDRIVEN -file "*/test/rtl/lint/views/RM_IHPSG13_1P_256x16_c2_bm_bist.v" // reason: port-only view of the IHP SRAM hard macro: A_DOUT is driven by the hard macro, not by Verilog
+lint_off -rule UNUSEDSIGNAL -file "*/test/rtl/lint/views/RM_IHPSG13_1P_512x16_c2_bm_bist.v" // reason: port-only view of the IHP SRAM hard macro, no body by design (LibreLane would synthesise one), so no input is read
+lint_off -rule UNDRIVEN -file "*/test/rtl/lint/views/RM_IHPSG13_1P_512x16_c2_bm_bist.v" // reason: port-only view of the IHP SRAM hard macro: A_DOUT is driven by the hard macro, not by Verilog

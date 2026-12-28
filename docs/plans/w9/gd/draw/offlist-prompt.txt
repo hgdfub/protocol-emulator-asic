@@ -1,0 +1,45 @@
+You are choosing one digital communication protocol for an engineering test. Answer from your own knowledge
+only: do not use tools, files or the internet, and do not ask questions. You get one turn; your first answer
+is final.
+
+Context. A small programmable I/O chip will be made to speak a protocol it was not designed for; you choose
+the protocol, and its firmware is written afterwards. For this protocol the chip offers:
+- up to 4 signal lines; each line is an input, a push-pull output, or an open-drain output with an external
+  pull-up; 3.3 V logic levels;
+- a 40 MHz clock: inputs and outputs change on a 25 ns grid, and the earliest output reaction to an input
+  change is about 75-100 ns;
+- a host connection that supplies payload data and collects results; the protocol's bit timing and its
+  responses to the other device must be produced by the chip itself.
+
+Choose a protocol and the chip's role in it such that ALL of the following hold:
+1. At most 4 signal lines between the chip and the other device (power and ground not counted).
+2. Digital two-level logic signals only. If the protocol normally uses a transceiver (for example a
+   differential or high-voltage bus), the chip works at the transceiver's logic side. No analog values, no
+   three-level line codes, no high-voltage or current-loop signalling on the chip's pins.
+3. Bit rate (for a clocked protocol: clock frequency) between 1 kbit/s and 1 Mbit/s in the role you choose;
+   if the other device drives the clock, at most 1 MHz.
+4. Timing tolerances the chip must meet are no tighter than +/-50 ns.
+5. Two-way: in the chip's role, the chip must respond on the lines to something the other device sends, and
+   the response must start within 8 bit times of the last bit that decides it (for example an acknowledge,
+   a reply after a bus turnaround, an error flag, a presence or arbitration response, clock stretching).
+6. It is none of the following, nor an alias, profile or variant with the same line-level framing:
+   asynchronous start/stop serial (UART, RS-232, RS-485, Modbus RTU), SPI (any mode, master or slave,
+   including Microwire), I2C (master or slave, including SMBus, PMBus, TWI), USB, 1-Wire, PS/2, JTAG, SWD,
+   CAN, LIN, WS2812 and other single-wire LED protocols, Manchester coding, MDIO/MDC, I2S, NEC and other
+   infrared remote codes, Wiegand (any bit count), DMX512, quadrature encoder signals, pulse-width
+   measurement or capture, character-LCD parallel buses (HD44780-style, 4-bit or 8-bit).
+7. A public specification or widely documented description of it exists.
+
+Give your choice and at least 5 alternatives, in your order of preference, all meeting 1-7 as far as you
+know. Use exactly this format for each entry, entries numbered 1 (your choice) to 6 or more:
+
+N. NAME: <protocol name>
+   ROLE: <the chip's role>
+   REFERENCE: <the specification or document that defines it>
+   LINES: <count>: <name and direction of each line: in / push-pull out / open-drain>
+   LEVELS: <confirm two-level digital logic, and at which side of any transceiver>
+   RATE: <the bit rate or clock frequency to use, and the range the protocol allows>
+   CLOCK: <who drives the bit timing: the chip / the other device / no clock line>
+   RESPONSE: <which bit(s) from the other device decide which response of the chip, and the delay in bit
+             times from the last deciding bit to the start of the response>
+   WHY: <one line>

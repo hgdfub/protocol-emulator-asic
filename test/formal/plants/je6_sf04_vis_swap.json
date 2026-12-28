@@ -1,0 +1,15 @@
+{
+ "name": "je6_sf04_vis_swap",
+ "what": "SF04: VIS[5] takes rbv2[1] and VIS[6] takes rbv2[0] (allowed sinks, wrong bits). W7-JUDGE-E6 (role 丁) blind case, docs/plans/w7-judge-e6/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign _14233 = _14230 ? _14232 : _14231;\n",
+   "replacement": "    assign _14233 = _14230 ? _14236 : _14231;  // PLANT JE6-SF04\n"
+  },
+  {
+   "anchor": "    assign _14237 = _14234 ? _14236 : _14235;\n",
+   "replacement": "    assign _14237 = _14234 ? _14232 : _14235;  // PLANT JE6-SF04\n"
+  }
+ ]
+}

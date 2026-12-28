@@ -1,0 +1,14 @@
+sg13cmos5l_dfrbp_1 RESET_B CLK
+sg13cmos5l_dfrbp_2 RESET_B CLK
+sg13cmos5l_dfrbpq_1 RESET_B CLK
+sg13cmos5l_dfrbpq_2 RESET_B CLK
+sg13cmos5l_dlhr_1 RESET_B GATE
+sg13cmos5l_dlhrq_1 RESET_B GATE
+sg13cmos5l_dllr_1 RESET_B GATE_N
+sg13cmos5l_dllrq_1 RESET_B GATE_N
+sg13cmos5l_sdfbbp_1 RESET_B CLK
+sg13cmos5l_sdfbbp_1 SET_B CLK
+sg13cmos5l_sdfrbp_1 RESET_B CLK
+sg13cmos5l_sdfrbp_2 RESET_B CLK
+sg13cmos5l_sdfrbpq_1 RESET_B CLK
+sg13cmos5l_sdfrbpq_2 RESET_B CLK

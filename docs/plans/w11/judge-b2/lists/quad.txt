@@ -1,0 +1,5 @@
+# W11-JUDGE-B2 quadrature counter rows (PROFILE.md §4)
+QD-01 QD-01
+QD-02 QD-02
+QD-LIM QD-LIM
+QD-BAD QD-BAD

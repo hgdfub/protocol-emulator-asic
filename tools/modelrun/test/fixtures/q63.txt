@@ -1,0 +1,13 @@
+# Two learn samples in one cycle (questions.txt Q63; Not_modelled until WP7 delivery 6, ruled at A2 2026-11-15):
+# two direct learn slots whose windows end in the same cycle because L is lowered while both are pending (the
+# second scenario of Q63). Timing as model/test/t_shadow.ml lrn.lrn002_003 (an OUTB in LEARN opens a slot that
+# samples when its age reaches w1 = lambda + L = 3 + 5): OUTB vp0 in 276, OUTB vp1 in 277, so in cycle c the ages
+# are c-276 and c-277. Lowering L to 3 (w1 = 6) from cycle 283 gives ages 7 and 6 >= 6: both sample in 283.
+# (Discovery run utc 2026-11-15 05:08: the same write effective from 282 does not collide; from 283 or 284 it does.)
+load 256 0 q63_prog.txt          # WPROG core0 pc 0-6 in cycles 256-262
+op 263 wcfg 0 0x19 0x0505    # SHADOW_EL: L = 5, E = 5
+op 264 wcfg 0 0x18 0x13      # SHADOW_A: CHECK vp0, vp1; LEARN
+op 265 mode_shadow 0
+op 270 start 0               # first issue 272: NOPs 272-275, OUTB vp0 276, OUTB vp1 277
+op 282 wcfg 0 0x19 0x0305    # L = 3 from cycle 283
+run 320

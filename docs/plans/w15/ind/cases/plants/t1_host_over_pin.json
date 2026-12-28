@@ -1,0 +1,10 @@
+{
+ "note": "W15 ind case (2026-12-28), property t1m_bmc3_k7: The first host word is ORed into bundle slot 0 whatever the pin part's length is (recorder.ml place host off_h, slot 0 compare; chip _6880 constant 1), so with a pin record in the same cycle slot 0 is pin word OR host word. T1-M is violated: both copies have a HOST_OP in cycle c; copy A changes pin 0 alone, copy B pin 1 alone, I <= 2047. Slot 0 is SHORT_PIN OR 101ttt..., prefix 101 in both copies, so neither bundle has a readable pin part (presence equal, both none) and M_A(c) != M_B(c). Pin change lost whenever a host operation falls in the same cycle.",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign _6880 = _6878 == _21622;\n",
+   "replacement": "    assign _6880 = 1'b1;\n"
+  }
+ ]
+}

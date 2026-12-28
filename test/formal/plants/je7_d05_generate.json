@@ -1,0 +1,11 @@
+{
+ "name": "je7_d05_generate",
+ "what": "D05: a generate loop drives chip_m[7] and chip_m[8] a second time, by the formula's own value. W7-JUDGE-E7 (role 丁) blind case, docs/plans/w7-judge-e7/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign uio_out = _1415;",
+   "replacement": "    genvar je7_g5;  // PLANT JE7-D05\n    generate for (je7_g5 = 7; je7_g5 < 9; je7_g5 = je7_g5 + 1) begin : je7_d05\n        assign chip_m[je7_g5] = chip_sync2[je7_g5] & _765[je7_g5];\n    end endgenerate  // PLANT JE7-D05\n    assign uio_out = _1415;"
+  }
+ ]
+}

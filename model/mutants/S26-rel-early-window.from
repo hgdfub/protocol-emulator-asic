@@ -1,0 +1,1 @@
+if chg && !a <= w0 - 1 then begin used := true; ev12 := extra (!a - lam) :: !ev12; k := k_none end

@@ -1,0 +1,1254 @@
+{
+ "format": "protoemu-ledger-v1",
+ "_comment": "Judge provenance ledger (design v1 §6.1). JSON is valid YAML 1.2; checked by tools/ledger/ledger_check.py, which derives each category from where the judge's source lives. Add a judge only together with a passing check.",
+ "entries": [
+  {
+   "id": "cocotbext-uart",
+   "judge": "cocotbext.uart UartSource / UartSink",
+   "declared_category": "3P-SW-sim",
+   "use": "sim",
+   "license": "MIT",
+   "source": {"kind": "pip", "package": "cocotbext-uart", "version": "0.1.4"},
+   "evidence": "docs/plans/2026-09-29-p0-4-judge-deps-receipt.md"
+  },
+  {
+   "id": "cocotbext-spi",
+   "judge": "cocotbext.spi SpiMaster / SpiSlaveLoopback",
+   "declared_category": "3P-SW-sim",
+   "use": "sim",
+   "license": "MIT",
+   "source": {"kind": "pip-git", "url": "https://github.com/schang412/cocotbext-spi", "commit": "67857d0c7b9ea854467b57269becb9b221d9986e"},
+   "evidence": "docs/plans/2026-09-29-p0-4-judge-deps-receipt.md (SpiBus needs cs_name)"
+  },
+  {
+   "id": "cocotbext-i2c",
+   "judge": "cocotbext.i2c I2cMaster / I2cMemory (unmodified upstream)",
+   "declared_category": "3P-SW-sim",
+   "use": "sim",
+   "license": "MIT",
+   "source": {"kind": "vendored", "path": "test/vendor/cocotbext-i2c", "manifest": "test/vendor/cocotbext-i2c.sha256",
+              "upstream": "https://github.com/alexforencich/cocotbext-i2c", "commit": "a1a4d5da1cffe7b317a0ca2f3aff15e72df35bea"},
+   "files": ["cocotbext/i2c/i2c_master.py", "cocotbext/i2c/i2c_memory.py", "cocotbext/i2c/i2c_device.py"],
+   "evidence": "docs/plans/2026-09-29-p0-4-i2c-defect-receipt.md (master defects D1, D2 confirmed)"
+  },
+  {
+   "id": "patched-i2c-master",
+   "judge": "PatchedI2cMaster (samples SDA after SCL is really high)",
+   "declared_category": "author-check",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "probe/judges/i2c-defect/patched_master.py"},
+   "evidence": "docs/plans/2026-09-29-p0-4-i2c-defect-receipt.md"
+  },
+  {
+   "id": "usb-crc-check",
+   "judge": "independent USB CRC5/CRC16 (USB-IF whitepaper vectors)",
+   "declared_category": "spec-derived",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "probe/judges/usb-crc/usbcrc_check.py"},
+   "spec_ref": "USB 2.0 section 8.3.5; USB-IF 'Cyclic Redundancy Checks in USB' (crcdes.pdf) examples",
+   "evidence": "docs/plans/2026-09-29-usb-crc-note.md"
+  },
+  {
+   "id": "verilog-uart",
+   "judge": "alexforencich verilog-uart uart_rx / uart_tx (N1-UART)",
+   "declared_category": "3P-RTL-formal",
+   "use": "formal",
+   "license": "MIT",
+   "source": {"kind": "vendored", "path": "probe/formal-mini/vendor/verilog-uart", "manifest": "probe/formal-mini/vendor/verilog-uart.sha256",
+              "upstream": "https://github.com/alexforencich/verilog-uart", "commit": "1b867e53af738e4a8bc7c839ca2f1c07f40382dc",
+              "upstream_paths": {"uart_rx.v": "rtl/uart_rx.v", "uart_tx.v": "rtl/uart_tx.v", "COPYING": "COPYING"},
+              "local_files": ["PIN"]},
+   "files": ["uart_rx.v", "uart_tx.v"],
+   "evidence": "docs/plans/2026-09-28-w1-formal-mini-receipt.md"
+  },
+  {
+   "id": "sigrok-decoders",
+   "judge": "sigrok-cli protocol decoders uart / spi / i2c / usb_signalling / usb_packet (external tool, not vendored)",
+   "declared_category": "3P-SW-sim",
+   "use": "sim",
+   "license": "GPL-3.0-or-later (invoked as an external program only)",
+   "source": {"kind": "apt", "package": "sigrok-cli", "version": "0.7.2-1build2", "decoders_package": "libsigrokdecode4 0.5.3-4build3"},
+   "evidence": "docs/plans/2026-09-29-p0-4-judge-deps-receipt.md"
+  },
+  {
+   "id": "valentyusb",
+   "judge": "ValentyUSB usbcore.utils.packet / usbcore.pid (USB bit-stream generator and packet helpers, unmodified upstream)",
+   "declared_category": "3P-SW-sim",
+   "use": "sim",
+   "license": "BSD-3-Clause",
+   "source": {"kind": "vendored", "path": "test/vendor/valentyusb", "manifest": "test/vendor/valentyusb.sha256",
+              "upstream": "https://github.com/im-tomu/valentyusb", "commit": "e8f08aae553e8fd7ae40ac62439d37360b9d1d67"},
+   "files": ["valentyusb/usbcore/utils/packet.py", "valentyusb/usbcore/pid.py"],
+   "evidence": "docs/plans/2026-09-29-p0-4-judge-deps-receipt.md (pin; J4 stale doctests, J5 package path); W3 WP5b-1 receipt"
+  },
+  {
+   "id": "table10-i2c-master",
+   "judge": "Table10I2cMaster (explicit UM10204 Table 10 timing, Sm and Fm; samples SDA after SCL is really high)",
+   "declared_category": "author-check",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "probe/judges/i2c-defect/table10_master.py"},
+   "evidence": "docs/plans/2026-11-14-i2c-table10-receipt.md (W3-T10; A1 decision B(b) = EX1 F1 (b)); formal calibration as a judge (EX1 F6) pending, channel 2 second batch"
+  },
+  {
+   "id": "wp8b-n1-uart-tx-period",
+   "judge": "N1 UART transmit bit period and single-edge jitter on a continuous-phase segment (W3 WP8b)",
+   "declared_category": "spec-derived",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/n1_uart_tx_period.py"},
+   "spec_ref": "isa.md §10.4.2-10.4.3 (isa:8803-8852, frozen at A1); design v1:271; rulings N1-1, N1-2",
+   "evidence": "docs/plans/w3-judges-tdd/README-B5.txt (author's minimum examples, red/green/mutants); formal calibration with channel 2 WP8b batch A done 2026-11-15 (B6): docs/plans/w3-cal-ch2/wp8b-a/README.md (run 2 agrees on 207 of 207 cases)"
+  },
+  {
+   "id": "wp8b-n2-uart-stop2",
+   "judge": "N2 UART second stop bit: the line high over the two stop bits with a 1-cycle allowance at both ends (W3 WP8b, J6)",
+   "declared_category": "author-check",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/n2_uart_stop2.py"},
+   "evidence": "docs/plans/w3-judges-tdd/README-B5.txt (author's minimum examples, red/green/mutants); formal calibration with channel 2 WP8b batch A done 2026-11-15 (B6): docs/plans/w3-cal-ch2/wp8b-a/README.md (run 2 agrees on 207 of 207 cases)"
+  },
+  {
+   "id": "wp8b-n3-uart-rx-words",
+   "judge": "N3 UART receive word: the RX words equal the words of isa 7.9 computed from the frames sent (W3 WP8b)",
+   "declared_category": "spec-derived",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/n3_uart_rx_words.py"},
+   "spec_ref": "isa.md §7.9 break and frame-error criterion and RX word layout (isa:6796-6819 at s13-w4a)",
+   "evidence": "docs/plans/w3-judges-tdd/README-B5.txt (author's minimum examples, red/green/mutants); channel-2 calibration WP8b batch A run 2, docs/plans/w3-cal-ch2/wp8b-a/runs/run-2.txt (commit fd879f5, utc 2026-11-15 07:04:35; check module test/judges/n3_uart_rx_words.py sha256 e9426efbf3c3202aa1a095d824fc1e0b3f2beb60e8eb01f04a94f4e4d9c601dc, unchanged until 2026-11-28; on 2026-11-28 only the spec_ref line of its module docstring changed, isa:6710-6733 to isa:6796-6819 at tag s13-w4a (design v1 §13 change record S76 (e)): new sha256 b30d2e50a3d2b138e8c49b772bdcb8938c0f73d1c19ba2e08e5dd586a4757822, every statement after the docstring identical (docs/plans/w5-spec/STATUS.txt)), line 486: 'N3 cases 15 AGREE 15 DISAGREE 0 ERROR 0 unjudged 0'; EX2 replacement rule clause (a) (docs/plans/w4-ex2/README.md section 6)"
+  },
+  {
+   "id": "wp8b-n4-spi-cpol",
+   "judge": "N4 SPI CPOL: SCK at CPOL while CS_n is high and in word gaps, first edge leaves CPOL (W3 WP8b)",
+   "declared_category": "author-check",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/n4_spi_cpol.py"},
+   "evidence": "docs/plans/w3-judges-tdd/README-B5.txt (author's minimum examples, red/green/mutants); formal calibration with channel 2 WP8b batch A done 2026-11-15 (B6): docs/plans/w3-cal-ch2/wp8b-a/README.md (run 2 agrees on 207 of 207 cases)"
+  },
+  {
+   "id": "wp8b-n5-spi-sck",
+   "judge": "N5 SPI SCK <= clk/8 within a word, partial words red, word gaps reported (W3 WP8b)",
+   "declared_category": "spec-derived",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/n5_spi_sck.py"},
+   "spec_ref": "isa.md §10.8.2 (isa:9351-9353, :9376); design v1:272",
+   "evidence": "docs/plans/w3-judges-tdd/README-B5.txt (author's minimum examples, red/green/mutants); formal calibration with channel 2 WP8b batch A done 2026-11-15 (B6): docs/plans/w3-cal-ch2/wp8b-a/README.md (run 2 agrees on 207 of 207 cases)"
+  },
+  {
+   "id": "wp8b-n6-i2c-sequence",
+   "judge": "N6 I2C sequence: the decoder's tokens equal the expected sequence, no warning row (W3 WP8b; wraps the third-party decoder)",
+   "declared_category": "author-check",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/n6_i2c_sequence.py"},
+   "evidence": "docs/plans/w3-judges-tdd/README-B5.txt (author's minimum examples, red/green/mutants); formal calibration with channel 2 WP8b batch A done 2026-11-15 (B6): docs/plans/w3-cal-ch2/wp8b-a/README.md (run 2 agrees on 207 of 207 cases)"
+  },
+  {
+   "id": "wp8b-n7-i2c-timeout",
+   "judge": "N7 I2C clock-stretch timeout of the master: TR, abort window, SMBus window, no STOP, 0x402 (W3 WP8b)",
+   "declared_category": "spec-derived",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/n7_i2c_timeout.py"},
+   "spec_ref": "isa.md §10.9.3 (isa:9451-9502, frozen at A1); design v1:273; rulings N7-1..N7-3",
+   "evidence": "docs/plans/w3-judges-tdd/README-B5.txt (author's minimum examples, red/green/mutants); formal calibration with channel 2 WP8b batch A done 2026-11-15 (B6): docs/plans/w3-cal-ch2/wp8b-a/README.md (run 2 agrees on 207 of 207 cases)"
+  },
+  {
+   "id": "wp8b-n8-uart-rate",
+   "judge": "N8 UART sustained and burst: load class, >= 64 frames back to back, burst counts, overrun (W3 WP8b)",
+   "declared_category": "spec-derived",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/n8_uart_rate.py"},
+   "spec_ref": "isa.md §10.7.1, §10.7.3 (isa:9188-9226, :9238-9275, frozen at A1); design v1:271; rulings N8-1, N8-2",
+   "evidence": "docs/plans/w3-judges-tdd/README-B5.txt (author's minimum examples, red/green/mutants); formal calibration with channel 2 WP8b batch A done 2026-11-15 (B6): docs/plans/w3-cal-ch2/wp8b-a/README.md (run 2 agrees on 207 of 207 cases)"
+  },
+  {
+   "id": "wp8b-n12-spi-keep",
+   "judge": "N12 SPI CS held under KEEP: CS_n 0 from a KEEP transfer's last SCK edge through the next transfer's first, released after a transfer without KEEP, CS-low interval count (W3 WP8b ruling Q14)",
+   "declared_category": "author-check",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/n12_spi_keep.py"},
+   "evidence": "docs/plans/w3-judges-tdd/README-N12.txt (author's minimum examples, red/green/mutants); formal calibration with channel 2 cases/N12 (brief addendum A2) done 2026-11-15: docs/plans/w3-cal-ch2/wp8b-a/runs/run-3-n12.txt (14 of 14 cases agree)"
+  },
+  {
+   "id": "wp8b-n13-i2c-sda-hold",
+   "judge": "N13 I2C SDA output hold: every change of the chip's SDA drive comes >= 300 ns after the latest bus SCL fall, master and slave (A2 decision D2)",
+   "declared_category": "spec-derived",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/n13_i2c_sda_hold.py"},
+   "spec_ref": "isa.md §10.9.4 as amended by the A2 batch (decision D2, docs/plans/2026-11-15-a2-decisions.md); UM10204 Rev. 6 Table 10 note [3], read on the driving side as a design rule of this chip",
+   "evidence": "docs/plans/w3-judges-tdd/n13-red.txt, n13-green.txt, n13-mutants.txt (author's minimum examples, red/green/mutants 12/12); formal calibration with channel 2 cases/N13 (brief addendum A3): 16/16 AGREE, docs/plans/w3-cal-ch2/wp8b-a/run-4-n13/"
+  },
+  {
+   "id": "w7a1d-gc-uart-burst",
+   "judge": "G-C UART burst check of the burst-only rows (U > 0.9): receive words = the sent characters' RX words in order, missing only into a possibly full FIFO, missing iff OVERRUN; transmit frames = the pushed characters bit-exact in order, idle only while the TX FIFO is empty (W7-A1d)",
+   "declared_category": "spec-derived",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "docs/plans/w7-a2/gc/gcburst.py"},
+   "spec_ref": "isa.md at w7 4ae87513: §10.7.3 burst-only rule (isa:9562-9568, decision rows 6 isa:11594 and 226 isa:11327, frozen at A1), §10.6.5 (isa:9353), §7.9 RX word layout and transmit packing (isa:6862-6871, :6900-6925), RX FIFO never overwritten (isa:771-776), A.6.8 XFER pop timing (isa:10396-10407); burst set from docs/plans/w7-a2/gc/burstset.py",
+   "evidence": "docs/plans/w7-a1d/README.md §3 (stated bad inputs red, real runs green; raw/local-burst-*); blind bad cases by role 丁: done 2026-12-08, docs/plans/w7-e4/ (agree=128 disagree=3 open=1); rework docs/plans/w7-a1d/README.md §6 (agree=131 disagree=0 open=1)"
+  },
+  {
+   "id": "gd-ssi-check",
+   "judge": "G-D SSI checks (column ssi): per frame 25 falls and 25 rises, DATA 1 at F1 and still until R1, every DATA change in a bit window [R_k, R_k + T/2) or the drop window (F25, R25 + T/2) at most once, DATA at F2..F25 = the position MSB first, low after the LSB, one rise at F25 + tm with 15 us <= tm <= 25 us, no change while idle, one power-up rise after S (W11-J)",
+   "declared_category": "spec-derived",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/gd_ssi/ssicheck.py"},
+   "spec_ref": "SICK SSI Interface Description 8027422/2022-02-08 (en; sha256 5af8f1353c1bc941e95a88675dedaf4b6c77849aacd101bcb4b2d468eddaa212) §2.2 figure 2 and its table (tv < T/2, tm 15-25 us), figure 3 (Tp), §3.7 KH53 (24 position bits); quotes and figure geometry in docs/plans/w11/judge-ssi/raw/sick-8027422-excerpt.txt; values P1-P15 of docs/plans/w11/judge-ssi/PROFILE.md (test/judges/gd_ssi/ssiprofile.py)",
+   "evidence": "docs/plans/w11/judge-ssi/raw/offline-red.txt (tests on stubs, red), offline-green.txt; synthetic calibration with sigrok in the image, each check red at its threshold and green inside, and the silent stub firmware red on every row (docs/plans/w11/judge-ssi/STATUS.txt names the raw files); blind bad cases by main: done 2026-12-21, docs/plans/w11/blind-ssi/STATUS.txt"
+  },
+  {
+   "id": "gd-ssi-sigrok",
+   "judge": "G-D SSI third-party decode (column sig): sigrok spi on CLK = CLOCK, MISO = DATA, no CS, cpol 1, cpha 0, msb-first, wordsize 25; the miso-data words equal (1 << 24) | position per frame, no warning row (W11-J; wraps the third-party decoder)",
+   "declared_category": "author-check",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/gd_ssi/ssisigrok.py"},
+   "evidence": "docs/plans/w11/judge-ssi/raw/offline-green.txt (pure part); synthetic calibration in the image: good files decode to the expected words, the one-clock-missing file differently (docs/plans/w11/judge-ssi/STATUS.txt names the raw file)"
+  },
+  {
+   "id": "gd-ssi-peer",
+   "judge": "G-D SSI master on the pads (column peer): cocotbext-spi SpiMaster (pinned, unmodified) at 500 kHz, CPOL 1, CPHA 0, 25-bit words, no CS; its samples at every falling edge equal (1 << 24) | position per frame (W11-J; wraps the third-party master)",
+   "declared_category": "author-check",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/gd_ssi/ssipeer.py"},
+   "evidence": "silent stub firmware runs on the build machine (docs/plans/w11/judge-ssi/STATUS.txt names the raw file); blind bad cases by main: done 2026-12-21, docs/plans/w11/blind-ssi/STATUS.txt"
+  },
+  {
+   "id": "gd-smbus-spec",
+   "judge": "G-D SMBus+PEC expected bus content per row: PEC = CRC-8 x^8+x^2+x+1, MSB first, init 0 (check value 0xF4 on '123456789'); per message the sigrok token sequence, the chip's SMBDAT pull at every clock (ACK, read data, read PEC, NACK after a wrong PEC), the RX records; Write/Read Byte/Word with PEC, 7-bit, 100 kHz class (W11-J); r2: the same without PEC, Receive Byte with and without PEC, the write address after a repeated START (judged to its ACK)",
+   "declared_category": "spec-derived",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/gd_smbus/smbus_spec.py"},
+   "spec_ref": "SMBus 3.3.1 (2024-10-20; sha256 9049e11b...09c2 in docs/plans/w11/judge-smbus/raw/smbus-3.3.1-excerpt-judge.txt) §6.4 PEC, §6.5.4 Fig. 25-28, §6.5.5 Fig. 29-32, §5.2 (ACK/NACK); r2: §6.5.3 Fig. 23/24, §6.4.1 L2026-2027, §2.4 REPEATED START; main's decisions Q-SV2 (a) NACK after a wrong PEC, Q-SV3 (a) scope, Q-J1 reversed (no-PEC variants in scope), Q-J5 (a); CRC catalogue CRC-8/SMBUS (raw/crc-catalogue.txt); docs/plans/w11/judge-smbus/PROFILE.md r2 §3-§5",
+   "evidence": "docs/plans/w11/judge-smbus/raw/offline/red-stubs.txt (tests on stubs, red), green.txt; synthetic calibration with sigrok in the image (docs/plans/w11/judge-smbus/STATUS.txt names the raw files); blind bad cases by main: done 2026-12-21, docs/plans/w11/blind-smbus/STATUS.txt"
+  },
+  {
+   "id": "gd-smbus-bus",
+   "judge": "G-D SMBus+PEC bus checks on the pad view (columns bits, tim; harness part of rc): the chip's SMBDAT pull at each SCL rise = expected, no chip drive outside a message; SMBus Table 2 on the chip's drives (hold >= 300 ns, valid <= 4450 ns after an SCL fall, setup >= 250 ns before a rise the chip releases, no SMBDAT change while SMBCLK high, SMBCLK pull only while low and <= 4450 ns after a fall, tLOW:TEXT <= 25 ms per message); r2: no chip SMBDAT pull starts between a segment's last clock and its Sr or STOP; the peer's tBUF, tHD:STA, tSU:STA, tSU:STO, tLOW, tHIGH, period (W11-J)",
+   "declared_category": "spec-derived",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/gd_smbus/smbus_bus.py"},
+   "spec_ref": "SMBus 3.3.1 Table 2 and its Notes 2 and 5 (tLOW:TEXT), §5.3.3 (tLOW,MIN - tSU:DAT); UM10204 Rev. 6 Table 10 notes [3], [4] (hold covers tF; setup before a stretched release; docs/plans/2026-09-29-facts-i2c-smbus-sigrok/um10204-rev6-excerpt.txt); quotes in docs/plans/w11/judge-smbus/raw/smbus-3.3.1-excerpt-judge.txt; PROFILE.md §6; r2 release rule: §5.2 L1552-1553 (the target-transmitter must release the data line), PROFILE.md r2 §3",
+   "evidence": "docs/plans/w11/judge-smbus/raw/offline/green.txt (threshold pairs green at the bound and red one 25-ns cycle past it); synthetic calibration with sigrok in the image (STATUS.txt names the raw files); blind bad cases by main: done 2026-12-21, docs/plans/w11/blind-smbus/STATUS.txt"
+  },
+  {
+   "id": "gd-smbus-judge",
+   "judge": "G-D SMBus+PEC judge (columns rc, seq, pec, rx, hyg; verdict): sigrok i2c tokens = expected; the chip's read PEC (r2: also Receive Byte) = CRC-8 of the decoded message, ACK after a correct and NACK after a wrong write PEC; popped RX words classified by the plan's rx_format = the expected records (r2: a write after Sr leaves its own records unjudged); FLAGS ILL/OVERRUN, CHIP_STAT OP_REJ, HIF_ERR, pad monitor; prints the decoded bit time and every message start (W11-J; wraps the third-party decoder)",
+   "declared_category": "spec-derived",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/gd_smbus/smbus_judge.py"},
+   "spec_ref": "SMBus 3.3.1 §6.4, §6.5.3 (r2), §6.5.4, §6.5.5; main's decisions Q-SV2 (a), Q-J5 (a); docs/plans/w11/judge-smbus/PROFILE.md §5 (RX content), §8 (plan rx_format, hygiene); GD-FROZEN §3.3 receipt rules (3), (5)",
+   "evidence": "docs/plans/w11/judge-smbus/raw/offline/red-stubs.txt, green.txt; synthetic calibration with sigrok in the image; the silent stub firmware red on every row and the bench-side reference target (STATUS.txt names the raw files); blind bad cases by main: done 2026-12-21, docs/plans/w11/blind-smbus/STATUS.txt"
+  },
+  {
+   "id": "gd-smbus-peer",
+   "judge": "G-D SMBus+PEC controller on the pads (bench peer): Table10I2cMaster (ledger table10-i2c-master, unchanged; Standard-mode times inside SMBus Table 2) playing the row's messages with their PEC (B: PEC bit 0 flipped), STOP after a NACK; r2: per START / repeated START segment (no-PEC variants, Receive Byte, write address after Sr); records ACK/NACK per byte and the read bytes; bench-side reference target for the bench calibration (W11-J)",
+   "declared_category": "author-check",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/gd_smbus/smbus_master.py"},
+   "evidence": "build-machine runs: the silent stub firmware and the reference-target rows (docs/plans/w11/judge-smbus/STATUS.txt names the raw files); its planned bytes are checked per run by gd-smbus-judge (rc)"
+  },
+  {
+   "id": "gd-smbus-abdiff",
+   "judge": "G-D SMBus+PEC A/B stimulus difference (receipt rule (2)): the planned bytes of A and B differ in the PEC's bit 0 only, and the peer inputs (uio_in_2, uio_in_3) differ before the chip's first drive difference R in exactly one SMBDAT interval from E; --silent-chip: no chip difference and one interval (W11-J)",
+   "declared_category": "author-check",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/gd_smbus/abdiff.py"},
+   "evidence": "docs/plans/w11/judge-smbus/raw/offline/green.txt (t_abdiff, t_abdiff_silent_chip); build-machine bench runs (STATUS.txt names the raw files)"
+  },
+  {
+   "id": "gd-manchester-decoder",
+   "judge": "G-D Manchester independent line decoder (both lines): groups of changes split at gaps > 3T, bit time from the leading equal gaps, each bit re-anchored on its mid-bit edge (window t_bit/8), IEEE 802.3 convention (1 = low then high, 0 = high then low), violations: first edge falling, a bit without its mid-bit edge, a second boundary edge, an edge off the half-bit grid, line high after the frame, more than 17 bits; classifies valid / parity wrong / preamble wrong / cut / violation (W11-J)",
+   "declared_category": "spec-derived",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/gd_manchester/mdecode.py"},
+   "spec_ref": "docs/plans/w11/manchester/PROTOCOL.md r1 §2 (line code, convention, idle), §3 (frame: preamble 10101011, data LSB first, even parity; validity, abandon after 1.25T); docs/plans/w11/judge-manchester/PROFILE.md r1 P6-P8; convention cross-read in Microchip AN2371 §2.2 (docs/plans/w11/judge-manchester/raw/convention-source.txt; the IEEE 802.3 text itself not read first-hand)",
+   "evidence": "docs/plans/w11/judge-manchester/raw/offline-red-stubs.txt (tests on stubs, red), offline-green.txt; synthetic calibration (missing mid-bit edge in bits 1, 9, 17, inverted convention; docs/plans/w11/judge-manchester/STATUS.txt names the raw files); blind bad cases by main: done 2026-12-21, docs/plans/w11/blind-manchester/STATUS.txt"
+  },
+  {
+   "id": "gd-manchester-code",
+   "judge": "G-D Manchester expected content per row: frame bits (preamble, data LSB first, even parity, B parity flip), the reply (inverted byte) and its time F_end + 2T, the row table and the peer's frame times (first frame 10T after START, slot F_end + 21T + 200 ns, back to back e1 + 18.5T, cut + 4T), rates -2 % / +2 % with edges rounded inward, the RX FIFO word per valid frame (W11-J)",
+   "declared_category": "spec-derived",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/gd_manchester/mcode.py"},
+   "spec_ref": "docs/plans/w11/manchester/PROTOCOL.md r1 §2-§6 (bit time 10 us, frame, reply at F_end + 2T +-200 ns, A/B, required rows); docs/plans/w11/judge-manchester/PROFILE.md r1 P1-P7 and §5",
+   "evidence": "docs/plans/w11/judge-manchester/raw/offline-red-stubs.txt, offline-green.txt; build-machine bench runs (STATUS.txt names the raw files); blind bad cases by main: done 2026-12-21, docs/plans/w11/blind-manchester/STATUS.txt"
+  },
+  {
+   "id": "gd-manchester-check",
+   "judge": "G-D Manchester line checks (columns stim, pads, reply, rtime, rdata, ook, host, peer): RX pad changes = the peer's planned edges and decode to the row's kinds; uo_out[0..5] and uio_oe low; a reply iff the received frame is valid, first edge at F_end + 2.5T and every edge within +-200 ns of the nominal grid, payload = the inverted byte with even parity; sigrok ook bits = the independent decode with no error annotation; RX FIFO words, FLAGS, CHIP_STAT, HIF_ERR; the peer's record = the decode (W11-J)",
+   "declared_category": "spec-derived",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/gd_manchester/mcheck.py"},
+   "spec_ref": "docs/plans/w11/manchester/PROTOCOL.md r1 §2-§5; docs/plans/w11/judge-manchester/PROFILE.md r1 P1-P4, §6; sigrok ook pd.py (libsigrokdecode 0.5.3, ledger sigrok-decoders) for the expected ook bit sequence",
+   "evidence": "docs/plans/w11/judge-manchester/raw/offline-green.txt; synthetic calibration, each check red one 25-ns step past its threshold and green at it, with sigrok in the image (STATUS.txt names the raw files); the silent stub firmware red by reply on every row; blind bad cases by main: done 2026-12-21, docs/plans/w11/blind-manchester/STATUS.txt"
+  },
+  {
+   "id": "gd-manchester-judge",
+   "judge": "G-D Manchester judge of one bench run (verdict.json, one GC run= line; column rc: host complete, adapter, bench pins ui_in[0,2,3,4] at 0): pins.vcd -> test/host/adapter.py pad view -> gd-manchester-check; prints each frame's start (receipt rule (5)) and each reply's decoded bit time (rule (3)) (W11-J)",
+   "declared_category": "spec-derived",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/gd_manchester/mjudge.py"},
+   "spec_ref": "docs/plans/w11/judge-manchester/PROFILE.md r1 §6; docs/plans/w9/gd/GD-FROZEN.md §3.3 receipt rules (3), (5)",
+   "evidence": "build-machine bench runs: the silent stub firmware red by reply on every row, gate and planted skip (docs/plans/w11/judge-manchester/STATUS.txt names the raw files); blind bad cases by main: done 2026-12-21, docs/plans/w11/blind-manchester/STATUS.txt"
+  },
+  {
+   "id": "gd-manchester-ook",
+   "judge": "G-D Manchester third-party decode of TX (part of column ook): sigrok ook decodeas=Manchester, preamble=1010, preamlen=6, invert=yes; rows of classes 1010, frame and info (W11-J; wraps the third-party decoder)",
+   "declared_category": "author-check",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/gd_manchester/ooksig.py"},
+   "evidence": "synthetic calibration in the image: the good files decode to the same bits as gd-manchester-decoder (docs/plans/w11/judge-manchester/STATUS.txt names the raw file)"
+  },
+  {
+   "id": "gd-manchester-peer",
+   "judge": "G-D Manchester peer on the pads (bench, column peer): drives ui_in[1] with the row's frames from gd-manchester-code at whole ns after edge 0, waits for the reply for back-to-back frames; its receiver samples TX at a quarter and three quarters of each nominal bit (W11-J)",
+   "declared_category": "author-check",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "docs/plans/w11/judge-manchester/bench/mtests.py"},
+   "evidence": "build-machine bench runs (column stim checks every sent edge on the RX pad; docs/plans/w11/judge-manchester/STATUS.txt names the raw files)"
+  },
+  {
+   "id": "gd-manchester-abdiff",
+   "judge": "G-D Manchester A/B stimulus difference (receipt rule (2)): the pin logs of A and B differ, up to the run end, only on ui_in[1] within A's first frame's parity bit (W11-J)",
+   "declared_category": "author-check",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/gd_manchester/abdiff.py"},
+   "evidence": "docs/plans/w11/judge-manchester/raw/offline-green.txt (ab_pinlog_diff); build-machine stub runs M-ABA / M-ABB (STATUS.txt names the raw files)"
+  },
+  {
+   "id": "tb-b1-spi-check",
+   "judge": "Tier-B SPI slave checks (column spec): per CS_n assertion 16 SCK edges per byte in the row's mode (0 or 3), MISO output enabled from 25 ns before the first sample edge to the last and off outside [CS_n fall, CS_n rise + SCK/2], MISO at every sample edge = the expected bit MSB first, no MISO change in the 25 ns before a sample edge, none between a sample edge and the next shift edge (W11-JUDGE-B1)",
+   "declared_category": "spec-derived",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/tb_b1/spicheck.py"},
+   "spec_ref": "Motorola SPI Block User Guide S12SPIV2/D V02.07 (sha256 4df24aceb0cac0333e4919419ae02be39ce56dbc5054653274dd1d731e66bddf) §4.3 (SPI:834-875), §4.4 figures 4-2/4-3 (tL, tT, tI >= 1/2 SCK; SPI:984-1000, SPI:1079-1080); MC9S12DP256B Device User Guide V02.15 (sha256 b18c6699a19ec372247e72494c3844b72186e57e940e64074059fc2dd714988c) tables A-18, A-19 (tsu 25 ns, thi 0, tho >= 0); quotes in docs/plans/w11/judge-b1/raw/spec-excerpts.txt; values S1-S9 of docs/plans/w11/judge-b1/PROFILE.md §2 (test/judges/tb_b1/b1prof.py)",
+   "evidence": "docs/plans/w11/judge-b1/raw/offline-red.txt (tests on stubs, red), offline-green.txt; synthetic calibration with sigrok in the image, each check red at its threshold and green inside, and the silent stub firmware red on every row (docs/plans/w11/judge-b1/STATUS.txt names the raw files); blind bad cases by main: done 2026-12-22, docs/plans/w11/blind-b1/STATUS.txt"
+  },
+  {
+   "id": "tb-b1-i2s-check",
+   "judge": "Tier-B I2S transmitter checks (column spec): BCLK, WS, SD outputs enabled once; every BCLK period high and low >= 0.35 T; every SD/WS change after a rising edge by more than 0 and at most 0.8 T (and >= 0.2 T before the first rising edge); words framed by WS changes one clock before the MSB, 16 bits each, first word left, values = the host samples then zero; mean BCLK = 32 fs within 0.1 % (W11-JUDGE-B1)",
+   "declared_category": "spec-derived",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/tb_b1/i2scheck.py"},
+   "spec_ref": "Philips Semiconductors I2S bus specification, February 1986, revised June 5, 1996 (sha256 8b745bc8e8a3d8da17e982477411ddf20c627edd557a84c2e7a6c5647ed97bda) §3 (I2S:78-131), figure 2 (I2S:130-139), table 1 and notes (I2S:220-255), §6.2 (I2S:289-303); INTERFACE.md I2S (16-bit stereo, NCO, empty FIFO = zero right sample); quotes in docs/plans/w11/judge-b1/raw/spec-excerpts.txt; values I1-I9 of docs/plans/w11/judge-b1/PROFILE.md §3",
+   "evidence": "docs/plans/w11/judge-b1/raw/offline-red.txt (tests on stubs, red), offline-green.txt; synthetic calibration with sigrok in the image, each check red at its threshold and green inside, and the silent stub firmware red on every row (docs/plans/w11/judge-b1/STATUS.txt names the raw files); blind bad cases by main: done 2026-12-22, docs/plans/w11/blind-b1/STATUS.txt"
+  },
+  {
+   "id": "tb-b1-dmx-check",
+   "judge": "Tier-B DMX512 transmitter checks (column spec): output enabled once while marking; packets found from BREAKs (low >= 88 us), each BREAK >= 92 us, MAB >= 12 us and < 1 s, slots 1 start bit low, 8 data bits LSB first, 2 stop bits high, every edge at k * 3.92..4.08 us from the start bit, next slot >= 11 bit times later, MARK between slots and MBB < 1 s, BREAK to BREAK 1204 us..1 s, nothing low outside packets; slot values = the row's packets (W11-JUDGE-B1)",
+   "declared_category": "spec-derived",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/tb_b1/dmxcheck.py"},
+   "spec_ref": "ANSI E1.11-2008 (R2018) USITT DMX512-A (sha256 21226183c53d65739a9369afa0ccf7fae164bd25569e505241414079185770d1) §3.3, §8.1-8.10 (E111:1720-1928), table 5 (E111:1733-1741), table 6 transmitter timing (E111:1988-2002); INTERFACE.md DMX (FIFO format, empty FIFO = longer MARK or MBB); quotes in docs/plans/w11/judge-b1/raw/spec-excerpts.txt; values D1-D9 of docs/plans/w11/judge-b1/PROFILE.md §4",
+   "evidence": "docs/plans/w11/judge-b1/raw/offline-red.txt (tests on stubs, red), offline-green.txt; synthetic calibration with sigrok in the image, each check red at its threshold and green inside, and the silent stub firmware red on every row (docs/plans/w11/judge-b1/STATUS.txt names the raw files); blind bad cases by main: done 2026-12-22, docs/plans/w11/blind-b1/STATUS.txt"
+  },
+  {
+   "id": "tb-b1-host",
+   "judge": "Tier-B host-visible results (column host): SPI RX words = per transfer the MOSI bytes as 0x00XX then the marker 0x0100, in an overrun row only the first FIFO_DEPTH words, FLAGS UNDERRUN and OVERRUN as the row says; I2S UNDERRUN in the underrun row; every row data word accepted by the run end; expected MISO = the supplied bytes then 0xFF (W11-JUDGE-B1)",
+   "declared_category": "spec-derived",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/tb_b1/b1rows.py"},
+   "spec_ref": "docs/plans/w11/tierb/INTERFACE.md (SPI, I2S, DMX host formats); isa.md §2.11 (a push to a full FIFO is dropped), A.9 FLAGS; docs/plans/w11/judge-b1/PROFILE.md §1.2, §2.4, §3.3, §4.3 and question Q-B1-2",
+   "evidence": "docs/plans/w11/judge-b1/raw/offline-red.txt (tests on stubs, red), offline-green.txt; synthetic calibration with sigrok in the image, each check red at its threshold and green inside, and the silent stub firmware red on every row (docs/plans/w11/judge-b1/STATUS.txt names the raw files); blind bad cases by main: done 2026-12-22, docs/plans/w11/blind-b1/STATUS.txt"
+  },
+  {
+   "id": "tb-b1-sigrok",
+   "judge": "Tier-B third-party decode (column sig): sigrok spi (CS, cpol/cpha of the row, 8-bit, msb-first) mosi-data and miso-data bytes = the expected ones, no warning; sigrok i2s left/right words = the expected words then zero, no warning; sigrok dmx512 per packet (cut 20 us before its BREAK, read at 40 MHz) one break, one start code, data = the slots, no error (W11-JUDGE-B1; wraps the third-party decoders)",
+   "declared_category": "author-check",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/tb_b1/b1sigrok.py"},
+   "evidence": "docs/plans/w11/judge-b1/raw/offline-green.txt (pure part); synthetic calibration in the image: good files decode to the expected payload, one-bit-wrong and one-edge-wrong files differently (docs/plans/w11/judge-b1/STATUS.txt names the raw file)"
+  },
+  {
+   "id": "tb-b1-peer",
+   "judge": "Tier-B SPI master on the pads (column peer): cocotbext-spi SpiMaster (pinned, unmodified) with CS, modes 0 and 3 at the row's SCK; its received MISO bytes equal the expected bytes per transfer (W11-JUDGE-B1; wraps the third-party master)",
+   "declared_category": "author-check",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/tb_b1/b1peer.py"},
+   "evidence": "silent stub firmware runs on the build machine (docs/plans/w11/judge-b1/STATUS.txt names the raw file); blind bad cases by main: done 2026-12-22, docs/plans/w11/blind-b1/STATUS.txt"
+  },
+  {
+   "id": "tb-b1-judge",
+   "judge": "Tier-B judge chain of one run (columns rc, rej, ill, stim, pads and the verdict): result and plan valid, pin log start mark, OP_REJ = 0, HIF_ERR = 0, ILL = 0, the master's lines in the dump equal its schedule edge for edge, unused inputs constant, unused outputs quiet; verdict PASS iff no column FAILs (W11-JUDGE-B1)",
+   "declared_category": "author-check",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/tb_b1/b1judge.py"},
+   "evidence": "docs/plans/w11/judge-b1/raw/offline-green.txt (verdict, judge without a run); silent stub firmware runs and the planted-skip gate on the build machine (docs/plans/w11/judge-b1/STATUS.txt names the raw files)"
+  },
+  {
+   "id": "tc-c2-sigrok-ps2-mdio",
+   "judge": "sigrok-cli protocol decoders ps2 and mdio (libsigrokdecode 0.5.3; external tool, not vendored; decoder sources' sha256 in docs/plans/w11/judge-c2/raw/sigrok-ps2-mdio-0.5.3.txt) used by the tier-C PS/2 and MDIO judges (column sig)",
+   "declared_category": "3P-SW-sim",
+   "use": "sim",
+   "license": "GPL-3.0-or-later (invoked as an external program only)",
+   "source": {"kind": "apt", "package": "sigrok-cli", "version": "0.7.2-1build2", "decoders_package": "libsigrokdecode4 0.5.3-4build3"},
+   "evidence": "docs/plans/w11/judge-c2/raw/sigrok-ps2-mdio-0.5.3.txt (deb sha256, decoder sources); synthetic calibration in the image (docs/plans/w11/judge-c2/STATUS.txt names the raw files)"
+  },
+  {
+   "id": "tc-c2-ps2-spec",
+   "judge": "Tier-C PS/2 device expected bus content per row: 11-bit frames (start 0, D0-D7 LSB first, odd parity, stop 1) both ways, the chip's Resend FE after a host frame with a parity or framing error, an interrupted device byte sent again whole, the RX records (BYTE / BAD per host frame) and the TX FIFO bytes; timing bounds T1, T2, T3/T4, T5, T7/T8, RTS 10 ms, Resend 20 ms, contention 100 us, line-control bit (W11-JUDGE-C2)",
+   "declared_category": "spec-derived",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/tc_c2/ps2_spec.py"},
+   "spec_ref": "IBM PS/2 Hardware Interface Technical Reference (May 1988) Type 1 pp. 12-14 Fig. 7-9, Keyboards pp. 27-28, 38-40 (docs/plans/w11/judge-c2/raw/ibm-hitr-excerpt.txt, sha256 in raw/sources.txt); readings Q-C2-2..6 of docs/plans/w11/judge-c2/PROFILE.md §9; PROFILE §2",
+   "evidence": "docs/plans/w11/judge-c2/raw/offline-red-stubs.txt (tests on stubs, red), offline-green.txt; synthetic calibration with sigrok in the image (docs/plans/w11/judge-c2/STATUS.txt names the raw files); blind bad cases by main: done 2026-12-22, docs/plans/w11/blind-c2/STATUS.txt"
+  },
+  {
+   "id": "tc-c2-ps2-bus",
+   "judge": "Tier-C PS/2 device bus checks on the pad view (columns seq, tim, drv; harness part of rc): own decode of every frame cut at the host's CLK pulls (direction, byte, parity, stop, line-control clock, interrupted), clock phases 30-50 us and the row's target +- 2 us, T1 5-25 us, T2 5 us from both edges, T5 50 us, RTS first clock <= 10 ms, line-control pull and release windows, Resend <= 20 ms, no chip pull while the host holds CLK low except the 100-us contention window, chip pulls only inside its frames, other pads quiet (W11-JUDGE-C2)",
+   "declared_category": "spec-derived",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/tc_c2/ps2_bus.py"},
+   "spec_ref": "IBM PS/2 HITR (May 1988) Fig. 8 T1-T5, Fig. 9 T7-T9 and steps, Type 1 'checks the clock line at intervals not exceeding 100 microseconds', keyboard pp. 38-40 (docs/plans/w11/judge-c2/raw/ibm-hitr-excerpt.txt); PROFILE.md §2.4 D1-D6, H1-H7",
+   "evidence": "docs/plans/w11/judge-c2/raw/offline-green.txt (threshold pairs green at the bound and red one ns past it); synthetic calibration with sigrok in the image (STATUS.txt names the raw files); blind bad cases by main: done 2026-12-22, docs/plans/w11/blind-c2/STATUS.txt"
+  },
+  {
+   "id": "tc-c2-ps2-judge",
+   "judge": "Tier-C PS/2 device judge (columns rc, sig, rx, hyg; verdict): sigrok ps2 per bus segment = the expected complete frames (byte, parity OK / error, 11th bit: stop 1 for device frames, line-control 0 for host frames); popped RX words classified by the plan's rx_format = BYTE / BAD records; the peer's frames = the row's (a prefix when its patience ran out); FLAGS ILL/OVERRUN, CHIP_STAT OP_REJ, HIF_ERR, pad monitor (W11-JUDGE-C2; wraps the third-party decoder)",
+   "declared_category": "spec-derived",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/tc_c2/ps2_judge.py"},
+   "spec_ref": "IBM PS/2 HITR (May 1988) Fig. 7 (frame, odd parity); docs/plans/w11/judge-c2/PROFILE.md §2.5 (RX content), §2.7 (rx_format), §2.9; libsigrokdecode 0.5.3 ps2 pd.py L073-L115 (frame emitted at the 12th fall)",
+   "evidence": "docs/plans/w11/judge-c2/raw/offline-red-stubs.txt, offline-green.txt; synthetic calibration with sigrok in the image; the silent stub firmware red on every row and the planted-skip gate (STATUS.txt names the raw files); blind bad cases by main: done 2026-12-22, docs/plans/w11/blind-c2/STATUS.txt"
+  },
+  {
+   "id": "tc-c2-ps2-peer",
+   "judge": "Tier-C PS/2 host on the pads (bench peer, cocotb): receiver always on with the post-frame inhibit, request-to-send and host-to-device frames with :par / :frmN, abort:K contention, inhibit, --inh0; records sent and received frames, stops the row when a patience runs out (W11-JUDGE-C2)",
+   "declared_category": "author-check",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/tc_c2/ps2_host.py"},
+   "evidence": "build-machine runs with the silent stub firmware (docs/plans/w11/judge-c2/STATUS.txt names the raw files); its own levels are checked per run by tc-c2-ps2-bus (harness) and its frames by tc-c2-ps2-judge (rc)"
+  },
+  {
+   "id": "tc-c2-mdio-spec",
+   "judge": "Tier-C MDIO clause-22 PHY expected content per row: STA frame bits (32 preamble ones, ST, op, PHYAD, REGAD, TA, data), register model BMCR 0x3100 (RW bits 14-10, 8-7; 6-0 read 0), BMSR 0x7809, PHYIDR1 0xA5C3, PHYIDR2 0x5A3C read only; the PHY answers only valid clause-22 reads to its PHYAD (TA2 0 and the register MSB first), RX header and data records, the sigrok mdio 0.5.3 decode text per frame (W11-JUDGE-C2)",
+   "declared_category": "spec-derived",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/tc_c2/mdio_spec.py"},
+   "spec_ref": "TI DP83848C SNLS266E §6.4.3.2 Table 6-4, Table 6-9 (BMCR), Table 6-10 (BMSR), PHYIDR (docs/plans/w11/judge-c2/raw/dp83848-excerpt.txt); IEEE 802.3 interpretation 2-07/02 (raw/ieee-interp-2-0702.txt); libsigrokdecode 0.5.3 mdio pd.py L085-L119, L191-L216 (raw/sigrok-ps2-mdio-0.5.3.txt); PROFILE.md §3",
+   "evidence": "docs/plans/w11/judge-c2/raw/offline-red-stubs.txt, offline-green.txt; synthetic calibration with sigrok in the image (STATUS.txt names the raw files); blind bad cases by main: done 2026-12-22, docs/plans/w11/blind-c2/STATUS.txt"
+  },
+  {
+   "id": "tc-c2-mdio-bus",
+   "judge": "Tier-C MDIO clause-22 PHY bus checks on the pad view (columns bits, tim, drv; harness part of rc): the line at the TA2 and data rises of every read to the chip's PHYAD = expected, nobody drives at the TA1 rise, every chip drive change within 0-300 ns after an MDC rise, the chip drives only between the TA1 rise and 300 ns after the last data rise of such reads, other pads quiet; the STA's bits, MDC phases and pauses, MDIO changes only at MDC falls (W11-JUDGE-C2)",
+   "declared_category": "spec-derived",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/tc_c2/mdio_bus.py"},
+   "spec_ref": "TI DP83848C SNLS266E §6.4.3.2 (turnaround, Table 6-4), T2.3.1-T2.3.4; IEEE 802.3 22.3.4 0-300 ns output delay UNVERIFIED (secondary sources; PROFILE.md §9 Q-C2-1); PROFILE.md §3.4",
+   "evidence": "docs/plans/w11/judge-c2/raw/offline-green.txt (threshold pairs green at 300 ns and red at 301 ns); synthetic calibration with sigrok in the image (STATUS.txt names the raw files); blind bad cases by main: done 2026-12-22, docs/plans/w11/blind-c2/STATUS.txt"
+  },
+  {
+   "id": "tc-c2-mdio-judge",
+   "judge": "Tier-C MDIO clause-22 PHY judge (columns rc, sig, rx, hyg; verdict): sigrok mdio decode texts of the whole run = expected per frame; popped RX words through the plan's rx_format (header op/REGAD, raw data word after a write header) = expected records; the STA's frames = the row's; FLAGS ILL/OVERRUN, CHIP_STAT OP_REJ, HIF_ERR, pad monitor (W11-JUDGE-C2; wraps the third-party decoder)",
+   "declared_category": "spec-derived",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/tc_c2/mdio_judge.py"},
+   "spec_ref": "TI DP83848C SNLS266E §6.4.3.2 Table 6-4; docs/plans/w11/judge-c2/PROFILE.md §3.5 (RX content), §3.7, §3.9",
+   "evidence": "docs/plans/w11/judge-c2/raw/offline-red-stubs.txt, offline-green.txt; synthetic calibration with sigrok in the image; the silent stub firmware red on every functional row and the planted-skip gate (STATUS.txt names the raw files); blind bad cases by main: done 2026-12-22, docs/plans/w11/blind-c2/STATUS.txt"
+  },
+  {
+   "id": "tc-c2-mdio-peer",
+   "judge": "Tier-C MDIO STA on the pads (bench peer, cocotb): MDC square wave of the row's period on ui_in[0] with the row's pauses, MDIO frames driven at MDC falls through the push-pull pad model, released before TA on reads and invalid frames; records the frames and the line at each rise (W11-JUDGE-C2)",
+   "declared_category": "author-check",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/tc_c2/mdio_sta.py"},
+   "evidence": "build-machine runs with the silent stub firmware (docs/plans/w11/judge-c2/STATUS.txt names the raw files); its bits, phases and change times are checked per run by tc-c2-mdio-bus (harness)"
+  },
+  {
+   "id": "tb-b2-sigrok-irnec-wiegand-graycode",
+   "judge": "sigrok-cli protocol decoders ir_nec, wiegand and graycode (libsigrokdecode 0.5.3; external tool, not vendored; deb and decoder sources' sha256 in docs/plans/w11/judge-b2/raw/spec-excerpts.txt) used by the tier-B B2 NEC, Wiegand and quadrature judges (column sig)",
+   "declared_category": "3P-SW-sim",
+   "use": "sim",
+   "license": "GPL-3.0-or-later (invoked as an external program only)",
+   "source": {"kind": "apt", "package": "sigrok-cli", "version": "0.7.2-1build2", "decoders_package": "libsigrokdecode4 0.5.3-4build3"},
+   "evidence": "docs/plans/w11/judge-b2/raw/spec-excerpts.txt (deb sha256, decoder sources); synthetic calibration in the image: good files decode to the row's payload, files with one bit or one edge changed decode differently (docs/plans/w11/judge-b2/STATUS.txt names the raw files)"
+  },
+  {
+   "id": "tb-b2-sigrok-views",
+   "judge": "Tier-B B2 third-party decode wrapper (column sig): judge views of the pad view (NEC LED with ir_nec active-high and its 38 kHz carrier detection; each NEC receiver transmission on its own view, time axis divided by the row's scale; Wiegand D0/D1 with the row's bit width; quadrature A/B with graycode and one closing step) and the comparison of the decoded fields with the row (W11-JUDGE-B2)",
+   "declared_category": "author-check",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/tb_b2/b2sig.py"},
+   "evidence": "docs/plans/w11/judge-b2/raw/offline-green.txt (pure part); synthetic calibration in the image (docs/plans/w11/judge-b2/STATUS.txt names the raw file)"
+  },
+  {
+   "id": "tb-b2-nec-tx-spec",
+   "judge": "Tier-B B2 NEC transmitter checks on the LED pad (column spec): carrier 26.316 us +- 5 % per period and +- 2 % per burst, duty in [0.22, 0.363], leader 9 ms, leader start to first data burst 13.5 ms, bursts 560 us, bit distances 1.125 / 2.25 ms LSB first, repeat 9 ms + 11.25 ms, all +- 5 %; frame words = the host's words; repeat 108 ms after the previous transmission; LED idle otherwise, OE once (W11-JUDGE-B2)",
+   "declared_category": "spec-derived",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/tb_b2/b2check.py"},
+   "spec_ref": "Vishay 80071 Rev. 2.3 'Data Formats for IR Remote Control' (sha256 e98baa276bf55d63b9608b096469eca87b887b5af9fc5c6dfd1cb111d745434b) p.2-3 NEC; Renesas AN-1184 (sha256 4fb269d5656ed7275f3ab57830a94e2efb58d126780ad80208496b1277cf2ac4) p.1; quotes in docs/plans/w11/judge-b2/raw/spec-excerpts.txt; docs/plans/w11/judge-b2/PROFILE.md §1 N1-N11 (N11: main ruling Q-B2-7 (b), 2026-12-22), INTERFACE.md NEC transmitter",
+   "evidence": "docs/plans/w11/judge-b2/raw/offline-red.txt (tests on stubs, red), offline-green.txt; synthetic calibration with sigrok in the image, each check red at its threshold and green inside, and the silent stub firmware red on every functional row with the planted-skip gate (docs/plans/w11/judge-b2/STATUS.txt names the raw files); blind bad cases by main: done 2026-12-22, docs/plans/w11/blind-b2/STATUS.txt, docs/plans/w11/blind-b2r2/STATUS.txt"
+  },
+  {
+   "id": "tb-b2-rx-expected",
+   "judge": "Tier-B B2 receiver rows: the peer's stimulus (NEC bursts at x0.92/x1.00/x1.08 with a bad frame; Wiegand 26-bit format with parity, SIA pulse width and interval; quadrature x4 Gray sequence with a double step; pulse levels) and the records the chip must report (NEC 0001 + frame words / 0002 / 0003; Wiegand 16-bit groups, rest, count; X differences mod 2^16) (W11-JUDGE-B2)",
+   "declared_category": "spec-derived",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/tb_b2/b2rows.py"},
+   "spec_ref": "Vishay 80071 Rev. 2.3 'Data Formats for IR Remote Control' (sha256 e98baa276bf55d63b9608b096469eca87b887b5af9fc5c6dfd1cb111d745434b) p.2-3 NEC; Renesas AN-1184 (sha256 4fb269d5656ed7275f3ab57830a94e2efb58d126780ad80208496b1277cf2ac4) p.1; Farpointe Data 01546-002 Rev. 1.1 'Wiegand Data Format' quoting SIA AC-01 (sha256 4d0aeec03426a192c98e7360864dc374092f31bcc2a2cdd4d8fab2ecd9d7de61) p.2-3 Tables 2, 3, Figure 2; Avago/Broadcom HCTL-2032/2022 data sheet AV02-0096EN (sha256 8b60e22f1799872873838a1f7b51d00fd41b4803d8d9ac0427e50bb461b8b155) p.14-15 4x decoder, Figure 13; quotes in docs/plans/w11/judge-b2/raw/spec-excerpts.txt; docs/plans/w11/judge-b2/PROFILE.md §2-§4, INTERFACE.md receiver rows",
+   "evidence": "docs/plans/w11/judge-b2/raw/offline-red.txt (tests on stubs, red), offline-green.txt; synthetic calibration with sigrok in the image, each check red at its threshold and green inside, and the silent stub firmware red on every functional row with the planted-skip gate (docs/plans/w11/judge-b2/STATUS.txt names the raw files); blind bad cases by main: done 2026-12-22, docs/plans/w11/blind-b2/STATUS.txt, docs/plans/w11/blind-b2r2/STATUS.txt"
+  },
+  {
+   "id": "tb-b2-quad-spec",
+   "judge": "Tier-B B2 quadrature counter checks (column spec): every X read inside its quiet window, (X_i - X_i-1) mod 2^16 = the x4 count difference of the stimulus (A leading B counts up), pairs across a double step not compared (W11-JUDGE-B2)",
+   "declared_category": "spec-derived",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/tb_b2/b2check.py"},
+   "spec_ref": "Avago/Broadcom HCTL-2032/2022 data sheet AV02-0096EN (sha256 8b60e22f1799872873838a1f7b51d00fd41b4803d8d9ac0427e50bb461b8b155) p.14-15 4x decoder, Figure 13; quotes in docs/plans/w11/judge-b2/raw/spec-excerpts.txt; docs/plans/w11/judge-b2/PROFILE.md §4 Q1-Q5",
+   "evidence": "docs/plans/w11/judge-b2/raw/offline-red.txt (tests on stubs, red), offline-green.txt; synthetic calibration with sigrok in the image, each check red at its threshold and green inside, and the silent stub firmware red on every functional row with the planted-skip gate (docs/plans/w11/judge-b2/STATUS.txt names the raw files); blind bad cases by main: done 2026-12-22, docs/plans/w11/blind-b2/STATUS.txt, docs/plans/w11/blind-b2r2/STATUS.txt"
+  },
+  {
+   "id": "tb-b2-pulse-contract",
+   "judge": "Tier-B B2 pulse capture checks (column contract; author contract, no external specification): one word per level from the first full low level, |word - W/2| <= 1 mod 2^16, the first FIFO_DEPTH widths kept on overrun (W11-JUDGE-B2)",
+   "declared_category": "author-check",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/tb_b2/b2check.py"},
+   "evidence": "docs/plans/w11/judge-b2/raw/offline-red.txt (tests on stubs, red), offline-green.txt; synthetic calibration with sigrok in the image, each check red at its threshold and green inside, and the silent stub firmware red on every functional row with the planted-skip gate (docs/plans/w11/judge-b2/STATUS.txt names the raw files); blind bad cases by main: done 2026-12-22, docs/plans/w11/blind-b2/STATUS.txt, docs/plans/w11/blind-b2r2/STATUS.txt"
+  },
+  {
+   "id": "tb-b2-peer",
+   "judge": "Tier-B B2 receive-side peer on the pads (bench, cocotb): plays the row's stimulus on ui_in[0..1] at S + 25k + 10 ns, idle levels restored after the host's reset; value-change pin recorder for the r4 pin log; the NEC transmitter side is a passive capture (W11-JUDGE-B2)",
+   "declared_category": "author-check",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/tb_b2/b2peer.py"},
+   "evidence": "build-machine runs with the silent stub firmware (docs/plans/w11/judge-b2/STATUS.txt names the raw files); the stimulus is compared edge for edge with the row in every run (column stim)"
+  },
+  {
+   "id": "tb-b2-harness",
+   "judge": "Tier-B B2 run hygiene and verdict (columns rc, rej, ill, ovr, stim, pads; verdict.json and the GC line): host finished, plan valid (tb-b2-plan/1), pin log start mark, bench actions on time, OP_REJ/HIF_ERR/ILL 0, OVERRUN as the row says, the stimulus equal to the row, quiet pads (W11-JUDGE-B2)",
+   "declared_category": "author-check",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/tb_b2/b2judge.py"},
+   "evidence": "docs/plans/w11/judge-b2/raw/offline-green.txt (judge on synthetic run directories); silent stub firmware runs and the planted-skip gate on the build machine (docs/plans/w11/judge-b2/STATUS.txt names the raw files)"
+  },
+  {
+   "id": "tb-b2-nec-tx-carrier",
+   "judge": "Tier-B B2 NEC transmitter, the carrier inside every burst (column spec; fix 1 after the blind round): a burst of length L holds between L / (1.02 x 26.316 us) and L / (0.98 x 26.316 us) + 1 carrier pulses (N12) and no LED high longer than 10.039 us = (1/3 + 0.03) x 26.316 us x 1.05 (N13); judged also on a burst of a single pulse, so an LED held on for the burst time without carrier is red whatever its envelope (W11-JUDGE-B2)",
+   "declared_category": "spec-derived",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/tb_b2/b2check.py"},
+   "spec_ref": "Vishay 80071 Rev. 2.3 'Data Formats for IR Remote Control' (sha256 e98baa276bf55d63b9608b096469eca87b887b5af9fc5c6dfd1cb111d745434b) p.2 NEC: 38 kHz carrier, 22 pulses of 8.77 us at a period of 26.3 us in a bit burst; Renesas AN-1184 (sha256 4fb269d5656ed7275f3ab57830a94e2efb58d126780ad80208496b1277cf2ac4) p.1: 560 us burst of 38 kHz carrier (about 21 periods), duty 1/4 or 1/3; quotes in docs/plans/w11/judge-b2/raw/spec-excerpts.txt; docs/plans/w11/judge-b2/PROFILE.md §1 N12, N13 (tolerances: those of N1 and N2)",
+   "evidence": "docs/plans/w11/judge-b2/raw/fix1-offline-red.txt (the new tests red on the judge of 7434795fb, on the blind round's cases T29, T102, T103, T104 and on synthetic bursts), fix1-offline-green.txt; calibration at the thresholds and the blind round's nec_tx cases judged again on the build machine (docs/plans/w11/judge-b2/STATUS.txt, section fix 1, names the raw files)"
+  },
+  {
+   "id": "tc-c1-sigrok-lin-onewire",
+   "judge": "sigrok-cli protocol decoders uart + lin (version 2) and onewire_link + onewire_network (libsigrokdecode 0.5.3; external tool, not vendored; decoder sources' sha256 and the lines relied on in docs/plans/w11/judge-c1/raw/sigrok-decoders.txt) used by the tier-C c1 judges, column sig (W11 tier C, role 辛)",
+   "declared_category": "3P-SW-sim",
+   "use": "sim",
+   "license": "GPL-3.0-or-later (invoked as an external program only)",
+   "source": {"kind": "apt", "package": "sigrok-cli", "version": "0.7.2-1build2", "decoders_package": "libsigrokdecode4 0.5.3-4build3"},
+   "evidence": "docs/plans/w11/judge-c1/raw/sigrok-decoders.txt (deb sha256, decoder sources); synthetic calibration in the image (docs/plans/w11/judge-c1/STATUS.txt names the raw files)"
+  },
+  {
+   "id": "tc-c1-lin-spec",
+   "judge": "Tier-C LIN slave publisher expected content per row: PID parity, enhanced / classic checksum (inverted sum with carry), the master's schedule (break, delimiter, sync, PID, the master's responses, parity-error / fake-break / bad-sync / collision switches, rate deviation), per frame slot the chip's bytes or silence, the collision abort variants, the third-party decoder tokens and the RX records OK/ERR with the PID (W11 tier C, role 辛)",
+   "declared_category": "spec-derived",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/tc_c1/lin_spec.py"},
+   "spec_ref": "LIN Specification Package Revision 2.2A (2010-12-31; sha256 e5e1a4ad...8b98, quotes in docs/plans/w11/judge-c1/raw/lin-2.2A-excerpt.txt) §2.1 L1145-1347 (byte field, break, sync, PID, checksum, THeader/TResponse_Maximum), Table 2.4 L2124-2210, Table 2.5 L2225-2254, §2.6/2.7.4 L1680-1815 and L2060-2080 (slave task state machine, readback abort, status), §6 Table 6.1 L4661-4680, L4747-4799, L6003-6004; docs/plans/w11/judge-c1/PROFILE.md Part L; GD-FROZEN §3.4 LIN row (k_auto, project rule)",
+   "evidence": "docs/plans/w11/judge-c1/raw/offline/01-red-stubs.txt (tests on stubs, red), 02-green.txt; synthetic calibration with sigrok in the image (docs/plans/w11/judge-c1/STATUS.txt names the raw files); blind bad cases by main: done 2026-12-22, docs/plans/w11/blind-c1/STATUS.txt, docs/plans/w11/blind-c1r2/STATUS.txt"
+  },
+  {
+   "id": "tc-c1-lin-judge",
+   "judge": "Tier-C LIN slave publisher judge (columns rc, sig, bits, tim, csum, kauto, rx, hyg; verdict): the master's pulls = the schedule; the chip's bytes sampled at 7/16..10/16 of each cell, edges on the bit-rate grid (+-1.5 % + 50 ns), response space >= 0, response <= TResponse_Maximum, silence outside its responses, collision abort; sigrok uart+lin tokens per frame slot; decoded checksum = LIN rule; first start <= PID start + 16 T_m (project rule); RX records by the plan's rx_format; FLAGS ILL/OVERRUN, OP_REJ, HIF_ERR, pad monitor, no drive 1 (W11 tier C, role 辛; wraps the third-party decoder)",
+   "declared_category": "spec-derived",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/tc_c1/lin_judge.py"},
+   "spec_ref": "LIN 2.2A L1156-1159 (response space), L1174-1176 (byte field), L1310/L1330 (TResponse_Maximum), L1712-1716, L1745, L1812-1814 (silence, abort), L2066-2075 (status), L4679-4680 (FTOL_RES_SLAVE), L4747-4799 (bit sample window) in docs/plans/w11/judge-c1/raw/lin-2.2A-excerpt.txt; docs/plans/w11/judge-c1/PROFILE.md §L4, §L5, §L7, §L8; GD-FROZEN §3.4 (k_auto)",
+   "evidence": "docs/plans/w11/judge-c1/raw/offline/02-green.txt (threshold pairs green at the bound and red one 25-ns cycle past it); synthetic calibration with sigrok in the image; the silent stub firmware red on every row and the planted-skip gate (docs/plans/w11/judge-c1/STATUS.txt names the raw files); blind bad cases by main: done 2026-12-22, docs/plans/w11/blind-c1/STATUS.txt, docs/plans/w11/blind-c1r2/STATUS.txt"
+  },
+  {
+   "id": "tc-c1-ow-spec",
+   "judge": "Tier-C 1-Wire slave (standard speed) expected content per row: CRC-8 x^8+x^5+x^4+1 LSB first init 0 (check value 0xA1 on '123456789'), the master's timing profiles nom/fast/slow, the slot schedule, the slave model (presence per reset, Read ROM 0x33, Match ROM 0x55, Skip ROM 0xCC, Read Scratchpad 0xBE, wait for reset otherwise), the chip's bit per read slot, the RX records (RST, command bytes) and the onewire_network texts (W11 tier C, role 辛)",
+   "declared_category": "spec-derived",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/tc_c1/ow_spec.py"},
+   "spec_ref": "Maxim DS18B20 data sheet REV 042208 (sha256 39d191cd...04d8, quotes in docs/plans/w11/judge-c1/raw/ds18b20-excerpt.txt) L339-350, L425-450 (ROM, CRC), L510-569 (ROM commands), L600-604 (Read Scratchpad), L663 (reset at any time), L680-760 (Figure 11), L862-990 (signaling), L1164-1184 (AC table); Maxim AN126 Table 2 (docs/plans/w11/judge-c1/raw/an126-excerpt.txt L78-109); docs/plans/w11/judge-c1/PROFILE.md Part W",
+   "evidence": "docs/plans/w11/judge-c1/raw/offline/01-red-stubs.txt (tests on stubs, red), 02-green.txt; synthetic calibration with sigrok in the image (docs/plans/w11/judge-c1/STATUS.txt names the raw files); blind bad cases by main: done 2026-12-22, docs/plans/w11/blind-c1/STATUS.txt, docs/plans/w11/blind-c1r2/STATUS.txt"
+  },
+  {
+   "id": "tc-c1-ow-judge",
+   "judge": "Tier-C 1-Wire slave judge (columns rc, sig, bits, tim, crc, rx, hyg; verdict): the master's pulls = the schedule; one presence pulse per reset (start 15-60 us after the release, 60-240 us long), read-0 pulls exactly in the expected slots (start before the master's release, bus low >= 15 us, released <= 60 us after the fall), no chip pull elsewhere; sigrok onewire_link+onewire_network texts = expected, no warning; CRC-8 of the decoded ROM and scratchpad; RX records by the plan's rx_format; hygiene as tc-c1-lin-judge (W11 tier C, role 辛; wraps the third-party decoder)",
+   "declared_category": "spec-derived",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/tc_c1/ow_judge.py"},
+   "spec_ref": "DS18B20 REV 042208 L874-876 and AC tPDHIGH/tPDLOW L1181-1182 (presence), L967-986 and AC tSLOT/tRDV L1174/L1178 (read slots), L903-919, L977-978 (write slots), L510-516, L549-555 (wait for reset), L425-447 (CRC) in docs/plans/w11/judge-c1/raw/ds18b20-excerpt.txt; docs/plans/w11/judge-c1/PROFILE.md §W4-§W6, §W8, §W9",
+   "evidence": "docs/plans/w11/judge-c1/raw/offline/02-green.txt (threshold pairs green at the bound and red one 25-ns cycle past it); synthetic calibration with sigrok in the image; the silent stub firmware red on every row and the planted-skip gate (docs/plans/w11/judge-c1/STATUS.txt names the raw files); blind bad cases by main: done 2026-12-22, docs/plans/w11/blind-c1/STATUS.txt, docs/plans/w11/blind-c1r2/STATUS.txt"
+  },
+  {
+   "id": "tc-c1-common",
+   "judge": "Tier-C c1 shared judge helpers: the open-drain line view of a uio pad (bus, chip pull, bench level, chip drive 1), the sigrok-cli run (1 GHz VCD, one run, classes told apart by text) and its parsing, the RX word classification, the hygiene findings, the verdict and the GC line (W11 tier C, role 辛)",
+   "declared_category": "author-check",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/tc_c1/c1_common.py"},
+   "evidence": "docs/plans/w11/judge-c1/raw/offline/02-green.txt (used by every judge test); synthetic calibration in the image (docs/plans/w11/judge-c1/STATUS.txt names the raw files)"
+  },
+  {
+   "id": "tc-c1-peers",
+   "judge": "Tier-C c1 bench peers (cocotb): the LIN master task (breaks, sync, PIDs, the master's responses at fixed times; the collision pull over 1/16..15/16 of bit K of byte J timed from the chip's start bit) and the 1-Wire master (reset pulses and slots at fixed times, open loop) on the open-drain pad through peer_pull_r (W11 tier C, role 辛)",
+   "declared_category": "author-check",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/tc_c1/c1_peers.py"},
+   "evidence": "build-machine runs with the silent stub firmware (docs/plans/w11/judge-c1/STATUS.txt names the raw files); its pulls are compared edge for edge with the schedule in every run (column rc of tc-c1-lin-judge / tc-c1-ow-judge)"
+  },
+  {
+   "id": "tc-c3-sigrok-can-ws281x",
+   "judge": "sigrok-cli protocol decoders can and rgb_led_ws281x (libsigrokdecode 0.5.3; external tool, not vendored; decoder sources' sha256 in docs/plans/w11/judge-c3/raw/sigrok-can-ws281x-0.5.3.txt, checked against the image's files in every run by bench/run-c3.sh) used by the tier-C CAN and WS2812 judges (column sig)",
+   "declared_category": "3P-SW-sim",
+   "use": "sim",
+   "license": "GPL-3.0-or-later (invoked as an external program only)",
+   "source": {"kind": "apt", "package": "sigrok-cli", "version": "0.7.2-1build2", "decoders_package": "libsigrokdecode4 0.5.3-4build3"},
+   "evidence": "docs/plans/w11/judge-c3/raw/sigrok-can-ws281x-0.5.3.txt (deb sha256, decoder sources); synthetic calibration in the image: good files give the expected texts, files with one bit or one edge wrong give different ones (docs/plans/w11/judge-c3/STATUS.txt names the raw files)"
+  },
+  {
+   "id": "tc-c3-can-spec",
+   "judge": "Tier-C CAN transmit node expected content per row: CAN 2.0A data frame bits (SOF, 11-bit identifier, RTR, r1, r0, DLC, data, CRC-15 0x4599 from 0 over the destuffed bits), bit stuffing SOF..CRC with the stuff bit after the last CRC bit, the sequence length with ACK field, END OF FRAME and INTERMISSION or error flag, error delimiter and INTERMISSION, the push times, the RX records OK / NAK, the texts sigrok can must print, and the TX FIFO words of a frame through the plan's tx_format (fields only; crc flagged for column own) (W11-JUDGE-C3)",
+   "declared_category": "spec-derived",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/tc_c3/can_spec.py"},
+   "spec_ref": "Bosch CAN Specification 2.0 (Sep. 1991) Part A: frame L41-L165, CRC L117-L142, ACK L147-L158, error flag L181-L194 and L298-L308, error delimiter L203-L206, intermission L229-L233, stuffing L261-L268 (docs/plans/w11/judge-c3/raw/can20-excerpt.txt, sha256 in raw/sources.txt); libsigrokdecode 0.5.3 can pd.py (docs/plans/w11/judge-c3/raw/sigrok-can-ws281x-0.5.3.txt); PROFILE.md 2.3-2.9, rulings Q-C3-1..4",
+   "evidence": "docs/plans/w11/judge-c3/raw/offline-red-stubs.txt (tests on stubs, red), offline-green.txt (CRC against a long division and the catalogue check value 0x059E, stuffing against a string reference); synthetic calibration with sigrok in the image (docs/plans/w11/judge-c3/STATUS.txt names the raw files); blind bad cases by main: done 2026-12-22, docs/plans/w11/blind-c3/STATUS.txt"
+  },
+  {
+   "id": "tc-c3-can-bus",
+   "judge": "Tier-C CAN transmit node bus checks on the pad view (columns seq, tim, drv; harness part of rc): the judge's own receiver (16 or 8 quanta per bit, sample point 75 %, resynchronisation by 1 quantum, destuffing, CRC, fixed-form bits) on the wired bus; every chip edge within 1 quantum of the grid, mean bit time within 0.5 %; no chip pull in CRC delimiter, ACK slot, ACK delimiter, END OF FRAME, INTERMISSION; ACK read from the receiver's own drive over 5/9..24/25 of the slot; the error flag at the next bit for 6 bit times after exactly the unacknowledged frames; the next START OF FRAME at least 11 bit times - 1 quantum after the ACK slot or after the bus went recessive; frames missing or extra; the receiver's own pulls = what the row asks for (W11-JUDGE-C3)",
+   "declared_category": "spec-derived",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/tc_c3/can_bus.py"},
+   "spec_ref": "Bosch CAN Specification 2.0 Part A: bit timing L408-L457, L489-L496, tolerance L503, ACK L147-L162, acknowledgment error and error flag L298-L306, L184, error delimiter L203-L206, intermission L229-L238 (docs/plans/w11/judge-c3/raw/can20-excerpt.txt); PROFILE.md 2.4, 2.5 T4-T9",
+   "evidence": "docs/plans/w11/judge-c3/raw/offline-green.txt (threshold pairs green at the bound and red 2 ns past it; 1 ns is the measuring tolerance); synthetic calibration with sigrok in the image; the receiver calibrated against a bench-side reference transmitter (docs/plans/w11/judge-c3/STATUS.txt names the raw files); blind bad cases by main: done 2026-12-22, docs/plans/w11/blind-c3/STATUS.txt"
+  },
+  {
+   "id": "tc-c3-can-judge",
+   "judge": "Tier-C CAN transmit node judge (columns rc, sig, rx, own, hyg; verdict): sigrok can on the wired bus = the expected texts per frame (identifier, DLC, data bytes, CRC sequence, ACK or NACK, stuff bits, the warnings under an error flag); popped RX words classified by the plan's rx_format = OK / NAK per frame; the TX words the bench pushed = the row's frames through tx_format; tx_format well formed and without crc; FLAGS ILL/OVERRUN, CHIP_STAT OP_REJ, HIF_ERR and pad-monitor errors = 0; wraps tc-c3-can-bus and the third-party decoder (W11-JUDGE-C3)",
+   "declared_category": "spec-derived",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/tc_c3/can_judge.py"},
+   "spec_ref": "Bosch CAN Specification 2.0 Part A L41-L165 (docs/plans/w11/judge-c3/raw/can20-excerpt.txt); docs/plans/w11/judge-c3/PROFILE.md 2.6 (tx_format, RX records), 2.10; libsigrokdecode 0.5.3 can pd.py (annotation texts; the CRC is not checked by the decoder, L168-L169)",
+   "evidence": "docs/plans/w11/judge-c3/raw/offline-red-stubs.txt, offline-green.txt; synthetic calibration with sigrok in the image; the silent stub firmware red on every row and the planted-skip gate (docs/plans/w11/judge-c3/STATUS.txt names the raw files); blind bad cases by main: done 2026-12-22, docs/plans/w11/blind-c3/STATUS.txt"
+  },
+  {
+   "id": "tc-c3-can-peer",
+   "judge": "Tier-C CAN bench peers (cocotb): the receiver on the wired bus (START OF FRAME after 10 recessive bit times, the bit timing of tc-c3-can-bus, ACK / late ACK / glitch / nothing / error flag per received valid frame, patience 300 bit times) and the reference transmitter of its calibration (frames, ACK sample at --sp, error flag at the next bit, error delimiter, intermission, --badcrc) (W11-JUDGE-C3)",
+   "declared_category": "author-check",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/tc_c3/can_peer.py"},
+   "evidence": "build-machine runs: the receiver against the reference transmitter (docs/plans/w11/judge-c3/bench/hostcal_check.py, C3HOST lines) and with the silent stub firmware (docs/plans/w11/judge-c3/STATUS.txt names the raw files); its pulls are measured in the dump in every run (harness of tc-c3-can-bus, column rc)"
+  },
+  {
+   "id": "tc-c3-ws-spec",
+   "judge": "Tier-C WS2812 forwarding pixel expected content per row: the controller's bit times, the first 24 bits of a frame after a reset gap as the pixel's own colour (G7 first), the later bits forwarded, the RX records, and the texts sigrok rgb_led_ws281x must print for DIN and DOUT (W11-JUDGE-C3)",
+   "declared_category": "spec-derived",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/tc_c3/ws_spec.py"},
+   "spec_ref": "Worldsemi WS2812B data sheet: data transfer time L80-L85, cascade and composition of 24-bit data L100-L114 (docs/plans/w11/judge-c3/raw/ws2812b-excerpt.txt); WS2812B V5 sheet (docs/plans/w11/judge-c3/raw/ws2812b-v5-excerpt.txt); sha256 in raw/sources.txt; libsigrokdecode 0.5.3 rgb_led_ws281x pd.py (docs/plans/w11/judge-c3/raw/sigrok-can-ws281x-0.5.3.txt); PROFILE.md 3.3-3.8, rulings Q-C3-5..7",
+   "evidence": "docs/plans/w11/judge-c3/raw/offline-red-stubs.txt (tests on stubs, red), offline-green.txt; synthetic calibration with sigrok in the image (docs/plans/w11/judge-c3/STATUS.txt names the raw files); blind bad cases by main: done 2026-12-22, docs/plans/w11/blind-c3/STATUS.txt"
+  },
+  {
+   "id": "tc-c3-ws-bus",
+   "judge": "Tier-C WS2812 forwarding pixel pad checks (columns seq, tim, shape, drv; harness part of rc): the controller's DIN edges = the row's, to the ns; every DIN bit behind the first 24 of a frame has one DOUT pulse of the same value and no other; DOUT rise 0 < delay <= 300 ns after the DIN rise; DOUT highs inside the B-sheet windows 250-550 / 650-950 ns and lows 700-1000 / 300-600 ns; the project rule of regenerated highs within 75 ns of typical (column shape); other pads quiet (W11-JUDGE-C3)",
+   "declared_category": "spec-derived",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/tc_c3/ws_bus.py"},
+   "spec_ref": "Worldsemi WS2812B data sheet: T0H/T1H/T0L/T1L +-150 ns and RES L80-L85, transmission delay tPLZ max 300 ns L70-L74, cascade L100-L112 (docs/plans/w11/judge-c3/raw/ws2812b-excerpt.txt); PROFILE.md 3.4 P1-P9 (P6 is a project rule, ruling Q-C3-6)",
+   "evidence": "docs/plans/w11/judge-c3/raw/offline-green.txt (threshold pairs green at the bound and red 2 ns past it); synthetic calibration with sigrok in the image (docs/plans/w11/judge-c3/STATUS.txt names the raw files); blind bad cases by main: done 2026-12-22, docs/plans/w11/blind-c3/STATUS.txt"
+  },
+  {
+   "id": "tc-c3-ws-judge",
+   "judge": "Tier-C WS2812 forwarding pixel judge (columns rc, sig, rx, hyg; verdict): sigrok rgb_led_ws281x on DIN = the row's frames (the controller, harness) and on DOUT = the forwarded bits; popped RX words through the plan's rx_format = one 24-bit colour per frame of at least 24 bits; hygiene as tc-c3-can-judge; wraps tc-c3-ws-bus and the third-party decoder (W11-JUDGE-C3)",
+   "declared_category": "spec-derived",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/tc_c3/ws_judge.py"},
+   "spec_ref": "Worldsemi WS2812B data sheet L100-L114 (docs/plans/w11/judge-c3/raw/ws2812b-excerpt.txt); docs/plans/w11/judge-c3/PROFILE.md 3.5 (rx_format, records), 3.9; libsigrokdecode 0.5.3 rgb_led_ws281x pd.py (bit by duty cycle, reset above 50 us)",
+   "evidence": "docs/plans/w11/judge-c3/raw/offline-red-stubs.txt, offline-green.txt; synthetic calibration with sigrok in the image; the silent stub firmware red on every row and the planted-skip gate (docs/plans/w11/judge-c3/STATUS.txt names the raw files); blind bad cases by main: done 2026-12-22, docs/plans/w11/blind-c3/STATUS.txt"
+  },
+  {
+   "id": "tc-c3-ws-ctrl",
+   "judge": "Tier-C WS2812 controller on DIN (bench peer, cocotb): the row's frames with the row's bit times and reset gaps, open loop, first rise 7 ns after peer time 0 (W11-JUDGE-C3)",
+   "declared_category": "author-check",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/tc_c3/ws_ctrl.py"},
+   "evidence": "build-machine runs with the silent stub firmware (docs/plans/w11/judge-c3/STATUS.txt names the raw files); its edges are compared with the row to the ns in every run (harness of tc-c3-ws-bus) and decoded by sigrok (tc-c3-ws-judge, column rc)"
+  },
+  {
+   "id": "tc-c3-common",
+   "judge": "Tier-C c3 shared judge helpers: wave helpers (levels, edges, intervals), the 1-ns measuring tolerance, quiet-pad and hygiene findings, the sigrok-cli run on a 1 GHz VCD and its lines, the verdict and the GC line (W11-JUDGE-C3)",
+   "declared_category": "author-check",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/tc_c3/c3util.py"},
+   "evidence": "docs/plans/w11/judge-c3/raw/offline-green.txt (used by every judge test); synthetic calibration in the image (docs/plans/w11/judge-c3/STATUS.txt names the raw files)"
+  },
+  {
+   "id": "tc-c3-synth",
+   "judge": "Tier-C c3 calibration generators (not judges of a product run): an ideal CAN transmit node with receiver and an ideal WS2812 pixel written from PROFILE.md, with fault switches, giving the synthetic pad views of the offline tests and of cal/run_cal.py; files can_synth.py, ws_synth.py and cal/run_cal.py of test/judges/tc_c3 (W11-JUDGE-C3)",
+   "declared_category": "author-check",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/tc_c3/can_synth.py"},
+   "evidence": "docs/plans/w11/judge-c3/raw/offline-green.txt; the generator's own destuffer and long-division CRC are independent of can_spec; the real sigrok decoders accept its good files (docs/plans/w11/judge-c3/STATUS.txt names the raw files)"
+  },
+  {
+   "id": "tc-c4-sigrok-jtag-swd",
+   "judge": "sigrok-cli protocol decoders jtag and swd (libsigrokdecode 0.5.3; external tool, not vendored; decoder sources' sha256 in docs/plans/w11/judge-c4/raw/sigrok-jtag-swd-0.5.3.txt, compared with the image's files in every run by bench/run-c4.sh) used by the tier-C JTAG TAP and SWD target judges (column sig; for JTAG also the probe's own TMS/TDI in column rc)",
+   "declared_category": "3P-SW-sim",
+   "use": "sim",
+   "license": "GPL-3.0-or-later (invoked as an external program only)",
+   "source": {"kind": "apt", "package": "sigrok-cli", "version": "0.7.2-1build2", "decoders_package": "libsigrokdecode4 0.5.3-4build3"},
+   "evidence": "docs/plans/w11/judge-c4/raw/sigrok-jtag-swd-0.5.3.txt (deb sha256, decoder sources); synthetic calibration in the image: good files give the expected texts, files with one bit or one edge wrong give different ones (docs/plans/w11/judge-c4/STATUS.txt names the raw files)"
+  },
+  {
+   "id": "tc-c4-jtag-spec",
+   "judge": "Tier-C JTAG TAP expected content per row: the 16-state controller walked by TMS, instruction register 4 bits with capture 0001, BYPASS 1111, IDCODE 1110 (0xA5C39001) and bypass for every other code, IDCODE selected by Test-Logic-Reset, the TDO bit and the TDO enable at every TCK rise, the IR record per Update-IR, the probe's cycle timeline with its stops, and what sigrok jtag 0.5.3 prints for the run; the bit-level model Tap shared with the bench's reference device (W11-JUDGE-C4)",
+   "declared_category": "spec-derived",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/tc_c4/jtag_spec.py"},
+   "spec_ref": "TI SSYA002C pp. 3-5 to 3-14 (docs/plans/w11/judge-c4/raw/ti-ssya002c-excerpt.txt); TI SN74LVTH18502A SCBS668C Figure 1 and the TAP description (raw/ti-sn74lvth18502a-excerpt.txt); libsigrokdecode 0.5.3 jtag pd.py L165-L229 (raw/sigrok-jtag-swd-0.5.3.txt); sha256 in raw/sources.txt; docs/plans/w11/judge-c4/PROFILE.md §2; IEEE Std 1149.1 itself not read (PROFILE §5)",
+   "evidence": "docs/plans/w11/judge-c4/raw/offline-red-stubs.txt (tests on stubs, red), offline-green.txt (expected values written by hand from the sources); synthetic calibration with sigrok in the image (docs/plans/w11/judge-c4/STATUS.txt names the raw files); blind bad cases by main: done 2026-12-22 to 2026-12-23, docs/plans/w11/blind-c4/STATUS.txt, docs/plans/w11/blind-c4r2/STATUS.txt, docs/plans/w11/blind-c4r3/STATUS.txt, docs/plans/w11/blind-c4r4/STATUS.txt"
+  },
+  {
+   "id": "tc-c4-jtag-bus",
+   "judge": "Tier-C JTAG TAP bus checks on the pad view (columns bits, tim, drv; harness part of rc): the line at every shifting TCK rise = the expected TDO bit; uio_oe[0] = 1 at the shifting rises and 0 at every other rise; every change of the chip's TDO drive while TCK is low and at least 4 ns before the next rise; other pads quiet; the probe's cycle count, phases, TMS and TDI per rise and its changes at TCK falls only (W11-JUDGE-C4)",
+   "declared_category": "spec-derived",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/tc_c4/jtag_bus.py"},
+   "spec_ref": "TI SSYA002C p. 3-5 (TMS, TDI sampled on the rising TCK edge, TDO changes on the falling edge); TI SN74LVTH18502A SCBS668C (TDO enable and release, TDI setup 3.5 ns; docs/plans/w11/judge-c4/raw/ti-sn74lvth18502a-excerpt.txt); PROFILE.md §2.4 T4, T7 (reading Q-C4-1 (a), ruled by main 2026-12-22), §2.9",
+   "evidence": "docs/plans/w11/judge-c4/raw/offline-green.txt (threshold pairs green at 4 ns and red at 3 ns, at 1, 2 and 3.33 MHz); synthetic calibration with sigrok in the image (docs/plans/w11/judge-c4/STATUS.txt names the raw files); blind bad cases by main: done 2026-12-22 to 2026-12-23, docs/plans/w11/blind-c4/STATUS.txt, docs/plans/w11/blind-c4r2/STATUS.txt, docs/plans/w11/blind-c4r3/STATUS.txt, docs/plans/w11/blind-c4r4/STATUS.txt"
+  },
+  {
+   "id": "tc-c4-jtag-judge",
+   "judge": "Tier-C JTAG TAP judge (columns rc, sig, rx, hyg; verdict): sigrok jtag 'IR TDO' / 'DR TDO' strings of every scan = expected (with the decoder's extra sample at the rise that leaves Exit1); sigrok's state sequence and TDI strings of the probe's own lines = the row (rc); popped RX words through the plan's rx_format = the IR records; FLAGS ILL/OVERRUN of every loaded core, CHIP_STAT OP_REJ, HIF_ERR, pad monitor, no push action; the peer calibration view (--hostcal) (W11-JUDGE-C4; wraps the third-party decoder)",
+   "declared_category": "spec-derived",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/tc_c4/jtag_judge.py"},
+   "spec_ref": "docs/plans/w11/judge-c4/PROFILE.md §2.5 (RX content), §2.9, §1.2; TI SSYA002C pp. 3-5 to 3-14; libsigrokdecode 0.5.3 jtag pd.py L183-L221",
+   "evidence": "docs/plans/w11/judge-c4/raw/offline-red-stubs.txt, offline-green.txt; synthetic calibration with sigrok in the image; the silent stub firmware red on every row and the planted-skip gate (docs/plans/w11/judge-c4/STATUS.txt names the raw files); blind bad cases by main: done 2026-12-22 to 2026-12-23, docs/plans/w11/blind-c4/STATUS.txt, docs/plans/w11/blind-c4r2/STATUS.txt, docs/plans/w11/blind-c4r3/STATUS.txt, docs/plans/w11/blind-c4r4/STATUS.txt"
+  },
+  {
+   "id": "tc-c4-jtag-peer",
+   "judge": "Tier-C JTAG probe on the pads (bench peer, cocotb): the row's TCK cycles from peer time 0 with TMS and TDI set at TCK falls, clock stops, a record of TDO at each rise; and the bench-side reference TAP of the peer calibration (jtag_spec.Tap clocked by the probe's lines, driving the TDO pad 100 ns after TCK falls, its drive and IR records logged) (W11-JUDGE-C4)",
+   "declared_category": "author-check",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/tc_c4/jtag_probe.py"},
+   "evidence": "build-machine peer calibration (bench step hostcal: every row with the silent stub chip and the reference TAP through the judge) and runs with the silent stub firmware (docs/plans/w11/judge-c4/STATUS.txt names the raw files); in every run the probe's lines are checked by tc-c4-jtag-bus (harness) and decoded by the third-party decoder (column rc of tc-c4-jtag-judge)"
+  },
+  {
+   "id": "tc-c4-swd-spec",
+   "judge": "Tier-C SWD target expected content per row: the host's cycle script (line reset, 8 request bits with parity, stop and park, turnarounds, write data and parity, idle cycles), the target's ACK, read data and parity per cycle, the debug port's registers (DPIDR 0x5A311001, CTRL/STAT power-up bits and WDATAERR, ABORT.WDERRCLR, SELECT), FAULT while WDATAERR is set, no answer on a protocol error until a line reset, the accepted-write records, and the plain request list in the words of sigrok swd 0.5.3 (what the decoder prints for the correct wire of every row of the lists, checked by the calibration; since repair 3 of 2026-12-23 not the expectation of the judge's column sig); the bit-level target DpWire shared with the bench's reference device (W11-JUDGE-C4)",
+   "declared_category": "spec-derived",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/tc_c4/swd_spec.py"},
+   "spec_ref": "Arm IHI 0031G (ADIv5.0-5.2) B2.2, B4.2, B4.2.5, B4.3 (docs/plans/w11/judge-c4/raw/arm-ihi0031g-excerpt.txt, sha256 in raw/sources.txt); libsigrokdecode 0.5.3 swd pd.py (raw/sigrok-jtag-swd-0.5.3.txt); docs/plans/w11/judge-c4/PROFILE.md §3",
+   "evidence": "docs/plans/w11/judge-c4/raw/offline-red-stubs.txt (tests on stubs, red), offline-green.txt (expected values written by hand from the specification); synthetic calibration with sigrok in the image (docs/plans/w11/judge-c4/STATUS.txt names the raw files); blind bad cases by main: done 2026-12-22 to 2026-12-23, docs/plans/w11/blind-c4/STATUS.txt, docs/plans/w11/blind-c4r2/STATUS.txt, docs/plans/w11/blind-c4r3/STATUS.txt, docs/plans/w11/blind-c4r4/STATUS.txt"
+  },
+  {
+   "id": "tc-c4-swd-bus",
+   "judge": "Tier-C SWD target bus checks on the pad view (columns bits, tim, drv; harness part of rc): the line at the SWCLK fall of every target cycle = the expected ACK, data or parity bit, the released line through an unanswered request; uio_oe[1] at every fall = 1 exactly in the target's cycles and never while the host drives; every change of the chip's drive while SWCLK is high; other pads quiet; the host's cycle count and phases, its bits on the bench level, its changes at falls only, its drive record against the row and the dump (W11-JUDGE-C4)",
+   "declared_category": "spec-derived",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/tc_c4/swd_bus.py"},
+   "spec_ref": "Arm IHI 0031G B4.2 (phases, turnaround of one cycle), B4.2.5 (no drive on a protocol error), B4.3.1 (changes on the rising edge; docs/plans/w11/judge-c4/raw/arm-ihi0031g-excerpt.txt); PROFILE.md §3.4 (reading Q-C4-2 (a), ruled by main 2026-12-22), §3.10",
+   "evidence": "docs/plans/w11/judge-c4/raw/offline-green.txt (threshold pairs green 1 ns before the fall and red at the fall, at 1, 2 and 3.33 MHz); synthetic calibration with sigrok in the image (docs/plans/w11/judge-c4/STATUS.txt names the raw files); blind bad cases by main: done 2026-12-22 to 2026-12-23, docs/plans/w11/blind-c4/STATUS.txt, docs/plans/w11/blind-c4r2/STATUS.txt, docs/plans/w11/blind-c4r3/STATUS.txt, docs/plans/w11/blind-c4r4/STATUS.txt"
+  },
+  {
+   "id": "tc-c4-swd-judge",
+   "judge": "Tier-C SWD target judge (columns rc, sig, rx, hyg; verdict): sigrok swd annotation texts of the whole run, in order, = the same decoder's texts of the correct wire of the row (swd_judge.ref_wire, built from the row alone: its clock, the host's bits, the target's bits of swd_spec.expect; repair 3 of 2026-12-23, before it a prediction of the decoder's texts); popped RX words through the plan's rx_format = the accepted-write records (header with A[3:2], two data words); the host's record of the line = the dump; FLAGS ILL/OVERRUN of every loaded core, CHIP_STAT OP_REJ, HIF_ERR, pad monitor, no push action; the peer calibration view (--hostcal) (W11-JUDGE-C4; wraps the third-party decoder)",
+   "declared_category": "spec-derived",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/tc_c4/swd_judge.py"},
+   "spec_ref": "docs/plans/w11/judge-c4/PROFILE.md §3.5 (RX content), §3.10, §1.2; Arm IHI 0031G B4.2; libsigrokdecode 0.5.3 swd pd.py L147-L306",
+   "evidence": "docs/plans/w11/judge-c4/raw/offline-red-stubs.txt, offline-green.txt; synthetic calibration with sigrok in the image; the silent stub firmware red on every functional row and the planted-skip gate (docs/plans/w11/judge-c4/STATUS.txt names the raw files); blind bad cases by main: done 2026-12-22 to 2026-12-23, docs/plans/w11/blind-c4/STATUS.txt, docs/plans/w11/blind-c4r2/STATUS.txt, docs/plans/w11/blind-c4r3/STATUS.txt, docs/plans/w11/blind-c4r4/STATUS.txt"
+  },
+  {
+   "id": "tc-c4-swd-peer",
+   "judge": "Tier-C SWD debug host on the pads (bench peer, cocotb): SWCLK cycles from peer time 0, SWDIO driven or released at SWCLK falls by the row's fixed script (never by what the chip answers), switches for wrong request parity, stop, park and data parity, a record of its drive changes and of the line at each fall; and the bench-side reference target of the peer calibration (swd_spec.DpWire clocked by the line, driving the pad 100 ns after SWCLK rises) (W11-JUDGE-C4)",
+   "declared_category": "author-check",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/tc_c4/swd_host.py"},
+   "evidence": "build-machine peer calibration (bench step hostcal: every row with the silent stub chip and the reference target through the judge) and runs with the silent stub firmware (docs/plans/w11/judge-c4/STATUS.txt names the raw files); in every run the host's lines and drive record are checked by tc-c4-swd-bus (harness)"
+  },
+  {
+   "id": "tc-c4-common",
+   "judge": "Tier-C c4 shared judge helpers: change-list arithmetic, quiet-pad and hygiene findings (FLAGS of every loaded core, the no-push rule of PROFILE §1.2), the check of a peer's own record against the dump, the sigrok-cli run on a 1 GHz VCD, the verdict; copied from test/judges/tc_c2/c2util.py (W11-JUDGE-C4)",
+   "declared_category": "author-check",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/tc_c4/c4util.py"},
+   "evidence": "docs/plans/w11/judge-c4/raw/offline-green.txt (used by every judge test); synthetic calibration in the image (docs/plans/w11/judge-c4/STATUS.txt names the raw files)"
+  },
+  {
+   "id": "tc-c4-bench-pads",
+   "judge": "Tier-C c4 bench pad shim (cocotb): tb_host's push-pull pads driven by named bench sources (the SWD host, the reference devices) without intermediate levels, a pad driven by two sources recorded as an error (W11-JUDGE-C4)",
+   "declared_category": "author-check",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/tc_c4/c4bench.py"},
+   "evidence": "build-machine peer calibration and stub runs (docs/plans/w11/judge-c4/STATUS.txt names the raw files): the drive records it carries are compared change for change with the dump's bench level by tc-c4-swd-bus and by the hostcal views"
+  },
+  {
+   "id": "tc-c4-synth",
+   "judge": "Tier-C c4 calibration generators (not judges of a product run): the probe with an ideal TAP and the host with an ideal SWD target written from PROFILE.md, with fault switches, giving the synthetic pad views of the offline tests and of cal/run_cal.py; files jtag_synth.py, swd_synth.py and cal/run_cal.py of test/judges/tc_c4 (W11-JUDGE-C4)",
+   "declared_category": "author-check",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/tc_c4/jtag_synth.py"},
+   "evidence": "docs/plans/w11/judge-c4/raw/offline-green.txt; the real sigrok decoders accept its good files and reject the one-bit and one-edge-wrong ones (docs/plans/w11/judge-c4/STATUS.txt names the raw files); the ideal devices are the spec modules' bit-level models, so a good file checks the judge's path and the decoders, not the models (PROFILE §5)"
+  },
+  {
+   "id": "tc-c4-coverage",
+   "judge": "Tier-C c4 coverage table of the mandatory rows (not a judge of a product run): the classes into which the rules of PROFILE.md divide the peer's inputs, one wrong chip per class (the specification models jtag_spec.Tap / swd_spec.DpWire with that one class handled wrongly; never a model of the firmware), and the row on which the judges must show each wrong chip red; writes docs/plans/w11/judge-c4/COVERAGE.md (W11-JUDGE-C4 fix 1)",
+   "declared_category": "author-check",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/tc_c4/c4cov.py"},
+   "evidence": "docs/plans/w11/judge-c4/raw/fix1/offline-green.txt (t_coverage_classes, t_coverage_blind_holes), raw/fix1/coverage-check.txt; in the image the same wrong chips go through the judges with the real sigrok decoders (cal/run_cal.py, cases cov-*; docs/plans/w11/judge-c4/STATUS.txt names the raw files)"
+  },
+  {
+   "id": "tc-c4-points",
+   "judge": "Tier-C c4 points of the specification models and the wrong chips generated from them (not a judge of a product run): every point of jtag_spec.Tap / swd_spec.DpWire in the mandatory scope, one wrong behaviour of a fixed dictionary at one point at one clock rate per chip (never a model of the firmware), each chip classified as red on a mandatory row (the judges' columns), equivalent (a search over the product of the right and the wrong chip), a stated limit, or red at one rate only; writes the second part of docs/plans/w11/judge-c4/COVERAGE.md (W11-JUDGE-C4 fix 2)",
+   "declared_category": "author-check",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/tc_c4/c4pts.py"},
+   "evidence": "docs/plans/w11/judge-c4/raw/fix2/offline-red.txt and offline-green.txt (t_points_models, t_points_space, t_points_equiv, t_points_chips, t_points_md, t_points_rows), raw/fix2/points-check.txt.gz; in the image a sample of the generated chips and the second blind round's 17 chips go through the judges with the real sigrok decoders (cal/run_cal.py, cases pts-*; docs/plans/w11/judge-c4/STATUS.txt names the raw files)"
+  },
+  {
+   "id": "tc-c4-randrows",
+   "judge": "Tier-C c4 random held-out rows (not a judge: a generator of list rows): legal rows of the JTAG and SWD row grammars drawn from a seed (SHA-256 counter stream), inside the mandatory scope and never where the sources leave the behaviour undefined; the expected outcome of a drawn row is the judges' own specification model's, as for every row (docs/plans/w11/sv/MAIN-DECISIONS.md addendum 2026-12-23 (6); W11-JUDGE-C4 fix 2); repair 3 of 2026-12-23: the draw is total (an attempt without a legal row is drawn again from the same stream), --ext 1 is a second stream that also draws scans chained with e=sel, idle:N steps and long idle runs before a 50-cycle line reset. With it test/judges/tc_c4/rejudge.py, the judge-only pass over kept run directories (bench step rejudge:PATH)",
+   "declared_category": "author-check",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/tc_c4/randrows.py"},
+   "evidence": "docs/plans/w11/judge-c4/raw/fix2/offline-green.txt (t_randrows: same seed same bytes, another seed other rows, every row parsed, in scope, clean with the right chip and red with the silent stub; t_rejudge); docs/plans/w11/judge-c4/STATUS.txt names the raw files"
+  },
+  {
+   "id": "tc-c4-srd-local",
+   "judge": "Tier-C c4 test tool (not a judge, never in a verdict): runs the kept source of the sigrok 0.5.3 jtag and swd decoders (docs/plans/w11/judge-c4/raw/sigrok-jtag-swd-0.5.3.txt, the lines the bench compares with the image's files in every run) on change lists, with a small replacement of the sigrokdecode module (wait for a clock edge, put an annotation), so that the offline tests can ask the decoder without sigrok-cli (W11-JUDGE-C4 repair 3)",
+   "declared_category": "author-check",
+   "use": "sim",
+   "license": "Apache-2.0 (the tool; the decoder source it reads and executes is GPL-3.0-or-later, kept as an excerpt, not vendored as code)",
+   "source": {"kind": "author", "path": "test/judges/tc_c4/tests/srd_local.py"},
+   "evidence": "docs/plans/w11/judge-c4/raw/fix3/offline-green.txt (t_sig_decoder_source: texts written by hand from the decoder source); in the image the calibration decodes every wire with sigrok-cli and with the tool and compares the content (cal/run_cal.py, case srd; docs/plans/w11/judge-c4/STATUS.txt names the raw files)"
+  },
+  {
+   "id": "td-d2-sigrok-sdcard-iec",
+   "judge": "sigrok-cli protocol decoders sdcard_sd and iec (libsigrokdecode 0.5.3; external tool, not vendored; decoder sources' sha256 in docs/plans/w11/judge-d2/raw/sigrok-sdcard_sd-iec-0.5.3.txt and raw/sources.txt, compared with the image's files in every run by bench/run-d2.sh) used by the tier-D SD host and Commodore serial bus controller judges (column sig)",
+   "declared_category": "3P-SW-sim",
+   "use": "sim",
+   "license": "GPL-3.0-or-later (invoked as an external program only)",
+   "source": {"kind": "apt", "package": "sigrok-cli", "version": "0.7.2-1build2", "decoders_package": "libsigrokdecode4 0.5.3-4build3"},
+   "evidence": "docs/plans/w11/judge-d2/raw/sigrok-sdcard_sd-iec-0.5.3.txt (deb sha256, decoder sources); synthetic calibration in the image: good files give the expected tokens and bytes, files with one bit or one edge wrong give different ones (docs/plans/w11/judge-d2/STATUS.txt names the raw files)"
+  },
+  {
+   "id": "td-d2-sd-spec",
+   "judge": "Tier-D SD host (SD mode, command line) expected content per row: CRC7, the 48-bit command tokens and the R7, R1, R3, R2, R6 responses of the row's card, the identification sequence a host must run against it (CMD0, CMD8 with the row's check pattern, CMD55 + ACMD41 until ready with HCS by the CMD8 outcome, CMD2, CMD3; stop after a missing or bad response), the RX stream of PROFILE §2.6 through the plan's rx_format, the row parser (W11-JUDGE-D2)",
+   "declared_category": "spec-derived",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/td_d2/sd_spec.py"},
+   "spec_ref": "SD Specifications Part 1 Physical Layer Simplified Specification 6.00 sections 4.2, 4.3.13, 4.4, 4.5 (CRC7 and its examples), 4.7, 4.9, 4.10.1, 5.1, 6.4.1, 6.6.6 (docs/plans/w11/judge-d2/raw/sd-pls-6.00-excerpt.txt); SD Host Controller Simplified Specification 3.00 (raw/sd-host-a2-3.00-excerpt.txt); sha256 in raw/sources.txt; docs/plans/w11/judge-d2/PROFILE.md §2 (response timing numbers not first-hand: §5, §6 Q-D2-1)",
+   "evidence": "docs/plans/w11/judge-d2/raw/offline-red-stubs.txt (tests on stubs, red), offline-green.txt (expected values written by hand: the specification's three CRC7 examples, a second CRC7 by long division, well-known token bytes, the PROFILE's example words); synthetic calibration with sigrok in the image (docs/plans/w11/judge-d2/STATUS.txt names the raw files); blind bad cases by main: done 2026-12-23, docs/plans/w11/blind-d2/STATUS.txt, docs/plans/w11/blind-d2r2/STATUS.txt, docs/plans/w11/blind-d2r3/STATUS.txt"
+  },
+  {
+   "id": "td-d2-sd-judge",
+   "judge": "Tier-D SD host judge (columns rc, sig, frame, tim, drv, rx, hyg; verdict): tokens on CMD at CLK rises with who drives; every host token's start, transmission and end bit and its CRC7 recomputed from its 40 bits; the command sequence and every token = the row's; clock period and band, 74 clocks before the first command, set-up and hold of the chip's CMD changes, the 65-clock time-out, 8 clocks between tokens and after the last; CMD released for the response and never driven against the card; sigrok sdcard_sd tokens (direction, index, argument, CRC, raw bits) = expected, with the view cut where a response is expected to be missing; popped RX words; hygiene; the peer calibration view (--hostcal) (W11-JUDGE-D2; wraps the third-party decoder)",
+   "declared_category": "spec-derived",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/td_d2/sd_judge.py"},
+   "spec_ref": "docs/plans/w11/judge-d2/PROFILE.md §2.4 (H1-H13, N1-N4), §2.6, §2.9, §1.2; SD Physical Layer Simplified Specification 6.00 (raw/sd-pls-6.00-excerpt.txt); libsigrokdecode 0.5.3 sdcard_sd pd.py (raw/sigrok-sdcard_sd-iec-0.5.3.txt)",
+   "evidence": "docs/plans/w11/judge-d2/raw/offline-red-stubs.txt, offline-green.txt (threshold pairs green at the bound and red one step past); synthetic calibration with sigrok in the image; the silent stub firmware red on every row and the planted-skip gate (docs/plans/w11/judge-d2/STATUS.txt names the raw files); blind bad cases by main: done 2026-12-23, docs/plans/w11/blind-d2/STATUS.txt, docs/plans/w11/blind-d2r2/STATUS.txt, docs/plans/w11/blind-d2r3/STATUS.txt"
+  },
+  {
+   "id": "td-d2-sd-peer",
+   "judge": "Tier-D SD card model on the bench (peer): samples CMD at CLK rises, checks framing and CRC7 of each command, its own state machine idle / ready / ident / stand-by, answers R7, R1, R3 (busy rounds, CCS), R2, R6 at the row's gap and output delay, bad-case switches (no response, wrong CRC7, an inverted bit, wrong echo); and the reference host sd_ref.py of the peer calibration and the run length (with knobs for the bad hosts of the calibration) (W11-JUDGE-D2)",
+   "declared_category": "author-check",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/td_d2/sd_card.py"},
+   "evidence": "build-machine peer calibration (bench step hostcal: the rows with the silent stub chip and the reference host through the judge, the drive records anchored to the dump) and runs with the silent stub firmware (docs/plans/w11/judge-d2/STATUS.txt names the raw files); in every run the card's drive record is compared with the dump (column rc) and its responses are decoded by the third-party decoder"
+  },
+  {
+   "id": "td-d2-iec-spec",
+   "judge": "Tier-D Commodore serial bus controller expected content per row: the bytes on the bus with ATN and EOI, which side sends each, what the device receives and sends (LISTEN / UNLISTEN / TALK / UNTALK / secondary addresses, device not present, no acknowledge), the TX words through the plan's tx_format and the RX records and marks through rx_format, the timing constants of the Guide's table, the labels the sigrok decoder prints, the row parser (W11-JUDGE-D2)",
+   "declared_category": "spec-derived",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/td_d2/iec_spec.py"},
+   "spec_ref": "Commodore 64 Programmer's Reference Guide chapter 6, 'Serial bus timing' table and Figure 6-4 (docs/plans/w11/judge-d2/raw/c64-prg-excerpt.txt, c64-prg-figure-6-4.txt); C64 KERNAL serial routines for the command codes and status bits (raw/c64-kernal-serial-excerpt.txt); libsigrokdecode 0.5.3 iec pd.py (raw/sigrok-sdcard_sd-iec-0.5.3.txt); sha256 in raw/sources.txt; docs/plans/w11/judge-d2/PROFILE.md §3",
+   "evidence": "docs/plans/w11/judge-d2/raw/offline-red-stubs.txt (tests on stubs, red), offline-green.txt (expected values written by hand from the table and the PROFILE); synthetic calibration with sigrok in the image (docs/plans/w11/judge-d2/STATUS.txt names the raw files); blind bad cases by main: done 2026-12-23, docs/plans/w11/blind-d2/STATUS.txt, docs/plans/w11/blind-d2r2/STATUS.txt, docs/plans/w11/blind-d2r3/STATUS.txt"
+  },
+  {
+   "id": "td-d2-iec-judge",
+   "judge": "Tier-D Commodore serial bus controller judge (columns rc, sig, bytes, tim, drv, rx, hyg; verdict): a walk along the row's bytes on the three open-collector lines measuring the chip's own times (device-not-present window, ready to send after the ATN response, T_NE, T_RY, T_S, T_V and the plan's band, DATA stable around CLK rises, T_R and T_BB from the device's data accepted, T_TK with DATA low, T_YE, T_EI, no EOI answer without EOI, T_F, T_FR, bus idle); the device's record of what it received and sent and the line read at CLK rises; nothing driven high, ATN groups, lines released at the end; sigrok iec bytes with label and EOI = expected; popped RX records; hygiene; the peer calibration view (--hostcal) (W11-JUDGE-D2; wraps the third-party decoder)",
+   "declared_category": "spec-derived",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/td_d2/iec_judge.py"},
+   "spec_ref": "docs/plans/w11/judge-d2/PROFILE.md §3.4, §3.5 (C1-C18, X1-X4), §3.7, §3.10, §1.2; Commodore 64 Programmer's Reference Guide 'Serial bus timing' (raw/c64-prg-excerpt.txt, c64-prg-figure-6-4.txt); libsigrokdecode 0.5.3 iec pd.py",
+   "evidence": "docs/plans/w11/judge-d2/raw/offline-red-stubs.txt, offline-green.txt (threshold pairs green at the bound and red 1 ns past); synthetic calibration with sigrok in the image; the silent stub firmware red on every row and the planted-skip gate (docs/plans/w11/judge-d2/STATUS.txt names the raw files); blind bad cases by main: done 2026-12-23, docs/plans/w11/blind-d2/STATUS.txt, docs/plans/w11/blind-d2r2/STATUS.txt, docs/plans/w11/blind-d2r3/STATUS.txt"
+  },
+  {
+   "id": "td-d2-iec-peer",
+   "judge": "Tier-D Commodore serial bus device model on the bench (peer): the ATN response, a listener's byte handshake with the EOI response and data accepted, address tracking (LISTEN / TALK to its number, UNLISTEN, UNTALK), the turnaround and a talker's bytes with EOI on the last, with every delay a row switch and the switches no acknowledge and mute; and the reference controller iec_ref.py of the peer calibration and the run length (with knobs for the bad controllers of the calibration) (W11-JUDGE-D2)",
+   "declared_category": "author-check",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/td_d2/iec_dev.py"},
+   "evidence": "build-machine peer calibration (bench step hostcal: the rows with the silent stub chip and the reference controller through the judge, the drive records anchored to the dump) and runs with the silent stub firmware (docs/plans/w11/judge-d2/STATUS.txt names the raw files); in every run the device's pull record is compared with the dump (column rc) and its bytes are decoded by the third-party decoder"
+  },
+  {
+   "id": "td-d2-common",
+   "judge": "Tier-D d2 shared judge helpers: change-list arithmetic, quiet-pad and hygiene findings (FLAGS of every loaded core, no timed action, the same-program rule of the limit-rate plan, PROFILE §1.2), the resolved bench level of the peer calibration, the sigrok-cli run on a 1 GHz VCD, the verdict; copied from test/judges/tc_c4/c4util.py (W11-JUDGE-D2)",
+   "declared_category": "author-check",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/td_d2/d2util.py"},
+   "evidence": "docs/plans/w11/judge-d2/raw/offline-green.txt (used by every judge test); synthetic calibration in the image (docs/plans/w11/judge-d2/STATUS.txt names the raw files)"
+  },
+  {
+   "id": "td-d2-agents",
+   "judge": "Tier-D d2 agent runners: the offline event simulator d2sim.py (peers and reference masters as generators on resolved push-pull and open-drain lines; an agent never drives in the time step of the edge it reacts to) and its cocotb twin d2bench.py on tb_host's pads (levels read in the read-only phase, drives of the bench sources logged and applied without intermediate levels) (W11-JUDGE-D2)",
+   "declared_category": "author-check",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/td_d2/d2sim.py"},
+   "evidence": "docs/plans/w11/judge-d2/raw/offline-green.txt (line resolution, waits, time-outs); build-machine peer calibration and stub runs (docs/plans/w11/judge-d2/STATUS.txt names the raw files): the drive records d2bench.py carries are compared change for change with the dump's bench level by the judges (column rc and the hostcal anchor)"
+  },
+  {
+   "id": "td-d2-synth",
+   "judge": "Tier-D d2 calibration generators (not judges of a product run): the reference masters against the peer models in the offline simulator, giving the synthetic pad views of the offline tests and of cal/run_cal.py, and the table of threshold and bad cases; files sd_synth.py, iec_synth.py, d2cases.py and cal/run_cal.py of test/judges/td_d2 (W11-JUDGE-D2)",
+   "declared_category": "author-check",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/td_d2/d2cases.py"},
+   "evidence": "docs/plans/w11/judge-d2/raw/offline-green.txt; the real sigrok decoders accept its good files and reject the one-bit and one-edge-wrong ones (docs/plans/w11/judge-d2/STATUS.txt names the raw files); the reference masters and the peers share the judge author's reading of the specifications, so a good file checks the judge's path and the decoders, not that reading (PROFILE §5)"
+  },
+  {
+   "id": "td-d2-perm",
+   "judge": "Tier-D d2 drive permission (part of td-d2-sd-judge and td-d2-iec-judge, columns drv and tim): one check over every phase of a run and every line the chip can drive, against the tables sd_spec.PERM and iec_spec.PERM (per phase and line: must be active, must not be, may become active once, may become inactive once, with or without a deadline at the end of the phase, or not judged with the reason); a phase or line without an entry and phases that do not cover the run stop the judge (W11-JUDGE-D2 fix 2)",
+   "declared_category": "spec-derived",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/td_d2/d2perm.py"},
+   "spec_ref": "docs/plans/w11/judge-d2/PROFILE.md §1.3, §2.10, §3.11 (each must-not entry names the rule of §2.4 or §3.5 and through it the source); docs/plans/w11/judge-d2/COVERAGE.md part 1 (the tables as the script prints them)",
+   "evidence": "docs/plans/w11/judge-d2/raw/fix2-offline-red-judge.txt (the new cases on the judge before fix 2: red), fix2-offline-red-stubs.txt, fix2-offline-green.txt; the tester's kept runs judged again (raw/fix2-rejudge-kept.txt, fix2-rejudge-edits.txt); the calibration with sigrok on the build machine (docs/plans/w11/judge-d2/STATUS.txt, fix 2)"
+  },
+  {
+   "id": "td-d2-cover",
+   "judge": "Tier-D d2 list coverage (not a judge of a product run): d2enum.py takes the points of the specification model (states and events reached on the mandatory rows and on random rows; phases of the drive-permission tables, token and byte bits, decisions, bounds, RX words), generates the reference master wrong at one point with one behaviour of a fixed dictionary, and prints the mandatory row on which the judge is red, or the result of the equivalence search, or the limit with its citation; d2cover.py writes docs/plans/w11/judge-d2/COVERAGE.md from it and from the drive-permission tables; rejudge.py judges kept run directories again without writing into them (W11-JUDGE-D2 fix 2)",
+   "declared_category": "author-check",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/td_d2/d2enum.py"},
+   "evidence": "docs/plans/w11/judge-d2/raw/fix2-offline-green.txt (no point uncovered; the script reports holes when rows are taken out of a list), fix2-offline-red-stubs.txt; its wrong chips are built from the reference masters and judged against the judge author's own peers: all of them red, equivalent, legal or limits measures the lists against the stated fault model (PROFILE §5), not the judge against an independent specification"
+  },
+  {
+   "id": "td-d2-randrows",
+   "judge": "Tier-D d2 random rows (not a judge): legal rows of the SD and serial-bus row grammars drawn from a seed (SHA-256 in counter mode), each parsed by the list parser and run through the specification model before it is written, never a behaviour the sources leave undefined, with a bound on the row's reference duration; written as a list file for a held-out run (W11-JUDGE-D2 fix 2)",
+   "declared_category": "author-check",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/td_d2/randrows.py"},
+   "evidence": "docs/plans/w11/judge-d2/raw/fix2-offline-green.txt (the same seed gives the same bytes; on generated rows the reference master is green and the silent stub red; only response faults and device times the sources define; the length bound), fix2-offline-red-stubs.txt"
+  },
+  {
+   "id": "td-d1-sigrok-em4305-t55xx",
+   "judge": "sigrok-cli protocol decoders em4305 and t55xx (libsigrokdecode 0.5.3; external tool, not vendored; decoder sources' sha256 in docs/plans/w11/judge-d1/raw/sigrok-em4305-t55xx-0.5.3.txt, compared with the image's files in every run by bench/run-d1.sh) used by the tier-D EM4305 reader and T55xx reader judges (column sig) on the gated carrier the chip drives, with the options of PROFILE.md 2.5 and 3.5",
+   "declared_category": "3P-SW-sim",
+   "use": "sim",
+   "license": "GPL-3.0-or-later (sigrok-cli, libsigrokdecode; the two decoder sources GPL-2.0-or-later; invoked as an external program only)",
+   "source": {"kind": "apt", "package": "sigrok-cli", "version": "0.7.2-1build2", "decoders_package": "libsigrokdecode4 0.5.3-4build3"},
+   "evidence": "docs/plans/w11/judge-d1/raw/sigrok-em4305-t55xx-0.5.3.txt (deb sha256, decoder sources), raw/decoder-probe.txt (both decoders are edge-driven: nothing on an envelope); synthetic calibration in the image: good files give the expected texts, files with one bit or one edge wrong give different ones (docs/plans/w11/judge-d1/STATUS.txt names the raw files)"
+  },
+  {
+   "id": "td-d1-em-spec",
+   "judge": "Tier-D EM4305 reader expected content per row: the command bit strings (start 0, command code with even parity, address with parity, 32 data bits LSB first in 4 rows of 8 with even row parity, 8 column parity bits, final 0), the power-up time and the pause behind each command in field clocks, the time line of a row, the TX FIFO words of a command through the plan's tx_format (wire bits, or raw bits for a chip that adds parity itself), the decoder options and the texts sigrok em4305 must print (W11-JUDGE-D1)",
+   "declared_category": "spec-derived",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/td_d1/em_spec.py"},
+   "spec_ref": "EM Microelectronic EM4205/EM4305 data sheet 4205-4305-DS-01 (docs/plans/w11/judge-d1/raw/em4305-excerpt.txt, sha256 in raw/sources.txt): bit rate L488-L490, start bit L500-L502, command, address and data fields with their parity L585-L603, L609-L615, LSB first L311-L312, the tag's answers L606-L611, L651-L657; times tPU, tPP, tPC, tWEE, tPR L126-L131; libsigrokdecode 0.5.3 em4305 / t55xx pd.py (docs/plans/w11/judge-d1/raw/sigrok-em4305-t55xx-0.5.3.txt); PROFILE.md 2.2-2.6, questions Q-D1-2..5",
+   "evidence": "docs/plans/w11/judge-d1/raw/offline-red-stubs.txt (tests on stubs, red), offline-green.txt (bit strings against literal strings written from the data sheet's figures; the expected decoder texts against the real pd.py through tests/srdshim.py); synthetic calibration with sigrok in the image (docs/plans/w11/judge-d1/STATUS.txt names the raw files); blind bad cases by main: done 2026-12-23, docs/plans/w11/blind-d1/STATUS.txt, docs/plans/w11/blind-d1r2/STATUS.txt"
+  },
+  {
+   "id": "td-d1-em-bus",
+   "judge": "Tier-D EM4305 reader checks on the measured field (columns seq, tim, set): a tag-side parser written from the data sheet (first field stop, a 0 = one stop beginning 16 to under 32 field clocks into the bit, k ones = 32 k more clocks of field, the command length from the command code, every parity bit) = the row's commands bit for bit; first field stop >= 55, stops 14..23, the pause behind each command and the power-up time not shorter than the data sheet's sums; the row's own values within half a period (project rule, column set) (W11-JUDGE-D1)",
+   "declared_category": "spec-derived",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/td_d1/em_bus.py"},
+   "spec_ref": "EM Microelectronic EM4205/EM4305 data sheet 4205-4305-DS-01 (docs/plans/w11/judge-d1/raw/em4305-excerpt.txt, sha256 in raw/sources.txt): first field stop L535-L538, logic 1 L541-L543, logic 0 and the stop's place and length L506-L513, L545-L551, the tag's clock is the field L220-L223, times L126-L131, fields L500-L502, L585-L603; PROFILE.md 2.3 E1-E7 (set is a project rule; the pauses are sums of typical times, question Q-D1-3)",
+   "evidence": "docs/plans/w11/judge-d1/raw/offline-green.txt (threshold pairs green at the bound and red 2 ns past it; 1 ns is the measuring tolerance); synthetic calibration with sigrok in the image; the bench-side reference reader (docs/plans/w11/judge-d1/STATUS.txt names the raw files); blind bad cases by main: done 2026-12-23, docs/plans/w11/blind-d1/STATUS.txt, docs/plans/w11/blind-d1r2/STATUS.txt"
+  },
+  {
+   "id": "td-d1-t55-spec",
+   "judge": "Tier-D T55xx reader expected content per row: the downlink bit strings of the fixed-bit-length protocol (opcode, password, lock bit, 32 data bits, 3 address bits; standard and protected write, direct access with and without password, AOR wake-up, page read, reset), the power-up time and the pause behind each command in field clocks, the time line, the TX FIFO words through the plan's tx_format, the decoder options and the texts sigrok t55xx must print, including the order of 'Write gap' and 'Write mode exit' at a pause of exactly 65 periods (W11-JUDGE-D1)",
+   "declared_category": "spec-derived",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/td_d1/t55_spec.py"},
+   "spec_ref": "Microchip ATA5577C data sheet DS70005357B (docs/plans/w11/judge-d1/raw/ata5577c-excerpt.txt, sha256 in raw/sources.txt): downlink commands L957-L976, L1002, L1017, L1220; start gap L951, L1058, write gap L952, L1059, bit times L1072-L1073, end of the downlink L909-L911, start-up L929, programming time L2124-L2126; libsigrokdecode 0.5.3 em4305 / t55xx pd.py (docs/plans/w11/judge-d1/raw/sigrok-em4305-t55xx-0.5.3.txt); PROFILE.md 3.2-3.6",
+   "evidence": "docs/plans/w11/judge-d1/raw/offline-red-stubs.txt (tests on stubs, red), offline-green.txt (bit strings against literal strings; the expected decoder texts against the real pd.py through tests/srdshim.py); synthetic calibration with sigrok in the image (docs/plans/w11/judge-d1/STATUS.txt names the raw files); blind bad cases by main: done 2026-12-23, docs/plans/w11/blind-d1/STATUS.txt, docs/plans/w11/blind-d1r2/STATUS.txt"
+  },
+  {
+   "id": "td-d1-t55-bus",
+   "judge": "Tier-D T55xx reader checks on the measured field (columns seq, tim, set): a tag-side parser (start gap, per bit the field-on time and a write gap, more than 64 field clocks of field end a command, bit counts 2, 6, 34, 38, 70) = the row's commands bit for bit; start gap 8..50, write gap 8..20, a 0 16..32 and a 1 48..64 field clocks, the pause behind each command and the power-up time; the row's own values within half a period (project rule, column set) (W11-JUDGE-D1)",
+   "declared_category": "spec-derived",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/td_d1/t55_bus.py"},
+   "spec_ref": "Microchip ATA5577C data sheet DS70005357B (docs/plans/w11/judge-d1/raw/ata5577c-excerpt.txt, sha256 in raw/sources.txt): start gap L951, L1058, write gap L952, L1059, bit times L1072-L1073, end of the downlink L909-L911, L1051, start-up L929, programming time L2124-L2126; PROFILE.md 3.3 T1-T6 (set is a project rule)",
+   "evidence": "docs/plans/w11/judge-d1/raw/offline-green.txt (threshold pairs green at the bound and red 2 ns past it); synthetic calibration with sigrok in the image; the bench-side reference reader (docs/plans/w11/judge-d1/STATUS.txt names the raw files); blind bad cases by main: done 2026-12-23, docs/plans/w11/blind-d1/STATUS.txt, docs/plans/w11/blind-d1r2/STATUS.txt"
+  },
+  {
+   "id": "td-d1-mon",
+   "judge": "Tier-D d1 field monitor on COIL (column car; the measurements every other column uses; the bench's live record): bursts and stops of the gated carrier in ns and field clocks (a low longer than one period is a stop), every high and every in-burst low = half a period within one clock cycle (project rule), every rise-to-rise time inside the tags' 100..150 kHz range, COIL low at edge 0 and the field on by itself before the first command; class Live keeps the same record from one sample per clock cycle during the simulation (compared with the dump in column rc) (W11-JUDGE-D1)",
+   "declared_category": "spec-derived",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/td_d1/d1mon.py"},
+   "spec_ref": "EM Microelectronic EM4205/EM4305 data sheet 4205-4305-DS-01 (docs/plans/w11/judge-d1/raw/em4305-excerpt.txt, sha256 in raw/sources.txt) L85, L94; Microchip ATA5577C data sheet DS70005357B (docs/plans/w11/judge-d1/raw/ata5577c-excerpt.txt, sha256 in raw/sources.txt) L2085; PROFILE.md 1.3, 1.4 C1-C3 (the tolerance of C1 is a project rule)",
+   "evidence": "docs/plans/w11/judge-d1/raw/offline-green.txt (carrier pairs: 25 ns green, 27 ns red; 6,700 and 10,000 ns green, 6,650 and 10,050 red); calibrated on the bench against the reference reader on a pad (bench/hostcal_check.py, D1HOST lines) (docs/plans/w11/judge-d1/STATUS.txt names the raw files)"
+  },
+  {
+   "id": "td-d1-judge",
+   "judge": "Tier-D EM4305 reader and T55xx reader judge (columns rc, sig, seq, tim, set, car, drv, rx, hyg; verdict and the GC line): sigrok em4305 / t55xx on COIL from its first rise = the expected texts; run complete, the bench monitor's live record = the dump within one clock cycle, the plan's tx_format well formed and the pushed words = the row's commands through it; every other pad quiet; no RX word; FLAGS ILL/OVERRUN, CHIP_STAT OP_REJ, HIF_ERR and pad-monitor errors = 0; a failed decoder run is a red sig column; wraps td-d1-mon, td-d1-em-bus, td-d1-t55-bus and the third-party decoders; entry points em_judge.py and t55_judge.py (W11-JUDGE-D1)",
+   "declared_category": "spec-derived",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/td_d1/d1judge.py"},
+   "spec_ref": "docs/plans/w11/judge-d1/PROFILE.md 1.6 (tx_format), 2.7, 3.7 (columns), section 4; libsigrokdecode 0.5.3 em4305 / t55xx pd.py (docs/plans/w11/judge-d1/raw/sigrok-em4305-t55xx-0.5.3.txt) (annotation texts)",
+   "evidence": "docs/plans/w11/judge-d1/raw/offline-red-stubs.txt, offline-green.txt; synthetic calibration with sigrok in the image; the silent stub firmware red on every row and the planted-skip gate (docs/plans/w11/judge-d1/STATUS.txt names the raw files); blind bad cases by main: done 2026-12-23, docs/plans/w11/blind-d1/STATUS.txt, docs/plans/w11/blind-d1r2/STATUS.txt"
+  },
+  {
+   "id": "td-d1-refreader",
+   "judge": "Tier-D d1 bench peers (cocotb): the run clock of a row (nothing answers the chip: both tags are passive on this line) and the reference reader of the monitor's calibration, which drives the row's gated carrier on a pad from the ideal reader of td-d1-synth, with named faults (W11-JUDGE-D1)",
+   "declared_category": "author-check",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/td_d1/d1_refreader.py"},
+   "evidence": "build-machine runs: the reference reader's wave through the whole judge, the third-party decoders included (docs/plans/w11/judge-d1/bench/hostcal_check.py, D1HOST lines: plain rows green, each named fault red in its column) (docs/plans/w11/judge-d1/STATUS.txt names the raw files)"
+  },
+  {
+   "id": "td-d1-common",
+   "judge": "Tier-D d1 shared judge helpers: wave helpers, the 1-ns measuring tolerance, quiet-pad and hygiene findings, the plan's tx_format (well-formedness and the words of a command), the time line of a row, the sigrok-cli run on a 1 GHz VCD, the verdict; copied from test/judges/tc_c3/c3util.py (W11-JUDGE-D1)",
+   "declared_category": "author-check",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/td_d1/d1util.py"},
+   "evidence": "docs/plans/w11/judge-d1/raw/offline-green.txt (used by every judge test); synthetic calibration in the image (docs/plans/w11/judge-d1/STATUS.txt names the raw files)"
+  },
+  {
+   "id": "td-d1-synth",
+   "judge": "Tier-D d1 calibration generators (not judges of a product run): an ideal EM4305 reader and an ideal T55xx reader written from PROFILE.md, with fault switches, giving the synthetic pad views of the offline tests, of cal/run_cal.py and the reference reader's script; files d1_synth.py, cal/run_cal.py and tests/srdshim.py (the offline stand-in that runs the decoders' own pd.py) of test/judges/td_d1 (W11-JUDGE-D1)",
+   "declared_category": "author-check",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/td_d1/d1_synth.py"},
+   "evidence": "docs/plans/w11/judge-d1/raw/offline-green.txt; the real sigrok decoders accept its good files and print different texts for the one-bit and one-edge-wrong ones (docs/plans/w11/judge-d1/STATUS.txt names the raw files); the generator builds the field from the spec modules' bit strings, so a good file checks the judge's measuring and parsing, not the bit strings (those are checked against literals)"
+  },
+  {
+   "id": "td-d1-cover",
+   "judge": "Tier-D d1 list coverage (not a judge of a product run): the places of the specification model (td-d1-synth with the spec modules), the fixed dictionary of wrong behaviours generated at each, and per point the mandatory row on which td-d1-judge is red on the wrong model chip, or the result of the equivalence search, or the reduction that leaves it uncovered; writes docs/plans/w11/judge-d1/COVERAGE.md; file d1cover.py of test/judges/td_d1 (W11-JUDGE-D1 fix 1)",
+   "declared_category": "author-check",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/td_d1/d1cover.py"},
+   "evidence": "docs/plans/w11/judge-d1/raw/fix1/offline-red-lists.txt (red on the lists of ddd0f5dd0), docs/plans/w11/judge-d1/raw/fix1/offline-green.txt; its wrong chips come from the model the judge was written against: all of them red on their rows shows that the table agrees with itself, not the strength of the judge (docs/plans/w11/judge-d1/STATUS.txt, fix 1)"
+  },
+  {
+   "id": "td-d1-randrows",
+   "judge": "Tier-D d1 random held-out rows (a generator, not a judge): legal rows of the EM4305 and T55xx row grammars drawn from a seed (SHA-256 in counter mode), each green on the specification model before it is written, as a list file for the bench; file randrows.py of test/judges/td_d1 (W11-JUDGE-D1 fix 1; docs/plans/w11/sv/MAIN-DECISIONS.md addendum 2026-12-23 (6))",
+   "declared_category": "author-check",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/td_d1/randrows.py"},
+   "evidence": "docs/plans/w11/judge-d1/raw/fix1/offline-green.txt (t_rand_rows: the same seed gives the same pinned bytes, every row parses, is under the cap, green on the model and red on the silent stub; t_srd_random_rows: the real decoders on drawn rows)"
+  },
+  {
+   "id": "td-d3-sigrok-swim-am230x",
+   "judge": "sigrok-cli protocol decoders swim and am230x (libsigrokdecode 0.5.3; external tool, not vendored; decoder sources' sha256 in docs/plans/w11/judge-d3/raw/sigrok-swim-am230x-0.5.3.txt and raw/sources.txt, compared with the image's files in every run by bench/run-d3.sh) used by the tier-D SWIM device and AM2302 sensor judges (column sig: the decoder's output on the resolved line of the dump against its output on the reference wire)",
+   "declared_category": "3P-SW-sim",
+   "use": "sim",
+   "license": "GPL-2.0-or-later (invoked as an external program only)",
+   "source": {"kind": "apt", "package": "sigrok-cli", "version": "0.7.2-1build2", "decoders_package": "libsigrokdecode4 0.5.3-4build3"},
+   "evidence": "docs/plans/w11/judge-d3/raw/sigrok-swim-am230x-0.5.3.txt (deb sha256, decoder sources); synthetic calibration in the image: good wires give the commands, bytes and measurements of the row, wires with one bit or one edge wrong give different ones (docs/plans/w11/judge-d3/STATUS.txt names the raw files)"
+  },
+  {
+   "id": "td-d3-swim-spec",
+   "judge": "Tier-D SWIM device (low-speed format) specification model: the timing values, the frames and their parity, the row grammar, the memory service of the host computer (one byte per `need` word), the device model the judge walks with (what the chip must send, element by element; the expected RX words), the phases of the drive permission and the points of the coverage enumeration",
+   "declared_category": "spec-derived",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/td_d3/d3swim_spec.py"},
+   "spec_ref": "STMicroelectronics UM0470 rev 4, sections 3.1-3.8 and Table 3 (docs/plans/w11/judge-d3/raw/um0470-excerpt.txt); STM8S003F3/K3 data sheet DS7147 Rev 10 Table 34 for the clock accuracy (raw/stm8s003-excerpt.txt); sha256 in raw/sources.txt; docs/plans/w11/judge-d3/PROFILE.md §2 (readings of main: §6 Q-D3-1 to Q-D3-5, Q-D3-7)",
+   "evidence": "docs/plans/w11/judge-d3/raw/offline-red-stubs.txt (tests on stubs, red), offline-green.txt (expected values written by hand: the PROFILE's parity numbers, the frames of a command, the default memory, the service's answers); synthetic calibration with sigrok in the image (docs/plans/w11/judge-d3/STATUS.txt names the raw files); blind bad cases by main: done 2026-12-24, docs/plans/w11/blind-d3/STATUS.txt, docs/plans/w11/blind-d3r2/STATUS.txt"
+  },
+  {
+   "id": "td-d3-swim-judge",
+   "judge": "Tier-D SWIM device judge (columns rc, sig, seq, tim, drv, rx, hyg; verdict): the debug host's pulls and the chip's pulls from the dump, walked with the device model: synchronisation frames, acknowledge and negative acknowledge by the parity on the wire, data frames bit by bit against the memory, T1 / T0 / PER / SYNC as intervals, the drive permission phase by phase, the RX words and the service's pushes; the reference wire for the third-party decoder",
+   "declared_category": "spec-derived",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/td_d3/d3swim_judge.py"},
+   "spec_ref": "docs/plans/w11/judge-d3/PROFILE.md §2.3-§2.6, §2.11, §1.3; UM0470 rev 4 (raw/um0470-excerpt.txt); libsigrokdecode 0.5.3 swim pd.py (raw/sigrok-swim-am230x-0.5.3.txt)",
+   "evidence": "docs/plans/w11/judge-d3/raw/offline-red-stubs.txt, offline-green.txt (threshold pairs green at the bound and red 1 ns past, d3cases.py); docs/plans/w11/judge-d3/COVERAGE.md (every wrong device of the enumeration red on a mandatory row); synthetic calibration with sigrok in the image; the silent stub firmware red on every row and the planted-skip gate (docs/plans/w11/judge-d3/STATUS.txt names the raw files); blind bad cases by main: done 2026-12-24, docs/plans/w11/blind-d3/STATUS.txt, docs/plans/w11/blind-d3r2/STATUS.txt"
+  },
+  {
+   "id": "td-d3-swim-peer",
+   "judge": "Tier-D SWIM debug host on the bench (peer): the entry sequence, command and byte frames with the row's bit times, repeats on a negative acknowledge, reads with its own acknowledge bits, cancel, arbitration, communication reset; it reads the chip's bits by their low time only and ends a row early, with the reason, when a waiting time runs out; it does not judge",
+   "declared_category": "author-check",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/td_d3/d3swim_host.py"},
+   "evidence": "build-machine peer calibration (bench step hostcal: rows with the silent stub chip and the reference device pulling the pad from outside, the judge on its recorded pulls, the drive records anchored to the dump) and runs with the silent stub firmware (docs/plans/w11/judge-d3/STATUS.txt names the raw files); in every run the peer's pull record is compared with the dump (column rc) and its frames are decoded by the third-party decoder"
+  },
+  {
+   "id": "td-d3-am-spec",
+   "judge": "Tier-D AM2302 sensor specification model: Table 6 of the manual in ns, the row grammar, the 40 bits and the checksum of a read, the TX words the host computer pushes and the RX words it must see, the phases of the drive permission and the points of the coverage enumeration",
+   "declared_category": "spec-derived",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/td_d3/d3am_spec.py"},
+   "spec_ref": "Aosong AM2302 product manual, sections 7.1-7.3 and Table 6 (docs/plans/w11/judge-d3/raw/am2302-excerpt.txt); sha256 in raw/sources.txt; docs/plans/w11/judge-d3/PROFILE.md §3 (readings of main: §6 Q-D3-6, Q-D3-8)",
+   "evidence": "docs/plans/w11/judge-d3/raw/offline-red-stubs.txt (tests on stubs, red), offline-green.txt (expected values written by hand: the manual's checksum example 0xA2, the 40 bits of the example, the rows' checksums); synthetic calibration with sigrok in the image (docs/plans/w11/judge-d3/STATUS.txt names the raw files); blind bad cases by main: done 2026-12-24, docs/plans/w11/blind-d3/STATUS.txt, docs/plans/w11/blind-d3r2/STATUS.txt"
+  },
+  {
+   "id": "td-d3-am-judge",
+   "judge": "Tier-D AM2302 sensor judge (columns rc, sig, seq, tim, drv, rx, hyg; verdict): the reading host's start signals and the chip's pulls from the dump: a response where a valid start demands one and none after a short one, 42 pulls, the 40 bits against the two fields and the checksum, Tgo / Trel / Treh / TLOW / TH0 / TH1 / Ten as intervals, no pull outside an answer, the RX words; the reference wire for the third-party decoder",
+   "declared_category": "spec-derived",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/td_d3/d3am_judge.py"},
+   "spec_ref": "docs/plans/w11/judge-d3/PROFILE.md §3.3-§3.5, §3.9, §1.3; Aosong AM2302 product manual Table 6 (raw/am2302-excerpt.txt); libsigrokdecode 0.5.3 am230x pd.py (raw/sigrok-swim-am230x-0.5.3.txt)",
+   "evidence": "docs/plans/w11/judge-d3/raw/offline-red-stubs.txt, offline-green.txt (every time of Table 6 green at its bound and red 1 ns past, d3cases.py); docs/plans/w11/judge-d3/COVERAGE.md; synthetic calibration with sigrok in the image; the silent stub firmware red on every row and the planted-skip gate (docs/plans/w11/judge-d3/STATUS.txt names the raw files); blind bad cases by main: done 2026-12-24, docs/plans/w11/blind-d3/STATUS.txt, docs/plans/w11/blind-d3r2/STATUS.txt"
+  },
+  {
+   "id": "td-d3-am-peer",
+   "judge": "Tier-D AM2302 reading host on the bench (peer): start signals of the row's lengths, short starts, the end of an answer at its 42nd pull or after 300 us of high; it records what it saw and does not judge",
+   "declared_category": "author-check",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/td_d3/d3am_host.py"},
+   "evidence": "build-machine peer calibration (bench step hostcal) and runs with the silent stub firmware (docs/plans/w11/judge-d3/STATUS.txt names the raw files); in every run the peer's pull record is compared with the dump (column rc)"
+  },
+  {
+   "id": "td-d3-common",
+   "judge": "Tier-D d3 shared judge helpers (td_d2/d2util.py copied): change-list arithmetic, quiet-pad and hygiene findings, the quiet time after the peer's end, the verdict rule, the sigrok-cli call at 1 GHz, the bench level of the peer calibration; and d3judge.py, the command line of both judges (verdict.json, the GC run= line)",
+   "declared_category": "author-check",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/td_d3/d3util.py"},
+   "evidence": "docs/plans/w11/judge-d3/raw/offline-green.txt (used by every judge test; the verdict rule, the tail rule); synthetic calibration in the image (docs/plans/w11/judge-d3/STATUS.txt names the raw files)"
+  },
+  {
+   "id": "td-d3-agents",
+   "judge": "Tier-D d3 agent runners (td_d2/d2sim.py and d2bench.py copied): the offline event simulator d3sim.py (peers and reference devices as generators on a resolved open-drain line; an agent never drives in the time step of the edge it reacts to) and its cocotb twin d3bench.py on the pads of tb_host",
+   "declared_category": "author-check",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/td_d3/d3sim.py"},
+   "evidence": "docs/plans/w11/judge-d3/raw/offline-green.txt (every synthetic run goes through it); build-machine peer calibration and stub runs (docs/plans/w11/judge-d3/STATUS.txt names the raw files): the drive records d3bench.py carries are compared change for change with the dump"
+  },
+  {
+   "id": "td-d3-synth",
+   "judge": "Tier-D d3 calibration generators (not judges of a product run): the reference devices d3swim_ref.py and d3am_ref.py (behavioural models of the PROFILE's rules, each with knobs that make it wrong in one way) against the peers in the offline simulator (d3swim_synth.py, d3am_synth.py), giving the synthetic pad views of the offline tests, of cal/run_cal.py and the row durations of the bench; and the table of threshold pairs d3cases.py",
+   "declared_category": "author-check",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/td_d3/d3cases.py"},
+   "evidence": "docs/plans/w11/judge-d3/raw/offline-green.txt; the real sigrok decoders read its good wires as the rows say and its one-bit and one-edge-wrong wires differently (docs/plans/w11/judge-d3/STATUS.txt names the raw files); the reference devices are written from the PROFILE, blind to any firmware"
+  },
+  {
+   "id": "td-d3-cover",
+   "judge": "Tier-D d3 list coverage (not a judge of a product run): d3enum.py crosses the points of the two specification models with a fixed dictionary of wrong behaviours, builds for every applicable cell the reference device wrong in that one way, runs it over the mandatory rows and names the first red row and its columns (or equivalent, limit, uncovered); d3cover.py writes COVERAGE.md from it",
+   "declared_category": "author-check",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/td_d3/d3enum.py"},
+   "evidence": "docs/plans/w11/judge-d3/raw/offline-green.txt (the cross product is complete, every wrong device is red on a mandatory row, COVERAGE.md is current), offline-red-stubs.txt; the enumeration found the hole that row S15 was repaired for (STATUS.txt entry 2). After the first blind round (2026-12-23: nine wrong programs the table did not have) the points are the rules split by place, COVERAGE.md says for every wrong device whether a row of the lists before the round turned it red, and part 3 holds every pair of consecutive steps and every context of a start signal to a row (PROFILE §7, STATUS.txt entry 6). After the second blind round (2026-12-24: nine of 23 wrong programs passed the lists, each where two dimensions meet) part 4 crosses dimensions pair by pair, with a wrong device in every cell, the count of the cells no row of the lists before the round had, and the crossings that are not taken (PROFILE §8, STATUS.txt entry 7; raw/blind2-red.txt, the tests of the round red before any row was added)"
+  },
+  {
+   "id": "td-d3-randrows",
+   "judge": "Tier-D d3 random rows (not a judge): legal rows of the SWIM and AM2302 row grammars drawn from a seed (SHA-256 in counter mode, no library random generator), each parsed by the list parser before it is written; the expected outcome of a row is what the specification model derives from the line",
+   "declared_category": "author-check",
+   "use": "sim",
+   "license": "Apache-2.0",
+   "source": {"kind": "author", "path": "test/judges/td_d3/d3randrows.py"},
+   "evidence": "docs/plans/w11/judge-d3/raw/offline-green.txt (the same seed gives the same pinned bytes; on generated rows the reference device is green and a chip that pulls nothing is red); raw/blind1-compare.txt (the 36 lines drawn on 2026-12-23 are the generator's lines for their seed after the grammar gained the forms of PROFILE r4; the option --gen 2 is a second generator with its own stream that draws those forms)"
+  }
+ ]
+}

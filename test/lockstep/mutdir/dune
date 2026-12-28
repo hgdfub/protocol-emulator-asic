@@ -1,0 +1,6 @@
+; part mutdir (W4-L follow-up of main-session ruling 75 (a), role 乙, 2026-11-23): mutdir.exe gen | bad. Contract: the
+; comment at the top of mutdir.ml and docs/plans/w4-l/README.md 7.6. docs/plans/w4-l/job2.sh runs it.
+(executable
+ (name mutdir)
+ (libraries lockstep modelrun_model)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70-26-27-32-33-35-37-69 -warn-error -a)))

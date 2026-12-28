@@ -1,0 +1,11 @@
+{
+ "name": "readback_enable_early",
+ "what": "W15 fsg case (2026-12-28): The readback enable of uio[6] is taken one stage early, the value is not (hw/rtl/crossbar.ml rbe1 with rbv2; net _14210). Wrong only for one cycle at the start of driving. Run: uio[6] selects a push-pull vpin of core 0 with out latch 0 and oe 0, free pad level 1; SETD sets oe in t: in t + 2 d reads the old output value 0, s reads the pad as it was in t, 1: @FSA-VIS.",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign _14210 = u_boundary$chip_rbe2[6:6];\n",
+   "replacement": "    assign _14210 = u_boundary$chip_rbe1[6:6];\n"
+  }
+ ]
+}

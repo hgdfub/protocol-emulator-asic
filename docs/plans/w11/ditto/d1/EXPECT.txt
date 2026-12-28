@@ -1,0 +1,887 @@
+# W11-DITTO-D1 expectation, written by docs/plans/w11/ditto/d1/mk_expect.py before the replay query tool
+# existed; sources: the RTL probe log and result.json of the two recorded runs, the tapes through the
+# independent Python decoder, docs/plans/w7-a5b/README.md and the listing of isa.md 10.6.6. Not from a replay.
+E origin TA R 17  # probe K lines (chip_cycle = sim cycle - R on every K line)
+E word TA 0 0x02AA  # result.json pops
+E word TA 1 0x0554  # result.json pops
+E word TA 2 0x0400  # result.json pops
+E word TA 3 0x03FE  # result.json pops
+E word TA 4 0x02AA  # result.json pops
+E word TA 5 0x0554  # result.json pops
+E word TA 6 0x0400  # result.json pops
+E word TA 7 0x03FE  # result.json pops
+E word TA 8 0x041E  # result.json pops
+E word TA 9 0x02AA  # result.json pops
+E word TA 10 0x0554  # result.json pops
+E word TA 11 0x0400  # result.json pops
+E word TA 12 0x03FE  # result.json pops
+E word TA 13 0x02AA  # result.json pops
+E word TA 14 0x0555  # result.json pops
+E word TA 15 0x0401  # result.json pops
+E word TA 16 0x03FE  # result.json pops
+E word TA 17 0x041E  # result.json pops
+E push TA 0 11021  # probe p0 = 10 (PUSH ISR at 0x10)
+E push TA 1 11189  # probe p0 = 10 (PUSH ISR at 0x10)
+E push TA 2 11359  # probe p0 = 10 (PUSH ISR at 0x10)
+E push TA 3 11528  # probe p0 = 10 (PUSH ISR at 0x10)
+E push TA 4 11698  # probe p0 = 10 (PUSH ISR at 0x10)
+E push TA 5 11867  # probe p0 = 10 (PUSH ISR at 0x10)
+E push TA 6 12037  # probe p0 = 10 (PUSH ISR at 0x10)
+E push TA 7 12207  # probe p0 = 10 (PUSH ISR at 0x10)
+E push TA 8 12376  # probe p0 = 10 (PUSH ISR at 0x10)
+E push TA 9 12627  # probe p0 = 10 (PUSH ISR at 0x10)
+E push TA 10 12805  # probe p0 = 10 (PUSH ISR at 0x10)
+E push TA 11 12981  # probe p0 = 10 (PUSH ISR at 0x10)
+E push TA 12 13159  # probe p0 = 10 (PUSH ISR at 0x10)
+E push TA 13 13336  # probe p0 = 10 (PUSH ISR at 0x10)
+E push TA 14 13513  # probe p0 = 10 (PUSH ISR at 0x10)
+E push TA 15 13690  # probe p0 = 10 (PUSH ISR at 0x10)
+E push TA 16 13869  # probe p0 = 10 (PUSH ISR at 0x10)
+E push TA 17 14046  # probe p0 = 10 (PUSH ISR at 0x10)
+E tick TA 10871 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 10884 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 10898 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 10911 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 10924 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 10938 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 10951 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 10964 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 10978 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 10991 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11004 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11018 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11039 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11052 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11066 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11079 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11092 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11106 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11119 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11132 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11146 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11159 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11172 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11186 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11209 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11222 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11236 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11249 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11262 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11276 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11289 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11302 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11316 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11329 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11342 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11356 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11378 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11391 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11405 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11418 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11431 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11445 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11458 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11471 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11485 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11498 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11511 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11525 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11548 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11561 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11575 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11588 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11601 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11615 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11628 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11641 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11655 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11668 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11681 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11695 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11717 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11730 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11744 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11757 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11770 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11784 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11797 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11810 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11824 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11837 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11850 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11864 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11887 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11900 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11914 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11927 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11940 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11954 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11967 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11980 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 11994 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 12007 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 12020 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 12034 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 12057 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 12070 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 12084 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 12097 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 12110 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 12124 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 12137 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 12150 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 12164 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 12177 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 12190 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 12204 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 12226 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 12239 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 12253 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 12266 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 12279 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 12293 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 12306 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 12319 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 12333 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 12346 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 12359 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 12373 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 12477 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 12490 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 12504 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 12517 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 12530 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 12544 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 12557 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 12570 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 12584 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 12597 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 12610 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 12624 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 12655 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 12668 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 12682 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 12695 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 12708 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 12722 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 12735 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 12748 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 12762 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 12775 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 12788 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 12802 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 12831 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 12844 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 12858 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 12871 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 12884 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 12898 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 12911 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 12924 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 12938 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 12951 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 12964 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 12978 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13009 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13022 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13036 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13049 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13062 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13076 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13089 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13102 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13116 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13129 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13142 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13156 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13186 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13199 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13213 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13226 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13239 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13253 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13266 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13279 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13293 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13306 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13319 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13333 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13363 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13376 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13390 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13403 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13416 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13430 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13443 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13456 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13470 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13483 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13496 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13510 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13540 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13553 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13567 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13580 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13593 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13607 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13620 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13633 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13647 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13660 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13673 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13687 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13719 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13732 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13746 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13759 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13772 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13786 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13799 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13812 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13826 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13839 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13852 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13866 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13896 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13909 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13923 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13936 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13949 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13963 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13976 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 13989 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 14003 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 14016 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 14029 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick TA 14043 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E pc TA 13480 0x07  # probe p0
+E rx TA 13480 1  # probe m bit 3
+E pc TA 13481 0x07  # probe p0
+E rx TA 13481 1  # probe m bit 3
+E pc TA 13482 0x07  # probe p0
+E rx TA 13482 1  # probe m bit 3
+E pc TA 13483 0x07  # probe p0
+E rx TA 13483 0  # probe m bit 3
+E pc TA 13484 0x07  # probe p0
+E rx TA 13484 0  # probe m bit 3
+E pc TA 13485 0x08  # probe p0
+E rx TA 13485 0  # probe m bit 3
+E pc TA 13486 0x09  # probe p0
+E rx TA 13486 0  # probe m bit 3
+E pc TA 13487 0x07  # probe p0
+E rx TA 13487 0  # probe m bit 3
+E pc TA 13488 0x07  # probe p0
+E rx TA 13488 0  # probe m bit 3
+E pc TA 13489 0x07  # probe p0
+E rx TA 13489 0  # probe m bit 3
+E pc TA 13490 0x07  # probe p0
+E rx TA 13490 0  # probe m bit 3
+E pc TA 13491 0x07  # probe p0
+E rx TA 13491 0  # probe m bit 3
+E pc TA 13492 0x07  # probe p0
+E rx TA 13492 0  # probe m bit 3
+E pc TA 13493 0x07  # probe p0
+E rx TA 13493 0  # probe m bit 3
+E pc TA 13494 0x07  # probe p0
+E rx TA 13494 0  # probe m bit 3
+E pc TA 13495 0x07  # probe p0
+E rx TA 13495 0  # probe m bit 3
+E pc TA 13496 0x07  # probe p0
+E rx TA 13496 0  # probe m bit 3
+E pc TA 13497 0x07  # probe p0
+E rx TA 13497 1  # probe m bit 3
+E pc TA 13498 0x08  # probe p0
+E rx TA 13498 1  # probe m bit 3
+E pc TA 13499 0x09  # probe p0
+E rx TA 13499 1  # probe m bit 3
+E pc TA 13500 0x0A  # probe p0
+E rx TA 13500 1  # probe m bit 3
+E pc TA 13501 0x0B  # probe p0
+E rx TA 13501 1  # probe m bit 3
+E pc TA 13502 0x0C  # probe p0
+E rx TA 13502 1  # probe m bit 3
+E pc TA 13503 0x0D  # probe p0
+E rx TA 13503 1  # probe m bit 3
+E pc TA 13504 0x0E  # probe p0
+E rx TA 13504 1  # probe m bit 3
+E pc TA 13505 0x0E  # probe p0
+E rx TA 13505 1  # probe m bit 3
+E pc TA 13506 0x0E  # probe p0
+E rx TA 13506 1  # probe m bit 3
+E pc TA 13507 0x0E  # probe p0
+E rx TA 13507 1  # probe m bit 3
+E pc TA 13508 0x0E  # probe p0
+E rx TA 13508 1  # probe m bit 3
+E pc TA 13509 0x0E  # probe p0
+E rx TA 13509 1  # probe m bit 3
+E pc TA 13510 0x0E  # probe p0
+E rx TA 13510 1  # probe m bit 3
+E pc TA 13511 0x0E  # probe p0
+E rx TA 13511 1  # probe m bit 3
+E pc TA 13512 0x0F  # probe p0
+E rx TA 13512 1  # probe m bit 3
+E pc TA 13513 0x10  # probe p0
+E rx TA 13513 1  # probe m bit 3
+E pc TA 13514 0x01  # probe p0
+E rx TA 13514 1  # probe m bit 3
+E pc TA 13515 0x01  # probe p0
+E rx TA 13515 1  # probe m bit 3
+E pc TA 13516 0x01  # probe p0
+E rx TA 13516 1  # probe m bit 3
+E pc TA 13517 0x01  # probe p0
+E rx TA 13517 1  # probe m bit 3
+E pc TA 13657 0x07  # probe p0
+E rx TA 13657 0  # probe m bit 3
+E pc TA 13658 0x07  # probe p0
+E rx TA 13658 0  # probe m bit 3
+E pc TA 13659 0x07  # probe p0
+E rx TA 13659 0  # probe m bit 3
+E pc TA 13660 0x07  # probe p0
+E rx TA 13660 0  # probe m bit 3
+E pc TA 13661 0x07  # probe p0
+E rx TA 13661 0  # probe m bit 3
+E pc TA 13662 0x08  # probe p0
+E rx TA 13662 0  # probe m bit 3
+E pc TA 13663 0x09  # probe p0
+E rx TA 13663 0  # probe m bit 3
+E pc TA 13664 0x07  # probe p0
+E rx TA 13664 0  # probe m bit 3
+E pc TA 13665 0x07  # probe p0
+E rx TA 13665 0  # probe m bit 3
+E pc TA 13666 0x07  # probe p0
+E rx TA 13666 0  # probe m bit 3
+E pc TA 13667 0x07  # probe p0
+E rx TA 13667 0  # probe m bit 3
+E pc TA 13668 0x07  # probe p0
+E rx TA 13668 0  # probe m bit 3
+E pc TA 13669 0x07  # probe p0
+E rx TA 13669 0  # probe m bit 3
+E pc TA 13670 0x07  # probe p0
+E rx TA 13670 0  # probe m bit 3
+E pc TA 13671 0x07  # probe p0
+E rx TA 13671 0  # probe m bit 3
+E pc TA 13672 0x07  # probe p0
+E rx TA 13672 0  # probe m bit 3
+E pc TA 13673 0x07  # probe p0
+E rx TA 13673 0  # probe m bit 3
+E pc TA 13674 0x07  # probe p0
+E rx TA 13674 1  # probe m bit 3
+E pc TA 13675 0x08  # probe p0
+E rx TA 13675 1  # probe m bit 3
+E pc TA 13676 0x09  # probe p0
+E rx TA 13676 1  # probe m bit 3
+E pc TA 13677 0x0A  # probe p0
+E rx TA 13677 1  # probe m bit 3
+E pc TA 13678 0x0B  # probe p0
+E rx TA 13678 1  # probe m bit 3
+E pc TA 13679 0x0C  # probe p0
+E rx TA 13679 1  # probe m bit 3
+E pc TA 13680 0x0D  # probe p0
+E rx TA 13680 1  # probe m bit 3
+E pc TA 13681 0x0E  # probe p0
+E rx TA 13681 1  # probe m bit 3
+E pc TA 13682 0x0E  # probe p0
+E rx TA 13682 1  # probe m bit 3
+E pc TA 13683 0x0E  # probe p0
+E rx TA 13683 1  # probe m bit 3
+E pc TA 13684 0x0E  # probe p0
+E rx TA 13684 1  # probe m bit 3
+E pc TA 13685 0x0E  # probe p0
+E rx TA 13685 1  # probe m bit 3
+E pc TA 13686 0x0E  # probe p0
+E rx TA 13686 1  # probe m bit 3
+E pc TA 13687 0x0E  # probe p0
+E rx TA 13687 1  # probe m bit 3
+E pc TA 13688 0x0E  # probe p0
+E rx TA 13688 1  # probe m bit 3
+E pc TA 13689 0x0F  # probe p0
+E rx TA 13689 1  # probe m bit 3
+E pc TA 13690 0x10  # probe p0
+E rx TA 13690 1  # probe m bit 3
+E pc TA 13691 0x01  # probe p0
+E rx TA 13691 1  # probe m bit 3
+E pc TA 13692 0x01  # probe p0
+E rx TA 13692 1  # probe m bit 3
+E pc TA 13693 0x01  # probe p0
+E rx TA 13693 1  # probe m bit 3
+E pc TA 13694 0x01  # probe p0
+E rx TA 13694 1  # probe m bit 3
+E origin T0 R 17  # probe K lines (chip_cycle = sim cycle - R on every K line)
+E word T0 0 0x02AA  # result.json pops
+E word T0 1 0x0554  # result.json pops
+E word T0 2 0x0400  # result.json pops
+E word T0 3 0x03FE  # result.json pops
+E word T0 4 0x02AA  # result.json pops
+E word T0 5 0x0554  # result.json pops
+E word T0 6 0x0400  # result.json pops
+E word T0 7 0x03FE  # result.json pops
+E word T0 8 0x041E  # result.json pops
+E word T0 9 0x02AA  # result.json pops
+E word T0 10 0x0554  # result.json pops
+E word T0 11 0x0400  # result.json pops
+E word T0 12 0x03FE  # result.json pops
+E word T0 13 0x02AA  # result.json pops
+E word T0 14 0x0554  # result.json pops
+E word T0 15 0x0400  # result.json pops
+E word T0 16 0x03FE  # result.json pops
+E word T0 17 0x041E  # result.json pops
+E push T0 0 11020  # probe p0 = 10 (PUSH ISR at 0x10)
+E push T0 1 11189  # probe p0 = 10 (PUSH ISR at 0x10)
+E push T0 2 11359  # probe p0 = 10 (PUSH ISR at 0x10)
+E push T0 3 11528  # probe p0 = 10 (PUSH ISR at 0x10)
+E push T0 4 11698  # probe p0 = 10 (PUSH ISR at 0x10)
+E push T0 5 11867  # probe p0 = 10 (PUSH ISR at 0x10)
+E push T0 6 12037  # probe p0 = 10 (PUSH ISR at 0x10)
+E push T0 7 12207  # probe p0 = 10 (PUSH ISR at 0x10)
+E push T0 8 12376  # probe p0 = 10 (PUSH ISR at 0x10)
+E push T0 9 12626  # probe p0 = 10 (PUSH ISR at 0x10)
+E push T0 10 12804  # probe p0 = 10 (PUSH ISR at 0x10)
+E push T0 11 12981  # probe p0 = 10 (PUSH ISR at 0x10)
+E push T0 12 13158  # probe p0 = 10 (PUSH ISR at 0x10)
+E push T0 13 13336  # probe p0 = 10 (PUSH ISR at 0x10)
+E push T0 14 13513  # probe p0 = 10 (PUSH ISR at 0x10)
+E push T0 15 13690  # probe p0 = 10 (PUSH ISR at 0x10)
+E push T0 16 13868  # probe p0 = 10 (PUSH ISR at 0x10)
+E push T0 17 14045  # probe p0 = 10 (PUSH ISR at 0x10)
+E tick T0 10870 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 10883 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 10897 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 10910 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 10923 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 10937 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 10950 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 10963 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 10977 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 10990 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11003 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11017 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11039 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11052 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11066 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11079 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11092 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11106 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11119 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11132 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11146 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11159 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11172 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11186 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11209 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11222 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11236 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11249 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11262 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11276 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11289 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11302 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11316 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11329 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11342 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11356 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11378 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11391 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11405 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11418 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11431 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11445 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11458 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11471 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11485 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11498 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11511 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11525 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11548 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11561 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11575 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11588 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11601 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11615 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11628 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11641 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11655 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11668 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11681 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11695 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11717 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11730 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11744 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11757 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11770 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11784 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11797 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11810 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11824 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11837 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11850 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11864 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11887 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11900 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11914 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11927 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11940 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11954 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11967 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11980 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 11994 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 12007 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 12020 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 12034 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 12057 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 12070 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 12084 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 12097 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 12110 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 12124 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 12137 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 12150 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 12164 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 12177 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 12190 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 12204 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 12226 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 12239 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 12253 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 12266 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 12279 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 12293 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 12306 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 12319 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 12333 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 12346 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 12359 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 12373 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 12476 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 12489 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 12503 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 12516 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 12529 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 12543 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 12556 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 12569 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 12583 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 12596 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 12609 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 12623 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 12654 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 12667 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 12681 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 12694 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 12707 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 12721 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 12734 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 12747 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 12761 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 12774 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 12787 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 12801 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 12831 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 12844 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 12858 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 12871 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 12884 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 12898 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 12911 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 12924 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 12938 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 12951 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 12964 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 12978 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13008 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13021 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13035 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13048 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13061 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13075 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13088 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13101 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13115 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13128 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13141 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13155 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13186 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13199 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13213 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13226 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13239 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13253 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13266 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13279 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13293 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13306 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13319 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13333 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13363 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13376 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13390 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13403 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13416 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13430 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13443 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13456 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13470 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13483 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13496 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13510 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13540 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13553 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13567 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13580 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13593 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13607 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13620 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13633 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13647 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13660 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13673 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13687 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13718 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13731 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13745 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13758 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13771 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13785 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13798 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13811 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13825 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13838 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13851 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13865 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13895 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13908 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13922 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13935 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13948 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13962 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13975 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 13988 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 14002 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 14015 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 14028 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E tick T0 14042 1  # probe p0 (instruction after a WAIT TICK) - 2 cycles, a5b 1.3
+E pc T0 13480 0x07  # probe p0
+E rx T0 13480 1  # probe m bit 3
+E pc T0 13481 0x07  # probe p0
+E rx T0 13481 1  # probe m bit 3
+E pc T0 13482 0x07  # probe p0
+E rx T0 13482 0  # probe m bit 3
+E pc T0 13483 0x07  # probe p0
+E rx T0 13483 0  # probe m bit 3
+E pc T0 13484 0x07  # probe p0
+E rx T0 13484 0  # probe m bit 3
+E pc T0 13485 0x08  # probe p0
+E rx T0 13485 0  # probe m bit 3
+E pc T0 13486 0x09  # probe p0
+E rx T0 13486 0  # probe m bit 3
+E pc T0 13487 0x07  # probe p0
+E rx T0 13487 0  # probe m bit 3
+E pc T0 13488 0x07  # probe p0
+E rx T0 13488 0  # probe m bit 3
+E pc T0 13489 0x07  # probe p0
+E rx T0 13489 0  # probe m bit 3
+E pc T0 13490 0x07  # probe p0
+E rx T0 13490 0  # probe m bit 3
+E pc T0 13491 0x07  # probe p0
+E rx T0 13491 0  # probe m bit 3
+E pc T0 13492 0x07  # probe p0
+E rx T0 13492 0  # probe m bit 3
+E pc T0 13493 0x07  # probe p0
+E rx T0 13493 0  # probe m bit 3
+E pc T0 13494 0x07  # probe p0
+E rx T0 13494 0  # probe m bit 3
+E pc T0 13495 0x07  # probe p0
+E rx T0 13495 0  # probe m bit 3
+E pc T0 13496 0x07  # probe p0
+E rx T0 13496 1  # probe m bit 3
+E pc T0 13497 0x07  # probe p0
+E rx T0 13497 1  # probe m bit 3
+E pc T0 13498 0x08  # probe p0
+E rx T0 13498 1  # probe m bit 3
+E pc T0 13499 0x09  # probe p0
+E rx T0 13499 1  # probe m bit 3
+E pc T0 13500 0x0A  # probe p0
+E rx T0 13500 1  # probe m bit 3
+E pc T0 13501 0x0B  # probe p0
+E rx T0 13501 1  # probe m bit 3
+E pc T0 13502 0x0C  # probe p0
+E rx T0 13502 1  # probe m bit 3
+E pc T0 13503 0x0D  # probe p0
+E rx T0 13503 1  # probe m bit 3
+E pc T0 13504 0x0E  # probe p0
+E rx T0 13504 1  # probe m bit 3
+E pc T0 13505 0x0E  # probe p0
+E rx T0 13505 1  # probe m bit 3
+E pc T0 13506 0x0E  # probe p0
+E rx T0 13506 1  # probe m bit 3
+E pc T0 13507 0x0E  # probe p0
+E rx T0 13507 1  # probe m bit 3
+E pc T0 13508 0x0E  # probe p0
+E rx T0 13508 1  # probe m bit 3
+E pc T0 13509 0x0E  # probe p0
+E rx T0 13509 1  # probe m bit 3
+E pc T0 13510 0x0E  # probe p0
+E rx T0 13510 1  # probe m bit 3
+E pc T0 13511 0x0E  # probe p0
+E rx T0 13511 1  # probe m bit 3
+E pc T0 13512 0x0F  # probe p0
+E rx T0 13512 1  # probe m bit 3
+E pc T0 13513 0x10  # probe p0
+E rx T0 13513 1  # probe m bit 3
+E pc T0 13514 0x01  # probe p0
+E rx T0 13514 1  # probe m bit 3
+E pc T0 13515 0x01  # probe p0
+E rx T0 13515 1  # probe m bit 3
+E pc T0 13516 0x01  # probe p0
+E rx T0 13516 1  # probe m bit 3
+E pc T0 13517 0x01  # probe p0
+E rx T0 13517 1  # probe m bit 3
+E pc T0 13657 0x07  # probe p0
+E rx T0 13657 0  # probe m bit 3
+E pc T0 13658 0x07  # probe p0
+E rx T0 13658 0  # probe m bit 3
+E pc T0 13659 0x07  # probe p0
+E rx T0 13659 0  # probe m bit 3
+E pc T0 13660 0x07  # probe p0
+E rx T0 13660 0  # probe m bit 3
+E pc T0 13661 0x07  # probe p0
+E rx T0 13661 0  # probe m bit 3
+E pc T0 13662 0x08  # probe p0
+E rx T0 13662 0  # probe m bit 3
+E pc T0 13663 0x09  # probe p0
+E rx T0 13663 0  # probe m bit 3
+E pc T0 13664 0x07  # probe p0
+E rx T0 13664 0  # probe m bit 3
+E pc T0 13665 0x07  # probe p0
+E rx T0 13665 0  # probe m bit 3
+E pc T0 13666 0x07  # probe p0
+E rx T0 13666 0  # probe m bit 3
+E pc T0 13667 0x07  # probe p0
+E rx T0 13667 0  # probe m bit 3
+E pc T0 13668 0x07  # probe p0
+E rx T0 13668 0  # probe m bit 3
+E pc T0 13669 0x07  # probe p0
+E rx T0 13669 0  # probe m bit 3
+E pc T0 13670 0x07  # probe p0
+E rx T0 13670 0  # probe m bit 3
+E pc T0 13671 0x07  # probe p0
+E rx T0 13671 0  # probe m bit 3
+E pc T0 13672 0x07  # probe p0
+E rx T0 13672 0  # probe m bit 3
+E pc T0 13673 0x07  # probe p0
+E rx T0 13673 1  # probe m bit 3
+E pc T0 13674 0x07  # probe p0
+E rx T0 13674 1  # probe m bit 3
+E pc T0 13675 0x08  # probe p0
+E rx T0 13675 1  # probe m bit 3
+E pc T0 13676 0x09  # probe p0
+E rx T0 13676 1  # probe m bit 3
+E pc T0 13677 0x0A  # probe p0
+E rx T0 13677 1  # probe m bit 3
+E pc T0 13678 0x0B  # probe p0
+E rx T0 13678 1  # probe m bit 3
+E pc T0 13679 0x0C  # probe p0
+E rx T0 13679 1  # probe m bit 3
+E pc T0 13680 0x0D  # probe p0
+E rx T0 13680 1  # probe m bit 3
+E pc T0 13681 0x0E  # probe p0
+E rx T0 13681 1  # probe m bit 3
+E pc T0 13682 0x0E  # probe p0
+E rx T0 13682 1  # probe m bit 3
+E pc T0 13683 0x0E  # probe p0
+E rx T0 13683 1  # probe m bit 3
+E pc T0 13684 0x0E  # probe p0
+E rx T0 13684 1  # probe m bit 3
+E pc T0 13685 0x0E  # probe p0
+E rx T0 13685 1  # probe m bit 3
+E pc T0 13686 0x0E  # probe p0
+E rx T0 13686 1  # probe m bit 3
+E pc T0 13687 0x0E  # probe p0
+E rx T0 13687 1  # probe m bit 3
+E pc T0 13688 0x0E  # probe p0
+E rx T0 13688 1  # probe m bit 3
+E pc T0 13689 0x0F  # probe p0
+E rx T0 13689 1  # probe m bit 3
+E pc T0 13690 0x10  # probe p0
+E rx T0 13690 1  # probe m bit 3
+E pc T0 13691 0x01  # probe p0
+E rx T0 13691 1  # probe m bit 3
+E pc T0 13692 0x01  # probe p0
+E rx T0 13692 1  # probe m bit 3
+E pc T0 13693 0x01  # probe p0
+E rx T0 13693 1  # probe m bit 3
+E pc T0 13694 0x01  # probe p0
+E rx T0 13694 1  # probe m bit 3
+E walk TA 14 push_cycle 13513  # probe p0 = 10
+E walk TA 14 flag_insn_cycle 13503  # probe p0 = 0d (INBC !CRCOK), the last before the push
+E walk TA 14 parity_inb_cycle 13498  # probe p0 = 08 (INB vp1), the last before the push
+E walk TA 14 engine_sample_cycle 13496  # a5b 1.3: the tick is 2 cycles before the INB
+E walk TA 14 rx_at_engine_sample 0  # probe m bit 3 in that cycle
+E walk TA 14 rx_at_parity_inb 1  # probe m bit 3 in that cycle
+E walk TA 14 rx_rise_cycle 13497  # tape (tapedec.py): pin record of the edge into the parity bit
+E walk TA 14 crc_ok_after_sample 0  # a5b 0: PE = not CRCOK of the parity tick; result.json pops
+E walk TA 14 pe 1  # result.json pops bit 0
+E walk TA 15 push_cycle 13690  # probe p0 = 10
+E walk TA 15 flag_insn_cycle 13680  # probe p0 = 0d (INBC !CRCOK), the last before the push
+E walk TA 15 parity_inb_cycle 13675  # probe p0 = 08 (INB vp1), the last before the push
+E walk TA 15 engine_sample_cycle 13673  # a5b 1.3: the tick is 2 cycles before the INB
+E walk TA 15 rx_at_engine_sample 0  # probe m bit 3 in that cycle
+E walk TA 15 rx_at_parity_inb 1  # probe m bit 3 in that cycle
+E walk TA 15 rx_rise_cycle 13674  # tape (tapedec.py): pin record of the edge into the parity bit
+E walk TA 15 crc_ok_after_sample 0  # a5b 0: PE = not CRCOK of the parity tick; result.json pops
+E walk TA 15 pe 1  # result.json pops bit 0
+E walk T0 14 push_cycle 13513  # probe p0 = 10
+E walk T0 14 flag_insn_cycle 13503  # probe p0 = 0d (INBC !CRCOK), the last before the push
+E walk T0 14 parity_inb_cycle 13498  # probe p0 = 08 (INB vp1), the last before the push
+E walk T0 14 engine_sample_cycle 13496  # a5b 1.3: the tick is 2 cycles before the INB
+E walk T0 14 rx_at_engine_sample 1  # probe m bit 3 in that cycle
+E walk T0 14 rx_at_parity_inb 1  # probe m bit 3 in that cycle
+E walk T0 14 rx_rise_cycle 13496  # tape (tapedec.py): pin record of the edge into the parity bit
+E walk T0 14 crc_ok_after_sample 1  # a5b 0: PE = not CRCOK of the parity tick; result.json pops
+E walk T0 14 pe 0  # result.json pops bit 0
+E walk T0 15 push_cycle 13690  # probe p0 = 10
+E walk T0 15 flag_insn_cycle 13680  # probe p0 = 0d (INBC !CRCOK), the last before the push
+E walk T0 15 parity_inb_cycle 13675  # probe p0 = 08 (INB vp1), the last before the push
+E walk T0 15 engine_sample_cycle 13673  # a5b 1.3: the tick is 2 cycles before the INB
+E walk T0 15 rx_at_engine_sample 1  # probe m bit 3 in that cycle
+E walk T0 15 rx_at_parity_inb 1  # probe m bit 3 in that cycle
+E walk T0 15 rx_rise_cycle 13673  # tape (tapedec.py): pin record of the edge into the parity bit
+E walk T0 15 crc_ok_after_sample 1  # a5b 0: PE = not CRCOK of the parity tick; result.json pops
+E walk T0 15 pe 0  # result.json pops bit 0
+E cmp T0 TA pin_records 122/122  # tape (tapedec.py)
+E cmp T0 TA same_value_sequence 1  # tape (tapedec.py)
+E cmp T0 TA one_cycle_later_in_TA 48  # tape (tapedec.py)
+E cmp T0 TA same_cycle 74  # tape (tapedec.py)
+E cmp T0 TA host_ops_equal 1  # tape (tapedec.py)
+E cmp T0 TA host_ops 68  # tape (tapedec.py)
+E cmp T0 TA words_differ 14,15  # result.json pops of both rows
+E line 0x00 4A00 WAIT_P1  # isa.md 10.6.6 listing
+E line 0x01 6A10 WAIT_!P1,_ANC  # isa.md 10.6.6 listing
+E line 0x02 4000 WAIT_TICK  # isa.md 10.6.6 listing
+E line 0x03 0A01 JMP_P1,_start  # isa.md 10.6.6 listing
+E line 0x04 D040 CFGW_SHIFT_CTL,_Y  # isa.md 10.6.6 listing
+E line 0x05 D181 CTL_CRC_INIT  # isa.md 10.6.6 listing
+E line 0x06 CF04 MOV_X,_TR  # isa.md 10.6.6 listing
+E line 0x07 4000 WAIT_TICK  # isa.md 10.6.6 listing
+E line 0x08 C520 INB_vp1  # isa.md 10.6.6 listing
+E line 0x09 C007 DJNZ_X,_bit  # isa.md 10.6.6 listing
+E line 0x0A CF01 MOV_X,_Y  # isa.md 10.6.6 listing
+E line 0x0B AA00 SUB_X,_#-512  # isa.md 10.6.6 listing
+E line 0x0C D000 CFGW_SHIFT_CTL,_X  # isa.md 10.6.6 listing
+E line 0x0D 7180 INBC_!CRCOK  # isa.md 10.6.6 listing
+E line 0x0E 4000 WAIT_TICK  # isa.md 10.6.6 listing
+E line 0x0F 2A11 JMP_!P1,_ferr  # isa.md 10.6.6 listing
+E line 0x10 C680 PUSH_ISR  # isa.md 10.6.6 listing
+E line 0x11 D040 CFGW_SHIFT_CTL,_Y  # isa.md 10.6.6 listing
+E line 0x12 CF04 MOV_X,_TR  # isa.md 10.6.6 listing
+E line 0x13 BBFF NOT_X  # isa.md 10.6.6 listing
+E line 0x14 A00E ADD_X,_#14  # isa.md 10.6.6 listing
+E line 0x15 6580 INBC_!ALWAYS  # isa.md 10.6.6 listing
+E line 0x16 C015 DJNZ_X,_pad  # isa.md 10.6.6 listing
+E line 0x17 CE0F EXT_X,_16  # isa.md 10.6.6 listing
+E line 0x18 B3FE AND_X,_#-2  # isa.md 10.6.6 listing
+E line 0x19 4580 INBC_ALWAYS  # isa.md 10.6.6 listing
+E line 0x1A 261C JMP_!XZ,_fpush  # isa.md 10.6.6 listing
+E line 0x1B 4580 INBC_ALWAYS  # isa.md 10.6.6 listing
+E line 0x1C C680 PUSH_ISR  # isa.md 10.6.6 listing
+E line 0x1D 4A00 WAIT_P1  # isa.md 10.6.6 listing
+E line 0x1E 0501 JMP_start  # isa.md 10.6.6 listing

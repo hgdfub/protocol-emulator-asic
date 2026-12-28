@@ -1,0 +1,4 @@
+# W11-JUDGE-D1 fix 1, monitor calibration on the bench, T55xx (PROFILE.md 4; bench step hostcal): the rows of
+# hostcal-t55xx.txt added by fix 1 that are simulated (the rows of hostcal-bench-t55xx.txt were simulated at
+# 5993ca935 and are not run again; step cal runs every row of hostcal-t55xx.txt on the synthetic wave).
+hc-T-f149-pause docs/plans/w11/judge-d1/plans/stub-park.json reset read:0:6:q --per 268 --bad pause-1 --want red:tim

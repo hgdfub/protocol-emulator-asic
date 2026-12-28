@@ -1,0 +1,11 @@
+{
+ "name": "w7f2_t5_skip_addr",
+ "what": "T5 minimum example (v1:253 scrub 漏一个地址): the scrub skips address 5 (4 -> 6). Red: @T5-WRITE at R+5 (BMC from RESET). Anchor at RTL cd8edb4b (chip sha256 1072d2af...; W7-F2 round 3, ROUND3.md item 1: checked or re-anchored on the new pin). W7-F2 round 4 (ROUND4.md item 1): re-anchored on RTL 4d5de8f5 (chip sha256 6853e64e...) by structure, each net paired top-down from the same named register or pad with an equal expression form (_17749 -> _10874, _674 -> _669, _6400 -> _5400); f2_pin.py refuses this plant on any chip other than chip_sha256.",
+ "edits": [
+  {
+   "anchor": "    assign _10874 = _669 + _5400;",
+   "replacement": "    assign _10874 = _669 + ((_669 == 9'd4) ? 9'd2 : _5400);  // PLANT T5-ME: scrub skips address 5"
+  }
+ ],
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180"
+}

@@ -1,0 +1,1 @@
+let follow_may = running && (not restart) && !anchor = None && not trigger in

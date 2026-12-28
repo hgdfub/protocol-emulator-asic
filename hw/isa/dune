@@ -1,0 +1,4 @@
+; The protoemu instruction encoding, defined once (design v1 §4 item 13). Shared by the
+; assembler (tools/asm) and the RTL decoder (hw). The reference model must NOT depend on it.
+(library
+ (name protoemu_isa))

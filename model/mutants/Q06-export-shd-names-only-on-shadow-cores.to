@@ -1,0 +1,1 @@
+let z f = if shd s i then f else V 0 in if not (shd s i) then [] else

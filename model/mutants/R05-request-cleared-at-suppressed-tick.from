@@ -1,0 +1,1 @@
+n.rq_crc_init <- (o.rq_crc_init && not tick) || nb 0;

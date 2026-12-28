@@ -1,0 +1,4 @@
+# W11-JUDGE-B2 pulse capture rows (PROFILE.md §5)
+PC-01 PC-01
+PC-02 PC-02
+PC-OVR PC-OVR

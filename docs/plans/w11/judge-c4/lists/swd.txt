@@ -1,0 +1,73 @@
+# W11-JUDGE-C4 SWD target rows (PROFILE.md §3.9). KEY PLAN STEP... [--swclk NS] [--ab A|B] [--want W]
+# Plan: fw/swd/plans/dp.json (the firmware author's), the same in every row (PROFILE §1.2).
+# Expected outcomes: test/judges/tc_c4/swd_spec.expect (print them with swd_spec.py --explain 'ROW LINE').
+S01-id     dp  lr rd:DPIDR
+S02-ctrl   dp  lr rd:DPIDR rd:CTRLSTAT wr:CTRLSTAT=50000000 rd:CTRLSTAT wr:CTRLSTAT=10000000 rd:CTRLSTAT
+S03-sel    dp  lr rd:DPIDR wr:CTRLSTAT=40000000 rd:CTRLSTAT wr:SELECT=010000F0 rd:CTRLSTAT rd:DPIDR
+S04-wderr  dp  lr rd:DPIDR wr:CTRLSTAT=50000000:dpar rd:CTRLSTAT wr:SELECT=00000000 rd:DPIDR wr:ABORT=00000008 rd:CTRLSTAT wr:SELECT=00000000
+S05-abort  dp  lr rd:DPIDR wr:SELECT=00000000:dpar wr:ABORT=00000004 wr:CTRLSTAT=50000000 rd:CTRLSTAT wr:ABORT=0000001C rd:CTRLSTAT
+S06-par    dp  lr rd:DPIDR rd:CTRLSTAT:par lr rd:DPIDR rd:CTRLSTAT
+S07-stop   dp  lr rd:DPIDR wr:CTRLSTAT=50000000:stop lr rd:DPIDR rd:CTRLSTAT
+S08-park   dp  lr rd:DPIDR rd:DPIDR:park lr rd:DPIDR
+S09-min    dp  lr:50:2 rd:DPIDR:i=0 rd:CTRLSTAT:i=0 wr:CTRLSTAT=10000000:i=0 rd:CTRLSTAT:i=0 rd:DPIDR
+S10-gl     dp  lr rd:DPIDR wr:CTRLSTAT=50000000 rd:CTRLSTAT   # gate-level row (about 9,000 cycles after START)
+S11-keep   dp  lr rd:DPIDR wr:CTRLSTAT=50000000 idle:200 lr rd:DPIDR rd:CTRLSTAT
+S12-fast   dp  lr rd:DPIDR rd:CTRLSTAT wr:CTRLSTAT=50000000 rd:CTRLSTAT wr:SELECT=00000000 rd:CTRLSTAT:par lr rd:DPIDR --swclk 500
+S13-ab-a   dp  lr rd:DPIDR --ab A
+S14-ab-b   dp  lr rd:DPIDR:park --ab B
+# ---- fix 1 (2026-12-22; COVERAGE.md): rows added so that every class of the contract has a mandatory row. The
+# rows above are unchanged. Each new row names its classes in PROFILE §3.9.
+S17-pe-idr    dp  lr rd:DPIDR rd:DPIDR:par lr rd:DPIDR rd:DPIDR:stop lr rd:DPIDR rd:DPIDR:park lr rd:DPIDR
+S18-pe-rcs    dp  lr rd:DPIDR rd:CTRLSTAT:par lr rd:DPIDR rd:CTRLSTAT:stop lr rd:DPIDR rd:CTRLSTAT:park lr rd:DPIDR
+S19-pe-wab    dp  lr rd:DPIDR wr:ABORT=00000008:par lr rd:DPIDR wr:ABORT=00000008:stop lr rd:DPIDR wr:ABORT=00000008:park lr rd:DPIDR
+S20-pe-wcs    dp  lr rd:DPIDR wr:CTRLSTAT=40000000 wr:CTRLSTAT=50000000:par lr rd:DPIDR wr:CTRLSTAT=50000000:stop lr rd:DPIDR wr:CTRLSTAT=50000000:park lr rd:DPIDR rd:CTRLSTAT
+S21-pe-wse    dp  lr rd:DPIDR wr:SELECT=00000000:par lr rd:DPIDR wr:SELECT=00000000:stop lr rd:DPIDR wr:SELECT=00000000:park lr rd:DPIDR
+S22-pe2-idr   dp  lr rd:DPIDR rd:DPIDR:par:stop lr rd:DPIDR rd:DPIDR:par:park lr rd:DPIDR rd:DPIDR:stop:park lr rd:DPIDR rd:DPIDR:par:stop:park lr rd:DPIDR --swclk 500
+S23-pe2-rcs   dp  lr rd:DPIDR rd:CTRLSTAT:par:stop lr rd:DPIDR rd:CTRLSTAT:par:park lr rd:DPIDR rd:CTRLSTAT:stop:park lr rd:DPIDR rd:CTRLSTAT:par:stop:park lr rd:DPIDR --swclk 500
+S24-pe2-wab   dp  lr rd:DPIDR wr:ABORT=00000008:par:stop lr rd:DPIDR wr:ABORT=00000008:par:park lr rd:DPIDR wr:ABORT=00000008:stop:park lr rd:DPIDR wr:ABORT=00000008:par:stop:park lr rd:DPIDR --swclk 500
+S25-pe2-wcs   dp  lr rd:DPIDR wr:CTRLSTAT=40000000 wr:CTRLSTAT=50000000:par:stop lr rd:DPIDR wr:CTRLSTAT=50000000:par:park lr rd:DPIDR wr:CTRLSTAT=50000000:stop:park lr rd:DPIDR wr:CTRLSTAT=50000000:par:stop:park lr rd:DPIDR rd:CTRLSTAT --swclk 500
+S26-pe2-wse   dp  lr rd:DPIDR wr:SELECT=00000000:par:stop lr rd:DPIDR wr:SELECT=00000000:par:park lr rd:DPIDR wr:SELECT=00000000:stop:park lr rd:DPIDR wr:SELECT=00000000:par:stop:park lr rd:DPIDR --swclk 500
+S27-ab1       dp  lr rd:DPIDR wr:SELECT=00000000:dpar wr:ABORT=00000010 rd:CTRLSTAT wr:ABORT=00000014 rd:CTRLSTAT wr:SELECT=00000000
+S28-ab0-a     dp  lr rd:DPIDR wr:ABORT=00000008 wr:ABORT=00000004 rd:CTRLSTAT
+S29-ab0-b     dp  lr rd:DPIDR wr:ABORT=0000000C wr:ABORT=00000010 rd:CTRLSTAT
+S30-ab0-c     dp  lr rd:DPIDR wr:ABORT=00000018 wr:ABORT=00000014 rd:CTRLSTAT
+S31-ab0-d     dp  lr rd:DPIDR wr:ABORT=0000001C wr:ABORT=00000000 rd:CTRLSTAT
+S32-cs-flt    dp  lr rd:DPIDR wr:CTRLSTAT=50000000 wr:SELECT=00000000:dpar wr:CTRLSTAT=00000000 rd:CTRLSTAT wr:ABORT=00000008 rd:CTRLSTAT
+S33-cs-10e    dp  lr rd:DPIDR wr:CTRLSTAT=10000000 wr:ABORT=00000000:dpar rd:CTRLSTAT wr:ABORT=0000000C rd:CTRLSTAT
+S34-cs-40e    dp  lr rd:DPIDR wr:CTRLSTAT=40000000 wr:ABORT=00000008:dpar rd:CTRLSTAT wr:ABORT=00000018 rd:CTRLSTAT
+S35-cs-bits   dp  lr rd:DPIDR wr:CTRLSTAT=50000000 wr:CTRLSTAT=40000000 rd:CTRLSTAT
+S36-cs-ab     dp  lr rd:DPIDR wr:CTRLSTAT=50000000 wr:ABORT=0000001C rd:CTRLSTAT
+S37-lr-wderr  dp  lr rd:DPIDR wr:CTRLSTAT=50000000:dpar lr rd:DPIDR rd:CTRLSTAT wr:SELECT=00000000 wr:ABORT=00000008 rd:CTRLSTAT
+S38-lr-len    dp  lr lr:60:4 rd:DPIDR wr:CTRLSTAT=10000000 wr:SELECT=010000F0 rd:DPIDR:par lr:100:20 rd:DPIDR rd:CTRLSTAT rd:CTRLSTAT:park lr:150:3 rd:DPIDR rd:CTRLSTAT
+S39-lr-err    dp  lr rd:DPIDR wr:SELECT=00000010:dpar rd:DPIDR rd:CTRLSTAT wr:CTRLSTAT=50000000:park lr rd:DPIDR rd:CTRLSTAT
+S40-lr-min    dp  lr rd:DPIDR rd:CTRLSTAT:par lr:50:2 rd:DPIDR:i=0 rd:CTRLSTAT
+S41-dpar      dp  lr rd:DPIDR wr:CTRLSTAT=10000000:dpar rd:CTRLSTAT wr:ABORT=00000008:dpar rd:CTRLSTAT wr:ABORT=0000000C:dpar rd:CTRLSTAT wr:ABORT=00000000 rd:CTRLSTAT wr:ABORT=00000008 rd:CTRLSTAT
+S42-i0        dp  lr rd:DPIDR wr:SELECT=00000000:dpar:i=0 wr:SELECT=00000000:i=0 rd:CTRLSTAT:i=0 wr:ABORT=00000008:i=0 rd:CTRLSTAT
+S43-fast-flt  dp  lr rd:DPIDR wr:CTRLSTAT=50000000:dpar rd:CTRLSTAT wr:SELECT=00000000 wr:CTRLSTAT=50000000 wr:ABORT=00000008 rd:CTRLSTAT wr:CTRLSTAT=40000000 rd:CTRLSTAT --swclk 500
+S44-fast-min  dp  lr rd:DPIDR rd:DPIDR:stop lr:50:2 rd:DPIDR:i=0 rd:CTRLSTAT:i=0 wr:CTRLSTAT=10000000:i=0 rd:CTRLSTAT:i=0 wr:SELECT=00000010:dpar:i=0 wr:SELECT=00000000:i=0 rd:CTRLSTAT --swclk 500
+S45-pe-rst    dp  lr rd:DPIDR:par lr rd:DPIDR:stop lr rd:DPIDR:park lr rd:DPIDR
+S46-pe2-rst   dp  lr rd:DPIDR:par:stop lr rd:DPIDR:par:park lr rd:DPIDR:stop:park lr rd:DPIDR:par:stop:park lr rd:DPIDR --swclk 500
+S47-rx-bits   dp  lr rd:DPIDR wr:SELECT=A5C3F0F0 idle:300 wr:SELECT=5A3C0F00 rd:CTRLSTAT
+# ---- fix 2 (2026-12-23; COVERAGE.md, second part): rows that walk the points of the specification model
+# whose generated wrong chips no row above showed (test/judges/tc_c4/c4pts.py), each at 1 MHz and at 2 MHz.
+# The rows above are unchanged.
+S48-pts1        dp  lr rd:DPIDR wr:ABORT=00000014:i=0 lr:50:2 rd:DPIDR wr:ABORT=00000000 lr:50:2 rd:DPIDR lr:56:2 rd:DPIDR:i=0 lr:60:2 lr:50:2 rd:DPIDR lr lr:50:2 rd:DPIDR wr:ABORT=00000010:dpar:i=0 rd:CTRLSTAT
+S49-pts1-fast   dp  lr rd:DPIDR wr:ABORT=00000014:i=0 lr:50:2 rd:DPIDR wr:ABORT=00000000 lr:50:2 rd:DPIDR lr:56:2 rd:DPIDR:i=0 lr:60:2 lr:50:2 rd:DPIDR lr lr:50:2 rd:DPIDR wr:ABORT=00000010:dpar:i=0 rd:CTRLSTAT --swclk 500
+S50-pts2        dp  lr rd:DPIDR wr:CTRLSTAT=50000000:i=0 lr:50:2 rd:DPIDR wr:CTRLSTAT=40000000 lr:50:2 rd:DPIDR rd:DPIDR:i=0 lr:50:2 rd:DPIDR rd:DPIDR lr:50:2 rd:DPIDR rd:CTRLSTAT:i=0 lr:50:2 rd:DPIDR
+S51-pts2-fast   dp  lr rd:DPIDR wr:CTRLSTAT=50000000:i=0 lr:50:2 rd:DPIDR wr:CTRLSTAT=40000000 lr:50:2 rd:DPIDR rd:DPIDR:i=0 lr:50:2 rd:DPIDR rd:DPIDR lr:50:2 rd:DPIDR rd:CTRLSTAT:i=0 lr:50:2 rd:DPIDR --swclk 500
+S52-pts3        dp  lr rd:DPIDR wr:SELECT=0A3C0F00:i=0 rd:CTRLSTAT wr:SELECT=F5C3F0F0:i=0 lr:50:2 rd:DPIDR rd:CTRLSTAT lr:50:2 rd:DPIDR wr:ABORT=00000010:dpar:i=0 lr:50:2 rd:DPIDR wr:ABORT=00000010:dpar lr:50:2 rd:DPIDR wr:CTRLSTAT=50000000:i=0 rd:CTRLSTAT
+S53-pts3-fast   dp  lr rd:DPIDR wr:SELECT=0A3C0F00:i=0 rd:CTRLSTAT wr:SELECT=F5C3F0F0:i=0 lr:50:2 rd:DPIDR rd:CTRLSTAT lr:50:2 rd:DPIDR wr:ABORT=00000010:dpar:i=0 lr:50:2 rd:DPIDR wr:ABORT=00000010:dpar lr:50:2 rd:DPIDR wr:CTRLSTAT=50000000:i=0 rd:CTRLSTAT --swclk 500
+S54-pts4        dp  lr rd:DPIDR wr:SELECT=0A3C0F00 lr:50:2 rd:DPIDR wr:ABORT=00000000 wr:SELECT=00000000:stop lr rd:DPIDR rd:CTRLSTAT wr:CTRLSTAT=10000000:dpar:i=0 rd:CTRLSTAT wr:CTRLSTAT=50000000:i=0 lr:50:2 rd:DPIDR wr:CTRLSTAT=50000000 lr:50:2 rd:DPIDR
+S55-pts4-fast   dp  lr rd:DPIDR wr:SELECT=0A3C0F00 lr:50:2 rd:DPIDR wr:ABORT=00000000 wr:SELECT=00000000:stop lr rd:DPIDR rd:CTRLSTAT wr:CTRLSTAT=10000000:dpar:i=0 rd:CTRLSTAT wr:CTRLSTAT=50000000:i=0 lr:50:2 rd:DPIDR wr:CTRLSTAT=50000000 lr:50:2 rd:DPIDR --swclk 500
+S56-pts5        dp  lr rd:DPIDR wr:ABORT=00000014 rd:DPIDR:park lr rd:DPIDR rd:CTRLSTAT wr:ABORT=00000000 rd:DPIDR rd:CTRLSTAT wr:CTRLSTAT=10000000:dpar:i=0 lr:50:2 rd:DPIDR wr:SELECT=50000000:i=0 lr:50:2 rd:DPIDR wr:SELECT=50000000 lr:50:2 rd:DPIDR
+S57-pts5-fast   dp  lr rd:DPIDR wr:ABORT=00000014 rd:DPIDR:park lr rd:DPIDR rd:CTRLSTAT wr:ABORT=00000000 rd:DPIDR rd:CTRLSTAT wr:CTRLSTAT=10000000:dpar:i=0 lr:50:2 rd:DPIDR wr:SELECT=50000000:i=0 lr:50:2 rd:DPIDR wr:SELECT=50000000 lr:50:2 rd:DPIDR --swclk 500
+S58-pts6        dp  lr rd:DPIDR wr:CTRLSTAT=00000000 rd:CTRLSTAT wr:CTRLSTAT=10000000:dpar lr:50:2 rd:DPIDR wr:ABORT=00000008:dpar rd:CTRLSTAT:par lr rd:DPIDR rd:CTRLSTAT wr:ABORT=00000008:dpar wr:SELECT=00000000:stop lr rd:DPIDR rd:CTRLSTAT
+S59-pts6-fast   dp  lr rd:DPIDR wr:CTRLSTAT=00000000 rd:CTRLSTAT wr:CTRLSTAT=10000000:dpar lr:50:2 rd:DPIDR wr:ABORT=00000008:dpar rd:CTRLSTAT:par lr rd:DPIDR rd:CTRLSTAT wr:ABORT=00000008:dpar wr:SELECT=00000000:stop lr rd:DPIDR rd:CTRLSTAT --swclk 500
+S60-pts7        dp  lr rd:DPIDR wr:CTRLSTAT=50000000 wr:CTRLSTAT=00000000 rd:CTRLSTAT wr:SELECT=50000010:dpar:i=0 lr:50:2 rd:DPIDR wr:ABORT=00000010:dpar rd:DPIDR:park lr rd:DPIDR rd:CTRLSTAT wr:SELECT=50000000 rd:CTRLSTAT:par lr rd:DPIDR rd:CTRLSTAT
+S61-pts7-fast   dp  lr rd:DPIDR wr:CTRLSTAT=50000000 wr:CTRLSTAT=00000000 rd:CTRLSTAT wr:SELECT=50000010:dpar:i=0 lr:50:2 rd:DPIDR wr:ABORT=00000010:dpar rd:DPIDR:park lr rd:DPIDR rd:CTRLSTAT wr:SELECT=50000000 rd:CTRLSTAT:par lr rd:DPIDR rd:CTRLSTAT --swclk 500
+S62-pts8        dp  lr rd:DPIDR wr:SELECT=50000010:dpar lr:50:2 rd:DPIDR wr:SELECT=50000000 wr:SELECT=00000000:stop lr rd:DPIDR rd:CTRLSTAT wr:SELECT=50000000 rd:DPIDR:park lr rd:DPIDR rd:CTRLSTAT wr:SELECT=50000000 wr:SELECT=00000000 rd:CTRLSTAT
+S63-pts8-fast   dp  lr rd:DPIDR wr:SELECT=50000010:dpar lr:50:2 rd:DPIDR wr:SELECT=50000000 wr:SELECT=00000000:stop lr rd:DPIDR rd:CTRLSTAT wr:SELECT=50000000 rd:DPIDR:park lr rd:DPIDR rd:CTRLSTAT wr:SELECT=50000000 wr:SELECT=00000000 rd:CTRLSTAT --swclk 500
+S64-pts9        dp  lr rd:DPIDR wr:CTRLSTAT=40000000 wr:CTRLSTAT=00000000:dpar rd:CTRLSTAT wr:SELECT=50000000 rd:CTRLSTAT
+S65-pts9-fast   dp  lr rd:DPIDR wr:CTRLSTAT=40000000 wr:CTRLSTAT=00000000:dpar rd:CTRLSTAT wr:SELECT=50000000 rd:CTRLSTAT --swclk 500
+S66-pts10       dp  lr rd:DPIDR wr:CTRLSTAT=10000000 wr:CTRLSTAT=00000000:dpar rd:CTRLSTAT
+S67-pts10-fast  dp  lr rd:DPIDR wr:CTRLSTAT=10000000 wr:CTRLSTAT=00000000:dpar rd:CTRLSTAT --swclk 500

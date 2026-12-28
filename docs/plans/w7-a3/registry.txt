@@ -1,0 +1,4 @@
+# design-ID registry of the W7-A3 RTL replay (set v2; tape §7, §13.1), written by docs/plans/w7-a3/mkregistry.sh
+# 2026-12-13T18:31:06Z; set_design_id.py sha256 0dd728d7b29d6ac0, design_id.py sha256 3b3ff9cca4c70e0a
+# ID  hw-commit  tape-format  source
+0x443C9DAA hw-commit=4d5de8f54fad6c6a2a559e803d1167f2fcf64067 tape-format=0x001 source=set_design_id.py-on-git-archive-hw

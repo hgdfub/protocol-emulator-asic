@@ -1,0 +1,304 @@
+# delivery 2 run 33 (mutants, chunk 2 of 2): the 26 delivery-1 S mutants and the 16 delivery-2 mutants (F FOLLOW, I INIT claims, U sample instants) on the final model (model as of run 28, tests as of run 31)
+# command: env/remote/bm-run.sh --src <pkg>/model --name wp7-20261114 -- 'bash mutants/run.sh <names> 2>&1'
+# names: F01-no-follow F02-upper-clamp-p F03-no-lower-clamp F04-follow-sign F05-follow-beats-anchor F06-follow-beats-restart F07-rephase-beats-follow F08-highest-vpin I01-no-iclaim-released I02-iclaim-as-claim I03-iclaim-expires I04-iclaim-ok-by-age I05-iclaim-accept-reported S01-edge-w0-strict S02-late-err-l S03-claim-expiry-strict S04-claim-match-strict S05-rel-installed-e0-only S06-level-window-checked S07-start-installs-nothing S08-overlap-err S09-no-ldrop S10-fw-before-late S12-reset-keeps-pin-events S13-no-halt-on-pin-event S14-check-write-no-start S15-learned-write-wins S16-learn-outb-blocks S17-learn-beats-inb S18-engine-learn-stuff-slot-resets-counter S19-engine-learn-encodes S20b-q54-value-cleared S21-no-overwrite-report S22-learn-insert-before-clear S23-mode-switch-keeps-learn-regs S24-step2-second-change-ignored S25-lrn-second-change-accepted S26-rel-early-window S27-claim-other-level-silent U01-inb-reads-previous-vis U02-engine-sample-previous-vis U03-rephase-advance-off-by-one 
+# date: 2026-11-14T23:52:32Z
+## mutant F01-no-follow (src/model.ml): replace [| (_, err) :: _ when follow_may && follow_present s i && follow_en o ->] by [| (_, err) :: _ when false && follow_may && follow_present s i && follow_en o ->]
+FAIL fol.fol001_late_peer_delays_ticks: FOLLOW on, err +2: ticks got [16; 24; 32], want [16; 26; 34]
+FAIL fol.fol002_early_peer_upper_clamp: FOLLOW on, err -5: next tick in the next cycle: ticks got [16; 24; 32], want [14; 22; 30]
+FAIL fol.fol004_late_peer_lower_clamp: FOLLOW on, err +5 clamped at 0: ticks got [16; 20; 24; 28], want [16; 20; 25; 29]
+FAIL fol.fol005_two_pins_lowest_vpin: vp0 err 2, vp1 err 0: vp0 decides: ticks got [16; 24; 32], want [16; 26; 34]
+FAIL fol.fol007_follow_beats_rephase: FOLLOW wins over the re-phase: ticks got [16; 22], want [16; 26]
+FAIL fol.fol009_tick_of_the_cycle_unaffected: the tick of the ACCEPT cycle h+16 stays: ticks got [16; 24; 32], want [16; 19; 27]
+FAIL fol.fol010_learn_slot_accept: learn slot ACCEPT err +2: ticks got [6; 14; 22], want [6; 16; 24]
+FAIL fol.fol011_follow_en_by_cfgw: FOLLOW_EN set by firmware: ticks got [16; 24; 32], want [16; 26; 34]
+SUMMARY: 442 tests, 434 passed, 8 failed
+VERDICT F01-no-follow: KILLED
+## mutant F02-upper-clamp-p (src/model.ml): replace [(max acc_star (p - 1))] by [(max acc_star p)]
+FAIL fol.fol002_early_peer_upper_clamp: FOLLOW on, err -5: next tick in the next cycle: ticks got [14; 21; 29], want [14; 22; 30]
+SUMMARY: 442 tests, 441 passed, 1 failed
+VERDICT F02-upper-clamp-p: KILLED
+## mutant F03-no-lower-clamp (src/model.ml): replace [(min acc_star 0)] by [(min acc_star (-100000))]
+FAIL fol.fol004_late_peer_lower_clamp: FOLLOW on, err +5 clamped at 0: ticks got [16; 20; 29], want [16; 20; 25; 29]
+SUMMARY: 442 tests, 441 passed, 1 failed
+VERDICT F03-no-lower-clamp: KILLED
+## mutant F04-follow-sign (src/model.ml): replace [n.acc <- min (max (acc_star - (256 * err))] by [n.acc <- min (max (acc_star + (256 * err))]
+FAIL fol.fol001_late_peer_delays_ticks: FOLLOW on, err +2: ticks got [16; 22; 30; 38], want [16; 26; 34]
+FAIL fol.fol002_early_peer_upper_clamp: FOLLOW on, err -5: next tick in the next cycle: ticks got [21; 29], want [14; 22; 30]
+FAIL fol.fol004_late_peer_lower_clamp: FOLLOW on, err +5 clamped at 0: ticks got [16; 20; 22; 26], want [16; 20; 25; 29]
+FAIL fol.fol005_two_pins_lowest_vpin: vp0 err 2, vp1 err 0: vp0 decides: ticks got [16; 22; 30; 38], want [16; 26; 34]
+FAIL fol.fol007_follow_beats_rephase: FOLLOW wins over the re-phase: ticks got [16; 22], want [16; 26]
+FAIL fol.fol009_tick_of_the_cycle_unaffected: the tick of the ACCEPT cycle h+16 stays: ticks got [16; 24; 32], want [16; 19; 27]
+FAIL fol.fol010_learn_slot_accept: learn slot ACCEPT err +2: ticks got [6; 12; 20], want [6; 16; 24]
+FAIL fol.fol011_follow_en_by_cfgw: FOLLOW_EN set by firmware: ticks got [16; 22; 30; 38], want [16; 26; 34]
+SUMMARY: 442 tests, 434 passed, 8 failed
+VERDICT F04-follow-sign: KILLED
+## mutant F05-follow-beats-anchor (src/model.ml): replace [let follow_may = running && (not restart) && !anchor = None in] by [let follow_may = running && (not restart) in]
+FAIL fol.fol007_anchor_beats_follow: ACCEPT in the anchor cycle: ticks got [16; 25; 33], want [16; 21; 29; 37]
+SUMMARY: 442 tests, 441 passed, 1 failed
+VERDICT F05-follow-beats-anchor: KILLED
+## mutant F06-follow-beats-restart (src/model.ml): replace [let follow_may = running && (not restart) && !anchor = None in] by [let follow_may = running && !anchor = None in]
+FAIL fol.tick038_restart_beats_follow: the restart in the ACCEPT cycle wins: ticks got [14; 15; 18], want [17; 21]
+SUMMARY: 442 tests, 441 passed, 1 failed
+VERDICT F06-follow-beats-restart: KILLED
+## mutant F07-rephase-beats-follow (src/model.ml): replace [let follow_may = running && (not restart) && !anchor = None in] by [let follow_may = running && (not restart) && !anchor = None && not trigger in]
+FAIL fol.fol007_follow_beats_rephase: FOLLOW wins over the re-phase: ticks got [16; 22], want [16; 26]
+SUMMARY: 442 tests, 441 passed, 1 failed
+VERDICT F07-rephase-beats-follow: KILLED
+## mutant F08-highest-vpin (src/model.ml): replace [(match r.accepts with
+   | (_, err) :: _ when] by [(match List.rev r.accepts with
+   | (_, err) :: _ when]
+FAIL fol.fol005_two_pins_lowest_vpin: vp0 err 0, vp1 err 2: vp0 decides: ticks got [16; 26; 34], want [16; 24; 32]
+SUMMARY: 442 tests, 441 passed, 1 failed
+VERDICT F08-highest-vpin: KILLED
+## mutant I01-no-iclaim-released (src/model.ml): replace [if iend then begin k := k_iclaim; a := 0 end] by [if iend then ()]
+FAIL init.init016_iclaim_on_released_pin_absorbed_by_level: ICLAIM after the peer edge (released pin): got 0 (0x0), want 7 (0x7)
+FAIL init.init017_iclaim_counted_by_learn_slot: Y = 1: the claim is the slot's change: got 0 (0x0), want 1 (0x1)
+FAIL init.shd035_iclaim_age_saturates: ICLAIM never expires: got 0 (0x0), want 7 (0x7)
+SUMMARY: 442 tests, 439 passed, 3 failed
+VERDICT I01-no-iclaim-released: KILLED
+## mutant I02-iclaim-as-claim (src/model.ml): replace [k := (if iend then k_iclaim else k_claim); a := 0] by [k := k_claim; a := 0]
+FAIL init.init027_iclaim_edge_to_p_silent: ICLAIM on the driven pin: got 6 (0x6), want 7 (0x7)
+FAIL init.init028_iclaim_edge_to_not_p_extra: events: got [c=288 core0 k1 v0 exp1 obs0 err6 code0x00 pc8] [c=298 core0 k2 v0 exp0 obs1 err-3 code0x00 pc12], want [c=288 k1 v0 err6] [c=299 k2 v0 err-3]
+FAIL init.init029_iclaim_absorbed_by_rel: no EXTRA: the REL absorbs the INIT claim: got [c=297 core0 k2 v0 exp0 obs1 err-3 code0x00 pc11], want 
+FAIL fol.fol006_no_correction_for_iclaim: an INIT claim accepted without an err: ticks got [16; 21; 25; 33; 41; 49], want [16; 21; 29; 37; 45]
+SUMMARY: 442 tests, 438 passed, 4 failed
+VERDICT I02-iclaim-as-claim: KILLED
+## mutant I03-iclaim-expires (src/model.ml): replace [if !k = k_claim && !a >= wc then begin] by [if (!k = k_claim || !k = k_iclaim) && !a >= wc then begin]
+FAIL init.init028_iclaim_edge_to_not_p_extra: events: got [c=288 core0 k1 v0 exp1 obs0 err6 code0x00 pc8] [c=298 core0 k2 v0 exp0 obs1 err-3 code0x00 pc12], want [c=288 k1 v0 err6] [c=299 k2 v0 err-3]
+FAIL init.init029_iclaim_absorbed_by_rel: no EXTRA: the REL absorbs the INIT claim: got [c=297 core0 k2 v0 exp0 obs1 err-3 code0x00 pc11], want 
+FAIL init.shd035_iclaim_age_saturates: ICLAIM never expires: got 0 (0x0), want 7 (0x7)
+SUMMARY: 442 tests, 439 passed, 3 failed
+VERDICT I03-iclaim-expires: KILLED
+## mutant I04-iclaim-ok-by-age (src/model.ml): replace [let okc = claim && (ic || ca <= e - lam) in] by [let okc = claim && (ca <= e - lam) in]
+FAIL init.init029_iclaim_absorbed_by_rel: no EXTRA: the REL absorbs the INIT claim: got [c=298 core0 k2 v0 exp0 obs1 err-4 code0x00 pc11], want 
+SUMMARY: 442 tests, 441 passed, 1 failed
+VERDICT I04-iclaim-ok-by-age: KILLED
+## mutant I05-iclaim-accept-reported (src/model.ml): replace [(if okc then (if not ic then accept (- ca - lam)) else] by [(if okc then accept (- ca - lam) else]
+FAIL init.init027_iclaim_edge_to_p_silent: accepted without an err: no ACCEPT: got (c=298 v0 err-4), want 
+FAIL fol.fol006_no_correction_for_iclaim: an INIT claim accepted without an err: ticks got [16; 21; 25; 33; 41; 49], want [16; 21; 29; 37; 45]
+SUMMARY: 442 tests, 440 passed, 2 failed
+VERDICT I05-iclaim-accept-reported: KILLED
+## mutant S01-edge-w0-strict (src/model.ml): replace [if sv = !y && !a >= w0 then accept] by [if sv = !y && !a > w0 then accept]
+FAIL shd.shd032_core1_drive_checked_by_core0: E = L = 0: got [c=358 core0 k2 v0 exp1 obs0 err0 code0x00 pc20] [c=374 core0 k2 v0 exp0 obs1 err0 code0x00 pc34], want 
+FAIL shd.shd029_self_fed_generic_engine: E = L = 0: got [c=314 core0 k2 v0 exp1 obs0 err0 code0x00 pc5] [c=338 core0 k2 v0 exp0 obs1 err0 code0x00 pc6] [c=346 core0 k2 v0 exp1 obs0 err0 code0x00 pc8] [c=350 core0 k2 v0 exp0 obs1 err0 code0x00 pc9] [c=366 core0 k2 v0 exp1 obs0 err0 code0x00 pc9], want 
+FAIL shd.shd029_self_fed_usb_packet: core0 predicted the packet
+SUMMARY: 442 tests, 439 passed, 3 failed
+VERDICT S01-edge-w0-strict: KILLED
+## mutant S02-late-err-l (src/model.ml): replace [let late () = mk 1 ~exp:!y ~err:(min (l + 1) 255) ~code:0 in] by [let late () = mk 1 ~exp:!y ~err:(min l 255) ~code:0 in]
+FAIL shd.shd006_lat001_late_by_one: events: got [c=315 core0 k1 v0 exp0 obs1 err5 code0x00 pc22], want [c=315 k1 v0 err6]
+FAIL shd.shd008_too_early: events: got [c=306 core0 k2 v0 exp1 obs0 err-6 code0x00 pc20] [c=315 core0 k1 v0 exp0 obs0 err5 code0x00 pc22], want [c=306 k2 v0 err-6] [c=315 k1 v0 err6]
+FAIL shd.shd011_od_ack_from_high: line stays high: got [c=273 core0 k1 v0 exp0 obs1 err5 code0x00 pc1], want [c=273 k1 v0 err6]
+FAIL shd.shd013_level_late_then_claims: events: got [c=294 core0 k1 v0 exp1 obs0 err5 code0x00 pc8] [c=300 core0 k2 v0 exp0 obs1 err-6 code0x00 pc14], want [c=294 k1 v0 err6] [c=300 k2 v0 err-6]
+FAIL shd.shd017_claim_then_edge_other_level: events: got [c=294 core0 k1 v0 exp1 obs0 err5 code0x00 pc8] [c=307 core0 k2 v0 exp0 obs1 err-6 code0x00 pc21], want [c=294 k1 v0 err6] [c=307 k2 v0 err-6]
+FAIL shd.shd020_claim_e3_same_cycle_only: change one cycle before: got [c=306 core0 k2 v0 exp1 obs0 err-4 code0x00 pc20] [c=315 core0 k1 v0 exp0 obs0 err5 code0x00 pc22], want [c=306 k2 v0 err-4] [c=315 k1 v0 err6]
+FAIL shd.shd022_overlap_level_and_rel: LEVEL pending: got [c=269 core0 k3 v0 exp0 obs0 err-1 code0x41 pc2] [c=277 core0 k1 v0 exp0 obs0 err5 code0x00 pc3], want [c=269 k3 v0 err-1] [c=277 k1 v0 err6]
+FAIL shd.shd023_event_in_resolving_cycle: LATE cycle: got [c=323 core0 k1 v0 exp0 obs1 err5 code0x00 pc29] [c=331 core0 k1 v0 exp1 obs1 err5 code0x00 pc30], want [c=323 k1 v0 err6] [c=331 k1 v0 err6]
+FAIL shd.shd025_el_write_moves_bound: L 10 -> 2 under a pending EDGE: got [c=313 core0 k1 v0 exp0 obs1 err2 code0x00 pc22], want [c=313 k1 v0 err3]
+FAIL shd.shd027_halted_frozen: LATE after 3 more processed cycles: got [c=328 core0 k1 v0 exp0 obs0 err5 code0x00 pc22], want [c=328 k1 v0 err6]
+FAIL shd.shd001_start_on_mode_switch: LATE at u+8: got [c=281 core0 k1 v0 exp1 obs0 err5 code0x00 pc1], want [c=281 k1 v0 err6]
+FAIL shd.shd038_start_cycle_setv_absorbed: LATE at u+8: got [c=281 core0 k1 v0 exp1 obs0 err5 code0x00 pc5], want [c=281 k1 v0 err6]
+FAIL shd.shd003_run026_per_core_reset: the program restarts at PC 0: SETX in h+14, LATE in h+22: got [c=285 core0 k1 v0 exp1 obs0 err5 code0x00 pc1], want [c=285 k1 v0 err6]
+FAIL shd.shd045_two_late_extra_one_pin: LATE then EXTRA in one cycle: got [c=313 core0 k1 v0 exp0 obs1 err2 code0x00 pc22] [c=314 core0 k2 v0 exp1 obs0 err-1 code0x00 pc22], want [c=313 k1 v0 err3] [c=314 k2 v0 err-1]
+FAIL shd.shd036_two_pins_one_cycle: vp0 then vp1: got [c=273 core0 k1 v0 exp1 obs0 err5 code0x00 pc1] [c=273 core0 k1 v1 exp1 obs0 err5 code0x00 pc1], want [c=273 k1 v0 err6] [c=273 k1 v1 err6]
+FAIL shd.shd036_lat023_late_and_ldrop_one_pin: LATE before FW 0x41: got [c=281 core0 k1 v0 exp1 obs0 err5 code0x00 pc8] [c=281 core0 k3 v0 exp0 obs0 err-3 code0x41 pc8], want [c=281 k1 v0 err6] [c=281 k3 v0 err-3]
+FAIL shd.lat007_priority_pin_before_assert: vp1 LATE, then core0's ASSERT: got [c=281 core0 k1 v1 exp1 obs0 err5 code0x00 pc8] [c=281 core0 k3 v0 exp0 obs0 err0 code0x09 pc8], want [c=281 k1 v1 err6] [c=281 k3 v0 err0]
+FAIL shd.lat001_late_entry_fields_vp2: err: got 5 (0x5), want 6 (0x6)
+FAIL shd.lat020_trap_and_late_one_cycle: pin event before the trap: got [c=280 core0 k1 v0 exp1 obs0 err5 code0x00 pc8] [c=280 core0 k3 v0 exp0 obs0 err0 code0x40 pc8], want [c=280 k1 v0 err6] [c=280 k3 v0 err0]
+FAIL shd.run040_step_ended_by_latched_late: A = 1 at the halt: LATE in the 8th processed cycle after it: got [c=277 core0 k1 v0 exp1 obs0 err5 code0x00 pc1], want [c=277 k1 v0 err6]
+FAIL build.cfg034_shd_present_111: core1 LATE then core0 LATE: got [c=277 core1 k1 v0 exp1 obs0 err5 code0x00 pc1] [c=278 core0 k1 v0 exp1 obs0 err5 code0x00 pc1], want [c=277 k1 v0 err6] [c=278 k1 v0 err6]
+FAIL build.cfg034_lower_core_first: same cycle: core0 first: got [c=278 core0 k1 v0 exp1 obs0 err5 code0x00 pc1] [c=278 core1 k1 v0 exp1 obs0 err5 code0x00 pc2], want [c=278 k1 v0 err6] [c=278 k1 v0 err6]
+FAIL init.init028_iclaim_edge_to_not_p_extra: events: got [c=288 core0 k1 v0 exp1 obs0 err5 code0x00 pc8] [c=299 core0 k2 v0 exp0 obs1 err-3 code0x00 pc12], want [c=288 k1 v0 err6] [c=299 k2 v0 err-3]
+SUMMARY: 442 tests, 419 passed, 23 failed
+VERDICT S02-late-err-l: KILLED
+## mutant S03-claim-expiry-strict (src/model.ml): replace [if !k = k_claim && !a >= wc then] by [if !k = k_claim && !a > wc then]
+FAIL shd.shd008_too_early: events: got [c=307 core0 k2 v0 exp1 obs0 err-6 code0x00 pc21], want [c=306 k2 v0 err-6] [c=315 k1 v0 err6]
+FAIL shd.shd012_change_away_from_y_while_pending: events: got [c=299 core0 k2 v0 exp1 obs0 err-6 code0x00 pc13] [c=309 core0 k2 v0 exp0 obs1 err-1 code0x00 pc22], want [c=298 k2 v0 err-6] [c=309 k2 v0 err-1]
+FAIL shd.shd013_level_late_then_claims: events: got [c=294 core0 k1 v0 exp1 obs0 err6 code0x00 pc8] [c=301 core0 k2 v0 exp0 obs1 err-6 code0x00 pc15], want [c=294 k1 v0 err6] [c=300 k2 v0 err-6]
+FAIL shd.shd019_unexplained_change_e012: E = 0: got [c=278 core0 k2 v0 exp1 obs0 err-1 code0x00 pc1], want [c=277 k2 v0 err-1]
+FAIL shd.shd020_claim_e3_same_cycle_only: change one cycle before: got [c=307 core0 k2 v0 exp1 obs0 err-4 code0x00 pc21], want [c=306 k2 v0 err-4] [c=315 k1 v0 err6]
+FAIL shd.shd026_vpin_od_write_no_event: only the change on the driven pin: got [c=291 core0 k2 v0 exp0 obs1 err-6 code0x00 pc1], want [c=290 k2 v0 err-6]
+FAIL shd.shd045_two_late_extra_one_pin: LATE then EXTRA in one cycle: got [c=313 core0 k1 v0 exp0 obs1 err3 code0x00 pc22] [c=315 core0 k2 v0 exp1 obs0 err-1 code0x00 pc22], want [c=313 k1 v0 err3] [c=314 k2 v0 err-1]
+FAIL shd.shd034_err_extremes: E = 255: got [c=526 core0 k2 v0 exp1 obs0 err-256 code0x00 pc1], want [c=525 k2 v0 err-256]
+SUMMARY: 442 tests, 434 passed, 8 failed
+VERDICT S03-claim-expiry-strict: KILLED
+## mutant S04-claim-match-strict (src/model.ml): replace [let okc = claim && (ic || ca <= e - lam) in] by [let okc = claim && (ic || ca < e - lam) in]
+FAIL shd.shd007_early_claim_accepted: events: got [c=307 core0 k2 v0 exp1 obs0 err-5 code0x00 pc21], want 
+FAIL shd.shd012_edge_window_bounds: d = -2: got [c=307 core0 k2 v0 exp1 obs0 err-5 code0x00 pc21], want 
+FAIL shd.shd015_rel_not_installed_e2_e5: E = 5, claim of age 2 matched by the REL: got [c=307 core0 k2 v0 exp1 obs0 err-5 code0x00 pc21], want 
+FAIL shd.shd020_claim_e3_same_cycle_only: change in the event cycle: got [c=307 core0 k2 v0 exp1 obs0 err-3 code0x00 pc21], want 
+FAIL lrn.lrn005_claim_counts_as_change: Y = 1: got 0 (0x0), want 1 (0x1)
+FAIL fol.fol002_early_peer_upper_clamp: FOLLOW on, err -5: next tick in the next cycle: ticks got [16; 24; 32], want [14; 22; 30]
+FAIL fol.fol009_tick_of_the_cycle_unaffected: the tick of the ACCEPT cycle h+16 stays: ticks got [16; 24; 32], want [16; 19; 27]
+SUMMARY: 442 tests, 435 passed, 7 failed
+VERDICT S04-claim-match-strict: KILLED
+## mutant S05-rel-installed-e0-only (src/model.ml): replace [if (not claim) && w0 - 1 >= 1 then] by [if (not claim) && w0 - 1 >= 2 then]
+FAIL shd.shd014_shd028_rel_installed_e0_e1: E = 1, change at t+1: got , want [c=308 k2 v0 err-2]
+SUMMARY: 442 tests, 441 passed, 1 failed
+VERDICT S05-rel-installed-e0-only: KILLED
+## mutant S06-level-window-checked (src/model.ml): replace [             used := chg;
+] by [             used := false;
+]
+FAIL shd.shd004_on_time: events: got [c=291 core0 k2 v0 exp0 obs1 err-6 code0x00 pc5], want 
+FAIL shd.shd005_late_within_l: events: got [c=291 core0 k2 v0 exp0 obs1 err-6 code0x00 pc5], want 
+FAIL shd.shd006_lat001_late_by_one: no ATTN before
+FAIL shd.shd007_early_claim_accepted: events: got [c=291 core0 k2 v0 exp0 obs1 err-6 code0x00 pc5], want 
+FAIL shd.shd008_too_early: events: got [c=291 core0 k2 v0 exp0 obs1 err-6 code0x00 pc5] [c=306 core0 k2 v0 exp1 obs0 err-6 code0x00 pc20] [c=315 core0 k1 v0 exp0 obs0 err6 code0x00 pc22], want [c=306 k2 v0 err-6] [c=315 k1 v0 err6]
+FAIL shd.shd009_lat002_glitch: events: got [c=291 core0 k2 v0 exp0 obs1 err-6 code0x00 pc5] [c=298 core0 k2 v0 exp0 obs1 err-6 code0x00 pc12], want [c=298 k2 v0 err-6]
+FAIL shd.shd010_od_ack_after_lsb0: events: got [c=268 core0 k2 v0 exp1 obs0 err-6 code0x00 pc1], want 
+FAIL shd.shd011_od_ack_from_high: slave pulls low in the window: got [c=270 core0 k2 v0 exp1 obs0 err-6 code0x00 pc1], want 
+FAIL shd.shd012_edge_window_bounds: d = -2: got [c=291 core0 k2 v0 exp0 obs1 err-6 code0x00 pc5], want 
+FAIL shd.shd012_change_away_from_y_while_pending: events: got [c=291 core0 k2 v0 exp0 obs1 err-6 code0x00 pc5] [c=298 core0 k2 v0 exp1 obs0 err-6 code0x00 pc12] [c=309 core0 k2 v0 exp0 obs1 err-1 code0x00 pc22], want [c=298 k2 v0 err-6] [c=309 k2 v0 err-1]
+FAIL shd.shd014_shd028_rel_installed_e0_e1: E = 0, change at t+2: got [c=289 core0 k2 v0 exp0 obs1 err-1 code0x00 pc3] [c=309 core0 k2 v0 exp1 obs0 err-1 code0x00 pc22], want [c=309 k2 v0 err-1]
+FAIL shd.shd015_rel_not_installed_e2_e5: E = 2, change at t+1 released: got [c=289 core0 k2 v0 exp0 obs1 err-3 code0x00 pc3], want 
+FAIL shd.shd015_rel_second_early_change_e5: second change while the claim is pending: got [c=291 core0 k2 v0 exp0 obs1 err-6 code0x00 pc5] [c=306 core0 k2 v0 exp0 obs1 err-6 code0x00 pc20], want [c=306 k2 v0 err-6]
+FAIL shd.shd016_claim_matched_by_edge: events: got [c=291 core0 k2 v0 exp0 obs1 err-6 code0x00 pc5], want 
+FAIL shd.shd018_claim_absorbed_by_level: events: got [c=291 core0 k2 v0 exp0 obs1 err-6 code0x00 pc5], want 
+FAIL shd.shd019_unexplained_change_e012: E = 0: got [c=268 core0 k2 v0 exp0 obs1 err-1 code0x00 pc1] [c=277 core0 k2 v0 exp1 obs0 err-1 code0x00 pc1], want [c=277 k2 v0 err-1]
+FAIL shd.shd020_claim_e3_same_cycle_only: change in the event cycle: got [c=289 core0 k2 v0 exp0 obs1 err-4 code0x00 pc3], want 
+FAIL shd.shd021_lat005_overlap_edge: events: got [c=295 core0 k2 v0 exp0 obs1 err-6 code0x00 pc5] [c=313 core0 k3 v0 exp1 obs1 err-1 code0x41 pc23] [c=315 core0 k3 v0 exp0 obs1 err-1 code0x41 pc25], want [c=313 k3 v0 err-1] [c=315 k3 v0 err-1]
+FAIL shd.shd022_overlap_level_and_rel: REL pending (E = 0): got [c=282 core0 k2 v0 exp0 obs1 err-1 code0x00 pc3] [c=293 core0 k3 v0 exp1 obs1 err-2 code0x41 pc14], want [c=293 k3 v0 err-2]
+FAIL shd.shd023_event_in_resolving_cycle: LATE cycle: got [c=299 core0 k2 v0 exp0 obs1 err-6 code0x00 pc5] [c=323 core0 k1 v0 exp0 obs1 err6 code0x00 pc29] [c=331 core0 k1 v0 exp1 obs1 err6 code0x00 pc30], want [c=323 k1 v0 err6] [c=331 k1 v0 err6]
+FAIL shd.shd025_el_write_moves_bound: L 10 -> 2 under a pending EDGE: got [c=291 core0 k2 v0 exp0 obs1 err-6 code0x00 pc5] [c=313 core0 k1 v0 exp0 obs1 err3 code0x00 pc22], want [c=313 k1 v0 err3]
+FAIL shd.shd026_vpin_od_write_no_event: only the change on the driven pin: got [c=270 core0 k2 v0 exp0 obs1 err-6 code0x00 pc1] [c=290 core0 k2 v0 exp0 obs1 err-6 code0x00 pc1], want [c=290 k2 v0 err-6]
+FAIL shd.shd027_halted_frozen: LATE after 3 more processed cycles: got [c=291 core0 k2 v0 exp0 obs1 err-6 code0x00 pc5] [c=328 core0 k1 v0 exp0 obs0 err6 code0x00 pc22], want [c=328 k1 v0 err6]
+FAIL shd.cls019_set_same_value_no_event: no event, no 0x41: got [c=274 core0 k2 v0 exp0 obs1 err-6 code0x00 pc5], want 
+FAIL shd.shd037_shd047_mode_drive: no report in DRIVE: got [c=291 core0 k2 v0 exp0 obs1 err-6 code0x00 pc5], want 
+FAIL shd.shd046_mode_shadow_to_shadow: the pending EDGE was dropped silently: got [c=291 core0 k2 v0 exp0 obs1 err-6 code0x00 pc5], want 
+FAIL shd.shd041_change_with_edge_event_e012: E = 0: got [c=289 core0 k2 v0 exp0 obs1 err-1 code0x00 pc3] [c=307 core0 k2 v0 exp1 obs0 err-3 code0x00 pc21], want [c=307 k2 v0 err-3]
+FAIL shd.shd042_change_with_rel_event_e01: E = 0: got [c=289 core0 k2 v0 exp0 obs1 err-1 code0x00 pc3] [c=307 core0 k2 v0 exp1 obs0 err-3 code0x00 pc21], want [c=307 k2 v0 err-3]
+FAIL shd.shd043_change_with_learn_start: events: got [c=289 core0 k2 v0 exp0 obs1 err-3 code0x00 pc3] [c=307 core0 k2 v0 exp1 obs0 err-3 code0x00 pc21], want [c=307 k2 v0 err-3]
+FAIL shd.shd044_claim_aged_after_e_decrease: events: got [c=294 core0 k2 v0 exp0 obs1 err-9 code0x00 pc8] [c=307 core0 k2 v0 exp1 obs0 err-7 code0x00 pc21], want [c=307 k2 v0 err-7]
+FAIL shd.shd045_two_late_extra_one_pin: LATE then EXTRA in one cycle: got [c=289 core0 k2 v0 exp0 obs1 err-1 code0x00 pc3] [c=313 core0 k1 v0 exp0 obs1 err3 code0x00 pc22] [c=314 core0 k2 v0 exp1 obs0 err-1 code0x00 pc22], want [c=313 k1 v0 err3] [c=314 k2 v0 err-1]
+FAIL shd.shd034_err_extremes: E = 255: got [c=273 core0 k2 v0 exp1 obs0 err-256 code0x00 pc1], want [c=525 k2 v0 err-256]
+FAIL shd.shd032_core1_drive_checked_by_core0: E = L = 0: got [c=342 core0 k2 v0 exp0 obs1 err-1 code0x00 pc4], want 
+FAIL shd.shd029_self_fed_generic_engine: E = L = 0: got [c=306 core0 k2 v0 exp0 obs1 err-1 code0x00 pc3], want 
+FAIL shd.shd029_self_fed_usb_packet: E = L = 0: got [c=307 core0 k2 v0 exp0 obs1 err-1 code0x00 pc5] [c=307 core0 k2 v1 exp1 obs0 err-1 code0x00 pc5], want 
+FAIL lrn.lrn005_claim_counts_as_change: events: got [c=291 core0 k2 v0 exp0 obs1 err-6 code0x00 pc5], want 
+FAIL lrn.lrn007_lat023_ldrop: ldrop: got [c=291 core0 k2 v0 exp0 obs1 err-6 code0x00 pc5] [c=307 core0 k3 v0 exp0 obs1 err-3 code0x41 pc21], want [c=307 k3 v0 err-3]
+FAIL lrn.lrn008_overlap_and_ldrop: one FW 0x41 with the overlap's err: got [c=293 core0 k2 v0 exp0 obs1 err-6 code0x00 pc5] [c=311 core0 k3 v0 exp1 obs1 err-1 code0x41 pc23], want [c=311 k3 v0 err-1]
+FAIL init.init018_edge_with_claim_pending: second unexplained change: got [c=283 core0 k2 v0 exp0 obs1 err-6 code0x00 pc5] [c=295 core0 k2 v0 exp0 obs1 err-6 code0x00 pc11], want [c=295 k2 v0 err-6]
+SUMMARY: 442 tests, 403 passed, 39 failed
+VERDICT S06-level-window-checked: KILLED
+## mutant S07-start-installs-nothing (src/model.ml): replace [if mn >= 0 then begin k := k_level; y := mn; a := 0 end else k := k_none] by [k := k_none]
+FAIL shd.shd001_start_on_mode_switch: K = LEVEL from u: got 0 (0x0), want 3 (0x3)
+FAIL shd.shd002_check_writes: the START cycle installs LEVEL(mn): got 0 (0x0), want 3 (0x3)
+FAIL shd.shd038_start_cycle_setv_absorbed: LEVEL(mn) with reference u: got 0 (0x0), want 3 (0x3)
+FAIL shd.shd046_mode_shadow_to_shadow: LEVEL(0) from the latches: got 0 (0x0), want 3 (0x3)
+SUMMARY: 442 tests, 438 passed, 4 failed
+VERDICT S07-start-installs-nothing: KILLED
+## mutant S08-overlap-err (src/model.ml): replace [fw41 := Some (mk 3 ~exp:newlvl ~err:(!a - lam) ~code:0x41);] by [fw41 := Some (mk 3 ~exp:newlvl ~err:(!a - lam + 1) ~code:0x41);]
+FAIL shd.shd021_lat005_overlap_edge: events: got [c=313 core0 k3 v0 exp1 obs1 err0 code0x41 pc23] [c=315 core0 k3 v0 exp0 obs1 err0 code0x41 pc25], want [c=313 k3 v0 err-1] [c=315 k3 v0 err-1]
+FAIL shd.shd022_overlap_level_and_rel: LEVEL pending: got [c=269 core0 k3 v0 exp0 obs0 err0 code0x41 pc2] [c=277 core0 k1 v0 exp0 obs0 err6 code0x00 pc3], want [c=269 k3 v0 err-1] [c=277 k1 v0 err6]
+FAIL lrn.lrn008_overlap_and_ldrop: one FW 0x41 with the overlap's err: got [c=311 core0 k3 v0 exp1 obs1 err0 code0x41 pc23], want [c=311 k3 v0 err-1]
+SUMMARY: 442 tests, 439 passed, 3 failed
+VERDICT S08-overlap-err: KILLED
+## mutant S09-no-ldrop (src/model.ml): replace [let ldrop = latch_ev <> 0 && lrn_here in] by [let ldrop = false in]
+FAIL shd.shd036_lat023_late_and_ldrop_one_pin: LATE before FW 0x41: got [c=281 core0 k1 v0 exp1 obs0 err6 code0x00 pc8], want [c=281 k1 v0 err6] [c=281 k3 v0 err-3]
+FAIL lrn.lrn007_lat023_ldrop: ldrop: got , want [c=307 k3 v0 err-3]
+SUMMARY: 442 tests, 440 passed, 2 failed
+VERDICT S09-no-ldrop: KILLED
+## mutant S10-fw-before-late (src/model.ml): replace [pin_evs := !pin_evs @ List.rev !ev12 @ List.rev !ev34 @ (match !fw41 with Some f -> [ f ] | None -> [])] by [pin_evs := !pin_evs @ (match !fw41 with Some f -> [ f ] | None -> []) @ List.rev !ev12 @ List.rev !ev34]
+FAIL shd.shd036_lat023_late_and_ldrop_one_pin: LATE before FW 0x41: got [c=281 core0 k3 v0 exp0 obs0 err-3 code0x41 pc8] [c=281 core0 k1 v0 exp1 obs0 err6 code0x00 pc8], want [c=281 k1 v0 err6] [c=281 k3 v0 err-3]
+SUMMARY: 442 tests, 441 passed, 1 failed
+VERDICT S10-fw-before-late: KILLED
+## mutant S12-reset-keeps-pin-events (src/model.ml): replace [set_ill = false; retired = false; warns = []; pin_evs = []; accepts = [] }] by [set_ill = false; retired = false; warns = []; accepts = [] }]
+FAIL shd.shd003_run026_per_core_reset: no event in the reset cycle: got [c=273 core0 k1 v0 exp1 obs0 err6 code0x00 pc1], want 
+SUMMARY: 442 tests, 441 passed, 1 failed
+VERDICT S12-reset-keeps-pin-events: KILLED
+## mutant S13-no-halt-on-pin-event (src/model.ml): replace [| Some (i, (`Assert | `Pin)) when halt_on_div s.cores.(i) ->] by [| Some (i, `Assert) when halt_on_div s.cores.(i) ->]
+FAIL shd.lat017_halt_on_div_pin_event: halted: got RUN, want HALTED
+FAIL shd.run040_step_ended_by_latched_late: halted: got RUN, want HALTED
+FAIL build.cfg034_shd_present_111: HALT_ON_DIV[1] halts core1: got RUN, want HALTED
+SUMMARY: 442 tests, 439 passed, 3 failed
+VERDICT S13-no-halt-on-pin-event: KILLED
+## mutant S14-check-write-no-start (src/model.ml): replace [else if (not (bset old v)) && bset value v && s.cores.(i).shadow then n.shd.(v) <- spin_start] by [else if (not (bset old v)) && bset value v && s.cores.(i).shadow then ()]
+FAIL shd.shd002_check_writes: START at the write's effect edge: got 0 (0x0), want 1 (0x1)
+FAIL shd.shd039_start_cycle_learn_outb_no_slot: NONE (no learn slot): got 5 (0x5), want 0 (0x0)
+SUMMARY: 442 tests, 440 passed, 2 failed
+VERDICT S14-check-write-no-start: KILLED
+## mutant S15-learned-write-wins (src/model.ml): replace [if not (bset (!im_out lor !em_out) v) then n.out <-] by [if true then n.out <-]
+FAIL lrn.lrn009_instruction_write_beats_learned: SETV wins at t+9: got 1 (0x1), want 0 (0x0)
+SUMMARY: 442 tests, 441 passed, 1 failed
+VERDICT S15-learned-write-wins: KILLED
+## mutant S16-learn-outb-blocks (src/model.ml): replace [| 0 -> outb_blk && not lrn_outb] by [| 0 -> outb_blk]
+FAIL lrn.lrn001_learn_outb_direct: retired at once (PC): got 4 (0x4), want 5 (0x5)
+SUMMARY: 442 tests, 441 passed, 1 failed
+VERDICT S16-learn-outb-blocks: KILLED
+## mutant S17-learn-beats-inb (src/model.ml): replace [if !eng <> ENone || !fw_isr = FwInsPush then begin n.overrun <- true; r.set_over <- true end] by [if !eng <> ENone then begin n.overrun <- true; r.set_over <- true end]
+FAIL shift.shift016_learn_vs_inb: only the INB bit: got 2 (0x2), want 1 (0x1)
+FAIL shift.shift017_learn_vs_push: learned bit dropped: got 1 (0x1), want 0 (0x0)
+SUMMARY: 442 tests, 440 passed, 2 failed
+VERDICT S17-learn-beats-inb: KILLED
+## mutant S18-engine-learn-stuff-slot-resets-counter (src/model.ml): replace [owned := true; if tx_enc then n.stuff_cnt <- 0; emit_bit siv;] by [owned := true; n.stuff_cnt <- 0; emit_bit siv;]
+FAIL lrn.lrn014_engine_learn_peer_stuff: ISR = 1,1,1 (stuff bit removed): got 11 (0xB), want 7 (0x7)
+SUMMARY: 442 tests, 441 passed, 1 failed
+VERDICT S18-engine-learn-stuff-slot-resets-counter: KILLED
+## mutant S19-engine-learn-encodes (src/model.ml): replace [let tx_enc = not elearn in] by [let tx_enc = true in]
+FAIL lrn.lrn013_engine_learn_nrzi_whatever_rx_en: ISR: got 5 (0x5), want 10 (0xA)
+FAIL lrn.lrn014_engine_learn_peer_stuff: slot at h+24 is an engine-owned stuff slot
+SUMMARY: 442 tests, 440 passed, 2 failed
+VERDICT S19-engine-learn-encodes: KILLED
+## mutant S20b-q54-value-cleared (src/model.ml): replace [tvalue = (if keep then base.tvalue else b)] by [tvalue = (if keep && false then base.tvalue else b)]
+FAIL lrn.lrn012_txhold_value_kept_q54: TXHOLD.VALUE kept: got 0 (0x0), want 1 (0x1)
+SUMMARY: 442 tests, 441 passed, 1 failed
+VERDICT S20b-q54-value-cleared: KILLED
+## mutant S21-no-overwrite-report (src/model.ml): replace [if n.lrn_valid then warn "engine learn] by [if false then warn "engine learn]
+FAIL lrn.lrn016_diag016_overwrite: overwrite reported
+SUMMARY: 442 tests, 441 passed, 1 failed
+VERDICT S21-no-overwrite-report: KILLED
+## mutant S22-learn-insert-before-clear (src/model.ml): replace [let isr', cnt', bitc', push = isr_insert o ~isr:n.isr ~cnt:n.isr_cnt b in
+       n.isr <- isr'; n.isr_cnt <- cnt'; n.bitc <- bitc';
+       match push with
+       | Some w -> if rx_full then begin n.overrun <- true; r.set_over <- true end else r.rx_push <- Some w] by [let isr', cnt', bitc', push = isr_insert o ~isr:o.isr ~cnt:o.isr_cnt b in
+       n.isr <- isr'; n.isr_cnt <- cnt'; n.bitc <- bitc';
+       match push with
+       | Some w -> if rx_full then begin n.overrun <- true; r.set_over <- true end else r.rx_push <- Some w]
+FAIL lrn.lrn011_mov_and_clr_isr_same_cycle: MOV first, learned bit 0: got 1 (0x1), want 241 (0xF1)
+SUMMARY: 442 tests, 441 passed, 1 failed
+VERDICT S22-learn-insert-before-clear: KILLED
+## mutant S23-mode-switch-keeps-learn-regs (src/model.ml): replace [n.lrn_lvl <- 0; n.lrn_valid <- false; n.lrn_req <- false] by [n.lrn_lvl <- 0]
+FAIL lrn.lrn020_learn_regs_cleared: cleared: got 1 (0x1), want 0 (0x0)
+SUMMARY: 442 tests, 441 passed, 1 failed
+VERDICT S23-mode-switch-keeps-learn-regs: KILLED
+## mutant S24-step2-second-change-ignored (src/model.ml): replace [ev12 := extra (- (min (e + 1) 256)) :: !ev12; k := k_none] by [k := k_none]
+FAIL shd.shd009_lat002_glitch: events: got , want [c=298 k2 v0 err-6]
+FAIL shd.shd015_rel_second_early_change_e5: second change while the claim is pending: got , want [c=306 k2 v0 err-6]
+FAIL init.init018_edge_with_claim_pending: second unexplained change: got , want [c=295 k2 v0 err-6]
+SUMMARY: 442 tests, 439 passed, 3 failed
+VERDICT S24-step2-second-change-ignored: KILLED
+## mutant S25-lrn-second-change-accepted (src/model.ml): replace [if !a < w0 || !y = 1 then ev12 := extra (!a - lam) :: !ev12 else] by [if !a < w0 then ev12 := extra (!a - lam) :: !ev12 else]
+FAIL lrn.lrn004_extra_cases: early change, then a second change: got [c=274 core0 k2 v0 exp0 obs1 err-2 code0x00 pc5], want [c=274 k2 v0 err-2] [c=279 k2 v0 err3]
+SUMMARY: 442 tests, 441 passed, 1 failed
+VERDICT S25-lrn-second-change-accepted: KILLED
+## mutant S26-rel-early-window (src/model.ml): replace [if chg && !a <= w0 - 1 then begin used := true; ev12 := extra (!a - lam) :: !ev12; k := k_none end] by [if chg && !a < w0 - 1 then begin used := true; ev12 := extra (!a - lam) :: !ev12; k := k_none end]
+FAIL shd.shd014_shd028_rel_installed_e0_e1: E = 0, change at t+2: got , want [c=309 k2 v0 err-1]
+SUMMARY: 442 tests, 441 passed, 1 failed
+VERDICT S26-rel-early-window: KILLED
+## mutant S27-claim-other-level-silent (src/model.ml): replace [if claim then ev34 := extra (- (min (e + 1) 256)) :: !ev34;
+                k := k_edge] by [k := k_edge]
+FAIL shd.shd017_claim_then_edge_other_level: events: got [c=294 core0 k1 v0 exp1 obs0 err6 code0x00 pc8], want [c=294 k1 v0 err6] [c=307 k2 v0 err-6]
+FAIL init.init028_iclaim_edge_to_not_p_extra: events: got [c=288 core0 k1 v0 exp1 obs0 err6 code0x00 pc8], want [c=288 k1 v0 err6] [c=299 k2 v0 err-3]
+SUMMARY: 442 tests, 440 passed, 2 failed
+VERDICT S27-claim-other-level-silent: KILLED
+## mutant U01-inb-reads-previous-vis (src/model.ml): replace [let b = if v = vp_b o && rx_en o then o.rxbit else vbit vis (insel o v) in] by [let b = if v = vp_b o && rx_en o then o.rxbit else vbit s.vis_prev (insel o v) in]
+FAIL shift.isr_msb_first_thr2: isr: got 1 (0x1), want 2 (0x2)
+FAIL uart.uart_sample_instants_probe: parity false: glitch at the sample edge inverts the bits: received words differ from the frames sent
+SUMMARY: 442 tests, 440 passed, 2 failed
+VERDICT U01-inb-reads-previous-vis: KILLED
+## mutant U02-engine-sample-previous-vis (src/model.ml): replace [else vbit vis (insel o (vp_b o)) in
+] by [else vbit s.vis_prev (insel o (vp_b o)) in
+]
+FAIL uart.uart_sample_instants_probe: parity true: glitch at the sample edge inverts the bits: received words differ from the frames sent
+SUMMARY: 442 tests, 441 passed, 1 failed
+VERDICT U02-engine-sample-previous-vis: KILLED
+## mutant U03-rephase-advance-off-by-one (src/model.ml): replace [if trigger then n.acc <- min ((p / 2) + (256 * clkrec_adv o)) (p - 256)] by [if trigger then n.acc <- min ((p / 2) + (256 * (clkrec_adv o + 1))) (p - 256)]
+FAIL eng.beg037_040_041_clock_recovery_single_ended: ACC after the edge (CLKREC_EN 1): got 1792 (0x700), want 1536 (0x600)
+FAIL eng.beg038_042_pair_recovery_and_last_jk: re-phase on K: ACC = p/2: got 1280 (0x500), want 1024 (0x400)
+FAIL eng.pktx024_diff0_drives_vp_a_only: vp0 after s0: got 0 (0x0), want 1 (0x1)
+FAIL fol.fol007_follow_beats_rephase: the re-phase alone: ticks got [16; 21; 29], want [16; 22]
+FAIL clkrec.diag023_first_tick_after_rephase_d_plus_m: every first tick at d + m
+SUMMARY: 442 tests, 437 passed, 5 failed
+VERDICT U03-rephase-advance-off-by-one: KILLED
+MUTANTS: killed=42 survived=0 invalid=0
+bm-run: container rc=0 lock_wait_s=0 wall_s=583 image=sha256:fc7d60f1733422ebb99951c71badc854d6be5f6f9fef6bae492b2e597d6035ca name=wp7-20261114
+# exit: 0

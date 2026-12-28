@@ -1,0 +1,11 @@
+{
+ "name": "check_bit_not_used",
+ "what": "W15 fsg case (2026-12-28): Shadow pin 2 runs whenever core 0 is in SHADOW, also with CHECK[2] = 0 (hw/rtl/shadow.ml run without chk; net _3620). The observation-path precondition asks for the right pad only on CHECK pins. Run: CHECK = 0000, VPIN_IN at reset (pin 2 reads ui_in[0]), core 0 drives vpin 2 with SETX #1 while ui_in[0] = 0: LATE in s at t + 3 + L.",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign _3620 = _3618 & _3619;\n",
+   "replacement": "    assign _3620 = _3618;\n"
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+; W4-D V2 run sets (role 乙, 2026-11-19): dv2.exe gen | check | bad. Contract: docs/plans/w4-d-v2/README.md.
+; run-d.sh (beside this file) builds and runs it with tools/lockstep/bin/lockstep.exe on the build machine.
+(executable
+ (name dv2)
+ (libraries lockstep modelrun_model modelrun)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70-26-27-32-33-35-37-69 -warn-error -a)))

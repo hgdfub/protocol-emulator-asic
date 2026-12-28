@@ -1,0 +1,11 @@
+{
+ "name": "w7jfix6_vis4_rbv2",
+ "what": "W7-JFIX6 (ruling W7-188): VIS[4] = V[4] ^ rbv2[0] (u_boundary$chip_vis[4] only; chip_m[4], which LISTEN reads, unchanged). isa L404: VIS[i] = V[i] for i < 5; rbv2[0] belongs to VIS[5]. Also shows whether the main pad cone stops at VIS: VIS[4] is read by the cores' input selects. Expected: FAIL by STAGE-FANOUT (rbv2[0] reaches VIS[4], not VIS[5]; bit-exact reading); READBACK reported. Anchor at tt/src/protoemu_chip.v sha256 6853e64e (pin 4d5de8f5)",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign _14239 = _14238[4:4];\n",
+   "replacement": "    assign _14239 = _14238[4:4] ^ u_boundary$chip_rbv2[0:0];  // PLANT W7JFIX6-VIS4\n"
+  }
+ ]
+}

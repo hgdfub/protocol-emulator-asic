@@ -1,0 +1,15 @@
+; tools/ditto/rtl (W6-C2, role 乙): the replay of tape.md §13 on the Cyclesim of the RTL boundary with the SRAM
+; stand-in (docs/plans/w6-c2/README.md). Its own directory so that tools/ditto (the model tool) and every staging
+; without hw/ build as before. Builds only in protoemu-hdl (Hardcaml v0.17.1).
+
+(library
+ (name ditto_rtl)
+ (modules rreplay)
+ (libraries ditto modelrun_model hardcaml protoemu_rtl)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error -a)))
+
+(executable
+ (name ditto_rtl_cli)
+ (modules ditto_rtl_cli)
+ (libraries ditto_rtl)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error -a)))

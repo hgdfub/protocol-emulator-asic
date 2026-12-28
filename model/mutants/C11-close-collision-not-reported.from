@@ -1,0 +1,1 @@
+warn "collision: firmware MOV ISR or CTL CLR_ISR not performed (packet close in the same cycle)"

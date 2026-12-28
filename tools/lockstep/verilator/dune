@@ -1,0 +1,8 @@
+; tools/lockstep/verilator: library lockstep_verilator, the Verilator RTL side of the lockstep harness (W4-J;
+; tools/lockstep/README.md H.11, docs/plans/w4-j/README.md). The bench (bench/bench.cpp) and the chip smoke (chip/)
+; are built by build.sh and chip/run.sh with Verilator, not by dune; gen/ and thru/ hold executables.
+(library
+ (name lockstep_verilator)
+ (modules vl_side)
+ (libraries lockstep modelrun_model unix)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error -a)))

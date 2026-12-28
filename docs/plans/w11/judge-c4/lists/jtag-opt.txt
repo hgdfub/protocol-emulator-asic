@@ -1,0 +1,8 @@
+# W11-JUDGE-C4 JTAG TAP optional rows (PROFILE.md §2.8, §2.4 last paragraph): the true shift registers and the
+# faster clocks. Outside the gate of the mandatory list; same plan (fw/jtag/plans/tap.json).
+J13-opt-thru   tap  rst rti:1 ir:8=AF dr:6=15 ir:4=E dr:40=5AC3F00F12
+J14-opt-irrst  tap  rst rti:1 ir:4=F w:11000/00001 w:1/1 rst rti:1 dr:32=00000000
+J15-opt-2m5    tap  rst rti:1 ir:4=F dr:8=A5 ir:4=E dr:32=00000000:p=16,1 ir:4=3 dr:6=2D --tck 400
+J16-opt-3m3    tap  rst rti:1 ir:4=F dr:8=A5 ir:4=E dr:32=00000000:p=16,1 ir:4=3 dr:6=2D --tck 300
+# fix 1 (2026-12-22): five rises with TMS = 1 from Capture-IR: a 0-bit instruction scan (Update-IR sees 0001)
+J28-opt-rstcap  tap  rst rti:1 ir:4=F w:11011111 rti:1 dr:8=FF

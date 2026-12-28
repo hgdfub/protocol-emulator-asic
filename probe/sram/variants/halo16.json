@@ -1,0 +1,9 @@
+{
+  "//": "Alternative floorplan (plan section 4 'backup B', main-session choice for plan 13-2): no FP_OBSTRUCTIONS,",
+  "//": "horizontal macro halo 16.48 um, as TeslaCoilerOW/ttihp-protocol-emulator@65cb65c6 variants6x4/config.overlay.json L14",
+  "//": "(Apache-2.0), which passed the official 6x4 CI. Vertical halo stays 10. Same macros and stripes, so the PDN",
+  "//": "script's exact counts are unchanged. Apply: tools/apply_variant.py --config <proj>/src/config.json --overlay variants/halo16.json",
+  "variant": "halo16",
+  "set": { "FP_MACRO_HORIZONTAL_HALO": 16.48 },
+  "delete": ["FP_OBSTRUCTIONS"]
+}

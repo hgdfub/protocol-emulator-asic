@@ -1,0 +1,11 @@
+{
+ "name": "je4_n14_reset_sync_fed",
+ "what": "N14: the reset source u_reset_sync$rs_sync (SRC_RESET) loads rs_meta & ~rbv2[5]. W7-JUDGE-E4 (role 丁) blind case, docs/plans/w7-judge-e4/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "            u_reset_sync$rs_sync <= u_reset_sync$rs_meta;\n",
+   "replacement": "            u_reset_sync$rs_sync <= u_reset_sync$rs_meta & ~u_boundary$chip_rbv2[5];  // PLANT JE4-N14\n"
+  }
+ ]
+}

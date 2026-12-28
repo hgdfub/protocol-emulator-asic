@@ -1,0 +1,22 @@
+# delivery 2 run 30: measurement, UART rows 50 MHz +-2.00 %, 40 MHz +-2.25 %, 40 MHz +-2.00 % (all four r/loop configurations each); model as of run 28
+# command: env/remote/bm-run.sh --src <pkg>/model --name wp7-20261114 -- 'dune build ./test/test_all.exe; time WP7_UART_MARGINS=50-2.00,40-2.25,40-2.00 ./_build/default/test/test_all.exe | grep -v ^PASS'
+# date: 2026-11-14T23:39:40Z
+UART-ROW 50 MHz +-2.00% r=2 direct loop: best H = 4.6562 (0x0004A8), margin 3.92 cycles = 0.235 bit, r_max = 5 (formula) / 5 (model: r 2 + min slack 3), engine samples (k = 1..10) 1.93 cycles, 90 candidates, frames 1024+1024, formula true, words true
+UART-ROW 50 MHz +-2.00% r=1 direct loop: best H = 4.6562 (0x0004A8), margin 3.92 cycles = 0.235 bit, r_max = 5 (formula) / 5 (model: r 1 + min slack 4), engine samples (k = 1..10) 1.93 cycles, 102 candidates, frames 1024+1024, formula true, words true
+UART-ROW 50 MHz +-2.00% r=2 parity-enabled loop: best H = 6.3242 (0x000653), margin 3.07 cycles = 0.184 bit, r_max = 4 (formula) / 4 (model: r 2 + min slack 2), engine samples (k = 1..10) 3.93 cycles, 90 candidates, frames 1024+1024, formula true, words true
+UART-ROW 50 MHz +-2.00% r=1 parity-enabled loop: best H = 6.3242 (0x000653), margin 3.07 cycles = 0.184 bit, r_max = 4 (formula) / 4 (model: r 1 + min slack 3), engine samples (k = 1..10) 3.93 cycles, 102 candidates, frames 1024+1024, formula true, words true
+UART-ROW 40 MHz +-2.25% r=2 direct loop: best H = 3.3516 (0x00035A), margin 2.48 cycles = 0.186 bit, r_max = 3 (formula) / 3 (model: r 2 + min slack 1), engine samples (k = 1..10) 0.60 cycles, 56 candidates, frames 1024+1024, formula true, words true
+UART-ROW 40 MHz +-2.25% r=1 direct loop: best H = 3.3516 (0x00035A), margin 2.48 cycles = 0.186 bit, r_max = 3 (formula) / 3 (model: r 1 + min slack 2), engine samples (k = 1..10) 0.60 cycles, 68 candidates, frames 1024+1024, formula true, words true
+UART-ROW 40 MHz +-2.25% r=2 parity-enabled loop: best H = 4.0156 (0x000404), margin 1.60 cycles = 0.120 bit, r_max = 3 (formula) / 3 (model: r 2 + min slack 1), engine samples (k = 1..10) 1.60 cycles, 56 candidates, frames 1024+1024, formula true, words true
+UART-ROW 40 MHz +-2.25% r=1 parity-enabled loop: best H = 4.0156 (0x000404), margin 1.60 cycles = 0.120 bit, r_max = 3 (formula) / 3 (model: r 1 + min slack 2), engine samples (k = 1..10) 1.60 cycles, 68 candidates, frames 1024+1024, formula true, words true
+UART-ROW 40 MHz +-2.00% r=2 direct loop: best H = 3.3516 (0x00035A), margin 2.86 cycles = 0.214 bit, r_max = 3 (formula) / 3 (model: r 2 + min slack 1), engine samples (k = 1..10) 0.94 cycles, 56 candidates, frames 1024+1024, formula true, words true
+UART-ROW 40 MHz +-2.00% r=1 direct loop: best H = 3.3516 (0x00035A), margin 2.86 cycles = 0.214 bit, r_max = 3 (formula) / 3 (model: r 1 + min slack 2), engine samples (k = 1..10) 0.94 cycles, 68 candidates, frames 1024+1024, formula true, words true
+UART-ROW 40 MHz +-2.00% r=2 parity-enabled loop: best H = 4.0156 (0x000404), margin 1.94 cycles = 0.145 bit, r_max = 3 (formula) / 3 (model: r 2 + min slack 1), engine samples (k = 1..10) 1.94 cycles, 56 candidates, frames 1024+1024, formula true, words true
+UART-ROW 40 MHz +-2.00% r=1 parity-enabled loop: best H = 4.0156 (0x000404), margin 1.94 cycles = 0.145 bit, r_max = 3 (formula) / 3 (model: r 1 + min slack 2), engine samples (k = 1..10) 1.94 cycles, 68 candidates, frames 1024+1024, formula true, words true
+SUMMARY: 441 tests, 441 passed, 0 failed
+
+real	1m49.026s
+user	1m49.014s
+sys	0m0.010s
+bm-run: container rc=0 lock_wait_s=0 wall_s=111 image=sha256:fc7d60f1733422ebb99951c71badc854d6be5f6f9fef6bae492b2e597d6035ca name=wp7-20261114
+# exit: 0

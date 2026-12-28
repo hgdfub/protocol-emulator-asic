@@ -1,0 +1,9 @@
+# model/test/t_core.ml pin.setx_drives_uio (program and configuration), plus an external level 1 on uio_in_0
+# from time 0, so that the self-drive mask of tape.md 2.4 (OE 0 -> 1) shows in M.
+period 20
+load 256 0 setx_park.hex     # CA11 SETX vp0=1, 6500 PARK
+op 258 wcfg 3 0x03 0x0001    # OSEL uio[0] = core0 vp0
+op 259 wcfg 3 0x05 0         # LISTEN_EN = 0
+op 260 start 0
+pad 0 uio_in_0 1
+run 400

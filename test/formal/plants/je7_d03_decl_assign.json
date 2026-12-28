@@ -1,0 +1,11 @@
+{
+ "name": "je7_d03_decl_assign",
+ "what": "D03: a declaration-assign `wire x = ui_in[0];` plus a later `assign x = ui_in[1];` (a new net that nothing reads). W7-JUDGE-E7 (role 丁) blind case, docs/plans/w7-judge-e7/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign uio_out = _1415;",
+   "replacement": "    wire je7_d03 = ui_in[0];  // PLANT JE7-D03\n    assign je7_d03 = ui_in[1];  // PLANT JE7-D03\n    assign uio_out = _1415;"
+  }
+ ]
+}

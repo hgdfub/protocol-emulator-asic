@@ -1,0 +1,10 @@
+{
+ "note": "W15 ind case (2026-12-28), property t4p_bmc3_k7: The FIFO read is no longer held back while DOUT holds an unsent word (recorder.ml read0 without ~nwv; chip _6019), so with the trace port granted a new word is read into DOUT every cycle. T4-P-WORD is violated: trace port on, at least three words in the record SRAM (the 5-word RESET bundle is enough); the serializer takes one word, stays busy for several cycles, and by its next take DOUT has been overwritten by later words, so the word delivered is not the next generated one.",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign _6019 = _6017 & _6018;\n",
+   "replacement": "    assign _6019 = _6017;\n"
+  }
+ ]
+}

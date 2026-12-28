@@ -1,0 +1,12 @@
+# W11 tier-C c1 bench calibration (role 辛): every row of lists/onewire.txt with the silent stub firmware
+# (docs/plans/w11/judge-c1/stub/stub-park.json): every functional row must be red (wanted outcome red:bits, rc green).
+S-W01-rom docs/plans/w11/judge-c1/stub/stub-park.json rst w:33 r:64 --want red:bits
+S-W02-skip docs/plans/w11/judge-c1/stub/stub-park.json rst w:CC,BE r:72 --want red:bits
+S-W03-match docs/plans/w11/judge-c1/stub/stub-park.json rst w:55 w:ROM w:BE r:72 --want red:bits
+S-W04-nomatch docs/plans/w11/judge-c1/stub/stub-park.json rst w:55 w:ROM' w:BE r:72 rst w:33 r:64 --want red:bits
+S-W05-order docs/plans/w11/judge-c1/stub/stub-park.json rst w:BE r:16 rst rst w:33 r:64 --want red:bits
+S-W06-rstmid docs/plans/w11/judge-c1/stub/stub-park.json rst w:CC,BE r:16 rst w:33 r:64 --want red:bits
+S-W07-romfn docs/plans/w11/judge-c1/stub/stub-park.json rst w:33 r:64 w:BE r:72 --want red:bits
+S-W08-fast docs/plans/w11/judge-c1/stub/stub-park.json --tim fast rst w:CC,BE r:72 rst w:33 r:64 --want red:bits
+S-W09-slow docs/plans/w11/judge-c1/stub/stub-park.json --tim slow rst w:55 w:ROM w:BE r:72 --want red:bits
+S-W10-rstmid0 docs/plans/w11/judge-c1/stub/stub-park.json rst w:CC,BE r:18 rst w:33 r:64 --want red:bits

@@ -1,0 +1,11 @@
+{
+ "name": "je6_mf06_mask_bit2",
+ "what": "MF06: a mask on a bit below 5: M[2] = V[2] & ~rbe2[2]. W7-JUDGE-E6 (role 丁) blind case, docs/plans/w7-judge-e6/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign _764 = { _239,\n                    _1507 };\n",
+   "replacement": "    assign _764 = { _239, _1507[4:3], u_boundary$chip_rbe2[2], _1507[1:0] };  // PLANT JE6-MF06\n"
+  }
+ ]
+}

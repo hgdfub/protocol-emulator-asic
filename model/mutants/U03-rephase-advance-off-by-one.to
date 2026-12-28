@@ -1,0 +1,1 @@
+if trigger then n.acc <- min ((p / 2) + (256 * (clkrec_adv o + 1))) (p - 256)

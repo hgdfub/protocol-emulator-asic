@@ -1,0 +1,4 @@
+tt_block_6x4_pgvdd.def: unmodified copy of TinyTapeout/tt-support-tools@d66cf179e7bc4d296362ab7e2e3b344dc3c4f665
+tech/ihp-sg13cmos5l/def/tt_block_6x4_pgvdd.def (Apache-2.0), the DEF template LibreLane applies to a 6x4
+block (FP_DEF_TEMPLATE). SHA-256 b46d9a0ee8352160e48dbc8312f092f985629061df736c7f46d58686535a76f4.
+Used by tools/tests/test_geom_check.py; geom_check.py itself reads the copy under <proj>/tt/.

@@ -1,0 +1,6 @@
+; predcheck.exe: the batch check of the bin predicates (tools/coverage/pred/README.md P.6), a thin main around
+; Lockstep.Predcheck.run on Covpred.batches (W4-N hook writer, 2026-11-21).
+(executable
+ (name predcheck)
+ (libraries lockstep covpred)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error -a)))

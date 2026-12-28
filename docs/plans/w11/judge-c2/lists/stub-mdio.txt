@@ -1,0 +1,16 @@
+# W11-JUDGE-C2 silent stub, MDIO (PROFILE §4): every row of mdio.txt with the stub plan. The chip never drives
+# MDIO, so TA bit 2 and the data of every read at its PHYAD are 1s: --want red:bits (the STA is unaffected, rc
+# green). st-M12-ab-b is the exception: its one frame goes to another PHYAD, where silence is the right answer, so
+# the stub must pass it (--want pass): M12-ab-b is the B half of an autonomy pair, not a functional row.
+st-M01-id docs/plans/w11/judge-c2/plans/stub-park.json rd:11:02 rd:11:03 --want red:bits
+st-M02-bm docs/plans/w11/judge-c2/plans/stub-park.json rd:11:01 rd:11:00 --want red:bits
+st-M03-wr docs/plans/w11/judge-c2/plans/stub-park.json wr:11:00=2100 rd:11:00 wr:11:00=0C7F rd:11:00 --want red:bits
+st-M04-ro docs/plans/w11/judge-c2/plans/stub-park.json wr:11:02=0000 wr:11:01=FFFF rd:11:02 rd:11:01 --want red:bits
+st-M05-addr docs/plans/w11/judge-c2/plans/stub-park.json rd:12:01 wr:01:00=0000 rd:11:00 rd:10:02 --want red:bits
+st-M06-fast docs/plans/w11/judge-c2/plans/stub-park.json rd:11:02 wr:11:00=1000 rd:11:00 rd:11:01 --mdc 400 --want red:bits
+st-M07-aper docs/plans/w11/judge-c2/plans/stub-park.json rd:11:03:p45=20000 wr:11:00=2180:p60=20000 rd:11:00:p48=50000 --want red:bits
+st-M08-inv docs/plans/w11/judge-c2/plans/stub-park.json c45:11:01 rd:11:01 op11:11:02 op00:11:00 rd:11:00 --want red:bits
+st-M09-pha docs/plans/w11/judge-c2/plans/stub-park.json rd:0F:02 rd:0E:02 wr:1E:00=0000 rd:0E:00 --phyad 0E --want red:bits
+st-M10-gl docs/plans/w11/judge-c2/plans/stub-park.json rd:11:02 wr:11:00=2100 rd:11:00 --mdc 400 --want red:bits
+st-M11-ab-a docs/plans/w11/judge-c2/plans/stub-park.json rd:11:02 --ab A --want red:bits
+st-M12-ab-b docs/plans/w11/judge-c2/plans/stub-park.json rd:10:02 --ab B --want pass

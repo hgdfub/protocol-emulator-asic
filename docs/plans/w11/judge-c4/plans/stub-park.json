@@ -1,0 +1,15 @@
+{
+ "plan": "stub-park",
+ "_comment": "W11-JUDGE-C4 silent stub firmware (PROFILE section 4): one PARK word (isa.md: PARK = WAIT !ALWAYS = 0x6500, never retires); no configuration, so no pad is driven. rx_format carries the classes of both protocols (JTAG ir, SWD wr); the stub pushes nothing",
+ "clk": 25,
+ "words": [25856],
+ "cfg_bursts": [],
+ "chip_cfg": [],
+ "regs": [],
+ "prefill": [],
+ "actions": [],
+ "end_after": 4000,
+ "final_reads": [],
+ "rx_format": {"ir": {"mask": 65520, "match": 32768, "shift": 0},
+               "wr": {"mask": 65532, "match": 32768, "a_shift": 0}, "data": "lo_hi"}
+}

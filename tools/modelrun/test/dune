@@ -1,0 +1,11 @@
+; modelrun tests: one PASS/FAIL line per check, exit 1 on any failure (no expect-promotion). The test runs the
+; CLI (../modelrun_cli.exe) and python3 with test/judges/vcd1.py from its build directory.
+
+(test
+ (name test_modelrun)
+ (libraries modelrun modelrun_model)
+ (flags (:standard -w +a-4-9-26-27-32-35-37-40-41-42-44-45-69-70))
+ (deps
+  ../modelrun_cli.exe
+  (glob_files fixtures/*)
+  ../../../test/judges/vcd1.py))

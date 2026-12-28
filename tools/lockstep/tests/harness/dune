@@ -1,0 +1,5 @@
+; Tests of the lockstep harness (W4-C; tools/lockstep/README.md section H.9). run-tests.sh runs them.
+(executables
+ (names test_lockstep gen_stims)
+ (libraries lockstep lockstep_cyclesim modelrun_model modelrun ditto base hardcaml protoemu_rtl)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70-26-27-32-33-35-37-69 -warn-error -a)))

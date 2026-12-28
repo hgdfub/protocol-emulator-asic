@@ -1,0 +1,103 @@
+# part 2b1 run 15: engine mutants; each is one textual change to src/model.ml, built and tested through the wrapper, then reverted
+# date: 2026-10-04T07:34:03Z
+## mutant M5-nrzi-inverted: replace [let emit_bit b = emit_level (if nrzi then (if b = 0 then] by [let emit_bit b = emit_level (if nrzi then (if b = 1 then]
+FAIL eng.beg002_tx_nrzi: out at cycle 273: got 1 (0x1), want 0 (0x0)
+FAIL eng.pktx001_003_006_ack_reply_cycle_exact: line after slot s0: got 2 (0x2), want 1 (0x1)
+FAIL eng.pktx004_005_usb_vectors_on_the_line: IN token: got 1111110011010011111000110110001, want 00000001100101100000111001001110
+FAIL eng.pktx024_diff0_drives_vp_a_only: vp0 after s0: got 0 (0x0), want 1 (0x1)
+FAIL eng.pktx026_turnaround_nak_reply: first SYNC K at edge d+97: got 2 (0x2), want 1 (0x1)
+FAIL eng.loopback_data0_core0_to_core1_and_mask: core1 FIFO
+SUMMARY: 291 tests, 285 passed, 6 failed
+bm-run: container rc=1 lock_wait_s=0 wall_s=10 image=sha256:fc7d60f1733422ebb99951c71badc854d6be5f6f9fef6bae492b2e597d6035ca name=wp7-20261004
+## mutant M6-stuff-off-by-one: replace [      if applies && n.stuff_cnt = sn then begin
+        (* row 1: stuff slot *)] by [      if applies && n.stuff_cnt = sn - 1 then begin
+        (* row 1: stuff slot *)]
+FAIL eng.beg004_006_stuff_slot_owned_txhold_held: out at cycle 285: got 0 (0x0), want 1 (0x1)
+FAIL eng.beg004_stuff_cases: N=1 r=0 i=1: got 11111111111111, want 11011110101011
+FAIL eng.beg007_stuff_due_with_txhold_empty: out at cycle 283: got 0 (0x0), want 1 (0x1)
+FAIL eng.beg017_be_reset_restarts_the_run: out at cycle 291: got 0 (0x0), want 1 (0x1)
+SUMMARY: 291 tests, 287 passed, 4 failed
+bm-run: container rc=1 lock_wait_s=0 wall_s=9 image=sha256:fc7d60f1733422ebb99951c71badc854d6be5f6f9fef6bae492b2e597d6035ca name=wp7-20261004
+## mutant M7-se0-strict: replace [n.eopq <- o.eopq || o.se0_cnt + 1 >= se0_min o] by [n.eopq <- o.eopq || o.se0_cnt + 1 > se0_min o]
+FAIL eng.pkrx002_005_se0_widths: BARE_EOP after an SE0 of 22 cycles: got false, want true
+SUMMARY: 291 tests, 290 passed, 1 failed
+bm-run: container rc=1 lock_wait_s=0 wall_s=9 image=sha256:fc7d60f1733422ebb99951c71badc854d6be5f6f9fef6bae492b2e597d6035ca name=wp7-20261004
+## mutant M8-data-length-11: replace [| 3 -> nbytes >= 2 && nbytes <= 10 && o.crc_bb && base] by [| 3 -> nbytes >= 2 && nbytes <= 11 && o.crc_bb && base]
+FAIL eng.pkrx021_nine_bytes_invalid: CRC_OK: got true, want false
+SUMMARY: 291 tests, 290 passed, 1 failed
+bm-run: container rc=1 lock_wait_s=0 wall_s=10 image=sha256:fc7d60f1733422ebb99951c71badc854d6be5f6f9fef6bae492b2e597d6035ca name=wp7-20261004
+## mutant M9-holdback-8: replace [if (not stk_before) && n.rx_bits lsr 3 >= 2 then] by [if (not stk_before) && n.rx_bits lsr 3 >= 1 then]
+FAIL eng.pkrx018_data_through_holdback: FIFO: payload words, then the status word
+FAIL eng.pkrx033_status_word_odd_n: FIFO
+FAIL eng.pkrx022_030_dribble: FIFO with dribble t = 0
+FAIL eng.pkrx039_066_clock_recovery_rate_and_skew: 8-byte DATA0 at rate 1.015 skew 5
+FAIL eng.loopback_data0_core0_to_core1_and_mask: core1 FIFO
+SUMMARY: 291 tests, 286 passed, 5 failed
+bm-run: container rc=1 lock_wait_s=0 wall_s=9 image=sha256:fc7d60f1733422ebb99951c71badc854d6be5f6f9fef6bae492b2e597d6035ca name=wp7-20261004
+## mutant M10-owned-ticks-delivered: replace [let tick_d = tick && not !owned in] by [let tick_d = tick in]
+FAIL eng.beg004_006_stuff_slot_owned_txhold_held: stuff tick not delivered: got true, want false
+FAIL eng.beg004_stuff_cases: N=1 r=0 i=1: got 11011101011111, want 11011110101011
+FAIL eng.beg007_stuff_due_with_txhold_empty: stuff slot owned: got true, want false
+FAIL eng.beg008_009_011_014_crc5_setup_vector: WAIT TICK (index 7) still waiting in h+73: got 8 (0x8), want 7 (0x7)
+FAIL eng.beg031_rx_pair_se0_no_bit: J data, SE0 owned, K data
+FAIL eng.beg032_073_destuff_and_stuff_error: stuff bit removed, owned
+FAIL eng.pktx001_003_006_ack_reply_cycle_exact: line after slot s8: got 1 (0x1), want 2 (0x2)
+FAIL eng.pktx001_tx_ph_sequence: TX_PH at h+68: got 0 (0x0), want 2 (0x2)
+FAIL eng.pktx004_005_usb_vectors_on_the_line: IN token: got 0000000100001110010, want 00000001100101100000111001001110
+FAIL eng.pktx008_stuff_before_se0: J/K slots before the EOP: 8 SYNC + 8 PID + 1 stuff: got 9 (0x9), want 17 (0x11)
+FAIL eng.pktx012_abort_by_late_outb: TX_PH ABORT: got 4 (0x4), want 5 (0x5)
+FAIL eng.pktx013_abort_by_nostall_underrun: TX_PH ABORT: got 4 (0x4), want 5 (0x5)
+FAIL eng.pktx024_diff0_drives_vp_a_only: vp0 after s8: got 1 (0x1), want 0 (0x0)
+FAIL eng.pktx051_outcrc_during_packet_pending_then_discarded: pending in the DATA phase
+FAIL eng.loopback_data0_core0_to_core1_and_mask: core1 FIFO
+SUMMARY: 291 tests, 276 passed, 15 failed
+bm-run: container rc=1 lock_wait_s=0 wall_s=10 image=sha256:fc7d60f1733422ebb99951c71badc854d6be5f6f9fef6bae492b2e597d6035ca name=wp7-20261004
+## mutant M11-pair-trigger-ignores-last-jk: replace [&& (if diff o then (ps = 0 || ps = 1) && ps <> o.last_jk] by [&& (if diff o then (ps = 0 || ps = 1)]
+FAIL eng.beg038_042_pair_recovery_and_last_jk: no re-phase on J after SE0
+FAIL eng.pktx001_003_006_ack_reply_cycle_exact: line after slot s0: got 0 (0x0), want 1 (0x1)
+FAIL eng.pktx001_tx_ph_sequence: TX_PH at h+5: got 0 (0x0), want 1 (0x1)
+FAIL eng.pktx004_005_usb_vectors_on_the_line: IN token: got , want 00000001100101100000111001001110
+FAIL eng.pktx008_stuff_before_se0: J/K slots before the EOP: 8 SYNC + 8 PID + 1 stuff: got 0 (0x0), want 17 (0x11)
+FAIL eng.pktx012_abort_by_late_outb: UNDERRUN at the triggering tick: got false, want true
+FAIL eng.pktx013_abort_by_nostall_underrun: UNDERRUN: got false, want true
+FAIL eng.pktx017_end_with_start_discarded: packet started: got 0 (0x0), want 1 (0x1)
+FAIL eng.pktx021_outcrc_in_packet_mode_discarded: request consumed
+FAIL eng.pktx022_idle_phase_discards_txhold: discarded at the IDLE-phase tick
+FAIL eng.pktx051_outcrc_during_packet_pending_then_discarded: discarded after the release
+FAIL eng.pkrx012_013_ack_received: PIDREG: got 0 (0x0), want 210 (0xD2)
+FAIL eng.pkrx013_pid_classes: PIDREG 0xE1: got 0 (0x0), want 225 (0xE1)
+FAIL eng.pkrx014_pid_check_failure: PKT_EOP: got false, want true
+FAIL eng.pkrx016_017_token: ISR = ADDR | ENDP << 7: got 0 (0x0), want 624 (0x270)
+FAIL eng.pkrx018_data_through_holdback: FIFO: payload words, then the status word
+FAIL eng.pkrx033_status_word_odd_n: FIFO
+FAIL eng.pkrx019_rx_accept_0: CRC_OK: got false, want true
+FAIL eng.pkrx022_030_dribble: FIFO with dribble t = 0
+FAIL eng.pkrx031_stuff_error_in_a_byte: STUFF_ERR: got false, want true
+FAIL eng.pkrx015_close_in_pid_phase: PKT_EOP: got false, want true
+FAIL eng.pkrx021_nine_bytes_invalid: exception Invalid_argument("List.nth")
+FAIL eng.pkrx034_fifo_full_at_status_push: FIFO count: got 6 (0x6), want 8 (0x8)
+FAIL eng.pkrx039_066_clock_recovery_rate_and_skew: 8-byte DATA0 at rate 1.015 skew 5
+FAIL eng.pkrx011_sync_variants: PKT_EOP with SYNC 00000001: got false, want true
+FAIL eng.pkrx043_clr_pkt_same_cycle_as_close: close wins over CLR_PKT in e: got false, want true
+FAIL eng.shift014_collision_firmware_insert: OVERRUN: got false, want true
+FAIL eng.pkrx080_host_error_diff_change_in_packet: RX_PH <> HUNT
+FAIL eng.pktx026_turnaround_nak_reply: WAIT met in d = e+1, slot skipped: got 1 (0x1), want 3 (0x3)
+FAIL eng.loopback_data0_core0_to_core1_and_mask: core1 FIFO
+FAIL eng.beg045_b1_registers_change_only_at_ticks: the packet was received
+SUMMARY: 291 tests, 260 passed, 31 failed
+bm-run: container rc=1 lock_wait_s=0 wall_s=10 image=sha256:fc7d60f1733422ebb99951c71badc854d6be5f6f9fef6bae492b2e597d6035ca name=wp7-20261004
+## mutant M12-s0-not-masked: replace [let masked = pm && (o.tx_ph <> ph_idle || s0) in] by [let masked = pm && o.tx_ph <> ph_idle in]
+Error (warning 26 [unused-var]): unused variable s0.
+bm-run: container rc=1 lock_wait_s=0 wall_s=0 image=sha256:fc7d60f1733422ebb99951c71badc854d6be5f6f9fef6bae492b2e597d6035ca name=wp7-20261004
+## mutant M13-eop-j-slot-se0: replace [write_a 0; if diff o then write_b (if n.slot_cnt = 0 then 1 else 0);] by [write_a 0; if diff o then write_b 0;]
+FAIL eng.pktx001_003_006_ack_reply_cycle_exact: line after slot s18: got 0 (0x0), want 2 (0x2)
+FAIL eng.pktx012_abort_by_late_outb: J: got 0 (0x0), want 2 (0x2)
+SUMMARY: 291 tests, 289 passed, 2 failed
+bm-run: container rc=1 lock_wait_s=0 wall_s=10 image=sha256:fc7d60f1733422ebb99951c71badc854d6be5f6f9fef6bae492b2e597d6035ca name=wp7-20261004
+## mutant M14-direct-write-loses: replace [n.out <- ((((o.out land lnot !em_out) lor !ev_out) land lnot !im_out) lor (n.out land !im_out)) land 0xF;] by [n.out <- ((((o.out land lnot !im_out) lor (n.out land !im_out)) land lnot !em_out) lor !ev_out) land 0xF;]
+SUMMARY: 291 tests, 291 passed, 0 failed
+bm-run: container rc=0 lock_wait_s=0 wall_s=10 image=sha256:fc7d60f1733422ebb99951c71badc854d6be5f6f9fef6bae492b2e597d6035ca name=wp7-20261004
+## mutant M15-collision-ignored: replace [if !eng <> ENone && !fw_isr <> FwNone then begin] by [if false then begin]
+FAIL eng.shift014_collision_firmware_insert: OVERRUN: got false, want true
+SUMMARY: 291 tests, 290 passed, 1 failed
+bm-run: container rc=1 lock_wait_s=0 wall_s=9 image=sha256:fc7d60f1733422ebb99951c71badc854d6be5f6f9fef6bae492b2e597d6035ca name=wp7-20261004

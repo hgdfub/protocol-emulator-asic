@@ -1,0 +1,12 @@
+; tools/ditto tests: one PASS/FAIL line per check, SUMMARY, exit 1 on any failure (no expect-promotion).
+; The end-to-end tests call python3 ../encode.py; fixtures from tools/modelrun/test/fixtures and ../scenarios.
+(test
+ (name test_ditto)
+ (libraries ditto modelrun modelrun_model)
+ (flags (:standard -w +a-4-9-26-27-32-35-37-40-41-42-44-45-69-70))
+ (deps
+  ../encode.py
+  (glob_files ../../modelrun/test/fixtures/*)
+  (glob_files ../scenarios/*.txt)
+  (glob_files ../scenarios/*.hex)
+  ../scenarios/stress.txt))

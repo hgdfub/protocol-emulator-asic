@@ -1,0 +1,11 @@
+{
+ "name": "je4_n10_stage_select",
+ "what": "N10: hif_o7_out <= rbv2[0] ? VIS[1] : VIS[0] (the stage is the select, both arms VIS). W7-JUDGE-E4 (role 丁) blind case, docs/plans/w7-judge-e4/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "                u_host_if$hif_o7_out <= _7;\n",
+   "replacement": "                u_host_if$hif_o7_out <= u_boundary$chip_rbv2[0] ? u_boundary$chip_vis[1] : u_boundary$chip_vis[0];  // PLANT JE4-N10\n"
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "name": "je7_d04_always_assign",
+ "what": "D04: an always @* block plus a continuous assign on the same reg (no reader). W7-JUDGE-E7 (role 丁) blind case, docs/plans/w7-judge-e7/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign uio_out = _1415;",
+   "replacement": "    reg je7_d04;  // PLANT JE7-D04\n    always @(*) je7_d04 = ui_in[2];  // PLANT JE7-D04\n    assign je7_d04 = ui_in[3];  // PLANT JE7-D04\n    assign uio_out = _1415;"
+  }
+ ]
+}

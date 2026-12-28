@@ -1,0 +1,6 @@
+; Directed V2 stimulus set "trav" (role 乙, 2026-11-23; ruling 84 (b) and (f)): travset.exe gen OUTDIR | bad.
+; Contract: the comment at the top of travset.ml and docs/plans/w4-trav/README.md. docs/plans/w4-trav/job.sh runs it.
+(executable
+ (name travset)
+ (libraries lockstep modelrun_model protoemu_asm)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70-26-27-32-33-35-37-69 -warn-error -a)))

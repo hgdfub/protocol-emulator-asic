@@ -1,0 +1,26 @@
+# W11-JUDGE-D2 SD host rows (PROFILE.md §2.8). KEY PLAN pat=HH [switch...] [--want W]
+D01-nom init pat=AA
+D02-ready0 init pat=55 busy=0 ccs=0
+D03-busy3 init pat=3C busy=3
+D04-early init pat=00 ncr=2 odly=0
+D05-late init pat=FF ncr=64 odly=50
+D06-mix init pat=96 busy=2 ncr=2,64,7,33 rca=FFFE cid=FFFFFFFF00000000A5A5A5A55A5A01 odly=25
+D07-v1 init pat=A5 ver=1
+D08-pat init pat=AA bad=pat:01
+D09-vca init pat=5A bad=vca:2
+D10-crc8 init pat=C3 bad=crc:8
+D11-crc55 init pat=0F busy=2 bad=crc:55:2
+D12-bit3 init pat=F0 bad=bit:3:30
+D13-none55 init pat=11 bad=none:55
+D14-none41 init pat=77 busy=2 bad=none:41:2
+D15-none2 init pat=E1 bad=none:2
+D16-none3 init pat=1E bad=none:3
+D17-rate100 init100 pat=AA rate=100
+D18-gl init pat=69 busy=0 ncr=3
+D19-crcecho init pat=13 bad=bit:8:9
+D20-flip-ready init pat=B4 bad=bit:41:39
+D21-flip-busy init pat=4B busy=0 bad=bit:41:39
+D22-vca9 init pat=A7 bad=vca:9
+D23-busy12 init pat=AA busy=12
+D24-rs5 init pat=DA ccs=0 busy=4 ncr=19,17 rca=5B84 cid=285490EDEC57A4B885CFEC4ECBB681 bad=bit:55:16:5
+D25-none55-3 init pat=36 busy=3 bad=none:55:3

@@ -1,0 +1,11 @@
+{
+ "name": "w7jfix6_mf_const0",
+ "what": "W7-JFIX6 round 2 (ruling W7-190): a constant M bit: chip_m[6] = V[6] & ~rbe2[1] & 0 = 0 (a cell output, not a constant net; inputs unchanged). Violates tape.md:280 (M = V AND NOT mask, mask = rbe2). Expected: FAIL by M-FUNC. Anchor at tt/src/protoemu_chip.v sha256 6853e64e (pin 4d5de8f5)",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign chip_m = chip_sync2 & _765;\n",
+   "replacement": "    assign chip_m = chip_sync2 & _765 & ~13'b0000001000000;  // PLANT W7JFIX6-MF-CONST0\n"
+  }
+ ]
+}

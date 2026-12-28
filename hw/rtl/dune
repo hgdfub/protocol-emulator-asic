@@ -1,0 +1,7 @@
+; protoemu product RTL (W4 onward; W4 plan 定1). hw/ is the design-ID ROOT (tape.md §7).
+; Builds only in protoemu-hdl (Hardcaml v0.17.1); tests are in test/rtl, the generator in hw/gen.
+(library
+ (name protoemu_rtl)
+ (libraries base hardcaml protoemu_isa)
+ (preprocess
+  (pps ppx_jane ppx_hardcaml)))

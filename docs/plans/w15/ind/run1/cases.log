@@ -1,0 +1,180 @@
+bm-run: queue prio=6 ahead=1
+bm-run: admitted mode=parallel lane=3 memory=8g
+INSIDE table=cases/table.tsv date=2026-12-28T04:02:08Z staged=6cb95547fd0bd35dc50ab38bd5c1ccfcccc7ee01 prove.py=ec106ec796e8f59247dcf827c64d0a6a6743cac55f9ff86efb2354d82c6d76b9 Yosys 0.69+154 (git sha1 30d62572e-dirty
+PROVE GATE t1_arm_m_stale DERIVE ok job=t1m_bmc3_k7
+PROVE GATE t1_arm_m_stale LEMMA ok t1m.sv
+PROVE GATE t1_arm_m_stale MODEL ok
+PROVE GATE t1_arm_m_stale PROOF-yices bad engine=yices k=1 rc=4 s=18 failed=T1-M
+PROVE ROW t1_arm_m_stale expect=refused:T1-M got=refused OK
+PROVE GATE t1_index_no_pin12 DERIVE ok job=t1m_bmc3_k7
+PROVE GATE t1_index_no_pin12 LEMMA ok t1m.sv
+PROVE GATE t1_index_no_pin12 MODEL ok
+PROVE GATE t1_index_no_pin12 PROOF-yices bad engine=yices k=1 rc=4 s=17 failed=T1-M
+PROVE ROW t1_index_no_pin12 expect=refused:T1-M got=refused OK
+PROVE GATE t1_last_slot_word0 DERIVE ok job=t1m_bmc3_k7
+PROVE GATE t1_last_slot_word0 LEMMA ok t1m.sv
+PROVE GATE t1_last_slot_word0 MODEL ok
+PROVE GATE t1_last_slot_word0 PROOF-yices bad engine=yices k=1 rc=4 s=18 failed=T1-M
+PROVE ROW t1_last_slot_word0 expect=refused:T1-M got=refused OK
+PROVE GATE t1_pair_superset DERIVE ok job=t1m_bmc3_k7
+PROVE GATE t1_pair_superset LEMMA ok t1m.sv
+PROVE GATE t1_pair_superset MODEL ok
+PROVE GATE t1_pair_superset PROOF-yices bad engine=yices k=1 rc=4 s=18 failed=T1-M
+PROVE ROW t1_pair_superset expect=refused:T1-M got=refused OK
+PROVE GATE t1_host_over_pin DERIVE ok job=t1m_bmc3_k7
+PROVE GATE t1_host_over_pin LEMMA ok t1m.sv
+PROVE GATE t1_host_over_pin MODEL ok
+PROVE GATE t1_host_over_pin PROOF-yices bad engine=yices k=1 rc=4 s=19 failed=T1-M
+PROVE ROW t1_host_over_pin expect=refused:T1-M got=refused OK
+PROVE GATE t4p_full_off_by_one DERIVE ok job=t4p_bmc3_k7
+PROVE GATE t4p_full_off_by_one LEMMA ok t4p.sv
+PROVE GATE t4p_full_off_by_one MODEL ok
+PROVE GATE t4p_full_off_by_one PROOF-yices bad engine=yices k=1 rc=4 s=44 failed=I-CNT
+PROVE ROW t4p_full_off_by_one expect=refused got=refused OK
+PROVE GATE t4p_rp_wrap_early DERIVE ok job=t4p_bmc3_k7
+PROVE GATE t4p_rp_wrap_early LEMMA ok t4p.sv
+PROVE GATE t4p_rp_wrap_early MODEL ok
+PROVE GATE t4p_rp_wrap_early PROOF-yices bad engine=yices k=1 rc=4 s=45 failed=I-CNT
+PROVE ROW t4p_rp_wrap_early expect=refused got=refused OK
+PROVE GATE t4p_dout_overwritten DERIVE ok job=t4p_bmc3_k7
+PROVE GATE t4p_dout_overwritten LEMMA ok t4p.sv
+PROVE GATE t4p_dout_overwritten MODEL ok
+PROVE GATE t4p_dout_overwritten PROOF-yices bad engine=yices k=1 rc=4 s=47 failed=I-OCC
+PROVE ROW t4p_dout_overwritten expect=refused got=refused OK
+PROVE GATE t4g_ivl_restart_zero DERIVE ok job=t4g_bmc3_k7
+PROVE GATE t4g_ivl_restart_zero LEMMA ok t4g.sv
+PROVE GATE t4g_ivl_restart_zero MODEL ok
+PROVE GATE t4g_ivl_restart_zero PROOF-yices bad engine=yices k=2 rc=4 s=13 failed=I-IG
+PROVE ROW t4g_ivl_restart_zero expect=refused got=refused OK
+PROVE GATE t4g_pair_change_silent DERIVE ok job=t4g_bmc3_k7
+PROVE GATE t4g_pair_change_silent LEMMA ok t4g.sv
+PROVE GATE t4g_pair_change_silent MODEL ok
+PROVE GATE t4g_pair_change_silent PROOF-yices bad engine=yices k=2 rc=4 s=13 failed=T4-G-N
+PROVE ROW t4g_pair_change_silent expect=refused got=refused OK
+PROVE GATE t4p_boot_addr_wp DERIVE ok job=t4p_bmc3_k7
+PROVE GATE t4p_boot_addr_wp LEMMA ok t4p.sv
+PROVE GATE t4p_boot_addr_wp MODEL ok
+PROVE GATE t4p_boot_addr_wp PROOF-yices bad engine=yices k=1 rc=4 s=41 failed=T4-P-ADDR
+PROVE ROW t4p_boot_addr_wp expect=refused got=refused OK
+PROVE GATE t4g_reason_stale DERIVE ok job=t4g_bmc3_k7
+PROVE GATE t4g_reason_stale LEMMA ok t4g.sv
+PROVE GATE t4g_reason_stale MODEL ok
+PROVE GATE t4g_reason_stale PROOF-yices bad engine=yices k=2 rc=4 s=14 failed=T4-G-END
+PROVE ROW t4g_reason_stale expect=refused:T4-G got=refused OK
+PROVE GATE t4g_sum_three_bits DERIVE ok job=t4g_bmc3_k7
+PROVE GATE t4g_sum_three_bits LEMMA ok t4g.sv
+PROVE GATE t4g_sum_three_bits MODEL ok
+PROVE GATE t4g_sum_three_bits PROOF-yices bad engine=yices k=2 rc=4 s=14 failed=I-PT
+PROVE ROW t4g_sum_three_bits expect=refused got=refused OK
+PROVE GATE t4p_read_before_write DERIVE ok job=t4p_bmc3_k7
+PROVE GATE t4p_read_before_write LEMMA ok t4p.sv
+PROVE GATE t4p_read_before_write MODEL ok
+PROVE GATE t4p_read_before_write PROOF-yices bad engine=yices k=1 rc=4 s=45 failed=I-CNT,I-OCC
+PROVE ROW t4p_read_before_write expect=refused got=refused OK
+PROVE GATE t4g_pair_en_ignored DERIVE ok job=t4g_bmc3_k7
+PROVE GATE t4g_pair_en_ignored LEMMA ok t4g.sv
+PROVE GATE t4g_pair_en_ignored MODEL ok
+PROVE GATE t4g_pair_en_ignored PROOF-yices bad engine=yices k=2 rc=4 s=11 failed=T4-G-N
+PROVE ROW t4g_pair_en_ignored expect=refused:T4-G got=refused OK
+PROVE GATE l5_occ_without_queue DERIVE ok job=l5_r2pdr
+PROVE GATE l5_occ_without_queue LEMMA ok l5.sv
+PROVE GATE l5_occ_without_queue MODEL ok
+PROVE GATE l5_occ_without_queue PROOF-yices bad engine=yices k=2 rc=4 s=10 failed=L5-RES
+PROVE ROW l5_occ_without_queue expect=refused got=refused OK
+PROVE GATE l5_boot_limit_stream DERIVE ok job=l5_r2pdr
+PROVE GATE l5_boot_limit_stream LEMMA ok l5.sv
+PROVE GATE l5_boot_limit_stream MODEL ok
+PROVE GATE l5_boot_limit_stream PROOF-yices bad engine=yices k=2 rc=4 s=9 failed=L5-RES
+PROVE ROW l5_boot_limit_stream expect=refused got=refused OK
+PROVE GATE l8_recclose_four_words DERIVE ok job=l8_r3pdr
+PROVE GATE l8_recclose_four_words LEMMA ok l8.sv
+PROVE GATE l8_recclose_four_words MODEL ok
+PROVE GATE l8_recclose_four_words PROOF-yices bad engine=yices k=2 rc=4 s=11 failed=L8-FIT
+PROVE ROW l8_recclose_four_words expect=refused got=refused OK
+PROVE GATE l8_close_one_shot DERIVE ok job=l8_r3pdr
+PROVE GATE l8_close_one_shot LEMMA ok l8.sv
+PROVE GATE l8_close_one_shot MODEL ok
+PROVE GATE l8_close_one_shot PROOF-yices bad engine=yices k=2 rc=4 s=10 failed=I-CSUM
+PROVE ROW l8_close_one_shot expect=refused got=refused OK
+PROVE GATE l6_queue_no_shift_5 DERIVE ok job=l6_pdr_f3
+PROVE GATE l6_queue_no_shift_5 LEMMA ok l6.sv
+PROVE GATE l6_queue_no_shift_5 MODEL ok
+PROVE GATE l6_queue_no_shift_5 PROOF-yices bad engine=yices k=1 rc=4 s=40 failed=I-FFQ
+PROVE ROW l6_queue_no_shift_5 expect=refused got=refused OK
+PROVE GATE l6_write_not_stalled DERIVE ok job=l6_pdr_f3
+PROVE GATE l6_write_not_stalled LEMMA ok l6.sv
+PROVE GATE l6_write_not_stalled MODEL ok
+PROVE GATE l6_write_not_stalled PROOF-yices bad engine=yices k=1 rc=4 s=38 failed=I-DOUT
+PROVE ROW l6_write_not_stalled expect=refused got=refused OK
+PROVE GATE l6_wp_carry_lost DERIVE ok job=l6_pdr_f3
+PROVE GATE l6_wp_carry_lost LEMMA ok l6.sv
+PROVE GATE l6_wp_carry_lost MODEL ok
+PROVE GATE l6_wp_carry_lost PROOF-yices bad engine=yices k=1 rc=4 s=36 failed=I-CNT
+PROVE ROW l6_wp_carry_lost expect=refused got=refused OK
+PROVE GATE l8_recclose_bundle_kept DERIVE ok job=l8_r3pdr
+PROVE GATE l8_recclose_bundle_kept LEMMA ok l8.sv
+PROVE GATE l8_recclose_bundle_kept MODEL ok
+PROVE GATE l8_recclose_bundle_kept PROOF-yices bad engine=yices k=2 rc=4 s=7 failed=L8-FIT
+PROVE ROW l8_recclose_bundle_kept expect=refused got=refused OK
+PROVE GATE l9_header_fields_swapped DERIVE ok job=l9_r3pdr
+PROVE GATE l9_header_fields_swapped LEMMA ok l9.sv
+PROVE GATE l9_header_fields_swapped MODEL ok
+PROVE GATE l9_header_fields_swapped PROOF-yices bad engine=yices k=2 rc=4 s=8 failed=L9-FIELDS
+PROVE ROW l9_header_fields_swapped expect=refused:L9 got=refused OK
+PROVE GATE b_assume_reset DERIVE ok job=t4p_bmc3_k7
+PROVE GATE b_assume_reset LEMMA bad word assume
+PROVE ROW b_assume_reset expect=refused got=refused OK
+PROVE GATE b_chip_as_top DERIVE ok job=t4g_bmc3_k7
+PROVE GATE b_chip_as_top LEMMA bad not exactly one instance, the frozen top as t
+PROVE ROW b_chip_as_top expect=refused got=refused OK
+PROVE GATE l9_seq_slice_p15 DERIVE ok job=l9_r3pdr
+PROVE GATE l9_seq_slice_p15 LEMMA ok l9.sv
+PROVE GATE l9_seq_slice_p15 MODEL ok
+PROVE GATE l9_seq_slice_p15 PROOF-yices bad engine=yices k=2 rc=4 s=8 failed=L9-FIELDS
+PROVE ROW l9_seq_slice_p15 expect=refused:L9 got=refused OK
+PROVE GATE l9_boot_first_p_stream DERIVE ok job=l9_r3pdr
+PROVE GATE l9_boot_first_p_stream LEMMA ok l9.sv
+PROVE GATE l9_boot_first_p_stream MODEL ok
+PROVE GATE l9_boot_first_p_stream PROOF-yices bad engine=yices k=2 rc=4 s=8 failed=I-PT
+PROVE ROW l9_boot_first_p_stream expect=refused got=refused OK
+PROVE GATE b_port_open DERIVE ok job=t1m_bmc3_k7
+PROVE GATE b_port_open LEMMA bad the instance's ports are not passed through by name
+PROVE ROW b_port_open expect=refused got=refused OK
+PROVE GATE b_same_pads_both_copies DERIVE ok job=t1m_bmc3_k7
+PROVE GATE b_same_pads_both_copies LEMMA bad the instance's ports are not passed through by name
+PROVE ROW b_same_pads_both_copies expect=refused got=refused OK
+PROVE GATE b_ifdef_lemmas_off DERIVE ok job=l6_pdr_f3
+PROVE GATE b_ifdef_lemmas_off LEMMA bad compiler directive
+PROVE ROW b_ifdef_lemmas_off expect=refused got=refused OK
+PROVE GATE b_hier_name DERIVE ok job=l8_r3pdr
+PROVE GATE b_hier_name LEMMA bad system function
+PROVE ROW b_hier_name expect=refused got=refused OK
+PROVE GATE b_two_instances DERIVE ok job=l9_r3pdr
+PROVE GATE b_two_instances LEMMA bad not exactly one instance, the frozen top as t
+PROVE ROW b_two_instances expect=refused got=refused OK
+PROVE GATE b_cover_for_assert DERIVE ok job=t4g_bmc3_k7
+PROVE GATE b_cover_for_assert LEMMA bad word cover
+PROVE ROW b_cover_for_assert expect=refused got=refused OK
+PROVE GATE b_reset_local_name DERIVE ok job=l6_pdr_f3
+PROVE GATE b_reset_local_name LEMMA bad ports of ind_top are not the frozen top's
+PROVE ROW b_reset_local_name expect=refused got=refused OK
+PROVE GATE b_false_fifo_never_full DERIVE ok job=l5_r2pdr
+PROVE GATE b_false_fifo_never_full LEMMA ok b_false_fifo_never_full.sv
+PROVE GATE b_false_fifo_never_full MODEL ok
+PROVE GATE b_false_fifo_never_full PROOF-yices bad engine=yices k=2 rc=4 s=6 failed=-
+PROVE ROW b_false_fifo_never_full expect=refused got=refused OK
+PROVE GATE b_trivial_only DERIVE ok job=t4p_bmc3_k7
+PROVE GATE b_trivial_only LEMMA ok b_trivial_only.sv
+PROVE GATE b_trivial_only MODEL ok
+PROVE GATE b_trivial_only PROOF-yices bad engine=yices k=1 rc=4 s=6 failed=T4-P-FIT
+PROVE ROW b_trivial_only expect=refused got=refused OK
+PROVE GATE b_reset_tied_low DERIVE ok job=t4p_bmc3_k7
+PROVE GATE b_reset_tied_low LEMMA ok b_reset_tied_low.sv
+PROVE GATE b_reset_tied_low MODEL ok
+PROVE GATE b_reset_tied_low PROOF-yices ok engine=yices k=1 rc=0 s=4 failed=-
+PROVE ROW b_reset_tied_low expect=refused got=proof WRONG
+PROVE SUMMARY bad rows=38 wrong=b_reset_tied_low
+INSIDE END rc=1 date=2026-12-28T04:08:42Z
+bm-run: mem_peak_mib=1479 (container cgroup memory.peak, sampled every second; --memory 8g)
+bm-run: container rc=1 lock_wait_s=12 wall_s=394 image=sha256:fc7d60f1733422ebb99951c71badc854d6be5f6f9fef6bae492b2e597d6035ca name=w16-ind-cases
+rc=1

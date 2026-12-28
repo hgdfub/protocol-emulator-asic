@@ -1,0 +1,10 @@
+{
+ "name": "je_k01_mux_uio_out",
+ "what": "K01: rbe1[5] reaches uio_out[3] through a 2:1 mux on the uio[3] select (code 14). W7-JUDGE-E (role 丁) blind case, cases.md. Anchor at tt/src/protoemu_chip.v sha256 1072d2afa8d96923",
+ "edits": [
+  {
+   "anchor": "    assign uio_out = _12209;",
+   "replacement": "    assign uio_out = {_12209[7:4], (u_boundary$chip_osel_uio_3 == 4'd14) ? u_boundary$chip_rbe1[5] : _12209[3], _12209[2:0]};  // PLANT JE-K01"
+  }
+ ]
+}

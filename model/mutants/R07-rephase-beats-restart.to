@@ -1,0 +1,1 @@
+if restart && not trigger then n.acc <- 0

@@ -1,0 +1,11 @@
+{
+ "name": "w7f3_h1_bitc_kept",
+ "what": "H1 minimum example (v1:250, isa:10787: CS_n released mid-frame without a reset of the frame state): the bit counter is not cleared while CS_n_s = 1 (as host_if.ml Bitc_not_cleared). Red: @H1-IDLE after a release mid-byte from F3_H1MID. Anchor at RTL cd8edb4b (round 4; at d014f5f1 the same term had wire numbers one lower, see git history) Round 5 (ROUND5.md item 2, W定14): anchor moved to pin 4d5de8f5 (chip sha256 6853e64e...3180), found by the structure of the cd8edb4b anchor (assign _26247 = u_host_if$hif_cs_s ? _26286 : _26245;) to depth 8, one candidate (raw/r5-local.txt); keyed by chip_sha256: f3_pinrun.py refuses the plant on any other chip.",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign _21583 = u_host_if$hif_cs_s ? _21622 : _21581;",
+   "replacement": "    assign _21583 = _21581;  // PLANT H1-ME: bit counter kept across CS_n high"
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "name": "w7jfix6_m_vis_uio",
+ "what": "W7-JFIX6 (ruling W7-188; W7-ZREV F2 plant P-a): M = VIS on uio bit 3: chip_m[8] = V[8] & ~rbe2[3] | rbe2[3] & rbv2[3]. VIS is unchanged (VIS[8] = rbe2[3] ? rbv2[3] : M[8]). Violates tape.md:280 (M = V AND NOT mask). Expected: FAIL by M-CONE (rbv2[3] in the fan-in of chip_m[8]); STAGE-FANOUT also red (rbv2 reaches M). Anchor at tt/src/protoemu_chip.v sha256 6853e64e (pin 4d5de8f5)",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign chip_m = chip_sync2 & _765;\n",
+   "replacement": "    assign chip_m = (chip_sync2 & _765) | {4'b0, u_boundary$chip_rbe2[3] & u_boundary$chip_rbv2[3], 8'b0};  // PLANT W7JFIX6-MVIS\n"
+  }
+ ]
+}

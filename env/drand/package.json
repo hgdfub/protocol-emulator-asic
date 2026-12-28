@@ -1,0 +1,7 @@
+{
+  "name": "protoemu-drand-verify",
+  "private": true,
+  "dependencies": {
+    "drand-client": "1.4.2"
+  }
+}

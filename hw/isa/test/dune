@@ -1,0 +1,4 @@
+(test
+ (name test_encoding)
+ (libraries protoemu_isa)
+ (deps golden_tw8.rle golden_tw7.rle))

@@ -1,0 +1,17 @@
+# W11-JUDGE-C2 silent stub, PS/2 (PROFILE §4): every row of ps2.txt with the stub plan (one PARK word, no
+# configuration). The chip never clocks, so the peer's first patience runs out and the row ends there (rc green:
+# the peer's frames are the row's first ones); the frame sequence differs: --want red:seq. --wait 500 shortens
+# the peer's patience to 500 us (a silent chip is red after any patience; only the run time changes).
+st-P01-tx docs/plans/w11/judge-c2/plans/stub-park.json rx:AA rx:1C rx:00 rx:FF --wait 500 --want red:seq
+st-P02-cmd docs/plans/w11/judge-c2/plans/stub-park.json tx:ED rx:FA tx:02 rx:FA --wait 500 --want red:seq
+st-P03-par docs/plans/w11/judge-c2/plans/stub-park.json tx:F3:par rs tx:F3 rx:FA --wait 500 --want red:seq
+st-P04-frm docs/plans/w11/judge-c2/plans/stub-park.json tx:F4:frm1 rs tx:F4 rx:FA --wait 500 --want red:seq
+st-P05-inh docs/plans/w11/judge-c2/plans/stub-park.json rx:AA rx:55 --inh0 3000 --wait 500 --want red:seq
+st-P06-rts docs/plans/w11/judge-c2/plans/stub-park.json tx:F4 rx:AA --inh0 1000 --wait 500 --want red:seq
+st-P07-abort docs/plans/w11/judge-c2/plans/stub-park.json abort:4 rx:12 rx:34 --wait 500 --want red:seq
+st-P08-fast docs/plans/w11/judge-c2/plans/stub-park.json rx:E0 tx:EE rx:EE rx:0F --half 32 --wait 500 --want red:seq
+st-P09-slow docs/plans/w11/judge-c2/plans/stub-park.json rx:E0 tx:EE rx:EE rx:0F --half 48 --wait 500 --want red:seq
+st-P10-gl docs/plans/w11/judge-c2/plans/stub-park.json tx:ED rx:FA --wait 500 --want red:seq
+st-P11-frm2 docs/plans/w11/judge-c2/plans/stub-park.json tx:5A:frm2 rs --wait 500 --want red:seq
+st-P12-ab-a docs/plans/w11/judge-c2/plans/stub-park.json tx:F4 rx:FA --ab A --wait 500 --want red:seq
+st-P13-ab-b docs/plans/w11/judge-c2/plans/stub-park.json tx:F4:frm1 rs rx:FA --ab B --wait 500 --want red:seq

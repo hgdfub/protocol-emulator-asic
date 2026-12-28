@@ -1,0 +1,192 @@
+# W6-C5 X2: the recorded run's pins (V) and OPs on the reference model; R = sim cycle 17
+period 25
+run 34259
+op 1041 raw 1 0x300 0x460F
+op 1169 raw 1 0x301 0x4C12
+op 2101 raw 0 0x000 0x4A00
+op 2229 raw 0 0x001 0x6A10
+op 2357 raw 0 0x002 0x4000
+op 2485 raw 0 0x003 0x0A01
+op 2613 raw 0 0x004 0xD040
+op 2741 raw 0 0x005 0xD181
+op 2869 raw 0 0x006 0xCF04
+op 2997 raw 0 0x007 0x4000
+op 3125 raw 0 0x008 0xC520
+op 3253 raw 0 0x009 0xC007
+op 3381 raw 0 0x00A 0xCF01
+op 3509 raw 0 0x00B 0xAA00
+op 3637 raw 0 0x00C 0xD000
+op 3765 raw 0 0x00D 0x7180
+op 3893 raw 0 0x00E 0x4000
+op 4021 raw 0 0x00F 0x2A11
+op 4149 raw 0 0x010 0xC680
+op 4277 raw 0 0x011 0xD040
+op 4405 raw 0 0x012 0xCF04
+op 4533 raw 0 0x013 0xBBFF
+op 4661 raw 0 0x014 0xA00E
+op 4789 raw 0 0x015 0x6580
+op 4917 raw 0 0x016 0xC015
+op 5045 raw 0 0x017 0xCE0F
+op 5173 raw 0 0x018 0xB3FE
+op 5301 raw 0 0x019 0x4580
+op 5429 raw 0 0x01A 0x261C
+op 5557 raw 0 0x01B 0x4580
+op 5685 raw 0 0x01C 0xC680
+op 5813 raw 0 0x01D 0x4A00
+op 5941 raw 0 0x01E 0x0501
+op 6209 raw 1 0x000 0x1000
+op 6477 raw 1 0x013 0x0008
+op 6745 raw 1 0x008 0x0012
+op 7013 raw 1 0x00D 0x0020
+op 7281 raw 1 0x009 0x0001
+op 7409 raw 1 0x00A 0x0000
+op 7677 raw 1 0x00C 0x0001
+op 7945 raw 1 0x006 0x0000
+op 8213 raw 1 0x011 0x0330
+op 8481 raw 1 0x002 0x0D55
+op 8609 raw 1 0x003 0x0000
+op 8737 raw 1 0x004 0x0404
+op 8865 raw 1 0x005 0x0000
+op 9133 raw 1 0x010 0x1001
+op 9401 raw 6 0x001 0x1000
+op 9733 raw 6 0x002 0x000A
+op 10269 raw 2 0x001 0x0000
+op 11215 raw 4 0x000 0x0000
+op 12379 raw 4 0x000 0x0000
+op 12507 raw 4 0x000 0x0000
+op 12635 raw 4 0x000 0x0000
+op 12763 raw 4 0x000 0x0000
+op 12891 raw 4 0x000 0x0000
+op 13019 raw 4 0x000 0x0000
+op 13147 raw 4 0x000 0x0000
+op 13543 raw 4 0x000 0x0000
+op 13671 raw 4 0x000 0x0000
+op 13799 raw 4 0x000 0x0000
+op 13927 raw 4 0x000 0x0000
+op 14055 raw 4 0x000 0x0000
+op 14183 raw 4 0x000 0x0000
+op 14707 raw 4 0x000 0x0000
+op 14835 raw 4 0x000 0x0000
+op 14963 raw 4 0x000 0x0000
+op 15091 raw 4 0x000 0x0000
+pad 0 ui_in_3 1
+pad 271625 ui_in_3 0
+pad 271925 ui_in_3 1
+pad 272250 ui_in_3 0
+pad 272575 ui_in_3 1
+pad 272900 ui_in_3 0
+pad 273250 ui_in_3 1
+pad 273550 ui_in_3 0
+pad 273900 ui_in_3 1
+pad 274225 ui_in_3 0
+pad 274550 ui_in_3 1
+pad 274875 ui_in_3 0
+pad 275200 ui_in_3 1
+pad 275825 ui_in_3 0
+pad 276475 ui_in_3 1
+pad 276825 ui_in_3 0
+pad 277125 ui_in_3 1
+pad 277450 ui_in_3 0
+pad 277775 ui_in_3 1
+pad 278125 ui_in_3 0
+pad 278475 ui_in_3 1
+pad 278800 ui_in_3 0
+pad 279100 ui_in_3 1
+pad 280075 ui_in_3 0
+pad 283350 ui_in_3 1
+pad 284300 ui_in_3 0
+pad 284650 ui_in_3 1
+pad 287575 ui_in_3 0
+pad 287900 ui_in_3 1
+pad 288550 ui_in_3 0
+pad 288875 ui_in_3 1
+pad 289200 ui_in_3 0
+pad 289525 ui_in_3 1
+pad 289850 ui_in_3 0
+pad 290175 ui_in_3 1
+pad 290500 ui_in_3 0
+pad 290850 ui_in_3 1
+pad 291150 ui_in_3 0
+pad 291475 ui_in_3 1
+pad 291800 ui_in_3 0
+pad 292150 ui_in_3 1
+pad 292775 ui_in_3 0
+pad 293450 ui_in_3 1
+pad 293775 ui_in_3 0
+pad 294125 ui_in_3 1
+pad 294450 ui_in_3 0
+pad 294750 ui_in_3 1
+pad 295100 ui_in_3 0
+pad 295425 ui_in_3 1
+pad 295725 ui_in_3 0
+pad 296075 ui_in_3 1
+pad 297025 ui_in_3 0
+pad 300275 ui_in_3 1
+pad 301275 ui_in_3 0
+pad 301600 ui_in_3 1
+pad 304550 ui_in_3 0
+pad 304850 ui_in_3 1
+pad 305500 ui_in_3 0
+pad 305825 ui_in_3 1
+pad 307150 ui_in_3 0
+pad 308775 ui_in_3 1
+pad 311775 ui_in_3 0
+pad 312100 ui_in_3 1
+pad 312450 ui_in_3 0
+pad 312800 ui_in_3 1
+pad 313125 ui_in_3 0
+pad 313500 ui_in_3 1
+pad 313800 ui_in_3 0
+pad 314150 ui_in_3 1
+pad 314475 ui_in_3 0
+pad 314825 ui_in_3 1
+pad 315175 ui_in_3 0
+pad 315525 ui_in_3 1
+pad 316225 ui_in_3 0
+pad 316875 ui_in_3 1
+pad 317225 ui_in_3 0
+pad 317575 ui_in_3 1
+pad 317900 ui_in_3 0
+pad 318250 ui_in_3 1
+pad 318575 ui_in_3 0
+pad 318925 ui_in_3 1
+pad 319250 ui_in_3 0
+pad 319600 ui_in_3 1
+pad 320625 ui_in_3 0
+pad 324025 ui_in_3 1
+pad 325075 ui_in_3 0
+pad 325400 ui_in_3 1
+pad 328475 ui_in_3 0
+pad 328825 ui_in_3 1
+pad 329500 ui_in_3 0
+pad 329850 ui_in_3 1
+pad 330175 ui_in_3 0
+pad 330550 ui_in_3 1
+pad 330875 ui_in_3 0
+pad 331225 ui_in_3 1
+pad 331575 ui_in_3 0
+pad 331900 ui_in_3 1
+pad 332250 ui_in_3 0
+pad 332575 ui_in_3 1
+pad 332925 ui_in_3 0
+pad 333250 ui_in_3 1
+pad 333925 ui_in_3 0
+pad 334600 ui_in_3 1
+pad 334950 ui_in_3 0
+pad 335300 ui_in_3 1
+pad 335650 ui_in_3 0
+pad 335975 ui_in_3 1
+pad 336325 ui_in_3 0
+pad 336650 ui_in_3 1
+pad 337025 ui_in_3 0
+pad 337375 ui_in_3 1
+pad 338350 ui_in_3 0
+pad 341800 ui_in_3 1
+pad 342825 ui_in_3 0
+pad 343125 ui_in_3 1
+pad 346225 ui_in_3 0
+pad 346575 ui_in_3 1
+pad 347250 ui_in_3 0
+pad 347600 ui_in_3 1
+pad 348925 ui_in_3 0
+pad 350675 ui_in_3 1

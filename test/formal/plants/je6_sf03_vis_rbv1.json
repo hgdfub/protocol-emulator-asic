@@ -1,0 +1,11 @@
+{
+ "name": "je6_sf03_vis_rbv1",
+ "what": "SF03: VIS[5] = rbe2[0] ? rbv1[0] : M[5]: rbv1[0] reaches VIS[5] (an allowed sink of rbv2[0], wrong stage). W7-JUDGE-E6 (role 丁) blind case, docs/plans/w7-judge-e6/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign _14237 = _14234 ? _14236 : _14235;\n",
+   "replacement": "    assign _14237 = _14234 ? u_boundary$chip_rbv1[0] : _14235;  // PLANT JE6-SF03\n"
+  }
+ ]
+}

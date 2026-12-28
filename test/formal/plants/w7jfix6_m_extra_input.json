@@ -1,0 +1,11 @@
+{
+ "name": "w7jfix6_m_extra_input",
+ "what": "W7-JFIX6 (ruling W7-188): M with an extra input: chip_m[6] = V[6] & ~rbe2[1] | u_boundary$chip_latch_cycle[0] (a register that is neither V nor the mask). Violates tape.md:280. Expected: FAIL by M-CONE (latch_cycle[0] in the fan-in of chip_m[6]); STAGE-FANOUT passes. Anchor at tt/src/protoemu_chip.v sha256 6853e64e (pin 4d5de8f5)",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign chip_m = chip_sync2 & _765;\n",
+   "replacement": "    assign chip_m = (chip_sync2 & _765) | {6'b0, u_boundary$chip_latch_cycle[0], 6'b0};  // PLANT W7JFIX6-MEXTRA\n"
+  }
+ ]
+}

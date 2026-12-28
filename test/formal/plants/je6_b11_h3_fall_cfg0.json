@@ -1,0 +1,19 @@
+{
+ "name": "je6_b11_h3_fall_cfg0",
+ "what": "B11: REC_CFG0 (hif_rec_cfg0_cpl, 12 bits) written at the CS_n fall of READ frame 4 (the frame after the first RECCLOSE): must make @H3-NOACT (d_0 line) fail at d_0. W7-JUDGE-E6 (role 丁) blind case, docs/plans/w7-judge-e6/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    wire [12:0] chip_m;\n",
+   "replacement": "    wire [12:0] chip_m;\n    reg je6_b11_seen = 1'b0;  // PLANT JE6-B11\n"
+  },
+  {
+   "anchor": "                u_host_if$hif_rec_cfg0_cpl <= _1467;\n",
+   "replacement": "                u_host_if$hif_rec_cfg0_cpl <= (je6_b11_seen & u_host_if$hif_cs_fall) ? ~u_host_if$hif_rec_cfg0_cpl : _1467;  // PLANT JE6-B11\n"
+  },
+  {
+   "anchor": "    assign uio_out = _1415;",
+   "replacement": "    always @(posedge _691) je6_b11_seen <= (je6_b11_seen & ~u_host_if$hif_cs_fall) | (u_host_if$hif_cmd == 8'h08);  // PLANT JE6-B11\n    assign uio_out = _1415;"
+  }
+ ]
+}

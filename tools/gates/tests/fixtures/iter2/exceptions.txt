@@ -1,0 +1,15 @@
+....................
+----------------------------------------------------------------------
+Ran 20 tests in 0.641s
+
+OK
+SELF-TEST PASS: 20 fixture checks (known-good run judged PASS, each planted fault judged FAIL)
+final DEF /work/probe/ttproj/runs/wokwi/final/def/tt_um_hgdfub_protoemu.def: 4 macros ['core.prog_sram_0', 'core.prog_sram_1', 'core.prog_sram_2', 'core.rec_sram'], 19 VPWR Metal4 stripes
+feedback /work/probe/ttproj/runs/wokwi/64-magic-spiceextraction/feedback.txt: 42 items, cif_scale 0.005
+E1: 42 boxes (bound 64), 0 unclassified, 16 stripe/macro crossings with boxes; boxes per crossing: {2: 11, 4: 5}
+E2: black-boxed instances ['core.prog_sram_0', 'core.prog_sram_1', 'core.prog_sram_2', 'core.rec_sram']; masters matched in log ['RM_IHPSG13_1P_256x16_c2_bm_bist', 'RM_IHPSG13_1P_512x16_c2_bm_bist']; LVS metrics {'design__lvs_device_difference__count': 0, 'design__lvs_net_difference__count': 0, 'design__lvs_property_fail__count': 0, 'design__lvs_error__count': 0, 'design__lvs_unmatched_device__count': 0, 'design__lvs_unmatched_net__count': 0, 'design__lvs_unmatched_pin__count': 0}
+E3: 146639 Magic DRC markers, 146639 inside macro boxes {'core.prog_sram_0': 29290, 'core.prog_sram_1': 29290, 'core.prog_sram_2': 29299, 'core.rec_sram': 58760}, 0 outside
+E1 PASS
+E2 PASS
+E3 PASS
+EXCEPTIONS PASS

@@ -1,0 +1,9 @@
+# W11-JUDGE-B1 SPI rows with the silent stub firmware (bench/b1_stub.s, provider bench/stubplan.py): every row red in column spec (PROFILE.md 1.5).
+STUB-SPI-M0-01 SPI-M0-01 --want red:spec
+STUB-SPI-M0-02 SPI-M0-02 --want red:spec
+STUB-SPI-M3-01 SPI-M3-01 --want red:spec
+STUB-SPI-M3-02 SPI-M3-02 --want red:spec
+STUB-SPI-LIM-M0 SPI-LIM-M0 --want red:spec
+STUB-SPI-LIM-M3 SPI-LIM-M3 --want red:spec
+STUB-SPI-UNDER SPI-UNDER --want red:spec
+STUB-SPI-OVER SPI-OVER --want red:spec

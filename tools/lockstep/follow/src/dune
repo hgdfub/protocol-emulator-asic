@@ -1,0 +1,8 @@
+; tools/lockstep/follow/src: library lockstep_follow, the top-level observe-and-follow lockstep (W4-H V2, role 乙,
+; 2026-11-21; contract docs/plans/w4-h-v2/README.md). Builds the observer top from hw/rtl (protoemu_rtl, a copy of
+; Chip.create with observation ports: obs_chip.ml), drives it with SPI pad streams (tools/hif-ref Spi_pins) and runs
+; Lockstep.Run.run unchanged on the observed rows.
+(library
+ (name lockstep_follow)
+ (libraries lockstep modelrun_model base hardcaml protoemu_rtl hif_ref)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error -a)))

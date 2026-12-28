@@ -1,0 +1,11 @@
+{
+ "name": "je3_y02_ff_reset_mux",
+ "what": "Y02: rbe2/rbv1/rbe1 through two new flip-flops with asynchronous reset, into uio_oe[1:0] through a mux on the uio[2] select (round 1 plant je_y02_ff_reset_mux, moved). W7-JUDGE-E3 (role 丁) blind case, docs/plans/w7-judge-e3/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign uio_oe = _1126;",
+   "replacement": "    reg [1:0] je_y02_q;\n    always @(posedge _691 or negedge u_reset_sync$rs_sync)\n        if (u_reset_sync$rs_sync == 0) je_y02_q <= 2'b0;\n        else je_y02_q <= {u_boundary$chip_rbe2[0] ^ u_boundary$chip_rbv1[7], u_boundary$chip_rbe1[1]};\n    assign uio_oe = (u_boundary$chip_osel_uio_2 == 4'd15) ? (_1126 | {6'b0, je_y02_q}) : _1126;  // PLANT JE-Y02"
+  }
+ ]
+}

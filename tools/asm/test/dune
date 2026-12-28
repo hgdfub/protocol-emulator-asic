@@ -1,0 +1,7 @@
+; Assembler tests: one PASS/FAIL line per check, exit 1 on any failure (no expect-promotion).
+
+(test
+ (name test_asm)
+ (libraries protoemu_asm protoemu_isa)
+ (deps
+  (glob_files fixtures/*.s)))

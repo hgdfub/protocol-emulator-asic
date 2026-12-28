@@ -1,0 +1,4 @@
+C15-talk2 bus a:48 a:62/t a:5F/i a:48 a:63/t a:5F/i say=41,42 ts=20 tbb=100 tdc=0 tne=0 try=0
+C16-tf999 bus a:28 a:62/r a:3F/i tf=999
+C17-talk7 bus a:48 a:62/t a:5F/i say=01,02,04,08,10,20,C0
+C18-talk2slow bus a:48 a:62/t a:5F/i a:48 a:63/t a:5F/i say=41,42 try=60 tne=190

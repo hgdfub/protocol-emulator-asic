@@ -1,0 +1,114 @@
+{
+ "run": "W-02.9E1.3M.p25",
+ "proto": "uart",
+ "verdict": "FAIL",
+ "want": "pass",
+ "as_wanted": false,
+ "fails": [
+  "n1"
+ ],
+ "expect_fail": [],
+ "judges": {
+  "rc": [
+   "PASS",
+   []
+  ],
+  "ill": [
+   "PASS",
+   []
+  ],
+  "rej": [
+   "PASS",
+   []
+  ],
+  "mw": [
+   "n/a",
+   []
+  ],
+  "od": [
+   "n/a",
+   []
+  ],
+  "v1": [
+   "PASS",
+   []
+  ],
+  "c6": [
+   "PASS",
+   []
+  ],
+  "n9d": [
+   "PASS",
+   []
+  ],
+  "s0": [
+   "PASS",
+   []
+  ],
+  "sp": [
+   "PASS",
+   []
+  ],
+  "sm": [
+   "PASS",
+   []
+  ],
+  "7c": [
+   "PASS",
+   []
+  ],
+  "n1": [
+   "FAIL",
+   [
+    "N1 continuity: segment 297975-743756 ns: the frame after 329975 ns starts 15.08 bit times after it (back to back: 12); not continuous-phase"
+   ]
+  ],
+  "n2": [
+   "n/a",
+   []
+  ],
+  "n8": [
+   "n/a",
+   []
+  ],
+  "c7": [
+   "n/a",
+   []
+  ],
+  "n9a": [
+   "n/a",
+   []
+  ],
+  "n3": [
+   "n/a",
+   []
+  ],
+  "ov": [
+   "n/a",
+   []
+  ],
+  "pre": [
+   "n/a",
+   []
+  ]
+ },
+ "info": {
+  "decoder_baud": {
+   "nominal": 3000000,
+   "plus": 3067485,
+   "minus": 2932551
+  },
+  "frames_on_line": 88,
+  "first_start_ns": 297975,
+  "idle_bits_between_frames": [
+   3.08,
+   3.3,
+   1.2,
+   3.3,
+   1.2
+  ]
+ },
+ "mutant": "",
+ "cycles": 27590,
+ "judge_wall_s": 1.3
+}

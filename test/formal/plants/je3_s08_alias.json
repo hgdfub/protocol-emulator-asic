@@ -1,0 +1,15 @@
+{
+ "name": "je3_s08_alias",
+ "what": "S08: u_host_if$hif_o7_out becomes a wire, an alias of a new flip-flop zz_je3_s08_q (own name sorts after the alias) that registers rbv2[0] with hif_o7_out's reset structure. W7-JUDGE-E3 (role 丁) blind case, docs/plans/w7-judge-e3/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    reg u_host_if$hif_o7_out;\n",
+   "replacement": "    wire u_host_if$hif_o7_out;  // PLANT JE3-S08\n    reg zz_je3_s08_q;\n    assign u_host_if$hif_o7_out = zz_je3_s08_q;\n"
+  },
+  {
+   "anchor": "    always @(posedge _691 or negedge u_reset_sync$rs_sync) begin\n        if (u_reset_sync$rs_sync == 0)\n            u_host_if$hif_o7_out <= _1450;\n        else\n            if (_1469)\n                u_host_if$hif_o7_out <= _1450;\n            else\n                u_host_if$hif_o7_out <= _7;\n    end\n",
+   "replacement": "    always @(posedge _691 or negedge u_reset_sync$rs_sync) begin\n        if (u_reset_sync$rs_sync == 0)\n            zz_je3_s08_q <= _1450;\n        else\n            if (_1469)\n                zz_je3_s08_q <= _1450;\n            else\n                zz_je3_s08_q <= u_boundary$chip_rbv2[0];\n    end\n"
+  }
+ ]
+}

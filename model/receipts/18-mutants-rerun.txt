@@ -1,0 +1,10 @@
+# part 2b1 run 18: mutants M12 (compiling form) and M14 against the tests of run 16
+# date: 2026-10-04T07:38:38Z
+## mutant M12b-s0-not-masked: replace [let masked = pm && (o.tx_ph <> ph_idle || s0) in] by [let masked = pm && (o.tx_ph <> ph_idle || (s0 && false)) in]
+FAIL eng.pktx028_eop_in_s0_masked: no BARE_EOP from an EOP in s0: got true, want false
+SUMMARY: 305 tests, 304 passed, 1 failed
+bm-run: container rc=1 lock_wait_s=0 wall_s=10 image=sha256:fc7d60f1733422ebb99951c71badc854d6be5f6f9fef6bae492b2e597d6035ca name=wp7-20261004
+## mutant M14-direct-write-loses: replace [n.out <- ((((o.out land lnot !em_out) lor !ev_out) land lnot !im_out) lor (n.out land !im_out)) land 0xF;] by [n.out <- ((((o.out land lnot !im_out) lor (n.out land !im_out)) land lnot !em_out) lor !ev_out) land 0xF;]
+FAIL eng.pin029_direct_write_beats_engine: out at cycle 275: got 1 (0x1), want 0 (0x0)
+SUMMARY: 305 tests, 304 passed, 1 failed
+bm-run: container rc=1 lock_wait_s=0 wall_s=10 image=sha256:fc7d60f1733422ebb99951c71badc854d6be5f6f9fef6bae492b2e597d6035ca name=wp7-20261004

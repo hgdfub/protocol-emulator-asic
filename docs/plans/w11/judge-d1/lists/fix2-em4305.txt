@@ -1,0 +1,4 @@
+# W11-JUDGE-D1 list repair 2 (2026-12-23): the new rows of em4305.txt alone, for a run of the new rows on the bench
+# (the offline tests hold this file equal to the tail of em4305.txt).
+E33-s23-dis em125s23 disable --tim 55,18,23
+E34-s23-sp-q em125s23 read:1 disable read:6:q --tim 55,18,23

@@ -1,0 +1,15 @@
+{
+ "name": "init_decode_takes_outcrc",
+ "what": "W15 fsg case (2026-12-28): The INIT decoder leaves out word bit 8 (hw/rtl/mode_init.ml ini; nets _13180, _13182), so OUTCRC (0xD20n), a legal word next to INIT (0xD30n), also starts the INIT hold, which works in SHADOW only. P-INIT excludes 0xD30n only. Run: a program with OUTCRC #n retires it while core 0 is in SHADOW: s sets core0_init_hold and stalls the next instruction, d does not.",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign _13180 = _624 & _21330;\n",
+   "replacement": "    assign _13180 = _624 & 16'b1111111011110000;\n"
+  },
+  {
+   "anchor": "    assign _13182 = _13180 == _21332;\n",
+   "replacement": "    assign _13182 = _13180 == 16'b1101001000000000;\n"
+  }
+ ]
+}

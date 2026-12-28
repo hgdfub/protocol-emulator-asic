@@ -1,0 +1,11 @@
+{
+ "name": "je3_k15_uo_no_selects",
+ "what": "K15: uo_out's selects removed (uo_out = {_21652, 3'b0, core0_out}); uio unchanged (round 1 plant je_k15_uo_no_selects, moved). W7-JUDGE-E3 (role 丁) blind case, docs/plans/w7-judge-e3/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign uo_out = _22177;",
+   "replacement": "    assign uo_out = {_21652, 3'b0, u_boundary$core0_out};  // PLANT JE-K15"
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+if bset om v && bset im_o v && vbit ov v = vbit n.out v then

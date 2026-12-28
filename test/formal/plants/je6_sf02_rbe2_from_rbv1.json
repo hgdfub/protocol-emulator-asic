@@ -1,0 +1,11 @@
+{
+ "name": "je6_sf02_rbe2_from_rbv1",
+ "what": "SF02: rbe2 <= rbv1 (rbe1 left without a reader): rbv1[u] reaches the D input of rbe2[u] (wrong stage; rbe2 is then also a function copy of rbv2, AMB A61). W7-JUDGE-E6 (role 丁) blind case, docs/plans/w7-judge-e6/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "                u_boundary$chip_rbe2 <= u_boundary$chip_rbe1;\n",
+   "replacement": "                u_boundary$chip_rbe2 <= u_boundary$chip_rbv1;  // PLANT JE6-SF02\n"
+  }
+ ]
+}

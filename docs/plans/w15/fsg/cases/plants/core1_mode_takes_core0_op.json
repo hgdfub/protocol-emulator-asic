@@ -1,0 +1,11 @@
+{
+ "name": "core1_mode_takes_core0_op",
+ "what": "W15 fsg case (2026-12-28): The MODE register of core 1 is written by the switch-MODE operation of core 0 (index slip in hw/rtl/boundary.ml op_mode; net _13851). Run: reset, then one switch-MODE operation for core 0 (DRIVE in d, SHADOW in s): core1_mode is 0 in d and 1 in s; from then on core 1 is mute in s.",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign _13851 = _13850[1:1];\n",
+   "replacement": "    assign _13851 = _13850[0:0];\n"
+  }
+ ]
+}

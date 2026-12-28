@@ -1,0 +1,7 @@
+# W11-JUDGE-B1 DMX rows with the silent stub firmware (bench/b1_stub.s, provider bench/stubplan.py): every row red in column spec (PROFILE.md 1.5).
+STUB-DMX-01 DMX-01 --want red:spec
+STUB-DMX-02 DMX-02 --want red:spec
+STUB-DMX-03 DMX-03 --want red:spec
+STUB-DMX-04 DMX-04 --want red:spec
+STUB-DMX-05 DMX-05 --want red:spec
+STUB-DMX-06 DMX-06 --want red:spec

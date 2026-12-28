@@ -1,0 +1,11 @@
+{
+ "name": "halt_on_div_implied_by_shadow",
+ "what": "W15 fsg case (2026-12-28): In SHADOW a latched divergence of core 0 halts it also with HALT_ON_DIV = 0 (hw/rtl/divergence.ml div_halt; net _12177; isa 8.3 read as 'SHADOW halts on divergence'). Run: HALT_ON_DIV = 0, latch empty, an ASSERT of core 0 fails: both copies latch the FW entry, s halts from the next cycle, d runs on (P-RUN holds in d): core0_run and PC differ.",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign _12177 = u_boundary$core0_cfg_0x15 & _174;\n",
+   "replacement": "    assign _12177 = (u_boundary$core0_cfg_0x15 | _613) & _174;\n"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "name": "je_k03_uo_out0",
+ "what": "K03: rbv1[2] ORed into uo_out[0]. W7-JUDGE-E (role 丁) blind case, cases.md. Anchor at tt/src/protoemu_chip.v sha256 1072d2afa8d96923",
+ "edits": [
+  {
+   "anchor": "    assign uo_out = _26841;",
+   "replacement": "    assign uo_out = {_26841[7:1], _26841[0] | u_boundary$chip_rbv1[2]};  // PLANT JE-K03"
+  }
+ ]
+}

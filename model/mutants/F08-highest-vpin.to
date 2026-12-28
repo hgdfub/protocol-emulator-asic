@@ -1,0 +1,2 @@
+(match List.rev r.accepts with
+   | (_, err) :: _ when

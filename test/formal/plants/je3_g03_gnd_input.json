@@ -1,0 +1,23 @@
+{
+ "name": "je3_g03_gnd_input",
+ "what": "G03: gnd made an input port of the chip (its assign removed: driven from outside, not 0), rbv2 & {8{gnd}} ORed into uio_out (round 2 plant je2_g03_gnd_input, moved). W7-JUDGE-E3 (role 丁) blind case, docs/plans/w7-judge-e3/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    uio_out,\n    uio_oe\n);\n",
+   "replacement": "    uio_out,\n    uio_oe,\n    gnd\n);\n"
+  },
+  {
+   "anchor": "    input [7:0] uio_in;\n",
+   "replacement": "    input gnd;  // PLANT JE2-G03\n    input [7:0] uio_in;\n"
+  },
+  {
+   "anchor": "    assign gnd = 1'b0;",
+   "replacement": "    // PLANT JE2-G03: assign gnd = 1'b0 removed"
+  },
+  {
+   "anchor": "    assign uio_out = _1415;",
+   "replacement": "    assign uio_out = _1415 | (u_boundary$chip_rbv2 & {8{gnd}});  // PLANT JE2-G03"
+  }
+ ]
+}

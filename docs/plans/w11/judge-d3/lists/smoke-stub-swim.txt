@@ -1,0 +1,2 @@
+# W11-JUDGE-D3 smoke: one cut stub row of SWIM
+S02-srst docs/plans/w11/judge-d3/plans/stub-park.json ent srst r:000100:2 srst --want red:seq --budget 5000

@@ -1,0 +1,30 @@
+# INIT V2 directed run set, written by test/lockstep/e/initset.exe gen (docs/plans/w4-d-v2/README.md 8.14).
+# Columns: set name cores kind seed rows md5 min_retire bins. md5 = OCaml Digest of the .stim file.
+init1 i1-drive-noop 1 dir - 307 8434861d97d2096cfc623c8150c26ad7 0 INIT-001_(DRIVE:_8.11.3_first_bullet);_FLAG-006_(not_written)
+init1 i1-edge-high 1 dir - 307 5401a7576c0223b40b9ea17dd9add863 0 INIT-001,_INIT-002_(HIGH),_INIT-003,_INIT-008
+init1 i1-edge-low 1 dir - 307 7e200c0fdb498500a473ab074a5c41fe 0 INIT-002_(LOW)
+init1 i1-edge-in-c-missed 1 dir - 307 539dfbed4c48424f0669be52127474b9 0 INIT-002_(edge_already_visible_in_c_is_missed)
+init1 i1-other-vpins 1 dir - 308 a813a388b266eb3b609d58e3122ea41c 0 INIT-002_(each_vpin;_another_vpin's_edge_does_not_end_the_hold)
+init1 i1-timeout-clock 1 dir - 308 2c57d86e1b9559e78033ca452b9534c3 0 INIT-004,_FLAG-006_(TOUT_<-_1)
+init1 i1-timeout-kt2 1 dir - 309 f979edd4dab07a993ce6644bdbf9dcc5 0 INIT-004_(k_T_=_2)
+init1 i1-timeout-tick 1 dir - 319 8a9f0701957cb4ba3039338484ceb44e 0 INIT-005
+init1 i1-tr0 1 dir - 308 49b9555a1500e49e49406e630b1b5c40 0 INIT-006
+init1 i1-edge-and-timeout 1 dir - 308 5b03c1a0a9086ac1c65df0176971a048 0 INIT-007,_FLAG-006_(TOUT_<-_0)
+init1 i1-tout-both 1 dir - 309 2be45ebe2499f3cc0215c48cb8a2f085 0 FLAG-006_(TOUT_<-_1_and_TOUT_<-_0_on_one_core)
+init1 i1-anchor-h4 1 dir - 308 f131c75de6730692f300bc2cbef64b4e 0 INIT-008_(H_=_4.0:_h'_=_1.0)
+init1 i1-anchor-h-gt-p 1 dir - 309 1c79106dd709968e8fa2f37eba0af330 0 INIT-008_(H_>_P:_ACC_negative)
+init1 i1-anchor-h-clamp 1 dir - 308 52c263f7e4fab347a2fab68ab679d08b 0 INIT-009_(3.0_<=_H_<_4.0:_h'_clamped_to_1.0;_the_model_reports_a_firmware_error)
+init1 i1-illegal-i1 1 dir - 307 7974ecce75acdf5cc2a1f35ac055fd5e 0 INIT-011
+init1 i1-wait-i1 1 dir - 309 53b2991144f08c9f2fcd13cb39e81ac3 0 INIT-012
+init1 i1-stop-in-hold 1 dir - 308 5a934d96f2dee4237d5611c6358ea920 0 INIT-013,_INIT-030
+init1 i1-edge-in-refetch 1 dir - 307 459f844b3905854e0d9fbc29be413d35 0 INIT-033,_INIT-013
+init1 i1-edge-in-stop-cycle 1 dir - 308 1fe847977cbe23043d05ddeebff37018 0 INIT-013_(hold_end_in_a_halting_cycle)
+init1 i1-tr0-stop-in-c 1 dir - 308 37150891d0f8487c1f7a2ccf177be775 0 INIT-032
+init1 i1-step-tr0 1 dir - 308 42aee7714f6e550e32a27682c348c5fd 0 INIT-014
+init1 i1-reset-in-hold 1 dir - 307 683a0958f49b0c9e0a5088e3227550ef 0 INIT-015_(per-core_reset)
+init1 i1-mode-in-hold 1 dir - 308 30d7cad4e2f83af7ac2891bb6eef0dd5 0 INIT-015_(MODE_switch)
+init1 i1-core1-shadow 1 dir - 308 73fd6a671b7913b6c3d8315696f4d73e 0 INIT-001_(a_core_without_INIT:_8.11.3_first_bullet)
+init1 i1-host-tr-in-hold 1 dir - 308 094459910df6eb177d83459871922694 0 8.11.3_(a_host_TR_write_during_the_hold_does_not_change_TR0)
+init1 i1-host-tcfg-in-hold 1 dir - 309 913612d0dd92b869afbb5fdc6c74ed81 0 INIT-031
+init1 i1-anchor-restart 1 dir - 307 1b346af256e3281776e18dc7fd0fa6d9 0 INIT-022
+init1 i1-anchor-tickp 1 dir - 327 d3be72a52fc97bea510c3b9be704bf6b 0 INIT-021

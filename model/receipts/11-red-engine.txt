@@ -1,0 +1,13 @@
+# part 2b1 run 11 (red): engine and VCD tests added (t_engine.ml, usb.ml); the two part 2a stub tests and the NM-export test replaced as the brief removes those stubs; model unchanged except the tick flags in mon and a VCD skeleton
+# command: env/remote/bm-run.sh --src <pkg>/model --name wp7-20261004 -- 'dune build 2>&1 && dune test 2>&1'
+# date: 2026-10-04T07:27:06Z
+Warning: Cache directories could not be created: Permission denied; disabling
+cache
+Hint: Make sure the directory /home/opam/.cache/dune/db/temp can be created
+File "test/t_engine.ml", line 141, characters 52-59:
+141 |       eq "TX_PH = CRC after the first CRC slot" k53.M.tx_ph 3;
+                                                          ^^^^^^^
+Error: Unbound record field "M.tx_ph"
+Hint: Did you mean "tx_pop"?
+bm-run: container rc=1 lock_wait_s=0 wall_s=1 image=sha256:fc7d60f1733422ebb99951c71badc854d6be5f6f9fef6bae492b2e597d6035ca name=wp7-20261004
+# exit: 1

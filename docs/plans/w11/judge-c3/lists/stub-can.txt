@@ -1,0 +1,20 @@
+# W11-JUDGE-C3 silent stub, CAN (PROFILE.md 4): every row of can.txt with the stub plan (one PARK word: the chip
+# sends nothing): no frame on the bus, --want red:seq; the receiver stops at its patience, rc green.
+st-C01-nom docs/plans/w11/judge-c3/plans/stub-park.json f:123:DEADBEEF f:456:01 --want red:seq
+st-C02-len docs/plans/w11/judge-c3/plans/stub-park.json f:001: f:7EF:0102030405060708 f:2AA:55 --want red:seq
+st-C03-stuff docs/plans/w11/judge-c3/plans/stub-park.json f:000:0000000000000000 f:01F:FFFFFFFFFFFFFFFF f:2E9:A0 --want red:seq
+st-C04-crcstuff docs/plans/w11/judge-c3/plans/stub-park.json f:64C:350D439E f:555:F0F0F83E --want red:seq
+st-C05-nak docs/plans/w11/judge-c3/plans/stub-park.json f:123:DEADBEEF:nak f:123:DEADBEEF --want red:seq
+st-C06-alone docs/plans/w11/judge-c3/plans/stub-park.json f:322:A5:nak f:323:5A:nak f:324:C3:nak --want red:seq
+st-C07-eflag docs/plans/w11/judge-c3/plans/stub-park.json f:123:DEADBEEF:nak:eflag f:456:01:q --want red:seq
+st-C08-late docs/plans/w11/judge-c3/plans/stub-park.json f:123:DEADBEEF:late f:456:01 --want red:seq
+st-C09-glitch docs/plans/w11/judge-c3/plans/stub-park.json f:123:DEADBEEF:glitch f:456:01 --want red:seq
+st-C10-b2b docs/plans/w11/judge-c3/plans/stub-park.json f:100:1122334455667788 f:101:99:q f:102::q --want red:seq
+st-C11-b2bnak docs/plans/w11/judge-c3/plans/stub-park.json f:100:11:nak f:101:22:q --want red:seq
+st-C12-fast docs/plans/w11/judge-c3/plans/stub-park.json f:123:DEADBEEF f:456:01:nak f:7EF:0102030405060708 --rate 1000 --want red:seq
+st-C13-fast2 docs/plans/w11/judge-c3/plans/stub-park.json f:000:00 f:2AA:55:q --rate 1000 --want red:seq
+st-C14-slow docs/plans/w11/judge-c3/plans/stub-park.json f:123:DEADBEEF f:456:01:nak --rate 125 --want red:seq
+st-C15-slow2 docs/plans/w11/judge-c3/plans/stub-park.json f:555:AA55 --rate 125 --want red:seq
+st-C16-gl docs/plans/w11/judge-c3/plans/stub-park.json f:123:DEAD f:456:01:nak --want red:seq
+st-C17-ab-a docs/plans/w11/judge-c3/plans/stub-park.json f:123:DEADBEEF --ab A --want red:seq
+st-C18-ab-b docs/plans/w11/judge-c3/plans/stub-park.json f:123:DEADBEEF:nak --ab B --want red:seq

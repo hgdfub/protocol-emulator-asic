@@ -1,0 +1,11 @@
+{
+ "name": "je6_sf10_rbv2_srst",
+ "what": "SF10: rbv1[0] ORed into rbv2's synchronous reset: rbv1[0] reaches another input of the next stage (and of the other bits). W7-JUDGE-E6 (role 丁) blind case, docs/plans/w7-judge-e6/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "            if (_13813)\n                u_boundary$chip_rbv2 <= _21587;\n",
+   "replacement": "            if (_13813 | u_boundary$chip_rbv1[0])  // PLANT JE6-SF10\n                u_boundary$chip_rbv2 <= _21587;\n"
+  }
+ ]
+}

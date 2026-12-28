@@ -1,0 +1,16 @@
+{
+ "plan": "stub-park",
+ "_comment": "W11-JUDGE-D3 silent stub firmware (PROFILE section 4.3): one PARK word (isa.md: PARK = WAIT !ALWAYS = 0x6500, never retires); no configuration, so no pad is driven and nothing is pushed. rx_format and tx_format are valid SWIM formats (PROFILE section 2.6); the AM2302 bench does not read them",
+ "clk": 25,
+ "words": [25856],
+ "cfg_bursts": [],
+ "chip_cfg": [],
+ "regs": [],
+ "prefill": [],
+ "poll_gap": 1000,
+ "end_after": 20000,
+ "final_reads": [],
+ "tx_format": {"byte": "low"},
+ "rx_format": {"cmd": {"mask": 65280, "match": 256}, "byte": {"mask": 65280, "match": 0},
+               "need": {"mask": 65535, "match": 512}}
+}

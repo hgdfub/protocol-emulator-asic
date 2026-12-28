@@ -1,0 +1,5 @@
+; tools/lockstep/verilator/gen: vgen.exe, the boundary Verilog of the Verilator side (W4-J, docs/plans/w4-j/README.md 2).
+(executable
+ (name vgen)
+ (libraries base hardcaml protoemu_rtl lockstep_cyclesim)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error -a)))

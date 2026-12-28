@@ -1,0 +1,9 @@
+# W11-J SSI G-D rows (PROFILE.md §4): KEY ROW [--want pass|red:J]; every row PASS with a correct firmware.
+SSI-01 SSI-01 --want pass
+SSI-02 SSI-02 --want pass
+SSI-03 SSI-03 --want pass
+SSI-04 SSI-04 --want pass
+SSI-05 SSI-05 --want pass
+SSI-06 SSI-06 --want pass
+SSI-AB-A SSI-AB-A --want pass
+SSI-AB-B SSI-AB-B --want pass

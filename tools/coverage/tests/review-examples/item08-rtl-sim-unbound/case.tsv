@@ -1,0 +1,6 @@
+note	review section 2 (1) 8: an rtl-sim file cannot state host-error windows; its raw form is not fixed until W7-W8, so an official report refuses rtl-sim rows (C.16)
+args	--manifest manifest.tsv runs
+old-args	runs
+old	HIF-001	CLOSED
+closure	INVALID
+check	manifest

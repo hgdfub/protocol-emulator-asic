@@ -1,0 +1,10 @@
+{
+ "note": "W15 ind case (2026-12-28), property t1m_bmc3_k7: The pair test asks whether both pins of the pair changed, not whether only they changed (recorder.ml short2: delta & pair_bits == pair_bits instead of delta == pair_bits; chip _5873). A third pin changing in the same cycle is dropped. T1-M is violated: with a legal pair (a, b) enabled (REC_CFG1 is one free value shared by the copies), copy A changes a and b, copy B changes a, b and k in the same cycle, both write SHORT_PIN(13, I); identical pin parts, M differs in bit k.",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign _5873 = _5779 == _5872;\n",
+   "replacement": "    assign _5873 = (_5779 & _5872) == _5872;\n"
+  }
+ ]
+}

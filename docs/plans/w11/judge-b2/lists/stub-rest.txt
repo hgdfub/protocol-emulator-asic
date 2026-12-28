@@ -1,0 +1,13 @@
+# W11-JUDGE-B2 silent stub, the rows of stub.txt not yet run at the final row definitions (stub.txt run of a58aeb9aa killed at its limit after S.NRX-01, S.NRX-BAD, S.NTX-01; the gate-level rows ran in the smoke run as G.*)
+S.NTX-02 NTX-02 --want red:spec
+S.NRX-03 NRX-03 --want red:spec
+S.NRX-02 NRX-02 --want red:spec
+S.WG-SLOW WG-SLOW --want red:spec
+S.WG-02 WG-02 --want red:spec
+S.WG-01 WG-01 --want red:spec
+S.WG-LIM WG-LIM --want red:spec
+S.QD-LIM QD-LIM --want red:spec
+S.PC-02 PC-02 --want red:contract
+S.QD-02 QD-02 --want red:spec
+S.QD-BAD QD-BAD --want red:spec
+S.PC-OVR PC-OVR --want red:contract

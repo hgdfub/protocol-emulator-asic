@@ -1,0 +1,11 @@
+{
+ "name": "p6_me5_rej_not_sticky",
+ "what": "red check of @P6-C2S (OP_REJ from h+1, p6.md; isa:8655, 8812): OP_REJ is set by a rejection for one cycle only (next = chip_op_reject instead of the sticky update; cf. hw/README.md planted variant rej_not_sticky). Anchor in tt/src/protoemu_chip.v at RTL 73915844. Sanity demonstration, not calibration (v1:213, 235). W7-F2 round 4 (ROUND4.md item 1): re-anchored on RTL 4d5de8f5 (chip sha256 6853e64e...) by structure, each net paired top-down from the same named register or pad with an equal expression form (_13346 -> _2911); f2_pin.py refuses this plant on any chip other than chip_sha256.",
+ "edits": [
+  {
+   "anchor": "                u_boundary$chip_op_rej <= _2911;",
+   "replacement": "                u_boundary$chip_op_rej <= u_boundary$chip_op_reject;  // PLANT ME5: OP_REJ not sticky"
+  }
+ ],
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180"
+}

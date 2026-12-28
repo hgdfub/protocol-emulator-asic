@@ -1,0 +1,11 @@
+{
+ "name": "je6_sf08_arst",
+ "what": "SF08: rbv2[3] is the asynchronous reset of a new flip-flop that loads ui_in[2], reaching no output. W7-JUDGE-E6 (role 丁) blind case, docs/plans/w7-judge-e6/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign uio_out = _1415;",
+   "replacement": "    reg je6_sf08_q;  // PLANT JE6-SF08\n    always @(posedge _691 or posedge u_boundary$chip_rbv2[3])\n        if (u_boundary$chip_rbv2[3]) je6_sf08_q <= 1'b0; else je6_sf08_q <= ui_in[2];\n    assign uio_out = _1415;"
+  }
+ ]
+}

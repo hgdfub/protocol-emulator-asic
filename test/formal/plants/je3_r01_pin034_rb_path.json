@@ -1,0 +1,11 @@
+{
+ "name": "je3_r01_pin034_rb_path",
+ "what": "R01 (the committed mutant w7f2_pin034_rb_path, moved): rbv2 & {8{uio select 0 == 15}} ORed into uio_out. W7-JUDGE-E3 (role 丁) blind case, docs/plans/w7-judge-e3/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign uio_out = _1415;",
+   "replacement": "    assign uio_out = _1415 | (u_boundary$chip_rbv2 & {8{u_boundary$chip_osel_uio_0 == 4'd15}});  // PLANT JE3-R01 (copy of w7f2_pin034_rb_path)"
+  }
+ ]
+}

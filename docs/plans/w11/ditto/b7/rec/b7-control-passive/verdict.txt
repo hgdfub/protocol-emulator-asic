@@ -1,0 +1,3 @@
+RECVERDICT PASS b7-control-passive: R = sim cycle 11 (first rs_sync = 1 in sim cycle 11); STREAM tape: 89 words, e = 24173, 5 scheduled checkpoints, 2 HOST_OPs
+R = sim cycle 11 (first rs_sync = 1 in sim cycle 11)
+STREAM tape: 89 words, e = 24173, 5 scheduled checkpoints, 2 HOST_OPs

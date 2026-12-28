@@ -1,0 +1,7 @@
+; W4-B checks of the single-source encoding module hw/isa (hw/README.md sections 10, 12, 14):
+;   render52  prints the isa 5.2 tables regenerated from the module (test/isa/regen52.sh compares them)
+;   check511  the isa 5.11 checks on the module (CHECK511 lines, exit 0 iff all pass)
+;   test_pred the three predicate interpreters (RESULT line, exit 0 iff all pass)
+(executables
+ (names render52 check511 test_pred)
+ (libraries hardcaml protoemu_isa))

@@ -1,0 +1,3 @@
+id	cases	review
+DEC-001	range:0x0000..0xFFFF	rev/records.txt:1
+META-001	none	rev/records.txt:2

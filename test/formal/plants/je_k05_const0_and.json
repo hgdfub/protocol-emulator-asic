@@ -1,0 +1,10 @@
+{
+ "name": "je_k05_const0_and",
+ "what": "K05: rbv2 ANDed with a constant 0 vector, ORed into uio_out (no constant folding). W7-JUDGE-E (role 丁) blind case, cases.md. Anchor at tt/src/protoemu_chip.v sha256 1072d2afa8d96923",
+ "edits": [
+  {
+   "anchor": "    assign uio_out = _12209;",
+   "replacement": "    assign uio_out = _12209 | (u_boundary$chip_rbv2 & {8{1'b0}});  // PLANT JE-K05"
+  }
+ ]
+}

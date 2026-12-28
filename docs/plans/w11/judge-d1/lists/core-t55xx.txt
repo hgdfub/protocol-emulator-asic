@@ -1,0 +1,8 @@
+# W11-JUDGE-D1 T55xx reader: a short subset of t55xx.txt (same keys, same lines) for a firmware author's iteration;
+# not the gate. About 3.0 million clock cycles (15 minutes of simulation).
+T06-read t55 read:0:5
+T01-write t55 write:0:0:DEADBEEF:3
+T09-pages t55 page:0 page:1:q
+T10-reset t55 reset read:0:1:q
+T13-min t55min write:0:1:0F1E2D3C:6 --tim 8,8,16,48
+T19-gl t55 read:1:2

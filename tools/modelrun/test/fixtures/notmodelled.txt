@@ -1,0 +1,6 @@
+# The shadow unit's checking is not modelled yet (part 2b2; model/test/t_core.ml stub.shadow_check_not_modelled).
+load 256 0 park.hex
+op 257 mode_shadow 0
+op 258 wcfg 0 0x18 1
+op 259 start 0
+run 300

@@ -1,0 +1,10 @@
+{
+ "note": "W15 ind case (2026-12-28), property t4p_bmc3_k7: The FIFO read is allowed when the FIFO is empty but the FF queue holds a word, as if the head could be read in the cycle it is written (recorder.ml read0: count != 0 OR q != 0; chip _6023). Reads win over writes, so the address read has not been written. T4-P-WORD is violated: trace port on, chain drained, then one pin change puts a SHORT_PIN into the queue; the next cycle reads the SRAM at rp before the word is there, NWV is set and the serializer takes the old content of that address as the next word. Also takes the count below 0.",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign _6023 = _6019 & _6022;\n",
+   "replacement": "    assign _6023 = _6019 & (_6022 | _6003);\n"
+  }
+ ]
+}

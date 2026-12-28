@@ -1,0 +1,19 @@
+# part 2a run 7: mutation check; each mutant is one textual change to src/model.ml, built and tested through the wrapper, then reverted
+# date: 2026-10-04T07:01:31Z
+## mutant M1-m5-same-cycle-consume: replace [n.tickp <- tick_d || (o.tickp && not !cons);] by [n.tickp <- (tick_d || o.tickp) && not !cons;]
+FAIL tick.outb_then_wait_case_B: core0.pc at h+6: got 3 (0x3), want 4 (0x4)
+SUMMARY: 222 tests, 221 passed, 1 failed
+bm-run: container rc=1 lock_wait_s=0 wall_s=1 image=sha256:fc7d60f1733422ebb99951c71badc854d6be5f6f9fef6bae492b2e597d6035ca name=wp7-20261004
+## mutant M2-trap-gates-REN: replace [if not stall then n.dout <- Some s.mem.(i).(addr);] by [if not stall && Decode.is_legal d then n.dout <- Some s.mem.(i).(addr);]
+FAIL trap.illegal_word: DOUT = mem[n1] (row 366, TICKP 0 so selT 0)
+FAIL trap.selT_loads_target: DOUT = mem[5]
+FAIL trap.per_core_reset_in_trap_cycle: DOUT = mem[n1] loaded anyway
+SUMMARY: 222 tests, 219 passed, 3 failed
+bm-run: container rc=1 lock_wait_s=0 wall_s=2 image=sha256:fc7d60f1733422ebb99951c71badc854d6be5f6f9fef6bae492b2e597d6035ca name=wp7-20261004
+## mutant M3-no-anchor-clamp: replace [if a && cval then anchor := Some (max (nco_h o) 0x100);] by [if a && cval then anchor := Some (nco_h o);]
+SUMMARY: 222 tests, 222 passed, 0 failed
+bm-run: container rc=0 lock_wait_s=0 wall_s=1 image=sha256:fc7d60f1733422ebb99951c71badc854d6be5f6f9fef6bae492b2e597d6035ca name=wp7-20261004
+## mutant M4-no-op-gate: replace [Some o when not s.scrub_active -> check_op s o] by [Some o -> check_op s o]
+FAIL run.op_gate_during_scrub: op_rej: got true, want false
+SUMMARY: 222 tests, 221 passed, 1 failed
+bm-run: container rc=1 lock_wait_s=0 wall_s=1 image=sha256:fc7d60f1733422ebb99951c71badc854d6be5f6f9fef6bae492b2e597d6035ca name=wp7-20261004

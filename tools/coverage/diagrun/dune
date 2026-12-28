@@ -1,0 +1,8 @@
+; tools/coverage/diagrun: diagrun.exe, the K2 model-only DIAG runner (W6-C3 round 2, role 乙, 2026-12-02; contract
+; docs/plans/w6-c3/README.md section 3; tests run-diagrun-tests.sh). It runs Lockstep.Covfile.model_only (H.8.4) with
+; the predicates and predicate sha256 of lockstep_covsel (tools/lockstep/bin), as lockstep.exe does.
+(executable
+ (name diagrun)
+ (modules diagrun)
+ (libraries lockstep lockstep_covsel)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error -a)))

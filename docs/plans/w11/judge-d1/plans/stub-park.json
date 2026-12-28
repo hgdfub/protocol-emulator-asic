@@ -1,0 +1,15 @@
+{
+ "plan": "stub-park",
+ "_comment": "W11-JUDGE-D1 silent stub firmware (PROFILE section 4): one PARK word (isa.md: PARK = WAIT !ALWAYS = 0x6500, never retires); no configuration, so no pad is driven and no word is taken. tx_format is well formed for both protocols (only fields both have). bench/hostcal_check.py uses the same plan for the reference reader's rows",
+ "clk": 25,
+ "words": [25856],
+ "cfg_bursts": [],
+ "chip_cfg": [],
+ "regs": [],
+ "prefill": [],
+ "actions": [],
+ "end_after": 4000,
+ "final_reads": [],
+ "tx_format": {"head": [[{"f": "n", "w": 7}, {"f": "per", "w": 9, "shl": 7}], [{"f": "pause", "w": 16}]],
+               "data": {"src": "wire", "per_word": 16, "word": [{"f": "d", "w": 16}]}, "tail": []}
+}

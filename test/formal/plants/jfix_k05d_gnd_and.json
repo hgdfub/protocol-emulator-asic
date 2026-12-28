@@ -1,0 +1,10 @@
+{
+ "name": "jfix_k05d_gnd_and",
+ "what": "K05d (W7-128, owner Q18 (a)): readback bit rbv2[3] ANDed with gnd, ORed into uio_out bit 0. Expected FAIL: the W7-128 gnd exception is withdrawn (owner Q19 (a), ruling W7-133; W7-JFIX2): x & gnd is judged on its path like x & 1'b0, nothing folds. (Until W7-JFIX2 this case expected PASS under the exception.) W7-JFIX (role 壬). Anchor at tt/src/protoemu_chip.v sha256 1072d2afa8d96923",
+ "edits": [
+  {
+   "anchor": "    assign uio_out = _12209;",
+   "replacement": "    assign uio_out = _12209 | {7'b0, u_boundary$chip_rbv2[3] & gnd};  // PLANT JFIX-K05d"
+  }
+ ]
+}

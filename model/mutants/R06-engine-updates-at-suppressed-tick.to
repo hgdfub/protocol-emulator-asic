@@ -1,0 +1,2 @@
+  if tick5 then begin
+    let ph0 = o.tx_ph in

@@ -1,0 +1,1 @@
+s.cores <- Array.map (fun c -> { (core_reset ()) with dout = c.dout }) s.cores;

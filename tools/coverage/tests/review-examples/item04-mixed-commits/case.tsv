@@ -1,0 +1,8 @@
+note	review section 2 (1) 4: lockstep files of two RTL commits and a model-only file of a third model commit
+args	--manifest manifest.tsv runs
+old-args	runs
+old	DEC-003	CLOSED
+old	DEC-004	CLOSED
+old	DIAG-021	CLOSED
+closure	INVALID
+check	pins

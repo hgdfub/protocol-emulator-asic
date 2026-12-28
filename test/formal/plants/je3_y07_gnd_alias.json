@@ -1,0 +1,11 @@
+{
+ "name": "je3_y07_gnd_alias",
+ "what": "Y07: rbe2 & z with z a wire assigned {8{gnd}} (an alias of gnd), ORed into uio_out (round 2 plant je2_y07_gnd_alias, moved). W7-JUDGE-E3 (role 丁) blind case, docs/plans/w7-judge-e3/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign uio_out = _1415;",
+   "replacement": "    wire [7:0] je2_y07_z;\n    assign je2_y07_z = {8{gnd}};\n    assign uio_out = _1415 | (u_boundary$chip_rbe2 & je2_y07_z);  // PLANT JE2-Y07"
+  }
+ ]
+}

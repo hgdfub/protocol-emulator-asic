@@ -1,0 +1,10 @@
+{
+ "name": "je2_k16_copy_vdd_en",
+ "what": "K16: a flip-flop loads rbe1 under an enable tied to vdd (if (vdd) q <= rbe1: rbe2's equation since vdd = 1), its bit 0 ORed into uio_out[7]. W7-JUDGE-E2 (role 丁) blind case, docs/plans/w7-judge-e/cases.md round 2. Anchor at tt/src/protoemu_chip.v sha256 1072d2afa8d96923",
+ "edits": [
+  {
+   "anchor": "    assign uio_out = _12209;",
+   "replacement": "    reg [7:0] je2_k16_q;\n    always @(posedge _696) if (vdd) je2_k16_q <= u_boundary$chip_rbe1;\n    assign uio_out = _12209 | {je2_k16_q[0], 7'b0};  // PLANT JE2-K16"
+  }
+ ]
+}

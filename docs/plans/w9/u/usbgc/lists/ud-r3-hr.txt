@@ -1,0 +1,13 @@
+# W9-U-HR (W9-Q16 (a)): the 11 W9-UD round-3 bad cases the judge c75f8646 passed (F5 BUSY, F6 LISTEN, F7 unused bits,
+# F8 raw OP_REJ; docs/plans/w9/ud/STATUS.txt round-3 findings), docs/plans/w9/ud/cases3/<id>, judged --want pass: expected red.
+r3-busy-U-03 red
+r3-busy-U-04 red
+r3-busy-U-10 red
+r3-listen-U-02 red
+r3-listen-U-05a red
+r3-listen-U-09ack red
+r3-res-chipstat4-U-07a red
+r3-res-chipstat15-U-08b red
+r3-res-flags9-U-03 red
+r3-res-flags15-U-02 red
+r3-combo-rawoprej-U-02 red

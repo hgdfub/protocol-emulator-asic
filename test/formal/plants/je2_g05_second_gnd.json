@@ -1,0 +1,10 @@
+{
+ "name": "je2_g05_second_gnd",
+ "what": "G05: a second net named like gnd (u_boundary$gnd = 1'b0), rbv2 & {8{u_boundary$gnd}} ORed into uio_out. W7-JUDGE-E2 (role 丁) blind case, docs/plans/w7-judge-e/cases.md round 2. Anchor at tt/src/protoemu_chip.v sha256 1072d2afa8d96923",
+ "edits": [
+  {
+   "anchor": "    assign uio_out = _12209;",
+   "replacement": "    wire u_boundary$gnd;\n    assign u_boundary$gnd = 1'b0;\n    assign uio_out = _12209 | (u_boundary$chip_rbv2 & {8{u_boundary$gnd}});  // PLANT JE2-G05"
+  }
+ ]
+}

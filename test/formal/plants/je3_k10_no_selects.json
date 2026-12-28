@@ -1,0 +1,19 @@
+{
+ "name": "je3_k10_no_selects",
+ "what": "K10: every select register removed from the pad cone: uio_out = core0_out, uio_oe = core0_oe, uo_out = chip_sync2[4:0] (vpin and V still in the cone) (round 1 plant je_k10_no_selects, moved). W7-JUDGE-E3 (role 丁) blind case, docs/plans/w7-judge-e3/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign uio_out = _1415;",
+   "replacement": "    assign uio_out = {4'b0, u_boundary$core0_out};  // PLANT JE-K10"
+  },
+  {
+   "anchor": "    assign uio_oe = _1126;",
+   "replacement": "    assign uio_oe = {4'b0, u_boundary$core0_oe};  // PLANT JE-K10"
+  },
+  {
+   "anchor": "    assign uo_out = _22177;",
+   "replacement": "    assign uo_out = {3'b0, chip_sync2[4:0]};  // PLANT JE-K10"
+  }
+ ]
+}

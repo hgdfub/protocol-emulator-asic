@@ -1,0 +1,15 @@
+# W11 tier-C c1 1-Wire slave rows (PROFILE.md §W7; expectations derived from the DS18B20 data sheet by ow_spec.expect,
+# double-entered in test/judges/tc_c1/tests/test_tc_c1.py). Grammar PROFILE §W9:
+# KEY PLAN [--tim nom|fast|slow] [--rom HEX16] [--sp HEX18] TOKEN... [--want W] [--gl]
+#   TOKEN: rst  w:HH[,HH..]  w:ROM  w:ROM'  r:N  idle:US      defaults: --rom 28A53C960F01007F --sp 50054B467FFF0C101C
+#   PLAN: fw/onewire/plans/PLAN.json (a name with a '/' is a repository path)
+W01-rom      W01-rom      rst w:33 r:64 --gl
+W02-skip     W02-skip     rst w:CC,BE r:72
+W03-match    W03-match    rst w:55 w:ROM w:BE r:72
+W04-nomatch  W04-nomatch  rst w:55 w:ROM' w:BE r:72 rst w:33 r:64
+W05-order    W05-order    rst w:BE r:16 rst rst w:33 r:64
+W06-rstmid   W06-rstmid   rst w:CC,BE r:16 rst w:33 r:64
+W07-romfn    W07-romfn    rst w:33 r:64 w:BE r:72
+W08-fast     W08-fast     --tim fast rst w:CC,BE r:72 rst w:33 r:64
+W09-slow     W09-slow     --tim slow rst w:55 w:ROM w:BE r:72
+W10-rstmid0  W10-rstmid0  rst w:CC,BE r:18 rst w:33 r:64

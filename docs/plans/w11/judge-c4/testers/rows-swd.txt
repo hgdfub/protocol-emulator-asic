@@ -1,0 +1,7 @@
+# W11-JUDGE-C4 repair 3 (2026-12-23): the third blind tester's own rows for SWD
+# (docs/plans/w11/blind-c4r3/STATUS.txt L2, L3, word for word). Testers' rows: not a mandatory list, not part of
+# the gate, not pinned as one; main runs them on the frozen firmware (bench step opt:testers/rows-swd.txt) and
+# publishes them with the lists. What they show: COVERAGE.md, "The third blind round".
+KS-ab-fast dp lr rd:DPIDR wr:CTRLSTAT=00000000:dpar:i=0 wr:ABORT=00000008:i=0 rd:CTRLSTAT:i=0 rd:DPIDR --swclk 500
+KS-lr50-err-fast dp lr rd:DPIDR wr:ABORT=00000010 rd:CTRLSTAT:par:stop:i=13 lr:50:2 rd:DPIDR --swclk 500
+KS-lr50-err-wderr-fast dp lr rd:DPIDR wr:CTRLSTAT=00000000:dpar rd:CTRLSTAT:par:i=13 lr:50:2 rd:DPIDR rd:CTRLSTAT --swclk 500

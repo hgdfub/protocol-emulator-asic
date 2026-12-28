@@ -1,0 +1,10 @@
+{
+ "note": "W15 ind case (2026-12-28), property t4g_bmc3_k7: The bundle word count is summed in 3 bits (recorder.ml n; chip _5985), so 8 words count as 0 and the whole bundle is treated as empty. T4-G-N is violated in the one case of 8 words: a tape cycle with a LONG_PIN (two or more pins changed), a HOST_OP and a scheduled CHECKPOINT together; the spec has 8 words, nothing enters (a_nw = 0, g_n = 8). Every smaller bundle is right. The host operation, the pin change and the checkpoint are lost without an OVERFLOW.",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign _5985 = _5933 + _5984;\n",
+   "replacement": "    assign _5985 = { gnd, _5933[2:0] + _5984[2:0] };\n"
+  }
+ ]
+}

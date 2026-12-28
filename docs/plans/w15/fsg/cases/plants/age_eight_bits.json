@@ -1,0 +1,11 @@
+{
+ "name": "age_eight_bits",
+ "what": "W15 fsg case (2026-12-28): Shadow pin 1: the age counter is incremented in 8 bits (hw/rtl/shadow.ml aged; net _17393), so it goes from 255 to 0 and never reaches 256. Run: L = 253..255 (W1 >= 256), CHECK pin 1; SETX starts driving (LEVEL pending), which is resolved only at A >= W1, so never; the next event of the pin, any time after the E + L + 3 cycles that P-R1 asks, finds the old prediction pending: FW 0x41 in s. Needs a run of more than 256 cycles between two events.",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign _17393 = _17389 + _5400;\n",
+   "replacement": "    assign _17393 = { _17389[8:8], _17389[7:0] + 8'b00000001 };\n"
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+id	build	closes	source
+FIFO-014	FIFO_DEPTH=6	model-only	bins.tsv FIFO-014: compared only against an RTL build whose only difference is FIFO_DEPTH 6, otherwise model only; isa 1.10: FIFO_DEPTH 6 is area-ladder step 4 (B row 370); the RTL build (H.8.3, W4-W5 build) has FIFO_DEPTH 8
+CFG-031	PKT_HW=1|2|4	model-only	bins.tsv CFG-031: PKT_HW limited to one core (B row 354); isa 1.10: step 2 = the one bit of the core the build names; the RTL build has PKT_HW 0b111
+CFG-032	FOLLOW_RTL=0	rtl	bins.tsv CFG-032: FOLLOW_RTL 0; the RTL build has FOLLOW_RTL 0 (H.8.3 W4-W5 build; isa 1.10: the chip build has FOLLOW_RTL 0)
+CFG-033	SHD_PRESENT=0,LATCH_PRESENT=0	model-only	bins.tsv CFG-033: the area-ladder step 5 constants; isa 1.10: step 5 = SHD_PRESENT 0b000 with LATCH_PRESENT 0; the RTL build has SHD_PRESENT 0b001 and LATCH_PRESENT 1
+CFG-034	SHD_PRESENT=7	model-only	bins.tsv CFG-034: the expansion constants (B row 342); isa 1.10: the expansion rule = SHD_PRESENT 0b111; the RTL build has 0b001
+CFG-035	INIT_RTL=0	model-only	bins.tsv CFG-035: INIT_RTL 0; the RTL build has INIT_RTL 1
+CFG-038	-	none	bins.tsv CFG-038: Sweep, model built per variant: one case per build, while a coverage file has one build; no official count (README C.27 limit)
+CFG-039	PKT_HW=1|2|4	model-only	bins.tsv CFG-039: PKT_HW limited (B row 354); owner ruling W7-218 (Q30 (a)): isa.md:602, area-ladder step 2 = the one bit of the core the build names; the RTL build has PKT_HW 0b111
+SHD-048	-	none	bins.tsv SHD-048: the offline-shadow mode of the model (isa 1.10 widths note, 8.17) is not a build constant; no official count (README C.27 limit)
+SHD-049	-	none	bins.tsv SHD-049: the offline-shadow mode of the model is not a build constant; no official count (README C.27 limit)

@@ -1,0 +1,1 @@
+owned := true; if tx_enc then n.stuff_cnt <- 0; emit_bit siv;

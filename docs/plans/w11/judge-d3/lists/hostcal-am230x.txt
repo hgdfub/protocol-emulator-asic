@@ -1,0 +1,6 @@
+# W11-JUDGE-D3 AM2302, calibration of the peer (PROFILE §4.3; bench step hostcal), as hostcal-swim.txt.
+M01-gl docs/plans/w11/judge-d3/plans/stub-park.json rd:0292:010D
+M09-short docs/plans/w11/judge-d3/plans/stub-park.json short:400 rd:0123:8456
+M10-two docs/plans/w11/judge-d3/plans/stub-park.json rd:0292:010D rd:02A3:8011 gap=100
+# r5: short starts of 50 and 200 us in a row (added after the second blind round)
+M16-short200 docs/plans/w11/judge-d3/plans/stub-park.json short:200 short:200 short:50 short:50 short:200 short:200 short:400 short:50 rd:0123:8456/s800 gap=100

@@ -1,0 +1,3 @@
+{"note": "W7-F4 L5 minimum example (t4l5.md): the closing reserve is 6 words (CAP - 6 accepted; recorder.ml reserve, Variant Reserve_6; chip _6034 STREAM 517 -> 518, _6033 BOOT 505 -> 506) [W7-F4 round 3, W定14: anchors re-anchored to pin 4d5de8f5 (chip sha256 6853e64e...7b3180) by structure: each numbered net mapped to the net of the new chip whose cone to named signals is identical (a duplicate resolved by its users); cd8edb4b anchors in git history]",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [{"anchor": "    assign _6034 = 11'b01000000101;\n", "replacement": "    assign _6034 = 11'b01000000110;\n"}, {"anchor": "    assign _6033 = 11'b00111111001;\n", "replacement": "    assign _6033 = 11'b00111111010;\n"}]}

@@ -1,0 +1,16 @@
+B4PAGE ok job-green: B4RUN SUMMARY ok=21 wrong=0 steps=id,tools,tests,asm,plan,rtl (the full list is id,tools,tests,asm,plan,rtl); staged at 920e38837; B4CHECK lines: 21 ok, not ok: none; checks of the chip step missing or not once: none; the console is that of this job
+B4PAGE ok ta: the recording given as TA has sha256 5d0666ce539e6bd5; the job ran on 5d0666ce539e6bd5
+B4PAGE ok order: the predictions were committed in 920e38837 at 2026-12-22T15:52:44Z; the job's container started at 2026-12-22T17:01:45Z
+B4PAGE ok row-n1: the job's comparison of n1: verdict PASS
+B4PAGE ok committed-n1: the run's tape (360 words) equals the tape committed in 920e38837 (360 words); the host read 18 words, equal to the 18 committed
+B4PAGE ok row-n4: the job's comparison of n4: verdict PASS
+B4PAGE ok committed-n4: the run's tape (360 words) equals the tape committed in 920e38837 (360 words); the host read 18 words, equal to the 18 committed
+B4PAGE ok row-n3: the job's comparison of n3: verdict PASS
+B4PAGE ok committed-n3: the run's tape (288 words) equals the tape committed in 920e38837 (288 words); the host read 28 words, equal to the 28 committed
+B4PAGE ok one-word: the operation scripts of n1 and n4 differ in 1 line: op 3765 0 0x00D 0x7180 | op 3765 0 0x00D 0x5180
+B4PAGE ok widths: the 119 words predicted for a fast host are the widths of 119 consecutive levels of the line in TA's input records (units of 2 cycles, within 1); the shortest level is 12 cycles; the first 8 words the chip delivered are the first 8 of them
+B4PAGE ok red-n1: N1's run against TA itself as prediction: rc=1, failed checks ['tape'], required ['tape']
+B4PAGE ok red-n4: N4's run against N1's prediction: rc=1, failed checks ['tape', 'words'], required ['tape', 'words']
+B4PAGE ok red-n3: N3's run against fast-host words: rc=1, failed checks ['pops', 'words'], required ['pops', 'words']
+B4PAGE wrote page-table.md sha256=62a4a64f3b6514b7474280a5ef7ba9b80d6d9d1051e12c2e8fea207f4130b151
+B4PAGE SUMMARY job=w11b4-r1-20261222155255 prediction_commit=920e388377cbb0f4f9f20dec97e81eeb33a03a15 prediction_time=2026-12-22T15:52:44Z rtl_start=2026-12-22T17:01:45Z rows=3 pass=3 red=3 red_ok=3 checks=14 ok=14 wrong=0 verdict=PASS

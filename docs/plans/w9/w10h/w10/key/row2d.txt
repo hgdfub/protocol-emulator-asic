@@ -1,0 +1,4 @@
+IR within: worst static IR drop 0.000285 V (VPWR) vs threshold 0.000927 V
+gds wall clock 16325 s vs budget 17981 s: within
+pull-back pack 9855294 bytes vs limit 20000000 bytes: within
+ROW2D JUDGE ir=within gds_wall=within pack=within

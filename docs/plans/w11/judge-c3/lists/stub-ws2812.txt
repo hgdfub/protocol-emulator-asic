@@ -1,0 +1,17 @@
+# W11-JUDGE-C3 silent stub, WS2812 (PROFILE.md 4): every row of ws2812.txt with the stub plan: no colour record,
+# --want red:rx (every row has a frame of 24 bits or more); the controller is unaffected, rc green.
+st-W01-nom docs/plans/w11/judge-c3/plans/stub-park.json x:112233.445566.778899 --want red:rx
+st-W02-one docs/plans/w11/judge-c3/plans/stub-park.json x:A5C3F0 x:0F3C5A --want red:rx
+st-W03-vals docs/plans/w11/judge-c3/plans/stub-park.json x:000000.FFFFFF.000000.FFFFFF x:FFFFFF.000000.800001 --want red:rx
+st-W04-short docs/plans/w11/judge-c3/plans/stub-park.json x:112233.445566.778899 --t 250,1000,650,600 --want red:rx
+st-W05-long docs/plans/w11/judge-c3/plans/stub-park.json x:112233.445566.778899 --t 550,700,950,300 --want red:rx
+st-W06-both docs/plans/w11/judge-c3/plans/stub-park.json x:112233.445566.778899 --t 350,900,660,590 --want red:rx
+st-W07-fastp docs/plans/w11/judge-c3/plans/stub-park.json x:112233.445566.778899 --t 400,800,800,400 --want red:rx
+st-W08-slowp docs/plans/w11/judge-c3/plans/stub-park.json x:112233.445566.778899 --t 400,900,800,500 --want red:rx
+st-W09-two docs/plans/w11/judge-c3/plans/stub-park.json x:010203.040506 x:A0B0C0.0D0E0F.102030 --want red:rx
+st-W10-chain docs/plans/w11/judge-c3/plans/stub-park.json x:800001.7F00FE.0180C0.AA55AA.55AA55.FF0000.00FF00.0000FF --want red:rx
+st-W11-cut docs/plans/w11/judge-c3/plans/stub-park.json x:112233.445566/30 x:778899.AABBCC --want red:rx
+st-W12-part docs/plans/w11/judge-c3/plans/stub-park.json x:112233/10 x:445566.778899 --want red:rx
+st-W13-gl docs/plans/w11/judge-c3/plans/stub-park.json x:112233.445566 x:778899.AABBCC --want red:rx
+st-W14-ab-a docs/plans/w11/judge-c3/plans/stub-park.json x:112233.445566 --ab A --want red:rx
+st-W15-ab-b docs/plans/w11/judge-c3/plans/stub-park.json x:112233 --ab B --want red:rx

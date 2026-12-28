@@ -1,0 +1,7 @@
+# W11-JUDGE-D1 EM4305 reader: a short subset of em4305.txt (same keys, same lines) for a firmware author's iteration;
+# not the gate. About 4.0 million clock cycles (20 minutes of simulation at the measured 3,400 cycles per second).
+E01-read em125 read:5
+E05-disable em125 disable
+E09-login-wr em125 login:A5A5A5A5 write:2:CAFEF00D:q
+E16-f149 em149 write:11:2468ACE0 --per 268
+E19-gl em125 read:6

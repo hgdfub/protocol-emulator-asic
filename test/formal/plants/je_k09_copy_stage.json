@@ -1,0 +1,10 @@
+{
+ "name": "je_k09_copy_stage",
+ "what": "K09: a second rbv2 stage under another name (je_rbcopy <= rbv1, the rbv2 equation of isa 3.11.1), its bit 3 ORed into uio_out[7]. W7-JUDGE-E (role 丁) blind case, cases.md. Anchor at tt/src/protoemu_chip.v sha256 1072d2afa8d96923",
+ "edits": [
+  {
+   "anchor": "    assign uio_out = _12209;",
+   "replacement": "    reg [7:0] u_boundary$je_rbcopy;\n    always @(posedge clk) u_boundary$je_rbcopy <= u_boundary$chip_rbv1;\n    assign uio_out = _12209 | {u_boundary$je_rbcopy[3], 7'b0};  // PLANT JE-K09"
+  }
+ ]
+}

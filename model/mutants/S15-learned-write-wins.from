@@ -1,0 +1,1 @@
+if not (bset (!im_out lor !em_out) v) then n.out <-

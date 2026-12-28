@@ -1,0 +1,6 @@
+; tools/lockstep/cyclesim: library lockstep_cyclesim, the Cyclesim RTL side of the lockstep harness (W4-C;
+; README section H.6). Builds the product chip boundary from hw/rtl (protoemu_rtl) with the SRAM stand-ins.
+(library
+ (name lockstep_cyclesim)
+ (libraries lockstep modelrun_model base hardcaml protoemu_rtl)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error -a)))

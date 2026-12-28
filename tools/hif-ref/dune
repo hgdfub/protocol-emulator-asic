@@ -1,0 +1,8 @@
+; tools/hif-ref (W4-I): independent chip-side reference model of host_if (isa.md Appendix A).
+; Contract P (Chip, cycle level), Contract F (Frames, order only), their consistency check, and the
+; A.2.2 pin-sequence helper. Stdlib only. See README.md.
+
+(library
+ (name hif_ref)
+ (modules types proto crc chip frames spi_pins drive consistency)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70)))

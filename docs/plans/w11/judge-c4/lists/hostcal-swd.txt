@@ -1,0 +1,73 @@
+# W11-JUDGE-C4 peer calibration, SWD (PROFILE §4; bench step hostcal): every row of swd.txt and swd-opt.txt
+# with the silent stub chip and the bench-side reference target (swd_host.RefTarget); the judge runs on the
+# reference device's drive in the chip's place and must pass.
+hc-S01-id       docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR
+hc-S02-ctrl     docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR rd:CTRLSTAT wr:CTRLSTAT=50000000 rd:CTRLSTAT wr:CTRLSTAT=10000000 rd:CTRLSTAT
+hc-S03-sel      docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR wr:CTRLSTAT=40000000 rd:CTRLSTAT wr:SELECT=010000F0 rd:CTRLSTAT rd:DPIDR
+hc-S04-wderr    docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR wr:CTRLSTAT=50000000:dpar rd:CTRLSTAT wr:SELECT=00000000 rd:DPIDR wr:ABORT=00000008 rd:CTRLSTAT wr:SELECT=00000000
+hc-S05-abort    docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR wr:SELECT=00000000:dpar wr:ABORT=00000004 wr:CTRLSTAT=50000000 rd:CTRLSTAT wr:ABORT=0000001C rd:CTRLSTAT
+hc-S06-par      docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR rd:CTRLSTAT:par lr rd:DPIDR rd:CTRLSTAT
+hc-S07-stop     docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR wr:CTRLSTAT=50000000:stop lr rd:DPIDR rd:CTRLSTAT
+hc-S08-park     docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR rd:DPIDR:park lr rd:DPIDR
+hc-S09-min      docs/plans/w11/judge-c4/plans/stub-park.json  lr:50:2 rd:DPIDR:i=0 rd:CTRLSTAT:i=0 wr:CTRLSTAT=10000000:i=0 rd:CTRLSTAT:i=0 rd:DPIDR
+hc-S10-gl       docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR wr:CTRLSTAT=50000000 rd:CTRLSTAT
+hc-S11-keep     docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR wr:CTRLSTAT=50000000 idle:200 lr rd:DPIDR rd:CTRLSTAT
+hc-S12-fast     docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR rd:CTRLSTAT wr:CTRLSTAT=50000000 rd:CTRLSTAT wr:SELECT=00000000 rd:CTRLSTAT:par lr rd:DPIDR --swclk 500
+hc-S13-ab-a     docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR --ab A
+hc-S14-ab-b     docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR:park --ab B
+hc-S15-opt-2m5  docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR rd:CTRLSTAT wr:CTRLSTAT=50000000 rd:CTRLSTAT wr:SELECT=00000000 rd:CTRLSTAT:par lr rd:DPIDR --swclk 400
+hc-S16-opt-3m3  docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR rd:CTRLSTAT wr:CTRLSTAT=50000000 rd:CTRLSTAT wr:SELECT=00000000 rd:CTRLSTAT:par lr rd:DPIDR --swclk 300
+# ---- fix 1 (2026-12-22): the rows added to the row lists
+hc-S17-pe-idr    docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR rd:DPIDR:par lr rd:DPIDR rd:DPIDR:stop lr rd:DPIDR rd:DPIDR:park lr rd:DPIDR
+hc-S18-pe-rcs    docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR rd:CTRLSTAT:par lr rd:DPIDR rd:CTRLSTAT:stop lr rd:DPIDR rd:CTRLSTAT:park lr rd:DPIDR
+hc-S19-pe-wab    docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR wr:ABORT=00000008:par lr rd:DPIDR wr:ABORT=00000008:stop lr rd:DPIDR wr:ABORT=00000008:park lr rd:DPIDR
+hc-S20-pe-wcs    docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR wr:CTRLSTAT=40000000 wr:CTRLSTAT=50000000:par lr rd:DPIDR wr:CTRLSTAT=50000000:stop lr rd:DPIDR wr:CTRLSTAT=50000000:park lr rd:DPIDR rd:CTRLSTAT
+hc-S21-pe-wse    docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR wr:SELECT=00000000:par lr rd:DPIDR wr:SELECT=00000000:stop lr rd:DPIDR wr:SELECT=00000000:park lr rd:DPIDR
+hc-S22-pe2-idr   docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR rd:DPIDR:par:stop lr rd:DPIDR rd:DPIDR:par:park lr rd:DPIDR rd:DPIDR:stop:park lr rd:DPIDR rd:DPIDR:par:stop:park lr rd:DPIDR --swclk 500
+hc-S23-pe2-rcs   docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR rd:CTRLSTAT:par:stop lr rd:DPIDR rd:CTRLSTAT:par:park lr rd:DPIDR rd:CTRLSTAT:stop:park lr rd:DPIDR rd:CTRLSTAT:par:stop:park lr rd:DPIDR --swclk 500
+hc-S24-pe2-wab   docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR wr:ABORT=00000008:par:stop lr rd:DPIDR wr:ABORT=00000008:par:park lr rd:DPIDR wr:ABORT=00000008:stop:park lr rd:DPIDR wr:ABORT=00000008:par:stop:park lr rd:DPIDR --swclk 500
+hc-S25-pe2-wcs   docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR wr:CTRLSTAT=40000000 wr:CTRLSTAT=50000000:par:stop lr rd:DPIDR wr:CTRLSTAT=50000000:par:park lr rd:DPIDR wr:CTRLSTAT=50000000:stop:park lr rd:DPIDR wr:CTRLSTAT=50000000:par:stop:park lr rd:DPIDR rd:CTRLSTAT --swclk 500
+hc-S26-pe2-wse   docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR wr:SELECT=00000000:par:stop lr rd:DPIDR wr:SELECT=00000000:par:park lr rd:DPIDR wr:SELECT=00000000:stop:park lr rd:DPIDR wr:SELECT=00000000:par:stop:park lr rd:DPIDR --swclk 500
+hc-S27-ab1       docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR wr:SELECT=00000000:dpar wr:ABORT=00000010 rd:CTRLSTAT wr:ABORT=00000014 rd:CTRLSTAT wr:SELECT=00000000
+hc-S28-ab0-a     docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR wr:ABORT=00000008 wr:ABORT=00000004 rd:CTRLSTAT
+hc-S29-ab0-b     docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR wr:ABORT=0000000C wr:ABORT=00000010 rd:CTRLSTAT
+hc-S30-ab0-c     docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR wr:ABORT=00000018 wr:ABORT=00000014 rd:CTRLSTAT
+hc-S31-ab0-d     docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR wr:ABORT=0000001C wr:ABORT=00000000 rd:CTRLSTAT
+hc-S32-cs-flt    docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR wr:CTRLSTAT=50000000 wr:SELECT=00000000:dpar wr:CTRLSTAT=00000000 rd:CTRLSTAT wr:ABORT=00000008 rd:CTRLSTAT
+hc-S33-cs-10e    docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR wr:CTRLSTAT=10000000 wr:ABORT=00000000:dpar rd:CTRLSTAT wr:ABORT=0000000C rd:CTRLSTAT
+hc-S34-cs-40e    docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR wr:CTRLSTAT=40000000 wr:ABORT=00000008:dpar rd:CTRLSTAT wr:ABORT=00000018 rd:CTRLSTAT
+hc-S35-cs-bits   docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR wr:CTRLSTAT=50000000 wr:CTRLSTAT=40000000 rd:CTRLSTAT
+hc-S36-cs-ab     docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR wr:CTRLSTAT=50000000 wr:ABORT=0000001C rd:CTRLSTAT
+hc-S37-lr-wderr  docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR wr:CTRLSTAT=50000000:dpar lr rd:DPIDR rd:CTRLSTAT wr:SELECT=00000000 wr:ABORT=00000008 rd:CTRLSTAT
+hc-S38-lr-len    docs/plans/w11/judge-c4/plans/stub-park.json  lr lr:60:4 rd:DPIDR wr:CTRLSTAT=10000000 wr:SELECT=010000F0 rd:DPIDR:par lr:100:20 rd:DPIDR rd:CTRLSTAT rd:CTRLSTAT:park lr:150:3 rd:DPIDR rd:CTRLSTAT
+hc-S39-lr-err    docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR wr:SELECT=00000010:dpar rd:DPIDR rd:CTRLSTAT wr:CTRLSTAT=50000000:park lr rd:DPIDR rd:CTRLSTAT
+hc-S40-lr-min    docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR rd:CTRLSTAT:par lr:50:2 rd:DPIDR:i=0 rd:CTRLSTAT
+hc-S41-dpar      docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR wr:CTRLSTAT=10000000:dpar rd:CTRLSTAT wr:ABORT=00000008:dpar rd:CTRLSTAT wr:ABORT=0000000C:dpar rd:CTRLSTAT wr:ABORT=00000000 rd:CTRLSTAT wr:ABORT=00000008 rd:CTRLSTAT
+hc-S42-i0        docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR wr:SELECT=00000000:dpar:i=0 wr:SELECT=00000000:i=0 rd:CTRLSTAT:i=0 wr:ABORT=00000008:i=0 rd:CTRLSTAT
+hc-S43-fast-flt  docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR wr:CTRLSTAT=50000000:dpar rd:CTRLSTAT wr:SELECT=00000000 wr:CTRLSTAT=50000000 wr:ABORT=00000008 rd:CTRLSTAT wr:CTRLSTAT=40000000 rd:CTRLSTAT --swclk 500
+hc-S44-fast-min  docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR rd:DPIDR:stop lr:50:2 rd:DPIDR:i=0 rd:CTRLSTAT:i=0 wr:CTRLSTAT=10000000:i=0 rd:CTRLSTAT:i=0 wr:SELECT=00000010:dpar:i=0 wr:SELECT=00000000:i=0 rd:CTRLSTAT --swclk 500
+# ---- fix 1 (2026-12-22): the rows added to the row lists
+hc-S45-pe-rst   docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR:par lr rd:DPIDR:stop lr rd:DPIDR:park lr rd:DPIDR
+hc-S46-pe2-rst  docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR:par:stop lr rd:DPIDR:par:park lr rd:DPIDR:stop:park lr rd:DPIDR:par:stop:park lr rd:DPIDR --swclk 500
+hc-S47-rx-bits  docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR wr:SELECT=A5C3F0F0 idle:300 wr:SELECT=5A3C0F00 rd:CTRLSTAT
+# ---- fix 2 (2026-12-23): the rows added to the row lists
+hc-S48-pts1        docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR wr:ABORT=00000014:i=0 lr:50:2 rd:DPIDR wr:ABORT=00000000 lr:50:2 rd:DPIDR lr:56:2 rd:DPIDR:i=0 lr:60:2 lr:50:2 rd:DPIDR lr lr:50:2 rd:DPIDR wr:ABORT=00000010:dpar:i=0 rd:CTRLSTAT
+hc-S49-pts1-fast   docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR wr:ABORT=00000014:i=0 lr:50:2 rd:DPIDR wr:ABORT=00000000 lr:50:2 rd:DPIDR lr:56:2 rd:DPIDR:i=0 lr:60:2 lr:50:2 rd:DPIDR lr lr:50:2 rd:DPIDR wr:ABORT=00000010:dpar:i=0 rd:CTRLSTAT --swclk 500
+hc-S50-pts2        docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR wr:CTRLSTAT=50000000:i=0 lr:50:2 rd:DPIDR wr:CTRLSTAT=40000000 lr:50:2 rd:DPIDR rd:DPIDR:i=0 lr:50:2 rd:DPIDR rd:DPIDR lr:50:2 rd:DPIDR rd:CTRLSTAT:i=0 lr:50:2 rd:DPIDR
+hc-S51-pts2-fast   docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR wr:CTRLSTAT=50000000:i=0 lr:50:2 rd:DPIDR wr:CTRLSTAT=40000000 lr:50:2 rd:DPIDR rd:DPIDR:i=0 lr:50:2 rd:DPIDR rd:DPIDR lr:50:2 rd:DPIDR rd:CTRLSTAT:i=0 lr:50:2 rd:DPIDR --swclk 500
+hc-S52-pts3        docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR wr:SELECT=0A3C0F00:i=0 rd:CTRLSTAT wr:SELECT=F5C3F0F0:i=0 lr:50:2 rd:DPIDR rd:CTRLSTAT lr:50:2 rd:DPIDR wr:ABORT=00000010:dpar:i=0 lr:50:2 rd:DPIDR wr:ABORT=00000010:dpar lr:50:2 rd:DPIDR wr:CTRLSTAT=50000000:i=0 rd:CTRLSTAT
+hc-S53-pts3-fast   docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR wr:SELECT=0A3C0F00:i=0 rd:CTRLSTAT wr:SELECT=F5C3F0F0:i=0 lr:50:2 rd:DPIDR rd:CTRLSTAT lr:50:2 rd:DPIDR wr:ABORT=00000010:dpar:i=0 lr:50:2 rd:DPIDR wr:ABORT=00000010:dpar lr:50:2 rd:DPIDR wr:CTRLSTAT=50000000:i=0 rd:CTRLSTAT --swclk 500
+hc-S54-pts4        docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR wr:SELECT=0A3C0F00 lr:50:2 rd:DPIDR wr:ABORT=00000000 wr:SELECT=00000000:stop lr rd:DPIDR rd:CTRLSTAT wr:CTRLSTAT=10000000:dpar:i=0 rd:CTRLSTAT wr:CTRLSTAT=50000000:i=0 lr:50:2 rd:DPIDR wr:CTRLSTAT=50000000 lr:50:2 rd:DPIDR
+hc-S55-pts4-fast   docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR wr:SELECT=0A3C0F00 lr:50:2 rd:DPIDR wr:ABORT=00000000 wr:SELECT=00000000:stop lr rd:DPIDR rd:CTRLSTAT wr:CTRLSTAT=10000000:dpar:i=0 rd:CTRLSTAT wr:CTRLSTAT=50000000:i=0 lr:50:2 rd:DPIDR wr:CTRLSTAT=50000000 lr:50:2 rd:DPIDR --swclk 500
+hc-S56-pts5        docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR wr:ABORT=00000014 rd:DPIDR:park lr rd:DPIDR rd:CTRLSTAT wr:ABORT=00000000 rd:DPIDR rd:CTRLSTAT wr:CTRLSTAT=10000000:dpar:i=0 lr:50:2 rd:DPIDR wr:SELECT=50000000:i=0 lr:50:2 rd:DPIDR wr:SELECT=50000000 lr:50:2 rd:DPIDR
+hc-S57-pts5-fast   docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR wr:ABORT=00000014 rd:DPIDR:park lr rd:DPIDR rd:CTRLSTAT wr:ABORT=00000000 rd:DPIDR rd:CTRLSTAT wr:CTRLSTAT=10000000:dpar:i=0 lr:50:2 rd:DPIDR wr:SELECT=50000000:i=0 lr:50:2 rd:DPIDR wr:SELECT=50000000 lr:50:2 rd:DPIDR --swclk 500
+hc-S58-pts6        docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR wr:CTRLSTAT=00000000 rd:CTRLSTAT wr:CTRLSTAT=10000000:dpar lr:50:2 rd:DPIDR wr:ABORT=00000008:dpar rd:CTRLSTAT:par lr rd:DPIDR rd:CTRLSTAT wr:ABORT=00000008:dpar wr:SELECT=00000000:stop lr rd:DPIDR rd:CTRLSTAT
+hc-S59-pts6-fast   docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR wr:CTRLSTAT=00000000 rd:CTRLSTAT wr:CTRLSTAT=10000000:dpar lr:50:2 rd:DPIDR wr:ABORT=00000008:dpar rd:CTRLSTAT:par lr rd:DPIDR rd:CTRLSTAT wr:ABORT=00000008:dpar wr:SELECT=00000000:stop lr rd:DPIDR rd:CTRLSTAT --swclk 500
+hc-S60-pts7        docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR wr:CTRLSTAT=50000000 wr:CTRLSTAT=00000000 rd:CTRLSTAT wr:SELECT=50000010:dpar:i=0 lr:50:2 rd:DPIDR wr:ABORT=00000010:dpar rd:DPIDR:park lr rd:DPIDR rd:CTRLSTAT wr:SELECT=50000000 rd:CTRLSTAT:par lr rd:DPIDR rd:CTRLSTAT
+hc-S61-pts7-fast   docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR wr:CTRLSTAT=50000000 wr:CTRLSTAT=00000000 rd:CTRLSTAT wr:SELECT=50000010:dpar:i=0 lr:50:2 rd:DPIDR wr:ABORT=00000010:dpar rd:DPIDR:park lr rd:DPIDR rd:CTRLSTAT wr:SELECT=50000000 rd:CTRLSTAT:par lr rd:DPIDR rd:CTRLSTAT --swclk 500
+hc-S62-pts8        docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR wr:SELECT=50000010:dpar lr:50:2 rd:DPIDR wr:SELECT=50000000 wr:SELECT=00000000:stop lr rd:DPIDR rd:CTRLSTAT wr:SELECT=50000000 rd:DPIDR:park lr rd:DPIDR rd:CTRLSTAT wr:SELECT=50000000 wr:SELECT=00000000 rd:CTRLSTAT
+hc-S63-pts8-fast   docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR wr:SELECT=50000010:dpar lr:50:2 rd:DPIDR wr:SELECT=50000000 wr:SELECT=00000000:stop lr rd:DPIDR rd:CTRLSTAT wr:SELECT=50000000 rd:DPIDR:park lr rd:DPIDR rd:CTRLSTAT wr:SELECT=50000000 wr:SELECT=00000000 rd:CTRLSTAT --swclk 500
+hc-S64-pts9        docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR wr:CTRLSTAT=40000000 wr:CTRLSTAT=00000000:dpar rd:CTRLSTAT wr:SELECT=50000000 rd:CTRLSTAT
+hc-S65-pts9-fast   docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR wr:CTRLSTAT=40000000 wr:CTRLSTAT=00000000:dpar rd:CTRLSTAT wr:SELECT=50000000 rd:CTRLSTAT --swclk 500
+hc-S66-pts10       docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR wr:CTRLSTAT=10000000 wr:CTRLSTAT=00000000:dpar rd:CTRLSTAT
+hc-S67-pts10-fast  docs/plans/w11/judge-c4/plans/stub-park.json  lr rd:DPIDR wr:CTRLSTAT=10000000 wr:CTRLSTAT=00000000:dpar rd:CTRLSTAT --swclk 500

@@ -1,0 +1,10 @@
+{
+ "note": "W15 ind case (2026-12-28), property l8_r3pdr: After a RECCLOSE four closing words are laid out instead of five (recorder.ml left; chip _6724), and because the words are placed from the end, the CHECKPOINT header is the one missing. L8-FIT is violated in the end cycle of any tape closed by RECCLOSE: the first closing word is a MISR half instead of D000 and the fourth is the interval instead of F000.",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign _6724 = _6052 ? _10062 : _7296;\n",
+   "replacement": "    assign _6724 = _6052 ? _10062 : 3'b100;\n"
+  }
+ ]
+}

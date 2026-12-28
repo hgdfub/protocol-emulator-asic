@@ -1,0 +1,6 @@
+; W4-B V1 Cyclesim tests of the RTL decoder and the isa 5.8 next-address template (hw/README.md section 11.3).
+; Each executable prints its failed assertions and one line "RESULT <name>: checks=N failures=M PASS|FAIL";
+; exit 0 iff M = 0, 1 otherwise, 2 on a usage error. The optional argument selects a planted defect (must FAIL).
+(executables
+ (names test_decoder test_next_addr)
+ (libraries base stdio hardcaml protoemu_isa protoemu_rtl))

@@ -1,0 +1,4 @@
+{"protocol": "I2C slave, fw/i2c/i2c_slave.s, Standard-mode 100 kHz (W3 run W-17.Sm.p25); calibration green pair",
+ "reaction": "the last address bit A0 on SDA (UM10204 3.1.10) decides whether the slave pulls SDA for the acknowledge after the 8th SCL fall (UM10204 3.1.6)",
+ "bit_time_ns": 10000, "clock_period_ns": 25,
+ "peer_inputs": ["uio_in_2", "uio_in_3"], "chip_outputs": ["uio_2", "uio_3"]}

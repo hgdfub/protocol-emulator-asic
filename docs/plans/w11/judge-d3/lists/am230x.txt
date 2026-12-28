@@ -1,0 +1,26 @@
+# W11-JUDGE-D3 AM2302 sensor: the mandatory rows (docs/plans/w11/judge-d3/PROFILE.md §3.8). One row per line:
+# KEY PLAN step ... [switch ...] [--want W] [--budget N]. Every row with plan sensor (fw/am230x/plans/sensor.json).
+# M01-gl is the gate-level row.
+M01-gl sensor rd:0292:010D
+M02-zero sensor rd:0000:0000
+M03-max sensor rd:03E7:0320
+M04-neg sensor rd:0292:8065
+M05-negmax sensor rd:03E7:8190
+M06-ones sensor rd:FFFF:FFFF
+M07-s800 sensor rd:5A5A:A5A5/s800
+M08-s20000 sensor rd:A5C3:3C5A/s20000
+M09-short sensor short:400 rd:0123:8456
+M10-two sensor rd:0292:010D rd:02A3:8011 gap=100
+M11-mix sensor rd:00FF:FF00 short:50 short:400 rd:FF00:00FF rd:8001:7FFE gap=250
+M12-four sensor rd:0001:0002 rd:0100:0200 rd:FFFE:0003 rd:8000:8000 gap=2000
+# added after the first blind round (PROFILE r4 §3.8, §4.5)
+M13-shorts sensor short:400 short:400 rd:0123:8456/s800 gap=100
+M14-s800 sensor rd:5A5A:A5A5/s800 rd:A5C3:3C5A/s800 short:400 rd:0292:8065/s800 gap=100
+M15-idle sensor idle:7000 rd:0292:010D/s800 idle:7000 rd:03E7:8190/s800 short:400 idle:7000 rd:8001:7FFE/s800 gap=100
+# added after the second blind round (PROFILE r5 §3.8, §8)
+M16-short200 sensor short:200 short:200 short:50 short:50 short:200 short:200 short:400 short:50 rd:0123:8456/s800 gap=100
+M17-short50 sensor short:50 short:400 short:200 rd:0292:010D/s800 gap=100
+M18-idleshort sensor idle:7000 short:400 rd:03E7:8190/s800 idle:7000 short:50 idle:7000 short:200 rd:8001:7FFE/s800 gap=100
+M19-s1700 sensor rd:0292:010D/s1700 rd:A5C3:3C5A/s6600 gap=100
+M20-s3300 sensor rd:5A5A:A5A5/s3300 rd:0292:8065/s1700 gap=100
+M21-s6600 sensor rd:03E7:8190/s6600 rd:FF00:00FF/s3300 short:200 rd:00FF:FF00/s800 gap=100

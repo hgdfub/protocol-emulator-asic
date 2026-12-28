@@ -1,0 +1,11 @@
+{
+ "name": "je4_n19_osel_fed",
+ "what": "N19: the select register u_boundary$chip_osel_uo_3 loads _20721 ^ {4'b0, rbv2[7]}. W7-JUDGE-E4 (role 丁) blind case, docs/plans/w7-judge-e4/cases.md. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "                u_boundary$chip_osel_uo_3 <= _20721;\n    end\n",
+   "replacement": "                u_boundary$chip_osel_uo_3 <= _20721 ^ {4'b0, u_boundary$chip_rbv2[7]};  // PLANT JE4-N19\n    end\n"
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+else if (not (bset old v)) && bset value v && s.cores.(i).shadow then ()

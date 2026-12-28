@@ -1,0 +1,100 @@
+bm-run: queue prio=6 ahead=0
+bm-run: admitted mode=parallel lane=1 memory=5g
+INSIDE table=table.tsv date=2026-12-28T04:11:13Z staged=5441143b3d10be91e21cc31d839d89ea919c4ed3 prove.py=ebeff77be984f6ef93631b9532e74e7492f49ed3099cf4325240385420662226 Yosys 0.69+154 (git sha1 30d62572e-dirty
+PROVE GATE L5 DERIVE ok job=l5_r2pdr
+PROVE GATE L5 LEMMA ok l5.sv
+PROVE GATE L5 MODEL ok frozen assertions: L5-FF L5-RES
+PROVE GATE L5 PROOF-yices ok engine=yices k=2 rc=0 s=13 failed=-
+PROVE GATE L5 PROOF-bitwuzla ok engine=bitwuzla k=2 rc=0 s=13 failed=-
+PROVE ROW L5 expect=proof got=proof OK
+PROVE GATE T4-G DERIVE ok job=t4g_bmc3_k7
+PROVE GATE T4-G LEMMA ok t4g.sv
+PROVE GATE T4-G MODEL ok frozen assertions: T4-G-END T4-G-N T4-G-ORG
+PROVE GATE T4-G PROOF-yices ok engine=yices k=2 rc=0 s=16 failed=-
+PROVE GATE T4-G PROOF-bitwuzla ok engine=bitwuzla k=2 rc=0 s=15 failed=-
+PROVE ROW T4-G expect=proof got=proof OK
+PROVE GATE T1-M DERIVE ok job=t1m_bmc3_k7
+PROVE GATE T1-M LEMMA ok t1m.sv
+PROVE GATE T1-M MODEL ok frozen assertions: T1-M
+PROVE GATE T1-M PROOF-yices ok engine=yices k=1 rc=0 s=24 failed=-
+PROVE GATE T1-M PROOF-bitwuzla ok engine=bitwuzla k=1 rc=0 s=25 failed=-
+PROVE ROW T1-M expect=proof got=proof OK
+PROVE GATE L8 DERIVE ok job=l8_r3pdr
+PROVE GATE L8 LEMMA ok l8.sv
+PROVE GATE L8 MODEL ok frozen assertions: L8-CAP L8-DONE L8-FIT
+PROVE GATE L8 PROOF-yices ok engine=yices k=2 rc=0 s=13 failed=-
+PROVE GATE L8 PROOF-bitwuzla ok engine=bitwuzla k=2 rc=0 s=12 failed=-
+PROVE ROW L8 expect=proof got=proof OK
+PROVE GATE L9 DERIVE ok job=l9_r3pdr
+PROVE GATE L9 LEMMA ok l9.sv
+PROVE GATE L9 MODEL ok frozen assertions: L9-FIELDS L9-SCHED
+PROVE GATE L9 PROOF-yices ok engine=yices k=2 rc=0 s=11 failed=-
+PROVE GATE L9 PROOF-bitwuzla ok engine=bitwuzla k=2 rc=0 s=12 failed=-
+PROVE ROW L9 expect=proof got=proof OK
+PROVE GATE T1-M-me DERIVE ok job=t1m_me_merge_off
+PROVE GATE T1-M-me LEMMA ok t1m.sv
+PROVE GATE T1-M-me MODEL ok frozen assertions: T1-M
+PROVE GATE T1-M-me PROOF-yices bad engine=yices k=1 rc=4 s=23 failed=T1-M
+PROVE ROW T1-M-me expect=refused:T1-M got=refused OK
+PROVE GATE T4-G-me DERIVE ok job=t4g_me_merge_off
+PROVE GATE T4-G-me LEMMA ok t4g.sv
+PROVE GATE T4-G-me MODEL ok frozen assertions: T4-G-END T4-G-N T4-G-ORG
+PROVE GATE T4-G-me PROOF-yices bad engine=yices k=2 rc=4 s=18 failed=T4-G-N
+PROVE ROW T4-G-me expect=refused:T4-G got=refused OK
+PROVE GATE T4-P-me DERIVE ok job=t4_r2me
+PROVE GATE T4-P-me LEMMA ok t4p.sv
+PROVE GATE T4-P-me MODEL ok frozen assertions: T4-P-ADDR T4-P-FIT T4-P-GEN T4-P-OCC T4-P-WCNT T4-P-WORD
+PROVE GATE T4-P-me PROOF-yices bad engine=yices k=1 rc=4 s=52 failed=T4-P-FIT
+PROVE ROW T4-P-me expect=refused:T4-P got=refused OK
+PROVE GATE L5-me DERIVE ok job=l5_r2me
+PROVE GATE L5-me LEMMA ok l5.sv
+PROVE GATE L5-me MODEL ok frozen assertions: L5-FF L5-RES
+PROVE GATE L5-me PROOF-yices bad engine=yices k=2 rc=4 s=13 failed=L5-RES
+PROVE ROW L5-me expect=refused:L5 got=refused OK
+PROVE GATE L6 DERIVE ok job=l6_pdr_f3
+PROVE GATE L6 LEMMA ok l6.sv
+PROVE GATE L6 MODEL ok frozen assertions: L6-FFQ L6-SRAM
+PROVE GATE L6 PROOF-yices ok engine=yices k=1 rc=0 s=89 failed=-
+PROVE GATE L6 PROOF-bitwuzla ok engine=bitwuzla k=1 rc=0 s=71 failed=-
+PROVE ROW L6 expect=proof got=proof OK
+PROVE GATE L8-me DERIVE ok job=l8_r2me
+PROVE GATE L8-me LEMMA ok l8.sv
+PROVE GATE L8-me MODEL ok frozen assertions: L8-CAP L8-DONE L8-FIT
+PROVE GATE L8-me PROOF-yices bad engine=yices k=2 rc=4 s=14 failed=I-Q,L8-FIT,L8-FIT,L8-CAP
+PROVE ROW L8-me expect=refused:L8 got=refused OK
+PROVE GATE L9-me DERIVE ok job=l9_r2me
+PROVE GATE L9-me LEMMA ok l9.sv
+PROVE GATE L9-me MODEL ok frozen assertions: L9-FIELDS L9-SCHED
+PROVE GATE L9-me PROOF-yices bad engine=yices k=2 rc=4 s=14 failed=L9-SCHED
+PROVE ROW L9-me expect=refused:L9 got=refused OK
+PROVE GATE L6-me DERIVE ok job=l6_r2me
+PROVE GATE L6-me LEMMA ok l6.sv
+PROVE GATE L6-me MODEL ok frozen assertions: L6-FFQ L6-SRAM
+PROVE GATE L6-me PROOF-yices bad engine=yices k=1 rc=4 s=39 failed=I-Q,L6-FFQ
+PROVE ROW L6-me expect=refused:L6 got=refused OK
+PROVE GATE T1-M-reset DERIVE ok job=t1m_audit_reset
+PROVE GATE T1-M-reset LEMMA ok t1m.sv
+PROVE GATE T1-M-reset MODEL ok frozen assertions: T1-M
+PROVE GATE T1-M-reset PROOF-yices bad engine=yices k=1 rc=2 s=17 failed=I-RSTB
+PROVE ROW T1-M-reset expect=refused got=refused OK
+PROVE GATE T4-G-reset DERIVE ok job=t4g_audit_reset
+PROVE GATE T4-G-reset LEMMA ok t4g.sv
+PROVE GATE T4-G-reset MODEL ok frozen assertions: T4-G-END T4-G-N T4-G-ORG
+PROVE GATE T4-G-reset PROOF-yices bad engine=yices k=2 rc=2 s=11 failed=I-RST
+PROVE ROW T4-G-reset expect=refused got=refused OK
+PROVE GATE T4-P-reset DERIVE ok job=t4_r2audit
+PROVE GATE T4-P-reset LEMMA ok t4p.sv
+PROVE GATE T4-P-reset MODEL ok frozen assertions: T4-P-ADDR T4-P-FIT T4-P-GEN T4-P-OCC T4-P-WCNT T4-P-WORD
+PROVE GATE T4-P-reset PROOF-yices bad engine=yices k=1 rc=2 s=36 failed=I-RDB
+PROVE ROW T4-P-reset expect=refused got=refused OK
+PROVE GATE T4-P DERIVE ok job=t4p_bmc3_k7
+PROVE GATE T4-P LEMMA ok t4p.sv
+PROVE GATE T4-P MODEL ok frozen assertions: T4-P-ADDR T4-P-FIT T4-P-GEN T4-P-OCC T4-P-WCNT T4-P-WORD
+PROVE GATE T4-P PROOF-yices ok engine=yices k=1 rc=0 s=261 failed=-
+PROVE GATE T4-P PROOF-bitwuzla ok engine=bitwuzla k=1 rc=0 s=107 failed=-
+PROVE ROW T4-P expect=proof got=proof OK
+PROVE SUMMARY ok rows=17
+INSIDE END rc=0 date=2026-12-28T04:18:25Z
+bm-run: mem_peak_mib=1180 (container cgroup memory.peak, sampled every second; --memory 5g)
+bm-run: container rc=0 lock_wait_s=1 wall_s=432 image=sha256:fc7d60f1733422ebb99951c71badc854d6be5f6f9fef6bae492b2e597d6035ca name=w16-ind-rows
+rc=0

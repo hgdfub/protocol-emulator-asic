@@ -1,0 +1,14 @@
+# W11-JUDGE-C2 MDIO clause-22 PHY rows (PROFILE.md §3.8). KEY PLAN FRAME... [--phyad HH] [--mdc NS] [--ab A|B] [--want W]
+# Plans: fw/mdio/plans/PLAN.json (the firmware author's). Expected outcomes: test/judges/tc_c2/mdio_spec.expect.
+M01-id    M01-id    rd:11:02 rd:11:03
+M02-bm    M02-bm    rd:11:01 rd:11:00
+M03-wr    M03-wr    wr:11:00=2100 rd:11:00 wr:11:00=0C7F rd:11:00
+M04-ro    M04-ro    wr:11:02=0000 wr:11:01=FFFF rd:11:02 rd:11:01
+M05-addr  M05-addr  rd:12:01 wr:01:00=0000 rd:11:00 rd:10:02
+M06-fast  M06-fast  rd:11:02 wr:11:00=1000 rd:11:00 rd:11:01 --mdc 400
+M07-aper  M07-aper  rd:11:03:p45=20000 wr:11:00=2180:p60=20000 rd:11:00:p48=50000
+M08-inv   M08-inv   c45:11:01 rd:11:01 op11:11:02 op00:11:00 rd:11:00
+M09-pha   M09-pha   rd:0F:02 rd:0E:02 wr:1E:00=0000 rd:0E:00 --phyad 0E
+M10-gl    M10-gl    rd:11:02 wr:11:00=2100 rd:11:00 --mdc 400   # gate-level row (about 10,000 cycles after START)
+M11-ab-a  ab        rd:11:02 --ab A
+M12-ab-b  ab        rd:10:02 --ab B

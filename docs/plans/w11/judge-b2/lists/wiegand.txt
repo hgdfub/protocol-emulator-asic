@@ -1,0 +1,6 @@
+# W11-JUDGE-B2 Wiegand receiver rows (PROFILE.md §3)
+WG-01 WG-01
+WG-02 WG-02
+WG-LIM WG-LIM
+WG-SLOW WG-SLOW
+WG-GL WG-GL

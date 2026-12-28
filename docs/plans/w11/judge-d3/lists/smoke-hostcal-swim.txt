@@ -1,0 +1,2 @@
+# W11-JUDGE-D3 smoke: peer calibration, one SWIM row
+S01-gl docs/plans/w11/judge-d3/plans/stub-park.json ent w:007F80:A0 r:007F80:1

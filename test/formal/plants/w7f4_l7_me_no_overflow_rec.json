@@ -1,0 +1,3 @@
+{"note": "W7-F4 L7 minimum example (t4l7.md): after a refused bundle only 5 closing words are written, the last 5 of the overflow sequence (CHECKPOINT F=1, TAPE_END 01): the OVERFLOW record is missing (recorder.ml left; chip _6724) [W7-F4 round 3, W定14: anchors re-anchored to pin 4d5de8f5 (chip sha256 6853e64e...7b3180) by structure: each numbered net mapped to the net of the new chip whose cone to named signals is identical (a duplicate resolved by its users); cd8edb4b anchors in git history]",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [{"anchor": "    assign _6724 = _6052 ? _10062 : _7296;\n", "replacement": "    assign _6724 = _6052 ? _7296 : _7296;\n"}]}

@@ -1,0 +1,10 @@
+{
+ "name": "w7f5_nc1_stall",
+ "what": "W7-F5 negative control NC1 of F-SELF-a (isa §8.15.4, an extra stall cycle in SHADOW): in SHADOW, core0's first FETCH cycle after START is repeated once (run state 1 kept for one more cycle; a new register nc1_q marks the second FETCH cycle), so S's PC falls one cycle behind D's. Anchor at tt/src/protoemu_chip.v sha256 6853e64e6d43a7af",
+ "edits": [
+  {
+   "anchor": "    assign _20996 = _629 ? _1453 : _20994;",
+   "replacement": "    reg nc1_q = 1'b0;  // PLANT W7-F5 nc1\n    always @(posedge _691) nc1_q <= (u_boundary$core0_run == 2'd1);  // PLANT W7-F5 nc1\n    assign _20996 = _629 ? _1453 : ((u_boundary$core0_mode && u_boundary$core0_run == 2'd1 && !nc1_q) ? 2'd1 : _20994);  // PLANT W7-F5 nc1"
+  }
+ ]
+}

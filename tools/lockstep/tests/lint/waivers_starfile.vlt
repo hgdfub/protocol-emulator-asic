@@ -1,0 +1,3 @@
+// lint.sh fixture: malformed, the file glob matches every file (expected ERROR)
+`verilator_config
+lint_off -rule UNUSEDSIGNAL -file "*" // reason: fixture; a waiver must name the file it applies to

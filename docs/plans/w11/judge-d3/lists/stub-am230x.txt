@@ -1,0 +1,25 @@
+# W11-JUDGE-D3 AM2302, the silent stub (PROFILE §4.3): every mandatory row with plans/stub-park.json, in full,
+# must be red in seq.
+M01-gl docs/plans/w11/judge-d3/plans/stub-park.json rd:0292:010D --want red:seq
+M02-zero docs/plans/w11/judge-d3/plans/stub-park.json rd:0000:0000 --want red:seq
+M03-max docs/plans/w11/judge-d3/plans/stub-park.json rd:03E7:0320 --want red:seq
+M04-neg docs/plans/w11/judge-d3/plans/stub-park.json rd:0292:8065 --want red:seq
+M05-negmax docs/plans/w11/judge-d3/plans/stub-park.json rd:03E7:8190 --want red:seq
+M06-ones docs/plans/w11/judge-d3/plans/stub-park.json rd:FFFF:FFFF --want red:seq
+M07-s800 docs/plans/w11/judge-d3/plans/stub-park.json rd:5A5A:A5A5/s800 --want red:seq
+M08-s20000 docs/plans/w11/judge-d3/plans/stub-park.json rd:A5C3:3C5A/s20000 --want red:seq
+M09-short docs/plans/w11/judge-d3/plans/stub-park.json short:400 rd:0123:8456 --want red:seq
+M10-two docs/plans/w11/judge-d3/plans/stub-park.json rd:0292:010D rd:02A3:8011 gap=100 --want red:seq
+M11-mix docs/plans/w11/judge-d3/plans/stub-park.json rd:00FF:FF00 short:50 short:400 rd:FF00:00FF rd:8001:7FFE gap=250 --want red:seq
+M12-four docs/plans/w11/judge-d3/plans/stub-park.json rd:0001:0002 rd:0100:0200 rd:FFFE:0003 rd:8000:8000 gap=2000 --want red:seq
+# added after the first blind round (PROFILE r4)
+M13-shorts docs/plans/w11/judge-d3/plans/stub-park.json short:400 short:400 rd:0123:8456/s800 gap=100 --want red:seq
+M14-s800 docs/plans/w11/judge-d3/plans/stub-park.json rd:5A5A:A5A5/s800 rd:A5C3:3C5A/s800 short:400 rd:0292:8065/s800 gap=100 --want red:seq
+M15-idle docs/plans/w11/judge-d3/plans/stub-park.json idle:7000 rd:0292:010D/s800 idle:7000 rd:03E7:8190/s800 short:400 idle:7000 rd:8001:7FFE/s800 gap=100 --want red:seq
+# added after the second blind round (PROFILE r5)
+M16-short200 docs/plans/w11/judge-d3/plans/stub-park.json short:200 short:200 short:50 short:50 short:200 short:200 short:400 short:50 rd:0123:8456/s800 gap=100 --want red:seq
+M17-short50 docs/plans/w11/judge-d3/plans/stub-park.json short:50 short:400 short:200 rd:0292:010D/s800 gap=100 --want red:seq
+M18-idleshort docs/plans/w11/judge-d3/plans/stub-park.json idle:7000 short:400 rd:03E7:8190/s800 idle:7000 short:50 idle:7000 short:200 rd:8001:7FFE/s800 gap=100 --want red:seq
+M19-s1700 docs/plans/w11/judge-d3/plans/stub-park.json rd:0292:010D/s1700 rd:A5C3:3C5A/s6600 gap=100 --want red:seq
+M20-s3300 docs/plans/w11/judge-d3/plans/stub-park.json rd:5A5A:A5A5/s3300 rd:0292:8065/s1700 gap=100 --want red:seq
+M21-s6600 docs/plans/w11/judge-d3/plans/stub-park.json rd:03E7:8190/s6600 rd:FF00:00FF/s3300 short:200 rd:00FF:FF00/s800 gap=100 --want red:seq

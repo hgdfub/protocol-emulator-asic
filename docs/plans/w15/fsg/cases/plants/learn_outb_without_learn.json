@@ -1,0 +1,11 @@
+{
+ "name": "learn_outb_without_learn",
+ "what": "W15 fsg case (2026-12-28): The learn-OUTB mask of pin 1 leaves out the LEARN bit (hw/rtl/shadow.ml lrn_mask; net _18981 = MODE & LEARN), so in SHADOW every OUTB to a CHECK pin 1 is a learn OUTB. Run: LEARN = 0, CHECK pin 1, core 0 executes OUTB to vpin 1 with data in OSR: d shifts OSR and writes the bit, s does neither: OSR, its count and the output latch differ from the next cycle on.",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign _18981 = _613 & _12548;\n",
+   "replacement": "    assign _18981 = _613;\n"
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+# W11-JUDGE-D2 fix 1 (PROFILE r2 §4): peer calibration of the serial bus with other controllers than the default
+# reference controller (bench step hostcal; the row switch ref=KNOB:US sets knobs of iec_ref): the silent stub chip,
+# the controller pulling the three lines from outside, the judge on its drive record. --want says what the judge
+# must say.
+# hr-C08-stale-go: the line of C08-slow-l with the controller of the firmware's RTL run 1: at the ATN fall of
+#   UNLISTEN the listener still holds DATA low (data accepted); the controller takes that low for the answer and
+#   gives ready to send 110 us after the ATN fall; the device answers ATN after 990 us. r2: the row completes and
+#   is red in tim (C3).
+# hr-C03-fall-go: the line of C03-both with a controller that goes on as soon as it sees the DATA line fall after
+#   the ATN fall and releases CLK 330 us after the data accepted of an IDLE byte: 1000 us after that data accepted
+#   it is sending a 0 bit of the next command byte. r2: green (C2, C3, C10).
+hr-C08-stale-go docs/plans/w11/judge-d2/plans/stub-park.json a:28 a:62/r d:48 d:45 d:4C/e a:3F/i tat=990 th=3000 tf=990 tye=600 tei=400 ref=go_low:110 --want red:tim
+hr-C03-fall-go docs/plans/w11/judge-d2/plans/stub-park.json a:28 a:6F/r d:24/e a:3F/i a:48 a:6F/t a:5F/i say=00,FF ref=go_fall:1,idle:310 --want pass

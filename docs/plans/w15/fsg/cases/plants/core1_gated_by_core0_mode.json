@@ -1,0 +1,11 @@
+{
+ "name": "core1_gated_by_core0_mode",
+ "what": "W15 fsg case (2026-12-28): The output gate of core 1's vpin 0 on the uio pads reads the MODE of core 0 (index slip in hw/rtl/crossbar.ml drv; net _817). Run: uio[2] selects vpin 0 of core 1 (code 5), core 1 in DRIVE drives it, core 0 is DRIVE in d and SHADOW in s: s does not drive the pad, so chip_rbe1[2], a readback stage of a pad that core 0 does not drive, is 0 in s and 1 in d.",
+ "chip_sha256": "6853e64e6d43a7af9088a9bb7543fa224fdadc7c8b9cd171074c0d433d7b3180",
+ "edits": [
+  {
+   "anchor": "    assign _817 = _751[1:1];\n",
+   "replacement": "    assign _817 = _751[0:0];\n"
+  }
+ ]
+}
