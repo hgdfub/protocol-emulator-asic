@@ -1,0 +1,54 @@
+id	name	verdict	role	judge_stack	device
+ade77xx	ADE77xx energy-metering IC	IN	device	spi,ade77xx	Analog Devices ADE7758
+adf435x	ADF4350/ADF4351 RF synthesizer	IN	controller	spi,adf435x	Analog Devices ADF4350
+adns5020	ADNS-5020 optical mouse sensor	IN	device	spi,adns5020	-
+amulet_ascii	Amulet LCD controller ASCII protocol	IN	display controller	uart,amulet_ascii	-
+arm_etmv3	ARM ETM v3 instruction trace	IN	trace source	uart,arm_etmv3	-
+arm_itm	ARM ITM trace	IN	trace source	uart,arm_itm	-
+arm_tpiu	ARM TPIU formatted trace	IN	trace source	uart,arm_tpiu	-
+atsha204a	ATSHA204A crypto authentication	IN	device	i2c,atsha204a	Microchip ATSHA204A
+avr_isp	AVR in-system programming	IN	device (target)	spi,avr_isp	Atmel AT90S1200
+avr_pdi	AVR XMEGA PDI	IN	programmer	avr_pdi	Atmel XMEGA A series
+cc1101	CC1101 sub-1 GHz transceiver	IN	device	spi,cc1101	-
+cfp	CFP module management	IN	device (module)	mdio,cfp	-
+ds1307	DS1307 real-time clock	IN	device	i2c,ds1307	-
+ds2408	DS2408 1-Wire switch	IN	device	onewire_link,onewire_network,ds2408	-
+ds243x	DS243x 1-Wire EEPROM	IN	device	onewire_link,onewire_network,ds243x	Maxim DS2432
+ds28ea00	DS28EA00 1-Wire thermometer	IN	device	onewire_link,onewire_network,ds28ea00	-
+edid	EDID over DDC	IN	device (display)	i2c,edid	-
+eeprom24xx	24xx I2C EEPROM	IN	device	i2c,eeprom24xx	Microchip 24AA65
+eeprom93xx	93xx Microwire EEPROM	IN	device	microwire,eeprom93xx	STMicroelectronics M93C66, 16-bit words
+enc28j60	ENC28J60 Ethernet controller, SPI side	IN	device	spi,enc28j60	-
+hdcp	HDCP messages over DDC	IN	device (receiver)	i2c,hdcp	-
+jtag_ejtag	MIPS EJTAG	IN	device (target)	jtag,jtag_ejtag	-
+jtag_stm32	STM32 JTAG	IN	device (target)	jtag,jtag_stm32	ST STM32F10xxx, low-density
+lm75	LM75 temperature sensor	IN	device	i2c,lm75	National LM75, 9-bit
+maple_bus	SEGA Maple bus	IN	peripheral	maple_bus	-
+max7219	MAX7219/MAX7221 LED driver	IN	controller	spi,max7219	Maxim MAX7219
+midi	MIDI	IN	sender	uart,midi	-
+miller	Modified Miller, reader to card	IN	reader	miller	-
+modbus	Modbus RTU	IN	server	uart,modbus	-
+mrf24j40	MRF24J40 IEEE 802.15.4 transceiver	IN	device	spi,mrf24j40	-
+mxc6225xu	MXC6225XU orientation sensor	IN	device	i2c,mxc6225xu	-
+nes_gamepad	NES gamepad	IN	device (gamepad)	spi,nes_gamepad	-
+nrf24l01	nRF24L01(+) transceiver	IN	device	spi,nrf24l01	Nordic nRF24L01
+nunchuk	Wii Nunchuk	IN	device	i2c,nunchuk	-
+ook_oregon	Oregon Scientific weather sensor	IN	sensor (sender)	ook,ook_oregon	Oregon Scientific WGR800 (ID 1984)
+pan1321	PAN1321 Bluetooth module, serial port profile	IN	device (module)	uart,pan1321	-
+parallel	Generic parallel synchronous bus	IN	sender	parallel	-
+pca9571	PCA9571 output expander	IN	device	i2c,pca9571	-
+qi	Qi, receiver to charger	IN	power receiver	qi	-
+rfm12	RFM12 transceiver	IN	device	spi,rfm12	-
+rgb_led_spi	RGB LED values over SPI	IN	controller	spi,rgb_led_spi	-
+rtc8564	RTC-8564 real-time clock	IN	device	i2c,rtc8564	-
+sda2506	SDA 2506 serial EEPROM	IN	controller	sda2506	-
+sdcard_spi	SD card in SPI mode	IN	device (card)	spi,sdcard_spi	SD card, standard capacity (SDSC)
+spiflash	xx25 SPI NOR flash	IN	device	spi,spiflash	Macronix MX25L1605D
+ssi32	Bosch SSI32	IN	device	spi,ssi32	-
+tca6408a	TCA6408A I/O expander	IN	device	i2c,tca6408a	-
+tdm_audio	TDM audio	IN	bus master (transmitter)	tdm_audio	-
+tlc5620	TLC5620 DAC serial interface	IN	controller	tlc5620	-
+usb_power_delivery	USB Power Delivery, CC line	IN	sink	usb_power_delivery	-
+usb_request	USB requests, low speed	IN	device	usb_signalling,usb_packet,usb_request	-
+x2444m	X2444M/P NOVRAM	IN	device	spi,x2444m	-
+xfp	XFP module management	IN	device (module)	i2c,xfp	-

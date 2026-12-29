@@ -1,0 +1,54 @@
+id	guess	why
+ade77xx	limit expected	a read gives the chip no time to ask the host, and the chip has no data memory
+adf435x	no limit found	-
+adns5020	limit expected	a read gives the chip no time to ask the host, and the chip has no data memory
+amulet_ascii	no limit found	-
+arm_etmv3	limit expected	the content is a processor's instruction flow, which the host would compute; the decoder can stop with an error
+arm_itm	no limit found	-
+arm_tpiu	no limit found	-
+atsha204a	no limit found	program size is a risk (256 words)
+avr_isp	limit expected	a read gives the chip no time to ask the host, and the chip has no data memory
+avr_pdi	no limit found	-
+cc1101	limit expected	a read gives the chip no time to ask the host, and the chip has no data memory
+cfp	limit expected	MDIO clause 45 is new; a read gives the chip no time to ask the host, and the chip has no data memory
+ds1307	no limit found	-
+ds2408	no limit found	-
+ds243x	limit expected	the DS2432 computes SHA-1, which the chip cannot; memory reads run at the master's pace
+ds28ea00	no limit found	-
+edid	no limit found	-
+eeprom24xx	no limit found	-
+eeprom93xx	limit expected	Microwire is new; a read gives the chip no time to ask the host, and the chip has no data memory
+enc28j60	limit expected	a read gives the chip no time to ask the host, and the chip has no data memory
+hdcp	no limit found	the cipher's values would come from the host
+jtag_ejtag	no limit found	-
+jtag_stm32	no limit found	program size is a risk (256 words)
+lm75	no limit found	-
+maple_bus	limit expected	no specification found; the rate may be above 1 Mbit/s
+max7219	no limit found	-
+midi	no limit found	-
+miller	limit expected	the pause timing is in a paid standard, not read
+modbus	no limit found	program size is a risk (256 words)
+mrf24j40	limit expected	a read gives the chip no time to ask the host, and the chip has no data memory
+mxc6225xu	no limit found	-
+nes_gamepad	no limit found	-
+nrf24l01	limit expected	a read gives the chip no time to ask the host, and the chip has no data memory
+nunchuk	no limit found	-
+ook_oregon	no limit found	-
+pan1321	no limit found	-
+parallel	limit expected	no specification exists
+pca9571	no limit found	-
+qi	no limit found	-
+rfm12	no limit found	-
+rgb_led_spi	no limit found	-
+rtc8564	no limit found	-
+sda2506	limit expected	no data sheet found
+sdcard_spi	limit expected	a data block streams faster than the host link carries
+spiflash	limit expected	a read gives the chip no time to ask the host, and the chip has no data memory
+ssi32	limit expected	no specification found; messages of 64 bytes against a FIFO of 8 words
+tca6408a	no limit found	-
+tdm_audio	limit expected	no specification exists
+tlc5620	no limit found	-
+usb_power_delivery	limit expected	the CRC-32 is wider than the chip's 16-bit CRC; timing at the limit of 50 ns
+usb_request	limit expected	1.5 Mbit/s; the data toggles become the chip's work
+x2444m	limit expected	16 words of memory against a FIFO of 8 words
+xfp	no limit found	-

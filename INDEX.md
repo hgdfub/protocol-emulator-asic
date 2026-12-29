@@ -55,6 +55,7 @@ Two points that the specifications still leave open are settled:
 | Recordings the demonstrations replay | `docs/plans/w7-a3/`, `docs/plans/w7-a5/`, `docs/plans/w9/q28r/` |
 | The two draws (beacons, derivation, check script) | `docs/plans/w9/gd/draw/`, `docs/plans/w11/tierd/order/`, `tools/gd/draw.py`, `tools/drand/` |
 | Census tool of the decoder library | `tools/census/` |
+| Round 2: rules, list of decoders, guesses | `docs/round2/` |
 | Tutorial example (SSI) | `fw/ssi/`, `docs/plans/w11/fw-ssi/`, `docs/plans/w11/judge-ssi/` |
 | Image recipes and pinned versions | `env/hdl/`, `env/judge/`, `env/drand/`, `env/versions.env` |
 | Lockstep comparison, coverage, random stimulus, gate counts | `tools/lockstep/`, `tools/coverage/`, `tools/rs1/`, `tools/gates/` |
